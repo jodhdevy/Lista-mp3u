@@ -8,6 +8,7 @@ on:
     paths:
       - 'generate_m3u.py'
       - 'generate_sport.py'
+      - 'generate_ntvs.py'
 
 permissions:
   contents: write
@@ -33,6 +34,7 @@ jobs:
         run: |
           python generate_m3u.py
           python generate_sport.py
+          python generate_ntvs.py
 
       - name: Commit e Push su GitHub
         run: |
