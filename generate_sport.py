@@ -120,7 +120,7 @@ def main():
             initials = to_initials(raw_lang)
             date_str = current_date.strftime("%d/%m/%Y")
 
-            title = f"[{initials}] {date_str} {time_str} - {event}"
+            title = f"[{initials}] {event} - {date_str} {time_str}"
             if code:
                 title += f" ({code})"
 
