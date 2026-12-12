@@ -10,6 +10,7 @@ on:
       - 'generate_sport.py'
       - 'generate_ntvs.py'
       - 'generate_dlhd.py'
+      - 'generate_iptvweb.py'
 
 permissions:
   contents: write
@@ -37,6 +38,7 @@ jobs:
           python generate_sport.py
           python generate_ntvs.py
           python generate_dlhd.py
+          python generate_iptvweb.py
 
       - name: Commit e Push su GitHub
         run: |
