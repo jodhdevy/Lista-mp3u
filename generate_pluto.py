@@ -1,4 +1,6 @@
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
+import re
 import traceback
 import urllib.parse
 import urllib.request
@@ -19,16 +21,19 @@ def clean_str(val: str) -> str:
     return " ".join(str(val or "").replace('"', "").replace(",", " ").split()).strip()
 
 
-def http_get_json(url: str, params: dict = None, headers: dict = None, timeout: int = 25):
+def http_get_text(url: str, params: dict = None, headers: dict = None, timeout: int = 20):
     if params:
         query = urllib.parse.urlencode(params)
         sep = "&" if "?" in url else "?"
         url = f"{url}{sep}{query}"
     req = urllib.request.Request(url, headers=headers or {}, method="GET")
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        status = resp.getcode()
-        raw_body = resp.read().decode("utf-8")
-        return status, json.loads(raw_body)
+        return resp.getcode(), resp.read().decode("utf-8", errors="ignore")
+
+
+def http_get_json(url: str, params: dict = None, headers: dict = None, timeout: int = 25):
+    status, raw_body = http_get_text(url, params=params, headers=headers, timeout=timeout)
+    return status, json.loads(raw_body)
 
 
 def extract_logo(images: list) -> str:
@@ -45,13 +50,53 @@ def extract_logo(images: list) -> str:
     return ""
 
 
+def resolve_best_variant(ch: dict, headers: dict, session_token: str) -> dict:
+    """Scarica il master.m3u8 del canale e seleziona la traccia con bitrate/risoluzione massima."""
+    master_url = ch["master_url"]
+    try:
+        _, manifest = http_get_text(master_url, headers=headers, timeout=12)
+        lines = [l.strip() for l in manifest.splitlines() if l.strip()]
+
+        best_bw = -1
+        best_res = "N/D"
+        best_url = None
+
+        for i, line in enumerate(lines):
+            if line.startswith("#EXT-X-STREAM-INF:"):
+                m_bw = re.search(r"BANDWIDTH=(\d+)", line)
+                m_res = re.search(r"RESOLUTION=(\d+x\d+)", line)
+                bw = int(m_bw.group(1)) if m_bw else 0
+                res = m_res.group(1) if m_res else "N/D"
+
+                # Cerca la riga URL subito successiva
+                for j in range(i + 1, len(lines)):
+                    if not lines[j].startswith("#"):
+                        candidate_url = urllib.parse.urljoin(master_url, lines[j])
+                        if "jwt=" not in candidate_url and session_token:
+                            sep = "&" if "?" in candidate_url else "?"
+                            candidate_url = f"{candidate_url}{sep}jwt={session_token}"
+                        if bw > best_bw:
+                            best_bw = bw
+                            best_res = res
+                            best_url = candidate_url
+                        break
+
+        if best_url:
+            ch["url"] = best_url
+            ch["quality"] = f"{best_res} @ {best_bw // 1000} kbps"
+            return ch
+    except Exception:
+        pass
+
+    ch["url"] = master_url
+    ch["quality"] = "Auto (master.m3u8)"
+    return ch
+
+
 def main():
     client_id = str(uuid.uuid4())
     headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-            " (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-        ),
+        "User-Agent": "PlutoTV/5.42.0 (Android 11; SHIELD Android TV)",
         "Accept": "application/json, text/plain, */*",
         "Origin": "https://pluto.tv",
         "Referer": "https://pluto.tv/",
@@ -59,19 +104,21 @@ def main():
         "Client-IP": ITALIAN_IP,
     }
 
+    # Parametri Android TV per sbloccare i profili HD (720p/1080p)
     boot_params = {
-        "appName": "web",
-        "appVersion": "8.0.0-111b2b9dc00bd0bea9030b30662159ed9e7c8bc6",
-        "deviceVersion": "131.0.0",
-        "deviceModel": "web",
-        "deviceMake": "chrome",
-        "deviceType": "web",
+        "appName": "android",
+        "appVersion": "5.42.0",
+        "deviceVersion": "11",
+        "deviceModel": "SHIELD Android TV",
+        "deviceMake": "NVIDIA",
+        "deviceType": "tv",
         "clientID": client_id,
         "clientModelNumber": "1.0.0",
         "serverSideAds": "false",
         "drmCapabilities": "widevine:L3",
     }
 
+    channels_raw = []
     channels_extracted = []
     boot_status = "Errore"
     country = "N/D"
@@ -122,19 +169,35 @@ def main():
 
             stitched = ch.get("stitched") or {}
             path = stitched.get("path") or f"/v2/stitch/hls/channel/{ch_id}/master.m3u8"
-            stream_url = (
+            master_url = (
                 f"{stitcher_url.rstrip('/')}{path}"
                 f"?jwt={session_token}&masterJWTPassthrough=true"
             )
 
-            channels_extracted.append({
+            channels_raw.append({
                 "id": ch_id,
                 "number": number,
                 "name": name,
                 "category": category,
                 "logo": logo,
-                "url": stream_url,
+                "master_url": master_url,
+                "url": master_url,
+                "quality": "Auto",
             })
+
+        # Risolve in parallelo la variante HD migliore per ogni canale
+        if channels_raw:
+            resolved_map = {}
+            with ThreadPoolExecutor(max_workers=15) as executor:
+                futures = {
+                    executor.submit(resolve_best_variant, ch, headers, session_token): idx
+                    for idx, ch in enumerate(channels_raw)
+                }
+                for fut in as_completed(futures):
+                    idx = futures[fut]
+                    resolved_map[idx] = fut.result()
+
+            channels_extracted = [resolved_map[i] for i in range(len(channels_raw))]
 
     except Exception:
         errors.append(traceback.format_exc())
@@ -159,7 +222,7 @@ def main():
         f.write(f"API Boot {boot_status} | Guide API: {channels_api_status} | Paese rilevato: {country} | Stitcher: {stitcher_url}\n\n")
         f.write("PRIMI 10 CANALI:\n")
         for ch in channels_extracted[:10]:
-            f.write(f"  - [{ch['number']}] {ch['name']} ({ch['category']})\n")
+            f.write(f"  - [{ch['number']}] {ch['name']} ({ch['category']}) -> {ch['quality']}\n")
         if errors:
             f.write("\n--- ERRORI ---\n" + "\n".join(errors) + "\n")
 
