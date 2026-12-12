@@ -2,17 +2,442 @@
 #EXTINF:-1 tvg-name="DADDYLIVE" group-title="Canali Live Ita",DADDYLIVE
 https://example.com.m3u8
 
-#EXTINF:-1 tvg-id="dazn1" tvg-name="DAZN" group-title="Canali Live Ita",DAZN
+#EXTINF:-1 tvg-id="daznzonaitaly" tvg-name="DAZN ZONA ITALY (Main)" group-title="Canali Live Ita",DAZN ZONA ITALY (Main)
 https://thedaddy.li/watch.php?id=877
-
-#EXTINF:-1 tvg-id="dazn1" tvg-name="DAZN (Plus)" group-title="Canali Live Ita",DAZN (Plus)
+#EXTINF:-1 tvg-id="daznzonaitaly" tvg-name="DAZN ZONA ITALY (Plus)" group-title="Canali Live Ita",DAZN ZONA ITALY (Plus)
 https://thedaddy.li/plus/stream-877.php
-
-#EXTINF:-1 tvg-id="dazn1" tvg-name="DAZN (Watch)" group-title="Canali Live Ita",DAZN (Watch)
+#EXTINF:-1 tvg-id="daznzonaitaly" tvg-name="DAZN ZONA ITALY (Watch)" group-title="Canali Live Ita",DAZN ZONA ITALY (Watch)
 https://thedaddy.li/watch/stream-877.php
-
-#EXTINF:-1 tvg-id="dazn1" tvg-name="DAZN (Cast)" group-title="Canali Live Ita",DAZN (Cast)
+#EXTINF:-1 tvg-id="daznzonaitaly" tvg-name="DAZN ZONA ITALY (Cast)" group-title="Canali Live Ita",DAZN ZONA ITALY (Cast)
 https://thedaddy.li/cast/stream-877.php
-
-#EXTINF:-1 tvg-id="dazn1" tvg-name="DAZN (Stream)" group-title="Canali Live Ita",DAZN (Stream)
+#EXTINF:-1 tvg-id="daznzonaitaly" tvg-name="DAZN ZONA ITALY (Stream)" group-title="Canali Live Ita",DAZN ZONA ITALY (Stream)
 https://thedaddy.li/stream/stream-877.php
+
+#EXTINF:-1 tvg-id="eurosport1italy" tvg-name="EUROSPORT 1 ITALY (Main)" group-title="Canali Live Ita",EUROSPORT 1 ITALY (Main)
+https://thedaddy.li/watch.php?id=878
+#EXTINF:-1 tvg-id="eurosport1italy" tvg-name="EUROSPORT 1 ITALY (Plus)" group-title="Canali Live Ita",EUROSPORT 1 ITALY (Plus)
+https://thedaddy.li/plus/stream-878.php
+#EXTINF:-1 tvg-id="eurosport1italy" tvg-name="EUROSPORT 1 ITALY (Watch)" group-title="Canali Live Ita",EUROSPORT 1 ITALY (Watch)
+https://thedaddy.li/watch/stream-878.php
+#EXTINF:-1 tvg-id="eurosport1italy" tvg-name="EUROSPORT 1 ITALY (Cast)" group-title="Canali Live Ita",EUROSPORT 1 ITALY (Cast)
+https://thedaddy.li/cast/stream-878.php
+#EXTINF:-1 tvg-id="eurosport1italy" tvg-name="EUROSPORT 1 ITALY (Stream)" group-title="Canali Live Ita",EUROSPORT 1 ITALY (Stream)
+https://thedaddy.li/stream/stream-878.php
+
+#EXTINF:-1 tvg-id="eurosport2italy" tvg-name="EUROSPORT 2 ITALY (Main)" group-title="Canali Live Ita",EUROSPORT 2 ITALY (Main)
+https://thedaddy.li/watch.php?id=879
+#EXTINF:-1 tvg-id="eurosport2italy" tvg-name="EUROSPORT 2 ITALY (Plus)" group-title="Canali Live Ita",EUROSPORT 2 ITALY (Plus)
+https://thedaddy.li/plus/stream-879.php
+#EXTINF:-1 tvg-id="eurosport2italy" tvg-name="EUROSPORT 2 ITALY (Watch)" group-title="Canali Live Ita",EUROSPORT 2 ITALY (Watch)
+https://thedaddy.li/watch/stream-879.php
+#EXTINF:-1 tvg-id="eurosport2italy" tvg-name="EUROSPORT 2 ITALY (Cast)" group-title="Canali Live Ita",EUROSPORT 2 ITALY (Cast)
+https://thedaddy.li/cast/stream-879.php
+#EXTINF:-1 tvg-id="eurosport2italy" tvg-name="EUROSPORT 2 ITALY (Stream)" group-title="Canali Live Ita",EUROSPORT 2 ITALY (Stream)
+https://thedaddy.li/stream/stream-879.php
+
+#EXTINF:-1 tvg-id="italia1italy" tvg-name="ITALIA 1 ITALY (Main)" group-title="Canali Live Ita",ITALIA 1 ITALY (Main)
+https://thedaddy.li/watch.php?id=854
+#EXTINF:-1 tvg-id="italia1italy" tvg-name="ITALIA 1 ITALY (Plus)" group-title="Canali Live Ita",ITALIA 1 ITALY (Plus)
+https://thedaddy.li/plus/stream-854.php
+#EXTINF:-1 tvg-id="italia1italy" tvg-name="ITALIA 1 ITALY (Watch)" group-title="Canali Live Ita",ITALIA 1 ITALY (Watch)
+https://thedaddy.li/watch/stream-854.php
+#EXTINF:-1 tvg-id="italia1italy" tvg-name="ITALIA 1 ITALY (Cast)" group-title="Canali Live Ita",ITALIA 1 ITALY (Cast)
+https://thedaddy.li/cast/stream-854.php
+#EXTINF:-1 tvg-id="italia1italy" tvg-name="ITALIA 1 ITALY (Stream)" group-title="Canali Live Ita",ITALIA 1 ITALY (Stream)
+https://thedaddy.li/stream/stream-854.php
+
+#EXTINF:-1 tvg-id="la7italy" tvg-name="LA7 ITALY (Main)" group-title="Canali Live Ita",LA7 ITALY (Main)
+https://thedaddy.li/watch.php?id=855
+#EXTINF:-1 tvg-id="la7italy" tvg-name="LA7 ITALY (Plus)" group-title="Canali Live Ita",LA7 ITALY (Plus)
+https://thedaddy.li/plus/stream-855.php
+#EXTINF:-1 tvg-id="la7italy" tvg-name="LA7 ITALY (Watch)" group-title="Canali Live Ita",LA7 ITALY (Watch)
+https://thedaddy.li/watch/stream-855.php
+#EXTINF:-1 tvg-id="la7italy" tvg-name="LA7 ITALY (Cast)" group-title="Canali Live Ita",LA7 ITALY (Cast)
+https://thedaddy.li/cast/stream-855.php
+#EXTINF:-1 tvg-id="la7italy" tvg-name="LA7 ITALY (Stream)" group-title="Canali Live Ita",LA7 ITALY (Stream)
+https://thedaddy.li/stream/stream-855.php
+
+#EXTINF:-1 tvg-id="la7dhditaly" tvg-name="LA7D HD+ ITALY (Main)" group-title="Canali Live Ita",LA7D HD+ ITALY (Main)
+https://thedaddy.li/watch.php?id=856
+#EXTINF:-1 tvg-id="la7dhditaly" tvg-name="LA7D HD+ ITALY (Plus)" group-title="Canali Live Ita",LA7D HD+ ITALY (Plus)
+https://thedaddy.li/plus/stream-856.php
+#EXTINF:-1 tvg-id="la7dhditaly" tvg-name="LA7D HD+ ITALY (Watch)" group-title="Canali Live Ita",LA7D HD+ ITALY (Watch)
+https://thedaddy.li/watch/stream-856.php
+#EXTINF:-1 tvg-id="la7dhditaly" tvg-name="LA7D HD+ ITALY (Cast)" group-title="Canali Live Ita",LA7D HD+ ITALY (Cast)
+https://thedaddy.li/cast/stream-856.php
+#EXTINF:-1 tvg-id="la7dhditaly" tvg-name="LA7D HD+ ITALY (Stream)" group-title="Canali Live Ita",LA7D HD+ ITALY (Stream)
+https://thedaddy.li/stream/stream-856.php
+
+#EXTINF:-1 tvg-id="rai1italy" tvg-name="RAI 1 ITALY (Main)" group-title="Canali Live Ita",RAI 1 ITALY (Main)
+https://thedaddy.li/watch.php?id=850
+#EXTINF:-1 tvg-id="rai1italy" tvg-name="RAI 1 ITALY (Plus)" group-title="Canali Live Ita",RAI 1 ITALY (Plus)
+https://thedaddy.li/plus/stream-850.php
+#EXTINF:-1 tvg-id="rai1italy" tvg-name="RAI 1 ITALY (Watch)" group-title="Canali Live Ita",RAI 1 ITALY (Watch)
+https://thedaddy.li/watch/stream-850.php
+#EXTINF:-1 tvg-id="rai1italy" tvg-name="RAI 1 ITALY (Cast)" group-title="Canali Live Ita",RAI 1 ITALY (Cast)
+https://thedaddy.li/cast/stream-850.php
+#EXTINF:-1 tvg-id="rai1italy" tvg-name="RAI 1 ITALY (Stream)" group-title="Canali Live Ita",RAI 1 ITALY (Stream)
+https://thedaddy.li/stream/stream-850.php
+
+#EXTINF:-1 tvg-id="rai2italy" tvg-name="RAI 2 ITALY (Main)" group-title="Canali Live Ita",RAI 2 ITALY (Main)
+https://thedaddy.li/watch.php?id=851
+#EXTINF:-1 tvg-id="rai2italy" tvg-name="RAI 2 ITALY (Plus)" group-title="Canali Live Ita",RAI 2 ITALY (Plus)
+https://thedaddy.li/plus/stream-851.php
+#EXTINF:-1 tvg-id="rai2italy" tvg-name="RAI 2 ITALY (Watch)" group-title="Canali Live Ita",RAI 2 ITALY (Watch)
+https://thedaddy.li/watch/stream-851.php
+#EXTINF:-1 tvg-id="rai2italy" tvg-name="RAI 2 ITALY (Cast)" group-title="Canali Live Ita",RAI 2 ITALY (Cast)
+https://thedaddy.li/cast/stream-851.php
+#EXTINF:-1 tvg-id="rai2italy" tvg-name="RAI 2 ITALY (Stream)" group-title="Canali Live Ita",RAI 2 ITALY (Stream)
+https://thedaddy.li/stream/stream-851.php
+
+#EXTINF:-1 tvg-id="rai3italy" tvg-name="RAI 3 ITALY (Main)" group-title="Canali Live Ita",RAI 3 ITALY (Main)
+https://thedaddy.li/watch.php?id=852
+#EXTINF:-1 tvg-id="rai3italy" tvg-name="RAI 3 ITALY (Plus)" group-title="Canali Live Ita",RAI 3 ITALY (Plus)
+https://thedaddy.li/plus/stream-852.php
+#EXTINF:-1 tvg-id="rai3italy" tvg-name="RAI 3 ITALY (Watch)" group-title="Canali Live Ita",RAI 3 ITALY (Watch)
+https://thedaddy.li/watch/stream-852.php
+#EXTINF:-1 tvg-id="rai3italy" tvg-name="RAI 3 ITALY (Cast)" group-title="Canali Live Ita",RAI 3 ITALY (Cast)
+https://thedaddy.li/cast/stream-852.php
+#EXTINF:-1 tvg-id="rai3italy" tvg-name="RAI 3 ITALY (Stream)" group-title="Canali Live Ita",RAI 3 ITALY (Stream)
+https://thedaddy.li/stream/stream-852.php
+
+#EXTINF:-1 tvg-id="rai4italy" tvg-name="RAI 4 ITALY (Main)" group-title="Canali Live Ita",RAI 4 ITALY (Main)
+https://thedaddy.li/watch.php?id=853
+#EXTINF:-1 tvg-id="rai4italy" tvg-name="RAI 4 ITALY (Plus)" group-title="Canali Live Ita",RAI 4 ITALY (Plus)
+https://thedaddy.li/plus/stream-853.php
+#EXTINF:-1 tvg-id="rai4italy" tvg-name="RAI 4 ITALY (Watch)" group-title="Canali Live Ita",RAI 4 ITALY (Watch)
+https://thedaddy.li/watch/stream-853.php
+#EXTINF:-1 tvg-id="rai4italy" tvg-name="RAI 4 ITALY (Cast)" group-title="Canali Live Ita",RAI 4 ITALY (Cast)
+https://thedaddy.li/cast/stream-853.php
+#EXTINF:-1 tvg-id="rai4italy" tvg-name="RAI 4 ITALY (Stream)" group-title="Canali Live Ita",RAI 4 ITALY (Stream)
+https://thedaddy.li/stream/stream-853.php
+
+#EXTINF:-1 tvg-id="raisportitaly" tvg-name="RAI SPORT ITALY (Main)" group-title="Canali Live Ita",RAI SPORT ITALY (Main)
+https://thedaddy.li/watch.php?id=882
+#EXTINF:-1 tvg-id="raisportitaly" tvg-name="RAI SPORT ITALY (Plus)" group-title="Canali Live Ita",RAI SPORT ITALY (Plus)
+https://thedaddy.li/plus/stream-882.php
+#EXTINF:-1 tvg-id="raisportitaly" tvg-name="RAI SPORT ITALY (Watch)" group-title="Canali Live Ita",RAI SPORT ITALY (Watch)
+https://thedaddy.li/watch/stream-882.php
+#EXTINF:-1 tvg-id="raisportitaly" tvg-name="RAI SPORT ITALY (Cast)" group-title="Canali Live Ita",RAI SPORT ITALY (Cast)
+https://thedaddy.li/cast/stream-882.php
+#EXTINF:-1 tvg-id="raisportitaly" tvg-name="RAI SPORT ITALY (Stream)" group-title="Canali Live Ita",RAI SPORT ITALY (Stream)
+https://thedaddy.li/stream/stream-882.php
+
+#EXTINF:-1 tvg-id="raipremiumitaly" tvg-name="RAI PREMIUM ITALY (Main)" group-title="Canali Live Ita",RAI PREMIUM ITALY (Main)
+https://thedaddy.li/watch.php?id=858
+#EXTINF:-1 tvg-id="raipremiumitaly" tvg-name="RAI PREMIUM ITALY (Plus)" group-title="Canali Live Ita",RAI PREMIUM ITALY (Plus)
+https://thedaddy.li/plus/stream-858.php
+#EXTINF:-1 tvg-id="raipremiumitaly" tvg-name="RAI PREMIUM ITALY (Watch)" group-title="Canali Live Ita",RAI PREMIUM ITALY (Watch)
+https://thedaddy.li/watch/stream-858.php
+#EXTINF:-1 tvg-id="raipremiumitaly" tvg-name="RAI PREMIUM ITALY (Cast)" group-title="Canali Live Ita",RAI PREMIUM ITALY (Cast)
+https://thedaddy.li/cast/stream-858.php
+#EXTINF:-1 tvg-id="raipremiumitaly" tvg-name="RAI PREMIUM ITALY (Stream)" group-title="Canali Live Ita",RAI PREMIUM ITALY (Stream)
+https://thedaddy.li/stream/stream-858.php
+
+#EXTINF:-1 tvg-id="skysportsgolfitaly" tvg-name="SKY SPORTS GOLF ITALY (Main)" group-title="Canali Live Ita",SKY SPORTS GOLF ITALY (Main)
+https://thedaddy.li/watch.php?id=574
+#EXTINF:-1 tvg-id="skysportsgolfitaly" tvg-name="SKY SPORTS GOLF ITALY (Plus)" group-title="Canali Live Ita",SKY SPORTS GOLF ITALY (Plus)
+https://thedaddy.li/plus/stream-574.php
+#EXTINF:-1 tvg-id="skysportsgolfitaly" tvg-name="SKY SPORTS GOLF ITALY (Watch)" group-title="Canali Live Ita",SKY SPORTS GOLF ITALY (Watch)
+https://thedaddy.li/watch/stream-574.php
+#EXTINF:-1 tvg-id="skysportsgolfitaly" tvg-name="SKY SPORTS GOLF ITALY (Cast)" group-title="Canali Live Ita",SKY SPORTS GOLF ITALY (Cast)
+https://thedaddy.li/cast/stream-574.php
+#EXTINF:-1 tvg-id="skysportsgolfitaly" tvg-name="SKY SPORTS GOLF ITALY (Stream)" group-title="Canali Live Ita",SKY SPORTS GOLF ITALY (Stream)
+https://thedaddy.li/stream/stream-574.php
+
+#EXTINF:-1 tvg-id="skysportmotogpitaly" tvg-name="SKY SPORT MOTOGP ITALY (Main)" group-title="Canali Live Ita",SKY SPORT MOTOGP ITALY (Main)
+https://thedaddy.li/watch.php?id=575
+#EXTINF:-1 tvg-id="skysportmotogpitaly" tvg-name="SKY SPORT MOTOGP ITALY (Plus)" group-title="Canali Live Ita",SKY SPORT MOTOGP ITALY (Plus)
+https://thedaddy.li/plus/stream-575.php
+#EXTINF:-1 tvg-id="skysportmotogpitaly" tvg-name="SKY SPORT MOTOGP ITALY (Watch)" group-title="Canali Live Ita",SKY SPORT MOTOGP ITALY (Watch)
+https://thedaddy.li/watch/stream-575.php
+#EXTINF:-1 tvg-id="skysportmotogpitaly" tvg-name="SKY SPORT MOTOGP ITALY (Cast)" group-title="Canali Live Ita",SKY SPORT MOTOGP ITALY (Cast)
+https://thedaddy.li/cast/stream-575.php
+#EXTINF:-1 tvg-id="skysportmotogpitaly" tvg-name="SKY SPORT MOTOGP ITALY (Stream)" group-title="Canali Live Ita",SKY SPORT MOTOGP ITALY (Stream)
+https://thedaddy.li/stream/stream-575.php
+
+#EXTINF:-1 tvg-id="skysporttennisitaly" tvg-name="SKY SPORT TENNIS ITALY (Main)" group-title="Canali Live Ita",SKY SPORT TENNIS ITALY (Main)
+https://thedaddy.li/watch.php?id=576
+#EXTINF:-1 tvg-id="skysporttennisitaly" tvg-name="SKY SPORT TENNIS ITALY (Plus)" group-title="Canali Live Ita",SKY SPORT TENNIS ITALY (Plus)
+https://thedaddy.li/plus/stream-576.php
+#EXTINF:-1 tvg-id="skysporttennisitaly" tvg-name="SKY SPORT TENNIS ITALY (Watch)" group-title="Canali Live Ita",SKY SPORT TENNIS ITALY (Watch)
+https://thedaddy.li/watch/stream-576.php
+#EXTINF:-1 tvg-id="skysporttennisitaly" tvg-name="SKY SPORT TENNIS ITALY (Cast)" group-title="Canali Live Ita",SKY SPORT TENNIS ITALY (Cast)
+https://thedaddy.li/cast/stream-576.php
+#EXTINF:-1 tvg-id="skysporttennisitaly" tvg-name="SKY SPORT TENNIS ITALY (Stream)" group-title="Canali Live Ita",SKY SPORT TENNIS ITALY (Stream)
+https://thedaddy.li/stream/stream-576.php
+
+#EXTINF:-1 tvg-id="skysportf1italy" tvg-name="SKY SPORT F1 ITALY (Main)" group-title="Canali Live Ita",SKY SPORT F1 ITALY (Main)
+https://thedaddy.li/watch.php?id=577
+#EXTINF:-1 tvg-id="skysportf1italy" tvg-name="SKY SPORT F1 ITALY (Plus)" group-title="Canali Live Ita",SKY SPORT F1 ITALY (Plus)
+https://thedaddy.li/plus/stream-577.php
+#EXTINF:-1 tvg-id="skysportf1italy" tvg-name="SKY SPORT F1 ITALY (Watch)" group-title="Canali Live Ita",SKY SPORT F1 ITALY (Watch)
+https://thedaddy.li/watch/stream-577.php
+#EXTINF:-1 tvg-id="skysportf1italy" tvg-name="SKY SPORT F1 ITALY (Cast)" group-title="Canali Live Ita",SKY SPORT F1 ITALY (Cast)
+https://thedaddy.li/cast/stream-577.php
+#EXTINF:-1 tvg-id="skysportf1italy" tvg-name="SKY SPORT F1 ITALY (Stream)" group-title="Canali Live Ita",SKY SPORT F1 ITALY (Stream)
+https://thedaddy.li/stream/stream-577.php
+
+#EXTINF:-1 tvg-id="skysportmaxitaly" tvg-name="SKY SPORT MAX ITALY (Main)" group-title="Canali Live Ita",SKY SPORT MAX ITALY (Main)
+https://thedaddy.li/watch.php?id=460
+#EXTINF:-1 tvg-id="skysportmaxitaly" tvg-name="SKY SPORT MAX ITALY (Plus)" group-title="Canali Live Ita",SKY SPORT MAX ITALY (Plus)
+https://thedaddy.li/plus/stream-460.php
+#EXTINF:-1 tvg-id="skysportmaxitaly" tvg-name="SKY SPORT MAX ITALY (Watch)" group-title="Canali Live Ita",SKY SPORT MAX ITALY (Watch)
+https://thedaddy.li/watch/stream-460.php
+#EXTINF:-1 tvg-id="skysportmaxitaly" tvg-name="SKY SPORT MAX ITALY (Cast)" group-title="Canali Live Ita",SKY SPORT MAX ITALY (Cast)
+https://thedaddy.li/cast/stream-460.php
+#EXTINF:-1 tvg-id="skysportmaxitaly" tvg-name="SKY SPORT MAX ITALY (Stream)" group-title="Canali Live Ita",SKY SPORT MAX ITALY (Stream)
+https://thedaddy.li/stream/stream-460.php
+
+#EXTINF:-1 tvg-id="skysportunoitaly" tvg-name="SKY SPORT UNO ITALY (Main)" group-title="Canali Live Ita",SKY SPORT UNO ITALY (Main)
+https://thedaddy.li/watch.php?id=461
+#EXTINF:-1 tvg-id="skysportunoitaly" tvg-name="SKY SPORT UNO ITALY (Plus)" group-title="Canali Live Ita",SKY SPORT UNO ITALY (Plus)
+https://thedaddy.li/plus/stream-461.php
+#EXTINF:-1 tvg-id="skysportunoitaly" tvg-name="SKY SPORT UNO ITALY (Watch)" group-title="Canali Live Ita",SKY SPORT UNO ITALY (Watch)
+https://thedaddy.li/watch/stream-461.php
+#EXTINF:-1 tvg-id="skysportunoitaly" tvg-name="SKY SPORT UNO ITALY (Cast)" group-title="Canali Live Ita",SKY SPORT UNO ITALY (Cast)
+https://thedaddy.li/cast/stream-461.php
+#EXTINF:-1 tvg-id="skysportunoitaly" tvg-name="SKY SPORT UNO ITALY (Stream)" group-title="Canali Live Ita",SKY SPORT UNO ITALY (Stream)
+https://thedaddy.li/stream/stream-461.php
+
+#EXTINF:-1 tvg-id="skysportarenaitaly" tvg-name="SKY SPORT ARENA ITALY (Main)" group-title="Canali Live Ita",SKY SPORT ARENA ITALY (Main)
+https://thedaddy.li/watch.php?id=462
+#EXTINF:-1 tvg-id="skysportarenaitaly" tvg-name="SKY SPORT ARENA ITALY (Plus)" group-title="Canali Live Ita",SKY SPORT ARENA ITALY (Plus)
+https://thedaddy.li/plus/stream-462.php
+#EXTINF:-1 tvg-id="skysportarenaitaly" tvg-name="SKY SPORT ARENA ITALY (Watch)" group-title="Canali Live Ita",SKY SPORT ARENA ITALY (Watch)
+https://thedaddy.li/watch/stream-462.php
+#EXTINF:-1 tvg-id="skysportarenaitaly" tvg-name="SKY SPORT ARENA ITALY (Cast)" group-title="Canali Live Ita",SKY SPORT ARENA ITALY (Cast)
+https://thedaddy.li/cast/stream-462.php
+#EXTINF:-1 tvg-id="skysportarenaitaly" tvg-name="SKY SPORT ARENA ITALY (Stream)" group-title="Canali Live Ita",SKY SPORT ARENA ITALY (Stream)
+https://thedaddy.li/stream/stream-462.php
+
+#EXTINF:-1 tvg-id="skyunoitaly" tvg-name="SKY UNO ITALY (Main)" group-title="Canali Live Ita",SKY UNO ITALY (Main)
+https://thedaddy.li/watch.php?id=881
+#EXTINF:-1 tvg-id="skyunoitaly" tvg-name="SKY UNO ITALY (Plus)" group-title="Canali Live Ita",SKY UNO ITALY (Plus)
+https://thedaddy.li/plus/stream-881.php
+#EXTINF:-1 tvg-id="skyunoitaly" tvg-name="SKY UNO ITALY (Watch)" group-title="Canali Live Ita",SKY UNO ITALY (Watch)
+https://thedaddy.li/watch/stream-881.php
+#EXTINF:-1 tvg-id="skyunoitaly" tvg-name="SKY UNO ITALY (Cast)" group-title="Canali Live Ita",SKY UNO ITALY (Cast)
+https://thedaddy.li/cast/stream-881.php
+#EXTINF:-1 tvg-id="skyunoitaly" tvg-name="SKY UNO ITALY (Stream)" group-title="Canali Live Ita",SKY UNO ITALY (Stream)
+https://thedaddy.li/stream/stream-881.php
+
+#EXTINF:-1 tvg-id="sportdigitalfussball" tvg-name="SPORTDIGITAL FUSSBALL (Main)" group-title="Canali Live Ita",SPORTDIGITAL FUSSBALL (Main)
+https://thedaddy.li/watch.php?id=571
+#EXTINF:-1 tvg-id="sportdigitalfussball" tvg-name="SPORTDIGITAL FUSSBALL (Plus)" group-title="Canali Live Ita",SPORTDIGITAL FUSSBALL (Plus)
+https://thedaddy.li/plus/stream-571.php
+#EXTINF:-1 tvg-id="sportdigitalfussball" tvg-name="SPORTDIGITAL FUSSBALL (Watch)" group-title="Canali Live Ita",SPORTDIGITAL FUSSBALL (Watch)
+https://thedaddy.li/watch/stream-571.php
+#EXTINF:-1 tvg-id="sportdigitalfussball" tvg-name="SPORTDIGITAL FUSSBALL (Cast)" group-title="Canali Live Ita",SPORTDIGITAL FUSSBALL (Cast)
+https://thedaddy.li/cast/stream-571.php
+#EXTINF:-1 tvg-id="sportdigitalfussball" tvg-name="SPORTDIGITAL FUSSBALL (Stream)" group-title="Canali Live Ita",SPORTDIGITAL FUSSBALL (Stream)
+https://thedaddy.li/stream/stream-571.php
+
+#EXTINF:-1 tvg-id="sportdigital1germany" tvg-name="SPORTDIGITAL1+ GERMANY (Main)" group-title="Canali Live Ita",SPORTDIGITAL1+ GERMANY (Main)
+https://thedaddy.li/watch.php?id=640
+#EXTINF:-1 tvg-id="sportdigital1germany" tvg-name="SPORTDIGITAL1+ GERMANY (Plus)" group-title="Canali Live Ita",SPORTDIGITAL1+ GERMANY (Plus)
+https://thedaddy.li/plus/stream-640.php
+#EXTINF:-1 tvg-id="sportdigital1germany" tvg-name="SPORTDIGITAL1+ GERMANY (Watch)" group-title="Canali Live Ita",SPORTDIGITAL1+ GERMANY (Watch)
+https://thedaddy.li/watch/stream-640.php
+#EXTINF:-1 tvg-id="sportdigital1germany" tvg-name="SPORTDIGITAL1+ GERMANY (Cast)" group-title="Canali Live Ita",SPORTDIGITAL1+ GERMANY (Cast)
+https://thedaddy.li/cast/stream-640.php
+#EXTINF:-1 tvg-id="sportdigital1germany" tvg-name="SPORTDIGITAL1+ GERMANY (Stream)" group-title="Canali Live Ita",SPORTDIGITAL1+ GERMANY (Stream)
+https://thedaddy.li/stream/stream-640.php
+
+#EXTINF:-1 tvg-id="skycinemacollectionitaly" tvg-name="SKY CINEMA COLLECTION ITALY (Main)" group-title="Canali Live Ita",SKY CINEMA COLLECTION ITALY (Main)
+https://thedaddy.li/watch.php?id=859
+#EXTINF:-1 tvg-id="skycinemacollectionitaly" tvg-name="SKY CINEMA COLLECTION ITALY (Plus)" group-title="Canali Live Ita",SKY CINEMA COLLECTION ITALY (Plus)
+https://thedaddy.li/plus/stream-859.php
+#EXTINF:-1 tvg-id="skycinemacollectionitaly" tvg-name="SKY CINEMA COLLECTION ITALY (Watch)" group-title="Canali Live Ita",SKY CINEMA COLLECTION ITALY (Watch)
+https://thedaddy.li/watch/stream-859.php
+#EXTINF:-1 tvg-id="skycinemacollectionitaly" tvg-name="SKY CINEMA COLLECTION ITALY (Cast)" group-title="Canali Live Ita",SKY CINEMA COLLECTION ITALY (Cast)
+https://thedaddy.li/cast/stream-859.php
+#EXTINF:-1 tvg-id="skycinemacollectionitaly" tvg-name="SKY CINEMA COLLECTION ITALY (Stream)" group-title="Canali Live Ita",SKY CINEMA COLLECTION ITALY (Stream)
+https://thedaddy.li/stream/stream-859.php
+
+#EXTINF:-1 tvg-id="skycinemaunoitaly" tvg-name="SKY CINEMA UNO ITALY (Main)" group-title="Canali Live Ita",SKY CINEMA UNO ITALY (Main)
+https://thedaddy.li/watch.php?id=860
+#EXTINF:-1 tvg-id="skycinemaunoitaly" tvg-name="SKY CINEMA UNO ITALY (Plus)" group-title="Canali Live Ita",SKY CINEMA UNO ITALY (Plus)
+https://thedaddy.li/plus/stream-860.php
+#EXTINF:-1 tvg-id="skycinemaunoitaly" tvg-name="SKY CINEMA UNO ITALY (Watch)" group-title="Canali Live Ita",SKY CINEMA UNO ITALY (Watch)
+https://thedaddy.li/watch/stream-860.php
+#EXTINF:-1 tvg-id="skycinemaunoitaly" tvg-name="SKY CINEMA UNO ITALY (Cast)" group-title="Canali Live Ita",SKY CINEMA UNO ITALY (Cast)
+https://thedaddy.li/cast/stream-860.php
+#EXTINF:-1 tvg-id="skycinemaunoitaly" tvg-name="SKY CINEMA UNO ITALY (Stream)" group-title="Canali Live Ita",SKY CINEMA UNO ITALY (Stream)
+https://thedaddy.li/stream/stream-860.php
+
+#EXTINF:-1 tvg-id="skycinemaactionitaly" tvg-name="SKY CINEMA ACTION ITALY (Main)" group-title="Canali Live Ita",SKY CINEMA ACTION ITALY (Main)
+https://thedaddy.li/watch.php?id=861
+#EXTINF:-1 tvg-id="skycinemaactionitaly" tvg-name="SKY CINEMA ACTION ITALY (Plus)" group-title="Canali Live Ita",SKY CINEMA ACTION ITALY (Plus)
+https://thedaddy.li/plus/stream-861.php
+#EXTINF:-1 tvg-id="skycinemaactionitaly" tvg-name="SKY CINEMA ACTION ITALY (Watch)" group-title="Canali Live Ita",SKY CINEMA ACTION ITALY (Watch)
+https://thedaddy.li/watch/stream-861.php
+#EXTINF:-1 tvg-id="skycinemaactionitaly" tvg-name="SKY CINEMA ACTION ITALY (Cast)" group-title="Canali Live Ita",SKY CINEMA ACTION ITALY (Cast)
+https://thedaddy.li/cast/stream-861.php
+#EXTINF:-1 tvg-id="skycinemaactionitaly" tvg-name="SKY CINEMA ACTION ITALY (Stream)" group-title="Canali Live Ita",SKY CINEMA ACTION ITALY (Stream)
+https://thedaddy.li/stream/stream-861.php
+
+#EXTINF:-1 tvg-id="skycinemacomedyitaly" tvg-name="SKY CINEMA COMEDY ITALY (Main)" group-title="Canali Live Ita",SKY CINEMA COMEDY ITALY (Main)
+https://thedaddy.li/watch.php?id=862
+#EXTINF:-1 tvg-id="skycinemacomedyitaly" tvg-name="SKY CINEMA COMEDY ITALY (Plus)" group-title="Canali Live Ita",SKY CINEMA COMEDY ITALY (Plus)
+https://thedaddy.li/plus/stream-862.php
+#EXTINF:-1 tvg-id="skycinemacomedyitaly" tvg-name="SKY CINEMA COMEDY ITALY (Watch)" group-title="Canali Live Ita",SKY CINEMA COMEDY ITALY (Watch)
+https://thedaddy.li/watch/stream-862.php
+#EXTINF:-1 tvg-id="skycinemacomedyitaly" tvg-name="SKY CINEMA COMEDY ITALY (Cast)" group-title="Canali Live Ita",SKY CINEMA COMEDY ITALY (Cast)
+https://thedaddy.li/cast/stream-862.php
+#EXTINF:-1 tvg-id="skycinemacomedyitaly" tvg-name="SKY CINEMA COMEDY ITALY (Stream)" group-title="Canali Live Ita",SKY CINEMA COMEDY ITALY (Stream)
+https://thedaddy.li/stream/stream-862.php
+
+#EXTINF:-1 tvg-id="skycinemauno24italy" tvg-name="SKY CINEMA UNO +24 ITALY (Main)" group-title="Canali Live Ita",SKY CINEMA UNO +24 ITALY (Main)
+https://thedaddy.li/watch.php?id=863
+#EXTINF:-1 tvg-id="skycinemauno24italy" tvg-name="SKY CINEMA UNO +24 ITALY (Plus)" group-title="Canali Live Ita",SKY CINEMA UNO +24 ITALY (Plus)
+https://thedaddy.li/plus/stream-863.php
+#EXTINF:-1 tvg-id="skycinemauno24italy" tvg-name="SKY CINEMA UNO +24 ITALY (Watch)" group-title="Canali Live Ita",SKY CINEMA UNO +24 ITALY (Watch)
+https://thedaddy.li/watch/stream-863.php
+#EXTINF:-1 tvg-id="skycinemauno24italy" tvg-name="SKY CINEMA UNO +24 ITALY (Cast)" group-title="Canali Live Ita",SKY CINEMA UNO +24 ITALY (Cast)
+https://thedaddy.li/cast/stream-863.php
+#EXTINF:-1 tvg-id="skycinemauno24italy" tvg-name="SKY CINEMA UNO +24 ITALY (Stream)" group-title="Canali Live Ita",SKY CINEMA UNO +24 ITALY (Stream)
+https://thedaddy.li/stream/stream-863.php
+
+#EXTINF:-1 tvg-id="skycinemaromanceitaly" tvg-name="SKY CINEMA ROMANCE ITALY (Main)" group-title="Canali Live Ita",SKY CINEMA ROMANCE ITALY (Main)
+https://thedaddy.li/watch.php?id=864
+#EXTINF:-1 tvg-id="skycinemaromanceitaly" tvg-name="SKY CINEMA ROMANCE ITALY (Plus)" group-title="Canali Live Ita",SKY CINEMA ROMANCE ITALY (Plus)
+https://thedaddy.li/plus/stream-864.php
+#EXTINF:-1 tvg-id="skycinemaromanceitaly" tvg-name="SKY CINEMA ROMANCE ITALY (Watch)" group-title="Canali Live Ita",SKY CINEMA ROMANCE ITALY (Watch)
+https://thedaddy.li/watch/stream-864.php
+#EXTINF:-1 tvg-id="skycinemaromanceitaly" tvg-name="SKY CINEMA ROMANCE ITALY (Cast)" group-title="Canali Live Ita",SKY CINEMA ROMANCE ITALY (Cast)
+https://thedaddy.li/cast/stream-864.php
+#EXTINF:-1 tvg-id="skycinemaromanceitaly" tvg-name="SKY CINEMA ROMANCE ITALY (Stream)" group-title="Canali Live Ita",SKY CINEMA ROMANCE ITALY (Stream)
+https://thedaddy.li/stream/stream-864.php
+
+#EXTINF:-1 tvg-id="skycinemafamilyitaly" tvg-name="SKY CINEMA FAMILY ITALY (Main)" group-title="Canali Live Ita",SKY CINEMA FAMILY ITALY (Main)
+https://thedaddy.li/watch.php?id=865
+#EXTINF:-1 tvg-id="skycinemafamilyitaly" tvg-name="SKY CINEMA FAMILY ITALY (Plus)" group-title="Canali Live Ita",SKY CINEMA FAMILY ITALY (Plus)
+https://thedaddy.li/plus/stream-865.php
+#EXTINF:-1 tvg-id="skycinemafamilyitaly" tvg-name="SKY CINEMA FAMILY ITALY (Watch)" group-title="Canali Live Ita",SKY CINEMA FAMILY ITALY (Watch)
+https://thedaddy.li/watch/stream-865.php
+#EXTINF:-1 tvg-id="skycinemafamilyitaly" tvg-name="SKY CINEMA FAMILY ITALY (Cast)" group-title="Canali Live Ita",SKY CINEMA FAMILY ITALY (Cast)
+https://thedaddy.li/cast/stream-865.php
+#EXTINF:-1 tvg-id="skycinemafamilyitaly" tvg-name="SKY CINEMA FAMILY ITALY (Stream)" group-title="Canali Live Ita",SKY CINEMA FAMILY ITALY (Stream)
+https://thedaddy.li/stream/stream-865.php
+
+#EXTINF:-1 tvg-id="skycinemadramaitaly" tvg-name="SKY CINEMA DRAMA ITALY (Main)" group-title="Canali Live Ita",SKY CINEMA DRAMA ITALY (Main)
+https://thedaddy.li/watch.php?id=867
+#EXTINF:-1 tvg-id="skycinemadramaitaly" tvg-name="SKY CINEMA DRAMA ITALY (Plus)" group-title="Canali Live Ita",SKY CINEMA DRAMA ITALY (Plus)
+https://thedaddy.li/plus/stream-867.php
+#EXTINF:-1 tvg-id="skycinemadramaitaly" tvg-name="SKY CINEMA DRAMA ITALY (Watch)" group-title="Canali Live Ita",SKY CINEMA DRAMA ITALY (Watch)
+https://thedaddy.li/watch/stream-867.php
+#EXTINF:-1 tvg-id="skycinemadramaitaly" tvg-name="SKY CINEMA DRAMA ITALY (Cast)" group-title="Canali Live Ita",SKY CINEMA DRAMA ITALY (Cast)
+https://thedaddy.li/cast/stream-867.php
+#EXTINF:-1 tvg-id="skycinemadramaitaly" tvg-name="SKY CINEMA DRAMA ITALY (Stream)" group-title="Canali Live Ita",SKY CINEMA DRAMA ITALY (Stream)
+https://thedaddy.li/stream/stream-867.php
+
+#EXTINF:-1 tvg-id="skycinemasuspenseitaly" tvg-name="SKY CINEMA SUSPENSE ITALY (Main)" group-title="Canali Live Ita",SKY CINEMA SUSPENSE ITALY (Main)
+https://thedaddy.li/watch.php?id=868
+#EXTINF:-1 tvg-id="skycinemasuspenseitaly" tvg-name="SKY CINEMA SUSPENSE ITALY (Plus)" group-title="Canali Live Ita",SKY CINEMA SUSPENSE ITALY (Plus)
+https://thedaddy.li/plus/stream-868.php
+#EXTINF:-1 tvg-id="skycinemasuspenseitaly" tvg-name="SKY CINEMA SUSPENSE ITALY (Watch)" group-title="Canali Live Ita",SKY CINEMA SUSPENSE ITALY (Watch)
+https://thedaddy.li/watch/stream-868.php
+#EXTINF:-1 tvg-id="skycinemasuspenseitaly" tvg-name="SKY CINEMA SUSPENSE ITALY (Cast)" group-title="Canali Live Ita",SKY CINEMA SUSPENSE ITALY (Cast)
+https://thedaddy.li/cast/stream-868.php
+#EXTINF:-1 tvg-id="skycinemasuspenseitaly" tvg-name="SKY CINEMA SUSPENSE ITALY (Stream)" group-title="Canali Live Ita",SKY CINEMA SUSPENSE ITALY (Stream)
+https://thedaddy.li/stream/stream-868.php
+
+#EXTINF:-1 tvg-id="skysport24italy" tvg-name="SKY SPORT 24 ITALY (Main)" group-title="Canali Live Ita",SKY SPORT 24 ITALY (Main)
+https://thedaddy.li/watch.php?id=869
+#EXTINF:-1 tvg-id="skysport24italy" tvg-name="SKY SPORT 24 ITALY (Plus)" group-title="Canali Live Ita",SKY SPORT 24 ITALY (Plus)
+https://thedaddy.li/plus/stream-869.php
+#EXTINF:-1 tvg-id="skysport24italy" tvg-name="SKY SPORT 24 ITALY (Watch)" group-title="Canali Live Ita",SKY SPORT 24 ITALY (Watch)
+https://thedaddy.li/watch/stream-869.php
+#EXTINF:-1 tvg-id="skysport24italy" tvg-name="SKY SPORT 24 ITALY (Cast)" group-title="Canali Live Ita",SKY SPORT 24 ITALY (Cast)
+https://thedaddy.li/cast/stream-869.php
+#EXTINF:-1 tvg-id="skysport24italy" tvg-name="SKY SPORT 24 ITALY (Stream)" group-title="Canali Live Ita",SKY SPORT 24 ITALY (Stream)
+https://thedaddy.li/stream/stream-869.php
+
+#EXTINF:-1 tvg-id="skysportcalcioitaly" tvg-name="SKY SPORT CALCIO ITALY (Main)" group-title="Canali Live Ita",SKY SPORT CALCIO ITALY (Main)
+https://thedaddy.li/watch.php?id=870
+#EXTINF:-1 tvg-id="skysportcalcioitaly" tvg-name="SKY SPORT CALCIO ITALY (Plus)" group-title="Canali Live Ita",SKY SPORT CALCIO ITALY (Plus)
+https://thedaddy.li/plus/stream-870.php
+#EXTINF:-1 tvg-id="skysportcalcioitaly" tvg-name="SKY SPORT CALCIO ITALY (Watch)" group-title="Canali Live Ita",SKY SPORT CALCIO ITALY (Watch)
+https://thedaddy.li/watch/stream-870.php
+#EXTINF:-1 tvg-id="skysportcalcioitaly" tvg-name="SKY SPORT CALCIO ITALY (Cast)" group-title="Canali Live Ita",SKY SPORT CALCIO ITALY (Cast)
+https://thedaddy.li/cast/stream-870.php
+#EXTINF:-1 tvg-id="skysportcalcioitaly" tvg-name="SKY SPORT CALCIO ITALY (Stream)" group-title="Canali Live Ita",SKY SPORT CALCIO ITALY (Stream)
+https://thedaddy.li/stream/stream-870.php
+
+#EXTINF:-1 tvg-id="skycalcio1251italy" tvg-name="SKY CALCIO 1 (251) ITALY (Main)" group-title="Canali Live Ita",SKY CALCIO 1 (251) ITALY (Main)
+https://thedaddy.li/watch.php?id=871
+#EXTINF:-1 tvg-id="skycalcio1251italy" tvg-name="SKY CALCIO 1 (251) ITALY (Plus)" group-title="Canali Live Ita",SKY CALCIO 1 (251) ITALY (Plus)
+https://thedaddy.li/plus/stream-871.php
+#EXTINF:-1 tvg-id="skycalcio1251italy" tvg-name="SKY CALCIO 1 (251) ITALY (Watch)" group-title="Canali Live Ita",SKY CALCIO 1 (251) ITALY (Watch)
+https://thedaddy.li/watch/stream-871.php
+#EXTINF:-1 tvg-id="skycalcio1251italy" tvg-name="SKY CALCIO 1 (251) ITALY (Cast)" group-title="Canali Live Ita",SKY CALCIO 1 (251) ITALY (Cast)
+https://thedaddy.li/cast/stream-871.php
+#EXTINF:-1 tvg-id="skycalcio1251italy" tvg-name="SKY CALCIO 1 (251) ITALY (Stream)" group-title="Canali Live Ita",SKY CALCIO 1 (251) ITALY (Stream)
+https://thedaddy.li/stream/stream-871.php
+
+#EXTINF:-1 tvg-id="skycalcio2252italy" tvg-name="SKY CALCIO 2 (252) ITALY (Main)" group-title="Canali Live Ita",SKY CALCIO 2 (252) ITALY (Main)
+https://thedaddy.li/watch.php?id=872
+#EXTINF:-1 tvg-id="skycalcio2252italy" tvg-name="SKY CALCIO 2 (252) ITALY (Plus)" group-title="Canali Live Ita",SKY CALCIO 2 (252) ITALY (Plus)
+https://thedaddy.li/plus/stream-872.php
+#EXTINF:-1 tvg-id="skycalcio2252italy" tvg-name="SKY CALCIO 2 (252) ITALY (Watch)" group-title="Canali Live Ita",SKY CALCIO 2 (252) ITALY (Watch)
+https://thedaddy.li/watch/stream-872.php
+#EXTINF:-1 tvg-id="skycalcio2252italy" tvg-name="SKY CALCIO 2 (252) ITALY (Cast)" group-title="Canali Live Ita",SKY CALCIO 2 (252) ITALY (Cast)
+https://thedaddy.li/cast/stream-872.php
+#EXTINF:-1 tvg-id="skycalcio2252italy" tvg-name="SKY CALCIO 2 (252) ITALY (Stream)" group-title="Canali Live Ita",SKY CALCIO 2 (252) ITALY (Stream)
+https://thedaddy.li/stream/stream-872.php
+
+#EXTINF:-1 tvg-id="skycalcio3253italy" tvg-name="SKY CALCIO 3 (253) ITALY (Main)" group-title="Canali Live Ita",SKY CALCIO 3 (253) ITALY (Main)
+https://thedaddy.li/watch.php?id=873
+#EXTINF:-1 tvg-id="skycalcio3253italy" tvg-name="SKY CALCIO 3 (253) ITALY (Plus)" group-title="Canali Live Ita",SKY CALCIO 3 (253) ITALY (Plus)
+https://thedaddy.li/plus/stream-873.php
+#EXTINF:-1 tvg-id="skycalcio3253italy" tvg-name="SKY CALCIO 3 (253) ITALY (Watch)" group-title="Canali Live Ita",SKY CALCIO 3 (253) ITALY (Watch)
+https://thedaddy.li/watch/stream-873.php
+#EXTINF:-1 tvg-id="skycalcio3253italy" tvg-name="SKY CALCIO 3 (253) ITALY (Cast)" group-title="Canali Live Ita",SKY CALCIO 3 (253) ITALY (Cast)
+https://thedaddy.li/cast/stream-873.php
+#EXTINF:-1 tvg-id="skycalcio3253italy" tvg-name="SKY CALCIO 3 (253) ITALY (Stream)" group-title="Canali Live Ita",SKY CALCIO 3 (253) ITALY (Stream)
+https://thedaddy.li/stream/stream-873.php
+
+#EXTINF:-1 tvg-id="skycalcio4254italy" tvg-name="SKY CALCIO 4 (254) ITALY (Main)" group-title="Canali Live Ita",SKY CALCIO 4 (254) ITALY (Main)
+https://thedaddy.li/watch.php?id=874
+#EXTINF:-1 tvg-id="skycalcio4254italy" tvg-name="SKY CALCIO 4 (254) ITALY (Plus)" group-title="Canali Live Ita",SKY CALCIO 4 (254) ITALY (Plus)
+https://thedaddy.li/plus/stream-874.php
+#EXTINF:-1 tvg-id="skycalcio4254italy" tvg-name="SKY CALCIO 4 (254) ITALY (Watch)" group-title="Canali Live Ita",SKY CALCIO 4 (254) ITALY (Watch)
+https://thedaddy.li/watch/stream-874.php
+#EXTINF:-1 tvg-id="skycalcio4254italy" tvg-name="SKY CALCIO 4 (254) ITALY (Cast)" group-title="Canali Live Ita",SKY CALCIO 4 (254) ITALY (Cast)
+https://thedaddy.li/cast/stream-874.php
+#EXTINF:-1 tvg-id="skycalcio4254italy" tvg-name="SKY CALCIO 4 (254) ITALY (Stream)" group-title="Canali Live Ita",SKY CALCIO 4 (254) ITALY (Stream)
+https://thedaddy.li/stream/stream-874.php
+
+#EXTINF:-1 tvg-id="skysportbasketitaly" tvg-name="SKY SPORT BASKET ITALY (Main)" group-title="Canali Live Ita",SKY SPORT BASKET ITALY (Main)
+https://thedaddy.li/watch.php?id=875
+#EXTINF:-1 tvg-id="skysportbasketitaly" tvg-name="SKY SPORT BASKET ITALY (Plus)" group-title="Canali Live Ita",SKY SPORT BASKET ITALY (Plus)
+https://thedaddy.li/plus/stream-875.php
+#EXTINF:-1 tvg-id="skysportbasketitaly" tvg-name="SKY SPORT BASKET ITALY (Watch)" group-title="Canali Live Ita",SKY SPORT BASKET ITALY (Watch)
+https://thedaddy.li/watch/stream-875.php
+#EXTINF:-1 tvg-id="skysportbasketitaly" tvg-name="SKY SPORT BASKET ITALY (Cast)" group-title="Canali Live Ita",SKY SPORT BASKET ITALY (Cast)
+https://thedaddy.li/cast/stream-875.php
+#EXTINF:-1 tvg-id="skysportbasketitaly" tvg-name="SKY SPORT BASKET ITALY (Stream)" group-title="Canali Live Ita",SKY SPORT BASKET ITALY (Stream)
+https://thedaddy.li/stream/stream-875.php
+
+#EXTINF:-1 tvg-id="skyserieitaly" tvg-name="SKY SERIE ITALY (Main)" group-title="Canali Live Ita",SKY SERIE ITALY (Main)
+https://thedaddy.li/watch.php?id=880
+#EXTINF:-1 tvg-id="skyserieitaly" tvg-name="SKY SERIE ITALY (Plus)" group-title="Canali Live Ita",SKY SERIE ITALY (Plus)
+https://thedaddy.li/plus/stream-880.php
+#EXTINF:-1 tvg-id="skyserieitaly" tvg-name="SKY SERIE ITALY (Watch)" group-title="Canali Live Ita",SKY SERIE ITALY (Watch)
+https://thedaddy.li/watch/stream-880.php
+#EXTINF:-1 tvg-id="skyserieitaly" tvg-name="SKY SERIE ITALY (Cast)" group-title="Canali Live Ita",SKY SERIE ITALY (Cast)
+https://thedaddy.li/cast/stream-880.php
+#EXTINF:-1 tvg-id="skyserieitaly" tvg-name="SKY SERIE ITALY (Stream)" group-title="Canali Live Ita",SKY SERIE ITALY (Stream)
+https://thedaddy.li/stream/stream-880.php
+
+#EXTINF:-1 tvg-id="20mediasetitaly" tvg-name="20 MEDIASET ITALY (Main)" group-title="Canali Live Ita",20 MEDIASET ITALY (Main)
+https://thedaddy.li/watch.php?id=857
+#EXTINF:-1 tvg-id="20mediasetitaly" tvg-name="20 MEDIASET ITALY (Plus)" group-title="Canali Live Ita",20 MEDIASET ITALY (Plus)
+https://thedaddy.li/plus/stream-857.php
+#EXTINF:-1 tvg-id="20mediasetitaly" tvg-name="20 MEDIASET ITALY (Watch)" group-title="Canali Live Ita",20 MEDIASET ITALY (Watch)
+https://thedaddy.li/watch/stream-857.php
+#EXTINF:-1 tvg-id="20mediasetitaly" tvg-name="20 MEDIASET ITALY (Cast)" group-title="Canali Live Ita",20 MEDIASET ITALY (Cast)
+https://thedaddy.li/cast/stream-857.php
+#EXTINF:-1 tvg-id="20mediasetitaly" tvg-name="20 MEDIASET ITALY (Stream)" group-title="Canali Live Ita",20 MEDIASET ITALY (Stream)
+https://thedaddy.li/stream/stream-857.php
