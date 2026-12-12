@@ -1,43 +1,73 @@
 TITOLO PAGINA: NTVSTREAM - 24/7 Live Channels - 850+ Streaming Channels
-CANALI ESTRATTI: 87
+CANALI TOTALI VISTI: 245
+CANALI ITALIANI SALVATI: 169
+--- CAMPIONE CANALI VISTI (PRIMI 15) ---
+- ABC USA | ctx:  -> https://ntvs.cx/channel/stream/51
+- AHC (American Heroes Channel) | ctx:  -> https://ntvs.cx/channel/stream/206
+- Antenna TV USA | ctx:  -> https://ntvs.cx/channel/stream/283
+- A&E USA | ctx:  -> https://ntvs.cx/channel/stream/302
+- AMC USA | ctx:  -> https://ntvs.cx/channel/stream/303
+- Animal Planet | ctx:  -> https://ntvs.cx/channel/stream/304
+- Astro SuperSport 1 | ctx:  -> https://ntvs.cx/channel/stream/123
+- Astro SuperSport 2 | ctx:  -> https://ntvs.cx/channel/stream/124
+- Astro SuperSport 3 | ctx:  -> https://ntvs.cx/channel/stream/125
+- Astro SuperSport 4 | ctx:  -> https://ntvs.cx/channel/stream/126
+- Arena Sport 1 Premium | ctx:  -> https://ntvs.cx/channel/stream/134
+- Arena Sport 2 Premium | ctx:  -> https://ntvs.cx/channel/stream/135
+- Arena Sport 3 Premium | ctx:  -> https://ntvs.cx/channel/stream/139
+- Arena Sport 1 Serbia | ctx:  -> https://ntvs.cx/channel/stream/429
+- Arena Sport 2 Serbia | ctx:  -> https://ntvs.cx/channel/stream/430
+
 --- RICHIESTE INTERCETTATE ---
-[302] https://ntvs.cx/
-[200] https://ntvs.cx/matches/raptor
-[200] https://www.googletagmanager.com/gtag/js?id=G-984LDVDKB3
-[200] https://ntvs.cx/assets/dist/site.min.css?v=1796997457
-[204] https://www.google-analytics.com/g/collect?v=2&tid=G-984LDVDKB3&gtm=45je6c91v9207566662za208zd9207566662xf1&_p=1797084669785&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=865027952.1797084670&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938469~120213116~120385422~124706729~124706737&sid=1797084669&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fmatches%2Fraptor&dt=NTVSTREAM%20-%20Watch%20Live%20Sports%20Streaming%20Free%20%7C%20HD%20Sports%20%26%2024%2F7%20Channels&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=1601
-[204] https://www.google-analytics.com/g/collect?v=2&tid=G-96QWJVWK1E&gtm=45je6c91v9207566662za208zd9207566662xf1&_p=1797084669785&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=865027952.1797084670&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938469~120213116~120385422~124706729~124706737&sid=1797084669&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fmatches%2Fraptor&dt=NTVSTREAM%20-%20Watch%20Live%20Sports%20Streaming%20Free%20%7C%20HD%20Sports%20%26%2024%2F7%20Channels&en=page_view&_fv=1&_ss=1&_ee=1&tfd=1611
-[204] https://www.google-analytics.com/g/collect?v=2&tid=G-V6VPSNZ6WJ&gtm=45je6c91v9207566662za208zd9207566662xf1&_p=1797084669785&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=865027952.1797084670&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938469~120213116~120385422~124706729~124706737&sid=1797084669&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fmatches%2Fraptor&dt=NTVSTREAM%20-%20Watch%20Live%20Sports%20Streaming%20Free%20%7C%20HD%20Sports%20%26%2024%2F7%20Channels&en=page_view&_fv=1&_ss=1&_ee=1&tfd=1607
-[200] https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=Syne:wght@500..800&display=swap
-[200] https://ntvs.cx/assets/vendor/phosphor/style.css?v=2.1.1-swap
-[200] https://ntvs.cx/api/get-matches?server=raptor&type=both
-[200] https://ntvs.cx/build/assets/app-DWSPCxn0.js
-[200] https://ntvs.cx/build/assets/Matches-CSFWqTSv.js
-[200] https://ntvs.cx/build/assets/SeoHead-By2C4_pU.js
-[200] https://ntvs.cx/build/assets/matchUtils-DYqq0W8G.js
-[200] https://ntvs.cx/chat-feed/feed.json
-[200] https://static.klipy.com/ii/4493325008d34b7bf8cd6813cd5c1619/96/04/T2DcqC3HqeVei.webp
-[200] https://static.klipy.com/ii/d7aec6f6f171607374b2065c836f92f4/8a/08/E7VgZsRR.webp
-[200] https://static.klipy.com/ii/cfb42878805dcb270f51b28683e7455a/e6/2f/2b0B2fiR5HdEuJT4.webp
-[200] https://static.klipy.com/ii/4493325008d34b7bf8cd6813cd5c1619/a5/5f/yXZuYeRU1wtYgR.webp
-[200] https://static.klipy.com/ii/e293a233a303a98e471f78d04e13a1b0/68/db/G7PVbZf5.webp
-[200] https://static.klipy.com/ii/4e7bea9f7a3371424e6c16ebc93252fe/b8/85/4S6nHzplB2xH2czoJ.webp
-[200] https://static.klipy.com/ii/35ccce3d852f7995dd2da910f2abd795/1e/86/MGr1ELXj.webp
-[200] https://ntvs.cx/chat-feed/online.json
-[200] https://7tv.io/v3/emote-sets/global
-[200] https://7tv.io/v3/gql
-[200] https://7tv.io/v3/gql
-[200] https://7tv.io/v3/gql
-[200] https://cdn.7tv.app/emote/01GJ2V6YQR0003D82R4NK44ZSA/2x.webp
-[200] https://cdn.7tv.app/emote/01GX5XGMS8000E0VG99V8WKFMT/2x.webp
-[200] https://ntvs.cx/chat-feed/tail.json
-[204] https://www.google-analytics.com/g/collect?v=2&tid=G-V6VPSNZ6WJ&gtm=45je6c91v9207566662za200zd9207566662xf1&_p=1797084669785&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=865027952.1797084670&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=2&tag_exp=115938465~115938469~120213116~120385422~124706729~124706737&sid=1797084669&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fmatches%2Fraptor&dt=NTVSTREAM%20-%20Watch%20Live%20Sports%20Streaming%20Free%20%7C%20HD%20Sports%20%26%2024%2F7%20Channels&en=scroll&epn.percent_scrolled=90&_et=8&tfd=6621
-[204] https://www.google-analytics.com/g/collect?v=2&tid=G-984LDVDKB3&gtm=45je6c91v9207566662za200zd9207566662xf1&_p=1797084669785&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=865027952.1797084670&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=2&tag_exp=115938465~115938469~120213116~120385422~124706729~124706737&sid=1797084669&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fmatches%2Fraptor&dt=NTVSTREAM%20-%20Watch%20Live%20Sports%20Streaming%20Free%20%7C%20HD%20Sports%20%26%2024%2F7%20Channels&en=scroll&epn.percent_scrolled=90&_et=19&tfd=6622
-[204] https://www.google-analytics.com/g/collect?v=2&tid=G-96QWJVWK1E&gtm=45je6c91v9207566662za200zd9207566662xf1&_p=1797084669785&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=865027952.1797084670&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=2&tag_exp=115938465~115938469~120213116~120385422~124706729~124706737&sid=1797084669&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fmatches%2Fraptor&dt=NTVSTREAM%20-%20Watch%20Live%20Sports%20Streaming%20Free%20%7C%20HD%20Sports%20%26%2024%2F7%20Channels&en=scroll&epn.percent_scrolled=90&_et=10&tfd=6624
-[200] https://ntvs.cx/chat-feed/tail.json
 [200] https://ntvs.cx/channels
 [200] https://www.googletagmanager.com/gtag/js?id=G-984LDVDKB3
+[204] https://www.google-analytics.com/g/collect?v=2&tid=G-984LDVDKB3&gtm=45je6c91v9207566662za208zd9207566662xf1&_p=1797084939563&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=158936082.1797084940&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938468~120213116~120385423~124706729~124706737&sid=1797084939&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=1971
+[204] https://www.google-analytics.com/g/collect?v=2&tid=G-96QWJVWK1E&gtm=45je6c91v9207566662za208zd9207566662xf1&_p=1797084939563&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=158936082.1797084940&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938468~120213116~120385423~124706729~124706737&sid=1797084939&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=page_view&_fv=1&_ss=1&_ee=1&tfd=1977
+[204] https://www.google-analytics.com/g/collect?v=2&tid=G-V6VPSNZ6WJ&gtm=45je6c91v9207566662za208zd9207566662xf1&_p=1797084939563&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=158936082.1797084940&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938468~120213116~120385423~124706729~124706737&sid=1797084939&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=page_view&_fv=1&_ss=1&_ee=1&tfd=1974
 [200] https://ntvs.cx/assets/dist/site.min.css?v=1796997457
-[200] https://ntvs.cx/build/assets/app-DWSPCxn0.js
 [200] https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=Syne:wght@500..800&display=swap
 [200] https://ntvs.cx/assets/vendor/phosphor/style.css?v=2.1.1-swap
+[200] https://ntvs.cx/api/get-channels?limit=50&offset=0
+[200] https://ntvs.cx/build/assets/app-DWSPCxn0.js
+[200] https://ntvs.cx/build/assets/Channels-BavIj_sZ.js
+[200] https://ntvs.cx/build/assets/SeoHead-By2C4_pU.js
+[200] https://ntvs.cx/build/assets/channelUtils-Cz-3HV70.js
+[200] https://ntvs.cx/chat-feed/feed.json
+[200] https://ntvs.cx/chat-feed/online.json
+[200] https://7tv.io/v3/gql
+[200] https://7tv.io/v3/gql
+[200] https://7tv.io/v3/gql
+[200] https://7tv.io/v3/emote-sets/global
+[200] https://ntvs.cx/chat-feed/tail.json
+[204] https://www.google-analytics.com/g/collect?v=2&tid=G-V6VPSNZ6WJ&gtm=45je6c91v9207566662za200zd9207566662xf1&_p=1797084939563&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=158936082.1797084940&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=2&tag_exp=115616986~115938465~115938468~120213116~120385423~124706729~124706737&sid=1797084939&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=scroll&epn.percent_scrolled=90&_et=5&tfd=6981
+[204] https://www.google-analytics.com/g/collect?v=2&tid=G-984LDVDKB3&gtm=45je6c91v9207566662za200zd9207566662xf1&_p=1797084939563&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=158936082.1797084940&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=2&tag_exp=115616986~115938465~115938468~120213116~120385423~124706729~124706737&sid=1797084939&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=scroll&epn.percent_scrolled=90&_et=11&tfd=6982
+[204] https://www.google-analytics.com/g/collect?v=2&tid=G-96QWJVWK1E&gtm=45je6c91v9207566662za200zd9207566662xf1&_p=1797084939563&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=158936082.1797084940&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=2&tag_exp=115616986~115938465~115938468~120213116~120385423~124706729~124706737&sid=1797084939&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=scroll&epn.percent_scrolled=90&_et=5&tfd=6984
+[200] https://ntvs.cx/chat-feed/tail.json
+[200] https://ntvs.cx/chat-feed/tail.json
+[200] https://ntvs.cx/chat-feed/tail.json
+[200] https://ntvs.cx/api/get-channels?limit=50&offset=0&q=Italy
+[200] https://ntvs.cx/chat-feed/tail.json
+[200] https://ntvs.cx/api/get-channels?limit=50&offset=0&q=Italia
+[200] https://ntvs.cx/chat-feed/tail.json
+[200] https://ntvs.cx/api/get-channels?limit=50&offset=0&q=Sky
+[200] https://ntvs.cx/chat-feed/tail.json
+[200] https://ntvs.cx/api/get-channels?limit=50&offset=0&q=Rai
+[200] https://ntvs.cx/chat-feed/tail.json
+[200] https://ntvs.cx/api/get-channels?limit=50&offset=0&q=Canale
+
+--- CAMPIONI JSON ---
+URL: https://ntvs.cx/api/get-channels?limit=50&offset=0
+DATA: {"success": true, "channels": [{"channel_id": "cdnlive-34d0c989a191f37addaebb7c7882a05c", "channel_name": "Canal 9 HD DK", "channel_code": "", "channel_url": "https://cdnlivetv.tv/api/v1/channels/player/?name=Canal%209%20HD%20DK&code=&user=ntvstream&plan=free", "channel_image": "", "viewers": 0, "server": "cdnlive", "has_icon": false}, {"channel_id": "51", "channel_name": "ABC USA", "channel_code": "", "channel_url": "", "channel_image": "", "viewers": 0, "server": "dlhd", "has_icon": false}, {"channel_id": "206", "channel_name": "AHC (American Heroes Channel)", "channel_code": "", "channel_ur
+
+URL: https://ntvs.cx/chat-feed/feed.json
+DATA: {"last_id": 1797084761899, "messages": [{"id": 1797046220737, "username": "ImaybeStonedOG", "message": "", "parent_message_id": null, "parent_username": null, "parent_message": null, "created_at": "2026-12-12 03:30:20", "reactions": [], "gif": {"url": "https://static.klipy.com/ii/35ccce3d852f7995dd2da910f2abd795/08/c2/ywbhlO6D.webp", "width": 165, "height": 294, "title": "Derrick White's Pockets Full of Threes Celebration"}}, {"id": 1797046276464, "username": "LuckyEagle92", "message": "No n\u0456ggers on the Gutfeld show tonight. All white supreme panel", "parent_message_id": null, "parent_us
+
+URL: https://ntvs.cx/chat-feed/online.json
+DATA: {"online": 3, "updated": 1797084947}
+
+URL: https://7tv.io/v3/gql
+DATA: {"data": {"emotes": {"count": 57, "items": [{"id": "01M4GGWN4X1XC1YAN46YDP0DA5", "name": "gachiBASS", "animated": true, "listed": true, "host": {"url": "//cdn.7tv.app/emote/01M4GGWN4X1XC1YAN46YDP0DA5", "files": [{"name": "1x.webp", "width": 32, "height": 32, "format": "WEBP"}, {"name": "2x.webp", "width": 64, "height": 64, "format": "WEBP"}, {"name": "3x.webp", "width": 96, "height": 96, "format": "WEBP"}, {"name": "4x.webp", "width": 128, "height": 128, "format": "WEBP"}, {"name": "1x.avif", "width": 32, "height": 32, "format": "AVIF"}, {"name": "2x.avif", "width": 64, "height": 64, "format":
+
+URL: https://7tv.io/v3/gql
+DATA: {"data": {"emotes": {"count": 59, "items": [{"id": "01M8MR8XCGJ8JA63433MF6QJC4", "name": "gachigachi", "animated": true, "listed": true, "host": {"url": "//cdn.7tv.app/emote/01M8MR8XCGJ8JA63433MF6QJC4", "files": [{"name": "1x.webp", "width": 34, "height": 32, "format": "WEBP"}, {"name": "2x.webp", "width": 68, "height": 64, "format": "WEBP"}, {"name": "3x.webp", "width": 102, "height": 96, "format": "WEBP"}, {"name": "4x.webp", "width": 136, "height": 128, "format": "WEBP"}, {"name": "1x.avif", "width": 34, "height": 32, "format": "AVIF"}, {"name": "2x.avif", "width": 68, "height": 64, "format
+
