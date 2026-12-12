@@ -1,83 +1,39 @@
 MIRROR USATO: https://thedaddy.li
-CANALI LIVE RILEVATI: 7
-CANALI LIVE ITALIANI: 0
-CANALI 24/7 RILEVATI: 15 (Italiani: 1)
+CANALI LIVE RILEVATI: 907
+CANALI LIVE ITALIANI: 19
+  - [ID 461] 17:30 ⚽ English Premier League : Manchester City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Chelsea 🏴󠁧󠁢󠁥󠁮󠁧󠁿 | Hub Premier 1 NBC USA Peacock Sky Sports Premier League UK Sky Sport 8 NZ Sky Sports Main Event Arena 1 Premium Serbia Astro Premier League Astro Grandstand Canal+ Foot France Sky Sport Premier League DE DAZN1 Portugal Canal+ Extra 1 Poland Canal+ France DAZN 1 Spain Movistar Liga de Campeones Movistar Plus+ Nova Sports Premier League Arena Sport 1 Croatia Telemundo ESPN Argentina V Sport Premium ESPN Brazil Cytavision Sports 3 beIN Sports 3 Turkey Canal+ Sport SK SuperSport Premier League TV3+ Denmark Canal+ Sport CZ Diema Sport 2 Bulgaria beIN Sports HD 1 beIN Sports English Sport 1 Israel Sky Sports Premier League UK Backup Stream (Sky Sport Uno IT - ID 461)
+  - [ID 193] 16:30 ⚽ Italy - Serie C : Ostia Mare Lidocalcio 🇮🇹 vs Campobasso 🇮🇹 (Sky Sports 253 Italia - ID 193)
+  - [ID 194] 13:30 ⚽ Italy - Serie C : Atalanta II 🇮🇹 vs Pianese 🇮🇹 (Sky Sports 252 Italia - ID 194)
+  - [ID 195] 16:30 ⚽ Italy - Serie C : Virtus Casarano 🇮🇹 vs Cosenza 🇮🇹 (Sky Sports 254 Italia - ID 195)
+  - [ID 196] 13:30 ⚽ Italy - Serie C : Pineto 🇮🇹 vs Sassari Torres 🇮🇹 (Sky Sports 256 Italia - ID 196)
+  - [ID 197] 16:30 ⚽ Italy - Serie C : Foggia 🇮🇹 vs Team Altamura 🇮🇹 | Sky Sport Calcio IT (Sky Sports 251 Italia - ID 197)
+  - [ID 870] 19:45 ⚽ Italy Serie A : Como 🇮🇹 vs Bologna 🇮🇹 | Paramount+ Sky Sport 251 IT Sky Sport Uno IT DAZN IT Astro Football Match! Football 1 Russia Match TV Russia Movistar Liga de Campeones Movistar Plus+ Arena 1 Premium Serbia Sport TV3 Portugal MagentaSport 1 Greece Eleven Sports 1 Poland Cytavision Sports 4 Cyprus TV2 Sport X Denmark Ziggo Sport 2 NL Arena Sport 1 Croatia MAX Sport 3 Bulgaria Digi Sport 3 Romania Prima Sport 2 Romania Telemundo Sport 1 CZ ESPN Brazil TV4 Fotball SuperSport Football Sport 4 Israel (Sky Sport Calcio IT - ID 870)
+  - [ID 198] 16:30 ⚽ Italy - Serie C : Ospitaletto 🇮🇹 vs Giana Erminio 🇮🇹 (Sky Sports 255 Italia - ID 198)
+  - [ID 877] 19:30 Champions League : Perugia Umbria Volley vs. VV Monza (Zona DAZN IT - ID 877)
+  - [ID 3047] 14:00 ⚽ Italy Serie A : Cagliari 🇮🇹 vs Venezia 🇮🇹 | Paramount+ Event SD Stream ZONA DAZN Italy Astro Football Sport TV2 Portugal Match! Football 1 Russia Eleven Sports 3 Poland Cytavision Sports 4 Cyprus Arena 4 Premium Serbia TV4 Fotball MagentaSport 1 Greece Arena Sport 2 Croatia ESPN3 Argentina Sport 1 CZ ESPN2 Brazil Ziggo Sport 2 NL MAX Sport 3 Bulgaria Prima Sport 4 Romania SuperSport Football Backup Stream Backup Stream Backup Stream Backup Stream Backup Stream (DAZN IT - ID 3047)
+  - [ID 882] 14:00 ⚽ Italy Serie A (women) : Roma W 🇮🇹 vs Inter Milano W 🇮🇹 | Fox Soccer Plus Event SD Stream DSports 2 Argentina (RAI Sport 1 Italy - ID 882)
+  - [ID 462] 02:30 NBA : Milwaukee Bucks vs Los Angeles Lakers (Sky Sport Arena IT - ID 462)
+  - [ID 460] 19:30 Champions League : Perugia Umbria Volley vs. VV Monza (Sky Sport Max IT - ID 460)
+  - [ID 871] 19:45 ⚽ Italy Serie A : Como 🇮🇹 vs Bologna 🇮🇹 | Paramount+ Sky Sport Calcio IT Sky Sport Uno IT DAZN IT Astro Football Match! Football 1 Russia Match TV Russia Movistar Liga de Campeones Movistar Plus+ Arena 1 Premium Serbia Sport TV3 Portugal MagentaSport 1 Greece Eleven Sports 1 Poland Cytavision Sports 4 Cyprus TV2 Sport X Denmark Ziggo Sport 2 NL Arena Sport 1 Croatia MAX Sport 3 Bulgaria Digi Sport 3 Romania Prima Sport 2 Romania Telemundo Sport 1 CZ ESPN Brazil TV4 Fotball SuperSport Football Sport 4 Israel (Sky Sport 251 IT - ID 871)
+  - [ID 576] 13:00 🎾 2026 Next Gen ATP Finals | Tennis Channel TSN1 Sky Sports+ TSN3 CA Sky Sports Tennis UK Sky Sports Tennis Germany TVA Sports 2 RDS Info TSN4 TVA Sports TV4 Tennis Canal+ Sport 2 Czechia Cytavision Sports 5 Cyprus beIN Sports 3 France beIN Sports 4 Max France Movistar Deportes 2 Spain Cytavision Sports 6 Cyprus MAX Sport 1 Bulgaria MAX Sport 2 Bulgaria MAX Sport 3 Bulgaria Arena Tennis TyC Sports Argentina Digi Sport 2 Romania Ziggo Sport 5 NL Ziggo Sport 4 NL Ziggo Sport 1 NL NovaSports Prime GR Nova Sports Start Greece Polsat Sport 1 Poland Canal+ Sport 2 Poland Polsat Sport 2 Poland Polsat Sport Premium 2 Poland Polsat Sport 3 Poland ESPN2 Argentina beIN SPORTS Australia 1 beIN SPORTS Australia 2 NovaSports 6 GR beIN Sports MENA 7 beIN Sports MENA 9 ESPN2 Brazil ESPN3 Brazil Sport 5 Plus Israel (Sky Sport Tennis Italy - ID 576)
+  - [ID 879] 13:00 🥇 World Cup | Training Le Grand Bornand | Men's Pursuit 🇫🇷 | SRF zwei EuroSport 2 Poland EuroSport 2 Spain EuroSport 2 France Eurosport 2 SE EuroSport 2 Greece EuroSport 2 PT EuroSport 2 CZ (EuroSport 2 Italy - ID 879)
+  - [ID 878] 10:30 🥇 World Cup | Training Le Grand Bornand | Women's Pursuit 🇫🇷 | TNT Sports 2 UK RTVS Sport SK SRF zwei TVP Sport Poland EuroSport 1 Poland EuroSport 1 Spain EuroSport 1 France Eurosport 1 SE EuroSport 1 Greece EuroSport 1 PT EuroSport 1 CZ (EuroSport 1 Italy - ID 878)
+  - [ID 875] 01:30 🏀 NBA : New York Knicks 🇺🇸 vs Miami Heat 🇺🇸 | NBA League Pass ABC USA TSN4 TSN5 ABC NY USA RDS CA Arena 1 Premium Serbia Sport TV2 Portugal MagentaSport 4 Greece ESPN 1 NL Cytavision Sports 6 Cyprus Nova SPORT 2 CZ beIN Sports 1 France ESPN2 Brazil Diema Sport 3 Bulgaria ESPN Deportes beIN SPORTS 1 beIN SPORTS English 1 Sport 5 Israel (Sky Sport Basket IT - ID 875)
+  - [ID 850] 19:45 UEFA Nations League : Italy vs Germany (RAI 1 IT - ID 850)
+CANALI 24/7 RILEVATI: 899 (Italiani: 27)
 
---- LINK NAVIGAZIONE RILEVATI ---
- -> /
-24/7 CHANNELS -> /24-7-channels.php
-SCHEDULE -> /
-WEBMASTERS -> /webmasters.php
-CONTACT US -> /contact.php
-API -> ./api.php
-DISCORD -> https://discord.gg/TjZyRCu93e
-TELEGRAM -> https://t.me/+xKVUm3yWHvRkYTZl
-Schedule -> /
-24/7 -> /24-7-channels.php
-Chat -> #
-Webmasters -> /webmasters.php
-Contact Us -> /contact.php
-Discord -> https://discord.gg/TjZyRCu93e
-Telegram -> https://t.me/+xKVUm3yWHvRkYTZl
-Watch Tyson Fury vs Anthony Jo -> /
-Watch SKY Tennis Streams ATP/W -> /stream/stream-46.php
-Watch UFC PPV Live Streams | U -> /stream/stream-32.php
-Big Brother Live Feeds | BB 20 -> /stream/stream-891.php
-F1 Live Stream | Watch Formula -> /stream/stream-60.php
-Tennis Streams Live Stream | T -> /stream/stream-40.php
-Watch Big Brother 2026 Live Ca -> /stream/stream-895.php
-NFL Network Live Streaming | N -> /stream/stream-405.php
- -> https://nakopay.com/?ref=dlhd
-All -> /index.php
-
---- RICHIESTE INTERCETTATE ---
+--- RICHIESTE MIRROR ---
 [200] https://thedaddy.li/
-[200] https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap
-[200] https://c.adsco.re/
-[200] https://c.adsco.re/
 [200] https://thedaddy.li/assets/styles.css?id=xxxxxxx
-[200] blob:https://thedaddy.li/351aa124-3865-4c82-be03-a529731f6c3e
-[204] https://mf8d5xaql2vf.n4.adsco.re/
-[200] https://laborer.cogwayskerb.com/sii7xRRWeCF/142162
-[200] blob:https://thedaddy.li/3433b482-5766-4dd4-818d-c8c91cb34780
-[200] https://4.adsco.re:2087/
-[200] https://4.adsco.re/
-[200] https://adsco.re/p
-[200] https://6.adsco.re/
-[204] https://mf8d5xaql2vf.l4.adsco.re/
-[200] https://6.adsco.re:2087/
-[200] https://adsco.re/p
-[204] https://mf8d5xaql2vf.s4.adsco.re/
-[200] https://xadsmart.com/srpyxrhxidohmcogyii?YRzVPNCj=BQRCAAAAAAAACZUAAvRbuiyWl_bGoMWei7HcNIBys0P0uSlCGsiD21oPTOUbcSpIXifJjKJN96yKtEynEV-_nIhPCLAkhmkLubphHfHMQ4HwbLvZ_0XJa3PKSp9auofuxIslK5caKgyt4uWZJLbK23wjd4WsH4C-4R7Hd-ZfGYuHMspQC_MpZuMWOLLLXhm1WXw0L00roLBRoQfRm8R0MXQSmsxv_7Eipac61RyZ5_DrFRQ9qOvU9qxQeWjd5jzc-xqih19YJH2V06Gel5ummvtXvYLJ2mUvjSZdsZN5YNWFAfiMioCk3hUAF6G0gGj_vV1XUFHJ2yB-EIPFIuh67oLkj1X_UE-KE6IkuFPICTbsjfHY4bkDMySZvV1sLkzY5HgMax86h_twJXkcwwP6479Z4BBbUBrwxpS-QTN9p6ek2wyPyrbk48cmQv9wHnbmhPzaFndOaRwsqcx_kBE1MP-gzpbqTA2DvHl-2w4XA8z4-LCkyE--A1kKnHar1O4cnB7VnW0dxLCta1Ml0kTeepaOy8PR5bfDcng10GZIZ0IMabOfcg_n4kTtnWPOpGPR1zni-j7eZKdL341WZ3HfPabv4o69wNXvHrBrBJKNVjf50947GH91ASS_lluwrD3l69-FPeFGxcNWdzD1yxYrO9wFbT6j2a13e2Lldv34OlB9x72ZaeFqn4ZNf6SgISsODhQ-_L96C_6cbNPF-VBjSXf16yItulXYnftU6tEOkzizkWc6c5manHCMjwR-z5gepZr9ecMds9AzaGttyKih43qB6noYGoa5w_6PPA949xG2am8Jgv1fIRKXCiTE_2S2solAAg7g4_b8IjA5TJK-U_V1cRnb6FGexX0oYBszzlZeTaGMJ6hfJIYw4vEYZHg3C3p4KUHqANjfGa6GtrSN3aZsg7cj0fyTasW6gJZnyeueV_zYb6JbSjRC7EwLuum7Jmx3CBIep0e4qlmlm9nZoRG_3j6sjCcw4WvTIeFPvkFD4MRFktyuDYQkFp0Iia0vvU9lgDH06P0t1YimQpfPdYW5W0VVrXxpygDxtOIh1Wt41p9IvFAZ0t6ujV7bSsOl1LmFV8mttEilmHJ3P0uPJvc1rn52y3yndR6shi7J0S2mfWduiGMmh1dXeWdWlfSLV13wQ5oCjC2cSuNYy1ClOp-3UzvFmefXcCh96l_W2nhDNFYCmMHgqWXN0zGQjltB1eyX7GmmIfYLFOEEwhlPRq02dzJwVJIIIZW69-NDbAxdNzDPWdxOnu254FNYXJZyCiQMtCwINxKhjBCxCcal28IZfYwBTEt0Jz2BW0-PG8YxsOyrrVtZGizZjZyrj1qP6rnlDhDWBdPTIyskOKH2MiErTeEYTC29Pf15JvxJ53wqEtgAtkQcfwjYs_LyBe8fvtt_NQZJ2B9yA0awIiu_04e2VMju9ccReIDAxDpVNGL2C5y_SZwAgSXgoaFP&HkeUNbRn=4&gDTyquew=5325774&fWYTdVXO=&VtBmfQPI=0,0&URhMSzPE=&kLaZHKwU=&swHlvgzK=1280,900,1,1280,900,0
-[200] https://st.chatango.com/js/gz/emb.js
-[200] https://st.chatango.com/h5/gz/r1127261954/id.html
-[200] https://st.chatango.com/cfg/nc/r.json?ce97670020000364017904827
-[200] https://www.google-analytics.com/analytics.js
-[200] https://ust.chatango.com/groupinfo/d/a/daddylivehd/gprofile.xml
-[200] https://st.chatango.com/js/gz/r1127261954/CommonUIModule.js
-[200] https://ust.chatango.com/profileimg/d/a/daddyhd/msgbg.xml
-[200] https://st.chatango.com/js/gz/r1127261954/RklModule.js
-[200] https://ueuee.com/tag.min.js
-[200] https://bvtpk.com/tag.min.js
-[200] https://ust.chatango.com/profileimg/d/a/daddyhd/msgbg.jpg?1797090310653
-[200] https://my.rtmark.net/gid.js
-
---- ERRORI ---
-Click 24/7: Locator.click: Timeout 2500ms exceeded.
-Call log:
-  - waiting for get_by_text(re.compile(r"^24/7$", re.IGNORECASE)).first
-    - locator resolved to <span>24/7</span>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    4 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
+[200] blob:https://thedaddy.li/f797244d-9c00-4c51-b1d6-2912cb02f4aa
+[200] blob:https://thedaddy.li/eecc0030-6061-497c-a231-0b8c0ccc6966
+[200] https://thedaddy.li/24-7-channels.php
+[200] blob:https://thedaddy.li/6200e973-7b25-42ba-90e6-98178405189a
+[200] blob:https://thedaddy.li/7acee613-ea59-457b-8c7f-0bf7d408d075
+[200] https://thedaddy.li/api.php
+[403] https://thedaddy.li/schedule/schedule-generated.php
+[200] https://thedaddy.li/schedule/schedule-generated.json
+[401] https://thedaddy.li/daddyapi.php
+[404] https://thedaddy.li/stream/stream-&lt;id&gt;.php
+[200] https://thedaddy.li/stream/stream-302.php
+[200] https://thedaddy.li/stream/stream-51.php
