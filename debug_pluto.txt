@@ -1,15 +1,36 @@
 SORGENTE: https://pluto.tv/it/watch/live-tv/
-CANALI PLUTO IT ESTRATTI: 130
-API Boot OK (200) | Guide API: HTTP 200 | Paese rilevato: IT | Stitcher: https://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv
+CANALI PLUTO IT ESTRATTI: 0
+API Boot Errore | Guide API: Non chiamato | Paese rilevato: N/D | Stitcher: https://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv
 
 PRIMI 10 CANALI:
-  - [80] Pluto TV Christmas (Pluto TV IT)
-  - [85] Pluto TV Crackling Fireplace (Pluto TV IT)
-  - [90] Pluto TV Festive Fireplace (Pluto TV IT)
-  - [95] That's Christmas (Pluto TV IT)
-  - [100] Streghe (Pluto TV IT)
-  - [115] Distretto di Polizia (Pluto TV IT)
-  - [120] I Jefferson (Pluto TV IT)
-  - [125] Settimo Cielo (Pluto TV IT)
-  - [130] Relic Hunter (Pluto TV IT)
-  - [135] Nina (Pluto TV IT)
+
+--- ERRORI ---
+Traceback (most recent call last):
+  File "/home/runner/work/Lista-mp3u/Lista-mp3u/generate_pluto.py", line 130, in main
+    status_code, boot_data = http_get_json(BOOT_URL, params=boot_params, headers=headers, timeout=20)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Lista-mp3u/Lista-mp3u/generate_pluto.py", line 35, in http_get_json
+    status, raw_body = http_get_text(url, params=params, headers=headers, timeout=timeout)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Lista-mp3u/Lista-mp3u/generate_pluto.py", line 30, in http_get_text
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden
+
