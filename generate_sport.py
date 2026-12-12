@@ -110,6 +110,18 @@ def language_allowed(lang: str) -> bool:
     return any(allowed.upper() in lang_upper for allowed in ALLOWED_LANGUAGES)
 
 
+def language_sort_key(ch: dict) -> tuple:
+    """Mette ITALIAN al primo posto, mantenendo l'ordine cronologico interno."""
+    group = ch.get("group", "").upper()
+    if group == "ITALIAN":
+        return (0, group)
+    if "ITALIAN" in group:
+        return (1, group)
+    if group == "24/7":
+        return (3, group)
+    return (2, group)
+
+
 def parse_sportsonline(text: str) -> tuple[list, date]:
     cleaned = clean_html_if_needed(text)
     lines = [line.strip() for line in cleaned.splitlines() if line.strip()]
@@ -169,41 +181,4 @@ def parse_sportsonline(text: str) -> tuple[list, date]:
             try:
                 raw_247 = clean_html_if_needed(fetch_text(url_247))
                 date_str = base_date.strftime("%d/%m/%Y")
-                for line in raw_247.splitlines():
-                    m_ch = re.match(r"^(.+?)\s*\|\s*(https?://\S+)$", line.strip())
-                    if m_ch:
-                        ch_name = m_ch.group(1).strip().replace(",", " ")
-                        channels.append({
-                            "name": f"{date_str} - {ch_name} [24/7]",
-                            "url": m_ch.group(2).strip(),
-                            "group": "24/7",
-                        })
-            except Exception:
-                pass
-
-    return channels, base_date
-
-
-def main():
-    raw_text = fetch_text(TARGET_URL)
-    channels, detected_date = parse_sportsonline(raw_text)
-
-    lines = ["#EXTM3U"]
-    for ch in channels:
-        lines.append(f'#EXTINF:-1 tvg-name="{ch["name"]}" group-title="{ch["group"]}",{ch["name"]}')
-        lines.append(ch["url"])
-
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
-
-    with open(DEBUG_FILE, "w", encoding="utf-8") as f:
-        f.write(f"SORGENTE: {TARGET_URL}\n")
-        f.write(f"DATA RILEVATA: {detected_date.strftime('%d/%m/%Y')}\n")
-        f.write(f"EVENTI ESTRATTI: {len(channels)}\n")
-        f.write("PRIMI 10 EVENTI:\n")
-        for ch in channels[:10]:
-            f.write(f"- [{ch['group']}] {ch['name']} -> {ch['url']}\n")
-
-
-if __name__ == "__main__":
-    main()
+                for line in raw_2
