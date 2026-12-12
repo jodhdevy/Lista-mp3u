@@ -9,6 +9,7 @@ on:
       - 'generate_m3u.py'
       - 'generate_sport.py'
       - 'generate_ntvs.py'
+      - 'generate_dlhd.py'
 
 permissions:
   contents: write
@@ -35,6 +36,7 @@ jobs:
           python generate_m3u.py
           python generate_sport.py
           python generate_ntvs.py
+          python generate_dlhd.py
 
       - name: Commit e Push su GitHub
         run: |
