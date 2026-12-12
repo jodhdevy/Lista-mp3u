@@ -1,31 +1,28 @@
 TITOLO PAGINA: NTVSTREAM - 24/7 Live Channels - 850+ Streaming Channels
-CANALI TOTALI VISTI: 162
+CANALI TOTALI VISTI: 145
 CANALI ITALIANI SALVATI: 38
 --- RICHIESTE INTERCETTATE ---
 [200] https://ntvs.cx/channels
 [200] https://www.googletagmanager.com/gtag/js?id=G-984LDVDKB3
+[204] https://www.google-analytics.com/g/collect?v=2&tid=G-984LDVDKB3&gtm=45je6c91v9207566662za208zd9207566662xf1&_p=1797088478651&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1404048913.1797088479&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938468~120213116~120385423~124706729~124706737~124896444~124970092&sid=1797088478&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=1472
+[204] https://www.google-analytics.com/g/collect?v=2&tid=G-96QWJVWK1E&gtm=45je6c91v9207566662za208zd9207566662xf1&_p=1797088478651&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1404048913.1797088479&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938468~120213116~120385423~124706729~124706737~124896444~124970092&sid=1797088478&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=page_view&_fv=1&_ss=1&_ee=1&tfd=1483
+[204] https://www.google-analytics.com/g/collect?v=2&tid=G-V6VPSNZ6WJ&gtm=45je6c91v9207566662za208zd9207566662xf1&_p=1797088478651&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1404048913.1797088479&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938468~120213116~120385423~124706729~124706737~124896444~124970092&sid=1797088478&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=page_view&_fv=1&_ss=1&_ee=1&tfd=1478
 [200] https://ntvs.cx/assets/dist/site.min.css?v=1796997457
-[204] https://www.google-analytics.com/g/collect?v=2&tid=G-96QWJVWK1E&gtm=45je6c91v9207566662za208zd9207566662xf1&_p=1797087354416&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=2084544326.1797087355&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120213116~120385423~124706729~124706737~124896445&sid=1797087354&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=page_view&_fv=1&_ss=1&_ee=1&tfd=1724
-[204] https://www.google-analytics.com/g/collect?v=2&tid=G-984LDVDKB3&gtm=45je6c91v9207566662za208zd9207566662xf1&_p=1797087354416&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=2084544326.1797087355&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120213116~120385423~124706729~124706737~124896445&sid=1797087354&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=1714
-[204] https://www.google-analytics.com/g/collect?v=2&tid=G-V6VPSNZ6WJ&gtm=45je6c91v9207566662za208zd9207566662xf1&_p=1797087354416&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=2084544326.1797087355&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120213116~120385423~124706729~124706737~124896445&sid=1797087354&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=page_view&_fv=1&_ss=1&_ee=1&tfd=1720
 [200] https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=Syne:wght@500..800&display=swap
 [200] https://ntvs.cx/assets/vendor/phosphor/style.css?v=2.1.1-swap
 [200] https://ntvs.cx/api/get-channels?limit=50&offset=0
 [200] https://ntvs.cx/build/assets/app-DWSPCxn0.js
 [200] https://ntvs.cx/build/assets/Channels-BavIj_sZ.js
-[200] https://ntvs.cx/build/assets/channelUtils-Cz-3HV70.js
 [200] https://ntvs.cx/build/assets/SeoHead-By2C4_pU.js
+[200] https://ntvs.cx/build/assets/channelUtils-Cz-3HV70.js
 [200] https://ntvs.cx/chat-feed/feed.json
-[200] https://7tv.io/v3/emote-sets/global
 [200] https://ntvs.cx/chat-feed/online.json
 [200] https://7tv.io/v3/gql
-[200] https://7tv.io/v3/gql
-[200] https://7tv.io/v3/gql
-[200] https://7tv.io/v3/gql
+[200] https://7tv.io/v3/emote-sets/global
 [200] https://ntvs.cx/chat-feed/tail.json
-[204] https://www.google-analytics.com/g/collect?v=2&tid=G-V6VPSNZ6WJ&gtm=45je6c91v9207566662za200zd9207566662xf1&_p=1797087354416&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=2084544326.1797087355&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=2&tag_exp=115938466~115938469~120213116~120385423~124706729~124706737~124896445&sid=1797087354&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=scroll&epn.percent_scrolled=90&_et=7&tfd=6730
-[204] https://www.google-analytics.com/g/collect?v=2&tid=G-984LDVDKB3&gtm=45je6c91v9207566662za200zd9207566662xf1&_p=1797087354416&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=2084544326.1797087355&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=2&tag_exp=115938466~115938469~120213116~120385423~124706729~124706737~124896445&sid=1797087354&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=scroll&epn.percent_scrolled=90&_et=17&tfd=6732
-[204] https://www.google-analytics.com/g/collect?v=2&tid=G-96QWJVWK1E&gtm=45je6c91v9207566662za200zd9207566662xf1&_p=1797087354416&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=2084544326.1797087355&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=2&tag_exp=115938466~115938469~120213116~120385423~124706729~124706737~124896445&sid=1797087354&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=scroll&epn.percent_scrolled=90&_et=8&tfd=6734
+[204] https://www.google-analytics.com/g/collect?v=2&tid=G-V6VPSNZ6WJ&gtm=45je6c91v9207566662za200zd9207566662xf1&_p=1797088478651&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1404048913.1797088479&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=2&tag_exp=115938465~115938468~120213116~120385423~124706729~124706737~124896444~124970092&sid=1797088478&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=scroll&epn.percent_scrolled=90&_et=8&tfd=6490
+[204] https://www.google-analytics.com/g/collect?v=2&tid=G-984LDVDKB3&gtm=45je6c91v9207566662za200zd9207566662xf1&_p=1797088478651&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1404048913.1797088479&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=2&tag_exp=115938465~115938468~120213116~120385423~124706729~124706737~124896444~124970092&sid=1797088478&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=scroll&epn.percent_scrolled=90&_et=20&tfd=6492
+[204] https://www.google-analytics.com/g/collect?v=2&tid=G-96QWJVWK1E&gtm=45je6c91v9207566662za200zd9207566662xf1&_p=1797088478651&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1404048913.1797088479&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1280x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=en-us&_s=2&tag_exp=115938465~115938468~120213116~120385423~124706729~124706737~124896444~124970092&sid=1797088478&sct=1&seg=0&dl=https%3A%2F%2Fntvs.cx%2Fchannels&dt=NTVSTREAM%20-%2024%2F7%20Live%20Channels%20-%20850%2B%20Streaming%20Channels&en=scroll&epn.percent_scrolled=90&_et=10&tfd=6494
 [200] https://ntvs.cx/chat-feed/tail.json
 [200] https://ntvs.cx/chat-feed/tail.json
 [200] https://ntvs.cx/chat-feed/tail.json
@@ -34,6 +31,9 @@ CANALI ITALIANI SALVATI: 38
 [200] https://ntvs.cx/api/get-channels?limit=50&offset=0&q=Rai
 [200] https://ntvs.cx/chat-feed/tail.json
 [200] https://ntvs.cx/api/get-channels?limit=50&offset=0&q=Sky
-[200] https://ntvs.cx/chat-feed/tail.json
 [200] https://ntvs.cx/api/get-channels?limit=50&offset=0&q=Canale
+[200] https://ntvs.cx/chat-feed/tail.json
+[200] https://ntvs.cx/api/get-channels?limit=50&offset=0&q=DAZN
+[200] https://ntvs.cx/chat-feed/tail.json
+[200] https://ntvs.cx/api/get-channels?limit=50&offset=0&q=Mediaset
 [200] https://ntvs.cx/chat-feed/tail.json
