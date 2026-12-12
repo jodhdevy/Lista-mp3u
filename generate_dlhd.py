@@ -310,12 +310,18 @@ def main():
                 label = f"{ch_name} (ID {ch_id})"
             italian_live[ch_id] = clean_str(label)
 
-    # Filtra i canali italiani 24/7
+    # Filtra i canali italiani 24/7 (senza escludere quelli presenti in Eventi Live)
     italian_static = {
         ch_id: name
         for ch_id, name in channels_247.items()
-        if is_italian_channel(name) and ch_id not in italian_live
+        if is_italian_channel(name)
     }
+
+    # Aggiunge in lista Italia anche eventuali canali di Eventi Live non presenti nei 24/7, con il loro nome proprio
+    for ch_id in italian_live:
+        if ch_id not in italian_static:
+            own_name = channels_247.get(ch_id) or live_events_raw[ch_id]["channel"]
+            italian_static[ch_id] = clean_str(own_name)
 
     lines = ["#EXTM3U"]
     base = EMBED_DOMAIN.rstrip("/")
