@@ -23,6 +23,11 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Installa Playwright e Chromium
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
       - name: Genera file M3U
         run: python generate_m3u.py
 
