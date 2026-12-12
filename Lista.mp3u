@@ -1,0 +1,10 @@
+#EXTM3U
+#PLAYLIST:Canali Live Ita
+#EXTINF:-1 tvg-name="DAZN - Plus" group-title="Canali Live Ita",DAZN (Plus)
+https://thedaddy.li/plus/stream-877.php
+#EXTINF:-1 tvg-name="DAZN - Watch" group-title="Canali Live Ita",DAZN (Watch)
+https://thedaddy.li/watch/stream-877.php
+#EXTINF:-1 tvg-name="DAZN - Cast" group-title="Canali Live Ita",DAZN (Cast)
+https://thedaddy.li/cast/stream-877.php
+#EXTINF:-1 tvg-name="DAZN - Stream" group-title="Canali Live Ita",DAZN (Stream)
+https://thedaddy.li/stream/stream-877.php
