@@ -5,31 +5,34 @@ from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright
 
 BASE_URL = "https://ntvs.cx"
-SAMPLE_CHANNEL = "https://ntvs.cx/channel/phoenix/877"
+CHANNELS_URL = "https://ntvs.cx/channels"
 OUTPUT_FILE = "ntvs.m3u"
 DEBUG_FILE = "debug_ntvs.txt"
 
-ITALIAN_KEYWORDS = (
-    "italy", "italian", "italia", "[it]", "(it)", "🇮🇹",
+ITALIAN_BRANDS = (
     "rai 1", "rai 2", "rai 3", "rai 4", "rai 5", "rai1", "rai2", "rai3",
-    "rai sport", "rai news", "rai movie", "rai premium",
-    "canale 5", "italia 1", "italia 2", "rete 4", "la7", "tv8", "nove",
-    "mediaset", "sky sport", "sky cinema", "sky uno", "sky tg24",
-    "sky calcio", "sky atlantic", "dazn", "iris", "boing", "cartoonito",
-    "focus", "real time", "dmax", "giallo", "top crime", "cielo", "tgcom24",
+    "rai sport", "rai news", "rai movie", "rai premium", "rai gulp", "rai yoyo",
+    "canale 5", "italia 1", "italia 2", "rete 4", "la7", "la 7", "tv8", "nove",
+    "mediaset", "sky sport", "sky cinema", "sky uno", "sky tg24", "sky tg 24",
+    "sky calcio", "sky atlantic", "sky serie", "sky arte", "sky investigation",
+    "dazn", "iris", "boing", "cartoonito", "focus", "real time", "dmax",
+    "giallo", "top crime", "cielo", "tgcom24", "twentyseven", "20 mediaset",
+    "cine34", "la5", "sportitalia", "supertennis", "eurosport 1 it", "eurosport 2 it",
 )
-
-
-def is_italian(name: str, group: str = "") -> bool:
-    text = f"{name} {group}".lower()
-    if any(k in text for k in ITALIAN_KEYWORDS):
-        return True
-    tokens = re.split(r"[\s\-_\[\]\(\)|:,/]+", text)
-    return any(t in ("it", "ita") for t in tokens)
 
 
 def clean_str(val: str) -> str:
     return re.sub(r"\s+", " ", str(val or "")).replace('"', "").replace(",", " ").strip()
+
+
+def is_italian(name: str, context_text: str = "") -> bool:
+    full = f"{name} {context_text}".lower()
+    if "🇮🇹" in full or "italy" in full or "italian" in full or "italia" in full:
+        return True
+    if any(brand in full for brand in ITALIAN_BRANDS):
+        return True
+    tokens = re.split(r"[\s\-_\[\]\(\)|:,/]+", full)
+    return any(t in ("it", "ita") for t in tokens)
 
 
 def extract_json_channels(obj, results: list):
@@ -41,8 +44,8 @@ def extract_json_channels(obj, results: list):
         slug = obj.get("slug") or obj.get("channel_slug")
         ch_id = obj.get("id") or obj.get("channel_id")
         raw_url = obj.get("url") or obj.get("link") or obj.get("stream") or obj.get("m3u8")
-        group = obj.get("country") or obj.get("category") or obj.get("group") or ""
-        logo = obj.get("logo") or obj.get("image") or obj.get("icon") or ""
+        country = str(obj.get("country") or obj.get("code") or obj.get("category") or obj.get("group") or "")
+        logo = str(obj.get("logo") or obj.get("image") or obj.get("icon") or "")
 
         if isinstance(name, str) and name.strip():
             final_url = ""
@@ -57,7 +60,7 @@ def extract_json_channels(obj, results: list):
                 results.append({
                     "name": clean_str(name),
                     "url": final_url,
-                    "group": clean_str(group),
+                    "context": clean_str(country),
                     "logo": clean_str(logo),
                 })
 
@@ -67,8 +70,9 @@ def extract_json_channels(obj, results: list):
 
 
 def main():
-    channels = []
+    raw_channels = []
     network_urls = []
+    json_samples = []
     errors = []
     page_title = "N/A"
 
@@ -93,98 +97,132 @@ def main():
 
             def on_response(resp):
                 u = resp.url
-                if any(u.lower().endswith(ext) for ext in (".png", ".jpg", ".svg", ".css", ".woff2", ".ico")):
+                if any(u.lower().endswith(ext) for ext in (".png", ".jpg", ".jpeg", ".svg", ".css", ".woff2", ".ico", ".webp")):
                     return
                 network_urls.append(f"[{resp.status}] {u}")
                 try:
                     ct = resp.headers.get("content-type", "").lower()
                     if "json" in ct or "api" in u.lower():
                         data = resp.json()
-                        extract_json_channels(data, channels)
+                        json_samples.append(f"URL: {u}\nDATA: {json.dumps(data)[:600]}\n")
+                        extract_json_channels(data, raw_channels)
                 except Exception:
                     pass
 
             page.on("response", on_response)
 
-            # 1. Scansiona la home e l'eventuale pagina /channels
-            for path in ("/", "/channels"):
-                target = urljoin(BASE_URL, path)
-                try:
-                    page.goto(target, wait_until="domcontentloaded", timeout=35000)
-                    page.wait_for_timeout(4000)
-                    for _ in range(3):
-                        page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                        page.wait_for_timeout(1000)
-
-                    page_title = page.title()
-                    dom_links = page.evaluate("""() => {
-                        const out = [];
-                        document.querySelectorAll('a[href]').forEach(a => {
-                            const href = a.getAttribute('href') || '';
-                            if (href.includes('/channel/')) {
-                                const text = (a.innerText || a.getAttribute('title') || '').trim();
-                                const img = a.querySelector('img');
-                                const logo = img ? (img.src || '') : '';
-                                out.push({ href, text, logo });
+            def collect_dom():
+                items = page.evaluate("""() => {
+                    const out = [];
+                    document.querySelectorAll('a[href*="/channel/"]').forEach(a => {
+                        const href = a.getAttribute('href') || '';
+                        let card = a;
+                        for (let i = 0; i < 3; i++) {
+                            if (card.parentElement && card.parentElement.querySelectorAll('a[href*="/channel/"]').length === 1) {
+                                card = card.parentElement;
+                            } else {
+                                break;
                             }
-                        });
-                        return out;
-                    }""")
+                        }
+                        const linkText = (a.innerText || a.getAttribute('title') || '').trim();
+                        const cardText = (card.innerText || '').trim();
+                        const img = card.querySelector('img');
+                        const logo = img ? (img.src || '') : '';
+                        const flagAlt = img ? (img.getAttribute('alt') || '') : '';
+                        out.push({ href, linkText, cardText, logo, flagAlt });
+                    });
+                    return out;
+                }""")
 
-                    for item in dom_links:
-                        full_url = urljoin(BASE_URL, item["href"])
-                        raw_name = item["text"].split("\n")[0].strip()
-                        if not raw_name:
-                            slug_part = item["href"].rstrip("/").split("/")[-2]
-                            raw_name = slug_part.replace("-", " ").title()
-                        channels.append({
-                            "name": clean_str(raw_name),
-                            "url": full_url,
-                            "group": "",
-                            "logo": clean_str(item["logo"]),
-                        })
-                except Exception as e:
-                    errors.append(f"Errore su {target}: {e}")
+                for item in items:
+                    full_url = urljoin(BASE_URL, item["href"])
+                    lines_text = [l.strip() for l in item["cardText"].splitlines() if l.strip()]
+                    name = item["linkText"].split("\n")[0].strip() if item["linkText"] else (lines_text[0] if lines_text else "")
+                    if not name:
+                        parts = [seg for seg in item["href"].split("/") if seg]
+                        if len(parts) >= 2:
+                            name = parts[-2].replace("-", " ").title()
+                    ctx = f"{item['cardText']} {item['flagAlt']}"
+                    raw_channels.append({
+                        "name": clean_str(name),
+                        "url": full_url,
+                        "context": clean_str(ctx),
+                        "logo": clean_str(item["logo"]),
+                    })
 
-            # 2. Visita il canale di esempio per rilevare iframe/stream nel log
+            page.goto(CHANNELS_URL, wait_until="domcontentloaded", timeout=40000)
+            page.wait_for_timeout(4000)
+            page_title = page.title()
+
+            # 1. Prova a selezionare filtro paese "Italy" se presente nella pagina
             try:
-                page.goto(SAMPLE_CHANNEL, wait_until="domcontentloaded", timeout=25000)
-                page.wait_for_timeout(3000)
+                selects = page.locator("select")
+                for i in range(selects.count()):
+                    sel = selects.nth(i)
+                    if "Italy" in sel.inner_text():
+                        sel.select_option(label="Italy")
+                        page.wait_for_timeout(2500)
+                        break
+                else:
+                    italy_btn = page.locator("button, [role='button'], [role='tab']").filter(
+                        has_text=re.compile(r"^(Italy|Italia|IT)$", re.I)
+                    ).first
+                    if italy_btn.count() > 0:
+                        italy_btn.click(timeout=2000)
+                        page.wait_for_timeout(2500)
             except Exception as e:
-                errors.append(f"Errore su {SAMPLE_CHANNEL}: {e}")
+                errors.append(f"Filtro paese: {e}")
+
+            # 2. Scorre e raccoglie eventuali pagine successive
+            for _ in range(6):
+                collect_dom()
+                page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                page.wait_for_timeout(1200)
+                next_btn = page.locator("button, a").filter(
+                    has_text=re.compile(r"^(Next|Load More|Show More|Carica altri|>)$", re.I)
+                ).first
+                if next_btn.count() > 0 and next_btn.is_enabled():
+                    try:
+                        next_btn.click(timeout=2000)
+                        page.wait_for_timeout(2000)
+                    except Exception:
+                        break
+
+            # 3. Usa la barra di ricerca interna per forzare il caricamento dei canali italiani
+            search_box = page.locator(
+                "input[type='search'], input[placeholder*='search' i], input[placeholder*='cerca' i], input[type='text']"
+            ).first
+            if search_box.count() > 0:
+                for query in ("Italy", "Italia", "Sky", "Rai", "Canale", "DAZN"):
+                    try:
+                        search_box.fill("")
+                        search_box.fill(query)
+                        page.wait_for_timeout(2000)
+                        collect_dom()
+                    except Exception as e:
+                        errors.append(f"Ricerca '{query}': {e}")
 
             browser.close()
     except Exception:
         errors.append(traceback.format_exc())
 
-    # Assicura che il canale richiesto sia sempre presente
-    channels.append({
-        "name": "Phoenix (877)",
-        "url": SAMPLE_CHANNEL,
-        "group": "",
-        "logo": "",
-    })
-
-    # Deduplica e classifica (Italia al primo posto)
-    unique = []
+    # Deduplica e filtra SOLO i canali italiani
+    all_unique = []
     seen_urls = set()
-    for ch in channels:
-        if ch["url"] not in seen_urls and ch["name"]:
+    for ch in raw_channels:
+        if ch["url"] and ch["url"] not in seen_urls and ch["name"]:
             seen_urls.add(ch["url"])
-            ita = is_italian(ch["name"], ch["group"])
-            ch["is_it"] = ita
-            ch["final_group"] = "Italia" if ita else (ch["group"] or "Canali")
-            unique.append(ch)
+            all_unique.append(ch)
 
-    unique.sort(key=lambda x: (0 if x["is_it"] else 1, x["name"].lower()))
+    italian_only = [ch for ch in all_unique if is_italian(ch["name"], ch["context"])]
+    italian_only.sort(key=lambda x: x["name"].lower())
 
     lines = ["#EXTM3U"]
-    for ch in unique:
-        prefix = "[IT] " if ch["is_it"] and not ch["name"].upper().startswith("[IT]") else ""
-        display = f"{prefix}{ch['name']}"
+    for ch in italian_only:
+        display = ch["name"] if ch["name"].upper().startswith("[IT]") else f"[IT] {ch['name']}"
         lines.append(
             f'#EXTINF:-1 tvg-name="{display}" tvg-logo="{ch["logo"]}"'
-            f' group-title="{ch["final_group"]}",{display}'
+            f' group-title="Italia",{display}'
         )
         lines.append(ch["url"])
 
@@ -193,10 +231,15 @@ def main():
 
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
         f.write(f"TITOLO PAGINA: {page_title}\n")
-        f.write(f"CANALI ESTRATTI: {len(unique)}\n")
+        f.write(f"CANALI TOTALI VISTI: {len(all_unique)}\n")
+        f.write(f"CANALI ITALIANI SALVATI: {len(italian_only)}\n")
         if errors:
             f.write("--- ERRORI ---\n" + "\n".join(errors) + "\n\n")
-        f.write("--- RICHIESTE INTERCETTATE ---\n" + "\n".join(network_urls[:40]) + "\n")
+        f.write("--- CAMPIONE CANALI VISTI (PRIMI 15) ---\n")
+        for c in all_unique[:15]:
+            f.write(f"- {c['name']} | ctx: {c['context'][:80]} -> {c['url']}\n")
+        f.write("\n--- RICHIESTE INTERCETTATE ---\n" + "\n".join(network_urls[:35]) + "\n\n")
+        f.write("--- CAMPIONI JSON ---\n" + "\n".join(json_samples[:5]) + "\n")
 
 
 if __name__ == "__main__":
