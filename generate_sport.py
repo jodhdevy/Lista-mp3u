@@ -7,19 +7,26 @@ from playwright.sync_api import sync_playwright
 TARGET_URL = "https://sportsonline.st/"
 OUTPUT_FILE = "sport.m3u"
 DEBUG_FILE = "debug_sport.txt"
+GROUP_NAME = "Eventi di oggi"
 ONLY_TODAY = True
-ALLOWED_LANGUAGES = []
 
 DAYS_MAP = {
     "MONDAY": 0, "TUESDAY": 1, "WEDNESDAY": 2, "THURSDAY": 3,
     "FRIDAY": 4, "SATURDAY": 5, "SUNDAY": 6,
 }
 
-FOLDER_LANG_MAP = {
-    "it": "ITALIAN", "ita": "ITALIAN", "en": "ENGLISH", "eng": "ENGLISH",
-    "es": "SPANISH", "esp": "SPANISH", "pt": "PORTUGUESE", "por": "PORTUGUESE",
-    "bra": "BRAZILIAN", "br": "BRAZILIAN", "de": "GERMAN", "fr": "FRENCH",
-    "tr": "TURKISH", "nl": "DUTCH", "ar": "ARABIC", "pl": "POLISH",
+LANG_INITIALS = {
+    "ITALIAN": "IT", "ITALY": "IT", "IT": "IT", "ITA": "IT",
+    "ENGLISH": "EN", "UK": "EN", "US": "EN", "EN": "EN", "ENG": "EN",
+    "SPANISH": "ES", "ES": "ES", "ESP": "ES",
+    "PORTUGUESE": "PT", "PT": "PT", "POR": "PT",
+    "BRAZILIAN": "BR", "BRA": "BR", "BR": "BR",
+    "GERMAN": "DE", "DE": "DE", "GER": "DE",
+    "FRENCH": "FR", "FR": "FR", "FRA": "FR",
+    "TURKISH": "TR", "TR": "TR", "TUR": "TR",
+    "DUTCH": "NL", "NL": "NL", "NED": "NL",
+    "ARABIC": "AR", "AR": "AR",
+    "POLISH": "PL", "PL": "PL",
 }
 
 
@@ -62,13 +69,20 @@ def detect_base_date(text: str, fallback: date) -> date:
     return fallback
 
 
+def to_initials(lang_raw: str) -> str:
+    parts = [p.strip().upper() for p in re.split(r"[&/,]+", lang_raw) if p.strip()]
+    codes = []
+    for p in parts:
+        code = LANG_INITIALS.get(p, p[:2])
+        if code and code not in codes:
+            codes.append(code)
+    return "/".join(codes) if codes else "INT"
+
+
 def sort_key(ch: dict) -> tuple:
-    g = ch["group"].upper()
-    if g == "ITALIAN":
-        return (0, g)
-    if "ITALIAN" in g:
-        return (1, g)
-    return (2, g)
+    init = ch["initials"]
+    lang_rank = 0 if init == "IT" else (1 if "IT" in init.split("/") else 2)
+    return (lang_rank, ch["time"], init)
 
 
 def main():
@@ -99,29 +113,41 @@ def main():
                 continue
             time_str, event, url = m.group(1), m.group(2).strip().replace(",", " "), m.group(3).strip()
             mp = re.search(r"/channels/([a-zA-Z]+)/([a-zA-Z0-9_-]+)\.php", url)
-            folder = mp.group(1).lower() if mp else ""
+            folder = mp.group(1).upper() if mp else ""
             code = mp.group(2).upper() if mp else ""
-            lang = lang_map.get(code) or FOLDER_LANG_MAP.get(folder, "ALTRE LINGUE")
 
-            if ALLOWED_LANGUAGES and not any(a.upper() in lang.upper() for a in ALLOWED_LANGUAGES):
-                continue
+            raw_lang = lang_map.get(code) or folder or "INT"
+            initials = to_initials(raw_lang)
+            date_str = current_date.strftime("%d/%m/%Y")
 
-            tag = f"{lang} - {code}" if code else lang
-            title = f"{current_date.strftime('%d/%m/%Y')} {time_str} - {event} [{tag}]"
-            channels.append({"name": title, "url": url, "group": lang})
+            title = f"[{initials}] {date_str} {time_str} - {event}"
+            if code:
+                title += f" ({code})"
+
+            channels.append({
+                "name": title,
+                "url": url,
+                "initials": initials,
+                "time": time_str,
+            })
 
     channels.sort(key=sort_key)
 
-    out = ["#EXTM3U"]
+    date_header = base_date.strftime("%d/%m/%Y")
+    out = [
+        "#EXTM3U",
+        f'#EXTINF:-1 tvg-name="══════ EVENTI DI OGGI ({date_header}) ══════" group-title="{GROUP_NAME}",══════ EVENTI DI OGGI ({date_header}) ══════',
+        "http://127.0.0.1/intestazione_eventi.m3u8",
+    ]
     for ch in channels:
-        out.append(f'#EXTINF:-1 tvg-name="{ch["name"]}" group-title="{ch["group"]}",{ch["name"]}')
+        out.append(f'#EXTINF:-1 tvg-name="{ch["name"]}" group-title="{GROUP_NAME}",{ch["name"]}')
         out.append(ch["url"])
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
 
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
-        f.write(f"DATA: {base_date.strftime('%d/%m/%Y')} | EVENTI: {len(channels)}\n")
+        f.write(f"DATA: {date_header} | EVENTI: {len(channels)}\n")
 
 
 if __name__ == "__main__":
