@@ -1,14 +1,1 @@
-SORGENTE: https://sportsonline.st/
-DATA RILEVATA: 12/12/2026
-EVENTI ESTRATTI: 70
-PRIMI 10 EVENTI:
-- [DUTCH] 12/12/2026 12:00 - Hertha BSC x Darmstadt 98 [DUTCH - HD9] -> https://sportsonliinne.click/channels/hd/hd9.php
-- [PORTUGUESE] 12/12/2026 12:00 - Hertha BSC x Darmstadt 98 [PORTUGUESE - ELEVEN3] -> https://sportsonliinne.click/channels/pt/eleven3.php
-- [ENGLISH] 12/12/2026 12:30 - Stoke City x West Bromwich Albion [ENGLISH - HD1] -> https://sportsonliinne.click/channels/hd/hd1.php
-- [BRAZILIAN] 12/12/2026 12:30 - Stoke City x West Bromwich Albion [BRAZILIAN - BR2] -> https://sportsonliinne.click/channels/bra/br2.php
-- [SPANISH] 12/12/2026 13:00 - Levante x Deportivo Alavés [SPANISH - HD6] -> https://sportsonliinne.click/channels/hd/hd6.php
-- [PORTUGUESE] 12/12/2026 13:00 - Levante x Deportivo Alavés [PORTUGUESE - ELEVEN2] -> https://sportsonliinne.click/channels/pt/eleven2.php
-- [ENGLISH] 12/12/2026 13:00 - Pau x Saint-Étienne [ENGLISH - HD4] -> https://sportsonliinne.click/channels/hd/hd4.php
-- [GREEK & ITALIAN] 12/12/2026 13:00 - Alanyaspor x Samsunspor [GREEK & ITALIAN - HD8] -> https://sportsonliinne.click/channels/hd/hd8.php
-- [PORTUGUESE] 12/12/2026 13:00 - Rugby: Lions x Stade Toulousain [PORTUGUESE - SPORTTV4] -> https://sportsonliinne.click/channels/pt/sporttv4.php
-- [ITALIAN] 12/12/2026 14:00 - Cagliari x Venezia [ITALIAN - HD7] -> https://sportsonliinne.click/channels/hd/hd7.php
+DATA: 12/12/2026 | EVENTI: 70
