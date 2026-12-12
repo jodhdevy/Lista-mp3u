@@ -1,4 +1,3 @@
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import re
 import traceback
@@ -12,6 +11,10 @@ DEFAULT_STITCHER_SERVER = "https://cfd-v4-service-channel-stitcher-use1-1.prd.pl
 
 # IP italiano necessario quando lo script gira sui server USA di GitHub Actions
 ITALIAN_IP = "151.38.39.114"
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    " (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 
 OUTPUT_FILE = "pluto.m3u"
 DEBUG_FILE = "debug_pluto.txt"
@@ -50,71 +53,54 @@ def extract_logo(images: list) -> str:
     return ""
 
 
-def attach_master_query(candidate_url: str, master_url: str, session_token: str) -> str:
-    """Preserva i parametri di sessione/JWT del master.m3u8 sulla variante HD selezionata."""
-    master_query = urllib.parse.urlsplit(master_url).query
-    cand_parts = urllib.parse.urlsplit(candidate_url)
-    if not cand_parts.query and master_query:
-        candidate_url = urllib.parse.urlunsplit((
-            cand_parts.scheme,
-            cand_parts.netloc,
-            cand_parts.path,
-            master_query,
-            cand_parts.fragment,
-        ))
-    if session_token and "jwt=" not in candidate_url:
-        sep = "&" if "?" in candidate_url else "?"
-        candidate_url = f"{candidate_url}{sep}jwt={session_token}"
-    return candidate_url
+def build_master_url(raw_url: str, session_token: str, client_id: str) -> str:
+    """Costruisce l'URL master.m3u8 con tutti i parametri richiesti per sbloccare i profili HD."""
+    parts = urllib.parse.urlsplit(raw_url)
+    existing_params = dict(urllib.parse.parse_qsl(parts.query, keep_blank_values=True))
+
+    extra_params = {
+        "jwt": session_token,
+        "masterJWTPassthrough": "true",
+        "serverSideAds": "false",
+        "includeExtendedEvents": "false",
+        "deviceType": "web",
+        "deviceMake": "chrome",
+        "deviceModel": "web",
+        "deviceVersion": "131.0.0",
+        "appName": "web",
+        "appVersion": "8.0.0-111b2b9dc00bd0bea9030b30662159ed9e7c8bc6",
+        "clientID": client_id,
+        "clientModelNumber": "1.0.0",
+    }
+    for k, v in extra_params.items():
+        if k not in existing_params or not existing_params[k]:
+            existing_params[k] = v
+
+    new_query = urllib.parse.urlencode(existing_params)
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, new_query, parts.fragment))
 
 
-def resolve_best_variant(ch: dict, headers: dict, session_token: str) -> dict:
-    """Scarica il master.m3u8 del canale e seleziona la traccia con bitrate/risoluzione massima."""
-    master_url = ch["master_url"]
+def inspect_sample_profiles(sample_url: str, headers: dict) -> str:
+    """Legge solo il primo master.m3u8 per verificare nel log i profili disponibili."""
     try:
-        _, manifest = http_get_text(master_url, headers=headers, timeout=12)
-        lines = [l.strip() for l in manifest.splitlines() if l.strip()]
-
-        best_bw = -1
-        best_res = "N/D"
-        best_url = None
-
-        for i, line in enumerate(lines):
+        _, manifest = http_get_text(sample_url, headers=headers, timeout=12)
+        profiles = []
+        for line in manifest.splitlines():
             if line.startswith("#EXT-X-STREAM-INF:"):
                 m_bw = re.search(r"BANDWIDTH=(\d+)", line)
                 m_res = re.search(r"RESOLUTION=(\d+x\d+)", line)
-                bw = int(m_bw.group(1)) if m_bw else 0
-                res = m_res.group(1) if m_res else "N/D"
-
-                for j in range(i + 1, len(lines)):
-                    if not lines[j].startswith("#"):
-                        raw_variant = urllib.parse.urljoin(master_url, lines[j])
-                        candidate_url = attach_master_query(raw_variant, master_url, session_token)
-                        if bw > best_bw:
-                            best_bw = bw
-                            best_res = res
-                            best_url = candidate_url
-                        break
-
-        if best_url:
-            ch["url"] = best_url
-            ch["quality"] = f"{best_res} @ {best_bw // 1000} kbps"
-            return ch
-    except Exception:
-        pass
-
-    ch["url"] = master_url
-    ch["quality"] = "Auto (master.m3u8)"
-    return ch
+                bw = f"{int(m_bw.group(1)) // 1000} kbps" if m_bw else "?"
+                res = m_res.group(1) if m_res else "audio/alt"
+                profiles.append(f"{res} ({bw})")
+        return ", ".join(profiles) if profiles else "Nessun profilo rilevato"
+    except Exception as e:
+        return f"Errore verifica: {e}"
 
 
 def main():
     client_id = str(uuid.uuid4())
     headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-            " (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-        ),
+        "User-Agent": USER_AGENT,
         "Accept": "application/json, text/plain, */*",
         "Origin": "https://pluto.tv",
         "Referer": "https://pluto.tv/",
@@ -135,12 +121,12 @@ def main():
         "drmCapabilities": "widevine:L3",
     }
 
-    channels_raw = []
     channels_extracted = []
     boot_status = "Errore"
     country = "N/D"
     stitcher_url = DEFAULT_STITCHER_SERVER
     channels_api_status = "Non chiamato"
+    sample_profiles = "N/D"
     errors = []
 
     try:
@@ -185,43 +171,29 @@ def main():
             logo = extract_logo(ch.get("images") or [])
 
             stitched = ch.get("stitched") or {}
-            master_url = ""
+            base_stream = ""
             for u_obj in stitched.get("urls") or []:
                 if isinstance(u_obj, dict) and u_obj.get("type") == "hls" and u_obj.get("url"):
-                    master_url = u_obj["url"].strip()
+                    base_stream = u_obj["url"].strip()
                     break
 
-            if not master_url:
+            if not base_stream:
                 path = stitched.get("path") or f"/v2/stitch/hls/channel/{ch_id}/master.m3u8"
-                master_url = f"{stitcher_url.rstrip('/')}{path}"
+                base_stream = f"{stitcher_url.rstrip('/')}{path}"
 
-            if "jwt=" not in master_url:
-                sep = "&" if "?" in master_url else "?"
-                master_url = f"{master_url}{sep}jwt={session_token}&masterJWTPassthrough=true"
+            master_url = build_master_url(base_stream, session_token, client_id)
 
-            channels_raw.append({
+            channels_extracted.append({
                 "id": ch_id,
                 "number": number,
                 "name": name,
                 "category": category,
                 "logo": logo,
-                "master_url": master_url,
                 "url": master_url,
-                "quality": "Auto",
             })
 
-        if channels_raw:
-            resolved_map = {}
-            with ThreadPoolExecutor(max_workers=15) as executor:
-                futures = {
-                    executor.submit(resolve_best_variant, ch, headers, session_token): idx
-                    for idx, ch in enumerate(channels_raw)
-                }
-                for fut in as_completed(futures):
-                    idx = futures[fut]
-                    resolved_map[idx] = fut.result()
-
-            channels_extracted = [resolved_map[i] for i in range(len(channels_raw))]
+        if channels_extracted:
+            sample_profiles = inspect_sample_profiles(channels_extracted[0]["url"], headers)
 
     except Exception:
         errors.append(traceback.format_exc())
@@ -235,6 +207,9 @@ def main():
             f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{ch["name"]}"'
             f'{logo_attr}{chno_attr} group-title="Pluto TV - {ch["category"]}",{ch["name"]}'
         )
+        lines.append(f"#EXTVLCOPT:http-user-agent={USER_AGENT}")
+        lines.append("#EXTVLCOPT:http-referrer=https://pluto.tv/")
+        lines.append("#EXTVLCOPT:http-origin=https://pluto.tv")
         lines.append(ch["url"])
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
@@ -243,10 +218,11 @@ def main():
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
         f.write("SORGENTE: https://pluto.tv/it/watch/live-tv/\n")
         f.write(f"CANALI PLUTO IT ESTRATTI: {len(channels_extracted)}\n")
-        f.write(f"API Boot {boot_status} | Guide API: {channels_api_status} | Paese rilevato: {country} | Stitcher: {stitcher_url}\n\n")
+        f.write(f"API Boot {boot_status} | Guide API: {channels_api_status} | Paese rilevato: {country} | Stitcher: {stitcher_url}\n")
+        f.write(f"PROFILI SAMPLE: {sample_profiles}\n\n")
         f.write("PRIMI 10 CANALI:\n")
         for ch in channels_extracted[:10]:
-            f.write(f"  - [{ch['number']}] {ch['name']} ({ch['category']}) -> {ch['quality']}\n")
+            f.write(f"  - [{ch['number']}] {ch['name']} ({ch['category']})\n")
         if errors:
             f.write("\n--- ERRORI ---\n" + "\n".join(errors) + "\n")
 
