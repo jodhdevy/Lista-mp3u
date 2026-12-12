@@ -2,3 +2,43 @@ MIRROR USATO: https://thedaddy.li
 TITOLO PAGINA: HOME | DaddyLiveHD - Live Sports Streaming Free - DaddyLive.PK - DLHD
 CANALI TOTALI RILEVATI: 7
 CANALI ITALIANI: 0 (x4 link = 0 righe)
+--- CAMPIONE RILEVATI (PRIMI 15) ---
+- [46] Watch SKY Tennis Streams ATP/WTA | Tennis Channels
+- [32] Watch UFC PPV Live Streams | UFC LIVE | UFC Streams
+- [891] Big Brother Live Feeds | BB 2026 Streams
+- [60] F1 Live Stream | Watch Formula 1 Online
+- [40] Tennis Streams Live Stream | Tennis Channels
+- [895] Watch Big Brother 2026 Live Cams Feeds | BB 2026 Streams
+- [405] NFL Network Live Streaming | NFL Streams
+
+--- RICHIESTE INTERCETTATE ---
+[404] https://thedaddy.li/24-7
+[200] https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap
+[404] https://thedaddy.li/channels
+[200] https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap
+[404] https://thedaddy.li/24-7-channels
+[200] https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap
+[200] https://thedaddy.li/24-7-channels.php
+[200] https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap
+[200] https://c.adsco.re/
+[200] https://c.adsco.re/
+[200] https://thedaddy.li/assets/styles.css?id=xxxxxxx
+[200] blob:https://thedaddy.li/212e18d3-a9cb-4ae0-acec-f912e02a8ec0
+[200] blob:https://thedaddy.li/93c1db85-8e27-4846-8d95-7105dfcd9437
+[200] https://laborer.cogwayskerb.com/sii7xRRWeCF/142162
+[200] https://6.adsco.re:2087/
+[200] https://6.adsco.re/
+[204] https://pxmkxxftzphz.n4.adsco.re/
+[200] https://adsco.re/p
+[200] https://4.adsco.re:2087/
+[200] https://4.adsco.re/
+[200] https://st.chatango.com/js/gz/emb.js
+[200] https://st.chatango.com/h5/gz/r1127261954/id.html
+[200] https://st.chatango.com/cfg/nc/r.json?9699570020000364017904827
+[200] https://adsco.re/p
+[204] https://pxmkxxftzphz.l4.adsco.re/
+[200] https://www.google-analytics.com/analytics.js
+[204] https://pxmkxxftzphz.s4.adsco.re/
+[200] https://ust.chatango.com/groupinfo/d/a/daddylivehd/gprofile.xml
+[200] https://st.chatango.com/js/gz/r1127261954/CommonUIModule.js
+[200] https://ust.chatango.com/profileimg/d/a/daddyhd/msgbg.xml

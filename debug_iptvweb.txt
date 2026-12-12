@@ -1,0 +1,23 @@
+TITOLO PAGINA: Italy Live TV Channels — IPTV Web
+CANALI ITALIANI ESTRATTI: 0
+--- RICHIESTE INTERCETTATE ---
+[200] https://iptv-web.app/IT/
+[200] https://iptv-web.app/cdn-cgi/speculation
+[200] https://iptv-web.app/_/BwvAXDo0.js
+[200] https://iptv-web.app/_/BeKQUXOq.js
+[200] https://iptv-web.app/_/BNXmo4MS.js
+[200] https://iptv-web.app/_/CJfRqfjN.js
+[200] https://iptv-web.app/_/Bpy3ZkUn.js
+[200] https://iptv-web.app/_/C4LjuO52.js
+[200] https://iptv-web.app/_/CE9YDzqJ.js
+[200] https://iptv-web.app/_/C_TS3VOc.js
+[200] https://iptv-web.app/_/DtDvzcb4.js
+[200] https://iptv-web.app/_/tR1yjPqe.js
+[200] https://iptv-web.app/_/jU2jLUds.js
+[200] https://iptv-web.app/_/dCSWqQbS.js
+[200] https://iptv-web.app/_/CVrkcei_.js
+[200] https://iptv-web.app/_/Bzk1NuZK.js
+[200] https://iptv-web.app/_/DOuZXjrN.js
+[200] https://iptv-web.app/_/BhFohIqe.js
+[200] https://iptv-web.app/_/P3Pd_6ND.js
+[200] https://iptv-web.app/_/BIfJ7tdw.js
