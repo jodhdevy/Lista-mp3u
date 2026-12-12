@@ -18,7 +18,7 @@ PLAYER_VARIANTS = [
     ("V4", "plus"),
 ]
 
-# Eventuali ID extra da forzare sempre in lista (formato: "ID": "Nome canale")
+# Eventuali ID extra da mantenere sempre in lista se non già trovati negli eventi live
 MANUAL_CHANNELS = {
     "68": "Canale Extra Sport (Ch 68)",
 }
@@ -85,18 +85,20 @@ def extract_id(href: str, text: str = "") -> str:
         r"stream-(\d+)",
         r"/(?:stream|watch|cast|plus|player)/(\d+)",
         r"/channel/[^/]+/(\d+)",
-        r"[?&]id=(\d+)",
+        r"[?&](?:id|ch|channel)=(\d+)",
     )
     for pat in patterns:
         m = re.search(pat, href, re.I)
         if m:
             return m.group(1)
     m_txt = re.search(r"\b(?:ID|CH|Channel)\s*[:#-]?\s*(\d+)\b", text, re.I)
-    return m_txt.group(1) if m_txt else ""
+    if m_txt:
+        return m_txt.group(1)
+    m_prefix = re.match(r"^(\d{1,4})\s*-\s*Channel\b", text.strip(), re.I)
+    return m_prefix.group(1) if m_prefix else ""
 
 
 def parse_schedule_json(obj, live_found: dict):
-    """Estrae eventi e canali associati dal JSON del palinsesto live."""
     if isinstance(obj, list):
         for item in obj:
             parse_schedule_json(item, live_found)
@@ -154,6 +156,8 @@ def extract_247_json(obj, found: dict):
 def main():
     channels_247 = {}
     live_events_raw = {}
+    network_log = []
+    nav_links_found = []
     errors = []
     used_mirror = "Nessuno"
 
@@ -177,54 +181,62 @@ def main():
             page = context.new_page()
 
             def on_response(resp):
-                u = resp.url.lower()
+                u = resp.url
+                if not any(u.lower().endswith(e) for e in (".png", ".jpg", ".jpeg", ".svg", ".css", ".woff2", ".ico", ".webp")):
+                    network_log.append(f"[{resp.status}] {u}")
                 try:
                     ct = resp.headers.get("content-type", "").lower()
-                    if "json" in ct or "schedule" in u or "api" in u:
-                        data = resp.json()
-                        parse_schedule_json(data, live_events_raw)
-                        extract_247_json(data, channels_247)
+                    if "json" in ct or "schedule" in u.lower() or "api" in u.lower() or "channel" in u.lower():
+                        raw_txt = resp.text()
+                        if raw_txt.strip().startswith(("{", "[")):
+                            data = json.loads(raw_txt)
+                            parse_schedule_json(data, live_events_raw)
+                            extract_247_json(data, channels_247)
                 except Exception:
                     pass
 
             page.on("response", on_response)
 
-            def collect_dom(is_schedule_page: bool = False):
+            def collect_dom(force_schedule: bool = False):
                 items = page.evaluate("""() => {
                     const out = [];
-                    document.querySelectorAll('a[href]').forEach(a => {
-                        const href = a.getAttribute('href') || '';
-                        const text = (a.innerText || a.getAttribute('title') || '').trim();
+                    document.querySelectorAll('a[href], [onclick], [data-id], [data-channel], [data-stream]').forEach(el => {
+                        const href = el.getAttribute('href') || el.getAttribute('onclick') || '';
+                        const dataId = el.getAttribute('data-id') || el.getAttribute('data-channel') || el.getAttribute('data-stream') || '';
+                        const text = (el.innerText || el.getAttribute('title') || '').trim();
                         if (
+                            dataId ||
                             href.includes('stream-') ||
                             href.includes('/watch/') ||
                             href.includes('/cast/') ||
                             href.includes('/plus/') ||
                             href.includes('/channel/') ||
-                            /\\bID\\s*\\d+/i.test(text)
+                            /\\b(?:ID|Channel)\\s*\\d+/i.test(text) ||
+                            /^\\d+\\s*-\\s*Channel/i.test(text)
                         ) {
                             let parentText = '';
-                            let el = a.parentElement;
-                            for (let i = 0; i < 4 && el; i++) {
-                                const t = (el.innerText || '').trim();
-                                if (t.length > text.length && t.length < 220) {
+                            let p = el.parentElement;
+                            for (let i = 0; i < 5 && p; i++) {
+                                const t = (p.innerText || '').trim();
+                                if (t.length > text.length && t.length < 260) {
                                     parentText = t;
                                     break;
                                 }
-                                el = el.parentElement;
+                                p = p.parentElement;
                             }
-                            out.push({ href, text, parentText });
+                            out.push({ href, dataId, text, parentText });
                         }
                     });
                     return out;
                 }""")
+
                 for item in items:
-                    ch_id = extract_id(item["href"], item["text"])
+                    ch_id = item["dataId"] if str(item["dataId"]).isdigit() else extract_id(item["href"], item["text"])
                     name = clean_str(item["text"].split("\n")[0])
                     if not ch_id or not name:
                         continue
                     p_txt = clean_str(item["parentText"])
-                    if is_schedule_page or (" vs " in p_txt.lower() or " x " in p_txt.lower()):
+                    if force_schedule or (" vs " in p_txt.lower() or " x " in p_txt.lower()):
                         ev_clean = p_txt.replace(name, "").strip(" -:|")
                         if ch_id not in live_events_raw:
                             live_events_raw[ch_id] = {
@@ -236,45 +248,70 @@ def main():
                         channels_247[ch_id] = name
 
             for mirror in SCRAPE_MIRRORS:
-                routes = (
-                    ("/schedule/schedule-generated.php", True),
-                    ("/schedule/", True),
-                    ("/24-7", False),
-                    ("/channels", False),
-                    ("/", False),
-                )
-                for path, is_sched in routes:
-                    target = urljoin(mirror + "/", path.lstrip("/"))
-                    try:
-                        resp = page.goto(target, wait_until="domcontentloaded", timeout=25000)
-                        if not resp or resp.status >= 400:
-                            continue
-                        page.wait_for_timeout(3000)
+                try:
+                    resp = page.goto(mirror + "/", wait_until="domcontentloaded", timeout=30000)
+                    if not resp or resp.status >= 400:
+                        continue
+                    page.wait_for_timeout(3500)
+                    collect_dom(force_schedule=False)
 
-                        # Se siamo sulla home, prova anche a cliccare il tasto Schedule in basso
-                        if path == "/":
-                            sched_btn = page.locator("a, button").filter(
-                                has_text=re.compile(r"^Schedule$", re.I)
-                            ).first
-                            if sched_btn.count() > 0:
-                                try:
-                                    sched_btn.click(timeout=2000)
-                                    page.wait_for_timeout(2500)
-                                    collect_dom(is_schedule_page=True)
-                                except Exception:
-                                    pass
+                    # Raccoglie tutti i link presenti nella pagina iniziale (es. Schedule, 24/7)
+                    discovered = page.evaluate("""() => {
+                        const links = [];
+                        document.querySelectorAll('a[href]').forEach(a => {
+                            const h = a.getAttribute('href') || '';
+                            const t = (a.innerText || '').trim().replace(/\\s+/g, ' ');
+                            if (h && !h.startsWith('javascript:')) {
+                                links.push({ href: h, text: t });
+                            }
+                        });
+                        return links;
+                    }""")
 
-                        collect_dom(is_schedule_page=is_sched)
-                        for _ in range(3):
-                            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                            page.wait_for_timeout(800)
-                            collect_dom(is_schedule_page=is_sched)
-                    except Exception as e:
-                        errors.append(f"{target}: {e}")
+                    extra_routes = []
+                    for d in discovered:
+                        nav_links_found.append(f"{d['text'][:30]} -> {d['href']}")
+                        low_t = d["text"].lower()
+                        low_h = d["href"].lower()
+                        if any(k in low_t or k in low_h for k in ("schedule", "24/7", "24-7", "channels")):
+                            full_r = urljoin(mirror + "/", d["href"])
+                            if full_r not in extra_routes:
+                                extra_routes.append(full_r)
 
-                if channels_247 or live_events_raw:
-                    used_mirror = mirror
-                    break
+                    # Prova a cliccare direttamente i pulsanti Schedule e 24/7 nella barra in basso
+                    for btn_label, is_sched in (("Schedule", True), ("24/7", False)):
+                        try:
+                            btn = page.get_by_text(re.compile(rf"^{re.escape(btn_label)}$", re.I)).first
+                            if btn.count() > 0:
+                                btn.click(timeout=2500)
+                                page.wait_for_timeout(3000)
+                                collect_dom(force_schedule=is_sched)
+                                for _ in range(3):
+                                    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                                    page.wait_for_timeout(800)
+                                    collect_dom(force_schedule=is_sched)
+                        except Exception as e:
+                            errors.append(f"Click {btn_label}: {e}")
+
+                    # Visita anche le eventuali rotte scoperte nella navigazione
+                    for route_url in extra_routes[:6]:
+                        try:
+                            is_sched = "schedule" in route_url.lower()
+                            page.goto(route_url, wait_until="domcontentloaded", timeout=25000)
+                            page.wait_for_timeout(3000)
+                            collect_dom(force_schedule=is_sched)
+                            for _ in range(3):
+                                page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                                page.wait_for_timeout(800)
+                                collect_dom(force_schedule=is_sched)
+                        except Exception as e:
+                            errors.append(f"Route {route_url}: {e}")
+
+                    if channels_247 or live_events_raw:
+                        used_mirror = mirror
+                        break
+                except Exception as e:
+                    errors.append(f"Mirror {mirror}: {e}")
 
             browser.close()
     except Exception:
@@ -296,7 +333,7 @@ def main():
                 label = f"{ch_name} (ID {ch_id})"
             italian_live[ch_id] = clean_str(label)
 
-    # 2. Filtra i canali italiani fissi 24/7 + MANUAL_CHANNELS
+    # 2. Filtra i canali italiani 24/7 + MANUAL_CHANNELS
     italian_static = {
         ch_id: name
         for ch_id, name in channels_247.items()
@@ -310,7 +347,6 @@ def main():
     lines = ["#EXTM3U"]
     base = EMBED_DOMAIN.rstrip("/")
 
-    # Prima gli Eventi Live italiani trovati oggi
     for ch_id, label in sorted(italian_live.items(), key=lambda x: x[1].lower()):
         base_label = label if label.upper().startswith("[IT]") else f"[IT] {label}"
         for p_label, folder in PLAYER_VARIANTS:
@@ -318,7 +354,6 @@ def main():
             lines.append(f'#EXTINF:-1 tvg-name="{full_name}" group-title="Eventi Live IT",{full_name}')
             lines.append(f"{base}/{folder}/stream-{ch_id}.php")
 
-    # Poi i canali 24/7 italiani e i manuali
     for ch_id, name in sorted(italian_static.items(), key=lambda x: x[1].lower()):
         base_label = name if name.upper().startswith("[IT]") else f"[IT] {name}"
         for p_label, folder in PLAYER_VARIANTS:
@@ -331,13 +366,15 @@ def main():
 
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
         f.write(f"MIRROR USATO: {used_mirror}\n")
-        f.write(f"CANALI LIVE TOTALI RILEVATI: {len(live_events_raw)}\n")
-        f.write(f"CANALI LIVE ITALIANI AGGIUNTI: {len(italian_live)}\n")
+        f.write(f"CANALI LIVE RILEVATI: {len(live_events_raw)}\n")
+        f.write(f"CANALI LIVE ITALIANI: {len(italian_live)}\n")
         for cid, lbl in italian_live.items():
             f.write(f"  - [ID {cid}] {lbl}\n")
-        f.write(f"CANALI 24/7 ITALIANI: {len(italian_static)}\n")
+        f.write(f"CANALI 24/7 RILEVATI: {len(channels_247)} (Italiani: {len(italian_static)})\n")
+        f.write("\n--- LINK NAVIGAZIONE RILEVATI ---\n" + "\n".join(list(dict.fromkeys(nav_links_found))[:25]) + "\n")
+        f.write("\n--- RICHIESTE INTERCETTATE ---\n" + "\n".join(network_log[:30]) + "\n")
         if errors:
-            f.write("\n--- LOG ---\n" + "\n".join(errors[:15]) + "\n")
+            f.write("\n--- ERRORI ---\n" + "\n".join(errors[:15]) + "\n")
 
 
 if __name__ == "__main__":
