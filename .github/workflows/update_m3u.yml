@@ -2,11 +2,12 @@ name: Aggiorna Playlist M3U Italia
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: '0 */6 * * *'
   workflow_dispatch:
   push:
     paths:
-      - "generate_m3u.py"
+      - 'generate_m3u.py'
+      - 'generate_sport.py'
 
 permissions:
   contents: write
@@ -21,7 +22,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
       - name: Installa Playwright e Chromium
         run: |
@@ -29,11 +30,13 @@ jobs:
           playwright install --with-deps chromium
 
       - name: Genera file M3U
-        run: python generate_m3u.py
+        run: |
+          python generate_m3u.py
+          python generate_sport.py
 
       - name: Commit e Push su GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add italia.m3u
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Aggiorna canali italiani M3U" && git push)
+          git add *.m3u *.txt
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Aggiorna playlist M3U" && git push)
