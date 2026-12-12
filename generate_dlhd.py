@@ -60,9 +60,16 @@ def is_italian(name: str) -> bool:
 
 
 def extract_id(href: str, text: str = "") -> str:
-    m = re.search(r"stream-(\d+)", href)
-    if m:
-        return m.group(1)
+    patterns = (
+        r"stream-(\d+)",
+        r"/(?:stream|watch|cast|plus|player)/(\d+)",
+        r"/channel/[^/]+/(\d+)",
+        r"[?&]id=(\d+)",
+    )
+    for pat in patterns:
+        m = re.search(pat, href, re.I)
+        if m:
+            return m.group(1)
     m_txt = re.search(r"\bID\s*[:#-]?\s*(\d+)\b", text, re.I)
     return m_txt.group(1) if m_txt else ""
 
@@ -86,6 +93,7 @@ def extract_json_channels(obj, found: dict):
 
 def main():
     channels_by_id = {}
+    network_log = []
     errors = []
     used_mirror = "Nessuno"
     page_title = "N/A"
@@ -110,49 +118,93 @@ def main():
             page = context.new_page()
 
             def on_response(resp):
+                u = resp.url
+                if not any(u.lower().endswith(e) for e in (".png", ".jpg", ".svg", ".css", ".woff2", ".ico")):
+                    network_log.append(f"[{resp.status}] {u}")
                 try:
                     ct = resp.headers.get("content-type", "").lower()
-                    if "json" in ct or "api" in resp.url.lower():
+                    if "json" in ct or "api" in u.lower():
                         extract_json_channels(resp.json(), channels_by_id)
                 except Exception:
                     pass
 
             page.on("response", on_response)
 
+            def collect_dom():
+                links = page.evaluate("""() => {
+                    const out = [];
+                    document.querySelectorAll('a[href]').forEach(a => {
+                        const href = a.getAttribute('href') || '';
+                        const text = (a.innerText || a.getAttribute('title') || '').trim();
+                        if (
+                            href.includes('stream-') ||
+                            href.includes('/watch/') ||
+                            href.includes('/cast/') ||
+                            href.includes('/plus/') ||
+                            href.includes('/channel/') ||
+                            /\\bID\\s*\\d+/i.test(text)
+                        ) {
+                            out.push({ href, text });
+                        }
+                    });
+                    return out;
+                }""")
+                for item in links:
+                    ch_id = extract_id(item["href"], item["text"])
+                    name = clean_str(item["text"].split("\n")[0])
+                    if ch_id and name:
+                        channels_by_id[ch_id] = name
+
             for mirror in SCRAPE_MIRRORS:
-                before = len(channels_by_id)
-                for path in ("/24-7-channels.php", "/"):
+                for path in ("/24-7", "/channels", "/24-7-channels", "/24-7-channels.php", "/"):
                     target = urljoin(mirror + "/", path.lstrip("/"))
                     try:
                         resp = page.goto(target, wait_until="domcontentloaded", timeout=25000)
                         if not resp or resp.status >= 400:
                             continue
-                        page.wait_for_timeout(3500)
+                        page.wait_for_timeout(3000)
                         page_title = page.title()
+                        collect_dom()
 
-                        links = page.evaluate("""() => {
-                            const out = [];
-                            document.querySelectorAll('a[href]').forEach(a => {
-                                const href = a.getAttribute('href') || '';
-                                const text = (a.innerText || a.getAttribute('title') || '').trim();
-                                if (href.includes('stream-') || /\\bID\\s*\\d+/i.test(text)) {
-                                    out.push({ href, text });
-                                }
-                            });
-                            return out;
-                        }""")
+                        # Clicca sul pulsante "24/7" o "Channels" se presente nella barra di navigazione
+                        nav_247 = page.locator("a, button").filter(
+                            has_text=re.compile(r"^(24/7|24/7 Channels|Channels)$", re.I)
+                        ).first
+                        if nav_247.count() > 0:
+                            try:
+                                nav_247.click(timeout=2000)
+                                page.wait_for_timeout(2500)
+                                collect_dom()
+                            except Exception:
+                                pass
 
-                        for item in links:
-                            ch_id = extract_id(item["href"], item["text"])
-                            name = clean_str(item["text"].split("\n")[0])
-                            if ch_id and name:
-                                channels_by_id[ch_id] = name
+                        # Scorre la pagina per caricare eventuali liste lazy-load
+                        for _ in range(4):
+                            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                            page.wait_for_timeout(900)
+                            collect_dom()
+
+                        # Usa la barra di ricerca interna se disponibile
+                        search_box = page.locator(
+                            "input[type='search'], input[placeholder*='search' i], input[type='text']"
+                        ).first
+                        if search_box.count() > 0:
+                            for kw in ("Italy", "Rai", "Sky", "Canale", "DAZN", "Mediaset"):
+                                try:
+                                    search_box.fill("")
+                                    search_box.fill(kw)
+                                    page.wait_for_timeout(1500)
+                                    collect_dom()
+                                except Exception:
+                                    pass
                     except Exception as e:
                         errors.append(f"{target}: {e}")
 
-                if len(channels_by_id) > before:
+                if len(channels_by_id) >= 30:
                     used_mirror = mirror
                     break
+                elif len(channels_by_id) > 0 and used_mirror == "Nessuno":
+                    used_mirror = mirror
 
             browser.close()
     except Exception:
@@ -184,8 +236,12 @@ def main():
         f.write(f"TITOLO PAGINA: {page_title}\n")
         f.write(f"CANALI TOTALI RILEVATI: {len(channels_by_id)}\n")
         f.write(f"CANALI ITALIANI: {len(italian_items)} (x4 link = {len(italian_items) * 4} righe)\n")
+        f.write("--- CAMPIONE RILEVATI (PRIMI 15) ---\n")
+        for cid, cname in list(channels_by_id.items())[:15]:
+            f.write(f"- [{cid}] {cname}\n")
         if errors:
-            f.write("--- LOG ---\n" + "\n".join(errors[:15]) + "\n")
+            f.write("\n--- LOG ---\n" + "\n".join(errors[:15]) + "\n")
+        f.write("\n--- RICHIESTE INTERCETTATE ---\n" + "\n".join(network_log[:30]) + "\n")
 
 
 if __name__ == "__main__":
