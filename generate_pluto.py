@@ -1,6 +1,8 @@
-import uuid
+import json
 import traceback
-import requests
+import urllib.parse
+import urllib.request
+import uuid
 
 BOOT_URL = "https://boot.pluto.tv/v4/start"
 DEFAULT_CHANNELS_SERVER = "https://service-channels.clusters.pluto.tv"
@@ -15,6 +17,18 @@ DEBUG_FILE = "debug_pluto.txt"
 
 def clean_str(val: str) -> str:
     return " ".join(str(val or "").replace('"', "").replace(",", " ").split()).strip()
+
+
+def http_get_json(url: str, params: dict = None, headers: dict = None, timeout: int = 25):
+    if params:
+        query = urllib.parse.urlencode(params)
+        sep = "&" if "?" in url else "?"
+        url = f"{url}{sep}{query}"
+    req = urllib.request.Request(url, headers=headers or {}, method="GET")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        status = resp.getcode()
+        raw_body = resp.read().decode("utf-8")
+        return status, json.loads(raw_body)
 
 
 def extract_logo(images: list) -> str:
@@ -66,9 +80,8 @@ def main():
     errors = []
 
     try:
-        r_boot = requests.get(BOOT_URL, params=boot_params, headers=headers, timeout=20)
-        r_boot.raise_for_status()
-        boot_data = r_boot.json()
+        status_code, boot_data = http_get_json(BOOT_URL, params=boot_params, headers=headers, timeout=20)
+        boot_status = f"OK ({status_code})"
 
         session_token = boot_data.get("sessionToken", "")
         servers = boot_data.get("servers") or {}
@@ -76,7 +89,6 @@ def main():
         stitcher_url = servers.get("stitcher") or DEFAULT_STITCHER_SERVER
         session_info = boot_data.get("session") or {}
         country = session_info.get("countryCode") or "IT"
-        boot_status = f"OK ({r_boot.status_code})"
 
         if not session_token:
             raise RuntimeError("sessionToken mancante nella risposta di boot")
@@ -91,11 +103,9 @@ def main():
             "sort": "number:asc",
         }
         guide_url = f"{channels_server.rstrip('/')}/v2/guide/channels"
-        r_ch = requests.get(guide_url, params=guide_params, headers=guide_headers, timeout=25)
-        channels_api_status = f"HTTP {r_ch.status_code}"
-        r_ch.raise_for_status()
+        guide_code, payload = http_get_json(guide_url, params=guide_params, headers=guide_headers, timeout=25)
+        channels_api_status = f"HTTP {guide_code}"
 
-        payload = r_ch.json()
         raw_list = payload.get("data", []) if isinstance(payload, dict) else payload
 
         for ch in raw_list:
