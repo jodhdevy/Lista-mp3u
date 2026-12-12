@@ -4,13 +4,18 @@ import traceback
 from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright
 
-DIRECTORY_URL = "https://daddylive.pk/"
-KNOWN_MIRRORS = [
+EMBED_DOMAIN = "https://thedaddy.li"
+SCRAPE_MIRRORS = [
+    "https://thedaddy.li",
     "https://dlhd.pk",
     "https://dlhd.st",
     "https://thedaddy.pk",
-    "https://dlstreams.st",
-    "https://dlive.sx",
+]
+PLAYER_VARIANTS = [
+    ("V1", "stream"),
+    ("V2", "cast"),
+    ("V3", "watch"),
+    ("V4", "plus"),
 ]
 OUTPUT_FILE = "dlhd.m3u"
 DEBUG_FILE = "debug_dlhd.txt"
@@ -19,114 +24,68 @@ ITALIAN_DOMESTIC = (
     "rai 1", "rai 2", "rai 3", "rai 4", "rai 5", "rai1", "rai2", "rai3",
     "rai sport", "rai news", "rai movie", "rai premium", "rai gulp", "rai yoyo",
     "canale 5", "italia 1", "italia 2", "rete 4", "la7", "la 7", "tv8", "nove",
-    "mediaset", "iris", "boing", "cartoonito", "focus", "real time", "dmax",
-    "giallo", "top crime", "cielo", "tgcom24", "twentyseven", "20 mediaset",
-    "cine34", "la5", "sportitalia", "supertennis",
+    "mediaset", "20 mediaset", "twentyseven", "cine34", "la5", "iris",
+    "boing", "cartoonito", "focus", "real time", "dmax", "giallo",
+    "top crime", "cielo", "tgcom24", "sportitalia", "supertennis",
+    "sky sport uno", "sky sport calcio", "sky sport 24", "sky sport f1",
+    "sky sport motogp", "sky sport arena", "sky sport max", "sky sport tennis",
+    "sky cinema", "sky uno", "sky atlantic", "sky tg24", "dazn zona",
 )
 
 FOREIGN_MARKERS = {
-    "uk", "spain", "es", "de", "germany", "france", "fr", "portugal", "pt",
-    "usa", "us", "canada", "ca", "nl", "dutch", "poland", "pl", "turkey", "tr",
-    "brazil", "br", "arabic", "ar", "latam", "mx", "argentina", "be", "belgium",
-    "ch", "austria", "at", "greece", "gr", "romania", "ro", "bulgaria", "bg",
-    "serbia", "croatia", "hungary", "czech", "sweden", "norway", "denmark",
+    "uk", "spain", "es", "de", "germany", "bundesliga", "france", "fr",
+    "portugal", "pt", "usa", "us", "canada", "ca", "nl", "dutch",
+    "poland", "pl", "turkey", "tr", "brazil", "br", "arabic", "ar",
+    "latam", "mx", "argentina", "be", "belgium", "ch", "austria", "at",
+    "greece", "gr", "romania", "ro", "bulgaria", "bg", "serbia",
+    "croatia", "hungary", "czech", "sweden", "norway", "denmark",
 }
 
 
 def clean_str(val: str) -> str:
-    return re.sub(r"\s+", " ", str(val or "")).replace('"', "").replace(",", " ").strip()
+    txt = re.sub(r"\(ID\s*\d+\)", "", str(val or ""), flags=re.I)
+    return re.sub(r"\s+", " ", txt).replace('"', "").replace(",", " ").strip()
 
 
-def is_italian(name: str, context: str = "") -> bool:
-    name_low = name.lower()
-    full_low = f"{name} {context}".lower()
-    tokens = set(re.split(r"[\s\-_\[\]\(\)|:,/]+", name_low))
+def is_italian(name: str) -> bool:
+    low = name.lower()
+    tokens = set(re.split(r"[\s\-_\[\]\(\)|:,/]+", low))
+    has_it = bool({"italy", "italia", "italian", "it", "ita"} & tokens) or "🇮🇹" in low
 
-    if tokens & FOREIGN_MARKERS and not ({"italy", "italia", "italian", "it", "ita"} & tokens):
+    if tokens & FOREIGN_MARKERS and not has_it:
         return False
-
-    if "🇮🇹" in full_low or {"italy", "italia", "italian", "it", "ita"} & tokens:
+    if has_it:
         return True
-
-    return any(brand in name_low for brand in ITALIAN_DOMESTIC)
-
-
-def get_ordered_mirrors(page, errors: list) -> list:
-    """Legge daddylive.pk dando precedenza ai mirror Online e accodando quelli noti."""
-    online_mirrors = []
-    other_mirrors = []
-    try:
-        page.goto(DIRECTORY_URL, wait_until="domcontentloaded", timeout=25000)
-        page.wait_for_timeout(2500)
-        cards = page.evaluate("""() => {
-            const out = [];
-            const txt = document.body.innerText || '';
-            const blocks = txt.split(/DaddyLive\\s+\\d+/i).slice(1);
-            for (const b of blocks) {
-                const m = b.match(/https?:\\/\\/[a-zA-Z0-9.-]+\\.[a-z]{2,}/);
-                if (m) {
-                    out.push({
-                        url: m[0].replace(/\\/$/, ''),
-                        online: /\\bonline\\b/i.test(b) && !/\\boffline\\b/i.test(b)
-                    });
-                }
-            }
-            return out;
-        }""")
-        for c in cards:
-            u = c["url"]
-            if "daddylive.pk" in u.lower():
-                continue
-            if c["online"] and u not in online_mirrors:
-                online_mirrors.append(u)
-            elif u not in other_mirrors:
-                other_mirrors.append(u)
-    except Exception as e:
-        errors.append(f"Directory daddylive.pk non raggiungibile: {e}")
-
-    ordered = list(online_mirrors)
-    for m in KNOWN_MIRRORS + other_mirrors:
-        if m not in ordered:
-            ordered.append(m)
-    return ordered
+    return any(brand in low for brand in ITALIAN_DOMESTIC)
 
 
-def extract_json_items(obj, base_url: str, results: list):
+def extract_id(href: str, text: str = "") -> str:
+    m = re.search(r"stream-(\d+)", href)
+    if m:
+        return m.group(1)
+    m_txt = re.search(r"\bID\s*[:#-]?\s*(\d+)\b", text, re.I)
+    return m_txt.group(1) if m_txt else ""
+
+
+def extract_json_channels(obj, found: dict):
     if isinstance(obj, list):
         for item in obj:
-            extract_json_items(item, base_url, results)
+            extract_json_channels(item, found)
     elif isinstance(obj, dict):
         name = obj.get("name") or obj.get("title") or obj.get("channel_name")
-        ch_id = obj.get("id") or obj.get("channel_id") or obj.get("stream_id")
+        ch_id = str(obj.get("id") or obj.get("channel_id") or obj.get("stream_id") or "")
         raw_url = str(obj.get("url") or obj.get("link") or obj.get("stream") or "")
-        country = str(obj.get("country") or obj.get("category") or obj.get("group") or "")
-        logo = str(obj.get("logo") or obj.get("image") or obj.get("icon") or "")
-
-        if isinstance(name, str) and name.strip():
-            final_url = ""
-            if raw_url.startswith("http"):
-                final_url = raw_url.strip()
-            elif raw_url.startswith("/"):
-                final_url = urljoin(base_url, raw_url)
-            elif ch_id and str(ch_id).isdigit():
-                final_url = f"{base_url.rstrip('/')}/stream/stream-{ch_id}.php"
-
-            if final_url:
-                results.append({
-                    "name": clean_str(name),
-                    "url": final_url,
-                    "context": clean_str(country),
-                    "logo": clean_str(logo),
-                })
-
+        if not ch_id.isdigit():
+            ch_id = extract_id(raw_url, str(name or ""))
+        if isinstance(name, str) and name.strip() and ch_id.isdigit():
+            found[ch_id] = clean_str(name)
         for v in obj.values():
             if isinstance(v, (dict, list)):
-                extract_json_items(v, base_url, results)
+                extract_json_channels(v, found)
 
 
 def main():
-    raw_channels = []
-    network_log = []
+    channels_by_id = {}
     errors = []
     used_mirror = "Nessuno"
     page_title = "N/A"
@@ -150,63 +109,19 @@ def main():
             )
             page = context.new_page()
 
-            mirrors_to_try = get_ordered_mirrors(page, errors)
-            current_base = mirrors_to_try[0]
-
             def on_response(resp):
-                u = resp.url
-                if any(u.lower().endswith(ext) for ext in (".png", ".jpg", ".jpeg", ".svg", ".css", ".woff2", ".ico", ".webp")):
-                    return
-                network_log.append(f"[{resp.status}] {u}")
                 try:
                     ct = resp.headers.get("content-type", "").lower()
-                    if "json" in ct or "api" in u.lower():
-                        extract_json_items(resp.json(), current_base, raw_channels)
+                    if "json" in ct or "api" in resp.url.lower():
+                        extract_json_channels(resp.json(), channels_by_id)
                 except Exception:
                     pass
 
             page.on("response", on_response)
 
-            def collect_dom_links(base: str) -> int:
-                items = page.evaluate("""() => {
-                    const out = [];
-                    document.querySelectorAll('a[href]').forEach(a => {
-                        const href = a.getAttribute('href') || '';
-                        if (
-                            href.includes('stream-') ||
-                            href.includes('watch.php') ||
-                            href.includes('/stream/') ||
-                            href.includes('/player/') ||
-                            href.includes('/cast/') ||
-                            href.includes('/channel/')
-                        ) {
-                            const text = (a.innerText || a.getAttribute('title') || '').trim();
-                            const img = a.querySelector('img');
-                            const logo = img ? (img.src || '') : '';
-                            out.push({ href, text, logo });
-                        }
-                    });
-                    return out;
-                }""")
-                added = 0
-                for item in items:
-                    full_url = urljoin(base + "/", item["href"])
-                    name = item["text"].split("\n")[0].strip()
-                    if full_url and name:
-                        raw_channels.append({
-                            "name": clean_str(name),
-                            "url": full_url,
-                            "context": "",
-                            "logo": clean_str(item["logo"]),
-                        })
-                        added += 1
-                return added
-
-            # Prova i mirror in ordine finché uno restituisce canali
-            for mirror in mirrors_to_try:
-                current_base = mirror
-                before_count = len(raw_channels)
-                for path in ("/24-7-channels.php", "/channels", "/"):
+            for mirror in SCRAPE_MIRRORS:
+                before = len(channels_by_id)
+                for path in ("/24-7-channels.php", "/"):
                     target = urljoin(mirror + "/", path.lstrip("/"))
                     try:
                         resp = page.goto(target, wait_until="domcontentloaded", timeout=25000)
@@ -214,14 +129,28 @@ def main():
                             continue
                         page.wait_for_timeout(3500)
                         page_title = page.title()
-                        for _ in range(3):
-                            collect_dom_links(mirror)
-                            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                            page.wait_for_timeout(900)
+
+                        links = page.evaluate("""() => {
+                            const out = [];
+                            document.querySelectorAll('a[href]').forEach(a => {
+                                const href = a.getAttribute('href') || '';
+                                const text = (a.innerText || a.getAttribute('title') || '').trim();
+                                if (href.includes('stream-') || /\\bID\\s*\\d+/i.test(text)) {
+                                    out.push({ href, text });
+                                }
+                            });
+                            return out;
+                        }""")
+
+                        for item in links:
+                            ch_id = extract_id(item["href"], item["text"])
+                            name = clean_str(item["text"].split("\n")[0])
+                            if ch_id and name:
+                                channels_by_id[ch_id] = name
                     except Exception as e:
                         errors.append(f"{target}: {e}")
 
-                if len(raw_channels) > before_count:
+                if len(channels_by_id) > before:
                     used_mirror = mirror
                     break
 
@@ -229,36 +158,34 @@ def main():
     except Exception:
         errors.append(traceback.format_exc())
 
-    all_unique = []
-    seen_urls = set()
-    for ch in raw_channels:
-        if ch["url"] and ch["url"] not in seen_urls and ch["name"]:
-            seen_urls.add(ch["url"])
-            all_unique.append(ch)
-
-    italian_only = [ch for ch in all_unique if is_italian(ch["name"], ch["context"])]
-    italian_only.sort(key=lambda x: x["name"].lower())
+    italian_items = [
+        (ch_id, name)
+        for ch_id, name in channels_by_id.items()
+        if is_italian(name)
+    ]
+    italian_items.sort(key=lambda x: x[1].lower())
 
     lines = ["#EXTM3U"]
-    for ch in italian_only:
-        display = ch["name"] if ch["name"].upper().startswith("[IT]") else f"[IT] {ch['name']}"
-        lines.append(
-            f'#EXTINF:-1 tvg-name="{display}" tvg-logo="{ch["logo"]}"'
-            f' group-title="Italia",{display}'
-        )
-        lines.append(ch["url"])
+    base = EMBED_DOMAIN.rstrip("/")
+
+    for ch_id, name in italian_items:
+        base_label = name if name.upper().startswith("[IT]") else f"[IT] {name}"
+        for player_label, folder in PLAYER_VARIANTS:
+            full_name = f"{base_label} [{player_label}]"
+            stream_url = f"{base}/{folder}/stream-{ch_id}.php"
+            lines.append(f'#EXTINF:-1 tvg-name="{full_name}" group-title="Italia",{full_name}')
+            lines.append(stream_url)
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
-        f.write(f"MIRROR FUNZIONANTE USATO: {used_mirror}\n")
+        f.write(f"MIRROR USATO: {used_mirror}\n")
         f.write(f"TITOLO PAGINA: {page_title}\n")
-        f.write(f"CANALI TOTALI VISTI: {len(all_unique)}\n")
-        f.write(f"CANALI ITALIANI SALVATI: {len(italian_only)}\n")
+        f.write(f"CANALI TOTALI RILEVATI: {len(channels_by_id)}\n")
+        f.write(f"CANALI ITALIANI: {len(italian_items)} (x4 link = {len(italian_items) * 4} righe)\n")
         if errors:
-            f.write("--- LOG TENTATIVI ---\n" + "\n".join(errors[:15]) + "\n\n")
-        f.write("--- RICHIESTE INTERCETTATE ---\n" + "\n".join(network_log[:30]) + "\n")
+            f.write("--- LOG ---\n" + "\n".join(errors[:15]) + "\n")
 
 
 if __name__ == "__main__":
