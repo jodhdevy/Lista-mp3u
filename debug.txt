@@ -1,6 +1,6 @@
 TITOLO PAGINA: GEIL.TO
-CANALI TOTALI ESTRATTI: 478
-ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Impostazioni | S | SKY SPORT CALCIO (6) | Italy | ANTEPRIMA LIVE | Preferiti | Live TV | Trending | A-Z | Country: tutti | Albania | Arabia | Balkans | Bulgaria | Croatia | France | France Sport | Germany | Italy | Netherlands | Poland | Portugal | Romania | Russia | Spain | Turkey | United Kingdom | 1 | S | SKY SPORT CALCIO (6) | 16:20 – 18:30 | Foggia - Altamura | ancora 1 h 47 min | 2 | S | SKY SPORT UNO (7) | 14:55 – 16:55 | Liverpool - Leeds United | ancora 12 min | 3 | S | SKY CINEMA ACTION (6) | 15:41 – 17:36 | Cloudy Mountain | ancora 53 min | 4 | D | DAZN 1 (6) | 16:30 – 17:15 | All In - Bundesliga Highlights Show 26/27 | ancora 32 min | 5 | S | SKY SPORT 24 (6) | 16:00 – 17:00 | Sabato Casa Dello Sport Day Prepartita | ancora 17 min | 6 | S | SKY SPORT ARENA (6) | 16:25 – 16:55 | Ep.6 | ancora 12 min | 7 | S | SKY CINEMA COLLECTION (6) | 15:50 – 17:20 | Un amico molto speciale | ancora 37 min | 8 | S | SKY CINEMA UNO (6) | 16:20 – 18:25 | To Catch A Killer - L'uomo che odiava tutti | ancora 1 h 42 min | 9 | S | SKY UNO (6) | 16:20 – 17:10 | Pete Wicks: Per amore dei cani 1^TV | ancora 27 min
+CANALI TOTALI ESTRATTI: 480
+ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Impostazioni | S | SKY SPORT CALCIO (6) | Italy | ANTEPRIMA LIVE | Preferiti | Live TV | Trending | A-Z | Country: tutti | Albania | Arabia | Balkans | Bulgaria | Croatia | France | France Sport | Germany | Italy | Netherlands | Poland | Portugal | Romania | Russia | Spain | Turkey | United Kingdom | 1 | S | SKY SPORT CALCIO (6) | 16:20 – 18:30 | Foggia - Altamura | ancora 1 h 15 min | 2 | S | SKY SPORT UNO (7) | 17:10 – 17:25 | Programmazione non disponibile | ancora 10 min | 3 | D | DAZN 1 (6) | 17:15 – 19:05 | Bundesliga 26/27 | ancora 1 h 50 min | 4 | S | SKY SPORT 24 (6) | 17:00 – 17:30 | Il Tg della Casa dello Sport | ancora 15 min | 5 | S | SKY CINEMA ACTION (6) | 15:41 – 17:36 | Cloudy Mountain | ancora 21 min | 6 | S | SKY SPORT ARENA (6) | 16:55 – 17:25 | Ep.6 | ancora 10 min | 7 | S | SKY CINEMA UNO (6) | 16:20 – 18:25 | To Catch A Killer - L'uomo che odiava tutti | ancora 1 h 10 min | 8 | S | SKY UNO (6) | 17:10 – 18:00 | Pete Wicks: Per amore dei cani 1^TV | ancora 45 min | 9 | S | SKY CINEMA COLLECTION (6) | 15:50 – 17:20 | Un amico molto speciale | ancora 5 min | 10 | S | SKY CINEMA DUE (6) | 1
 
 --- RICHIESTE INTERCETTATE ---
 [200] https://geil.to/
@@ -8,8 +8,8 @@ ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Im
 [200] https://geil.to/vuma/b26f9c83ccc09ea8/mhub-boot.js
 [200] https://geil.to/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/vod/mhub-addon.json?region=IT&language=it
-[200] https://geil.to/live/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/subtitle/mhub-addon.json?region=IT&language=it
+[200] https://geil.to/live/mhub-addon.json?region=IT&language=it
 [204] https://geil.to/visit
 [200] https://www.mhub.mx/tmdb/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/subtitle/mhub-addon.json?region=IT&language=it
@@ -20,6 +20,8 @@ ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Im
 [200] https://geil.to/live/resolve?region=IT&language=it&url=https%3A%2F%2Fgeil.to%2Flive%2Fplay%2F1665920101
 [200] https://geil.to/vuma/b26f9c83ccc09ea8/hls.mjs
 [200] https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
+[200] https://ysahwcw3awufuoc.fu8oefd4v2dvlmaarur6crfp.com/sunshine/sYeJrcMNe4z14gnRHy2wbw4tYWZJ7aHRAOAvkeV0TydUwxsfQqVkaYnLgAcu7kmzTnXOnoPJnpCnZJEfZS7ltayCpK5coyvy7-AS9eNwjUlsAXen8JWamM54fLievr2x_9Wa8d2yvAp9gqeny7Me_IYJTGzuFiKa-O2VKWW2Nf0r6lmlgHf8TbPTy0JlOLEWjOKAvVzAeprUHlTufba1_jN_kXa48G1ms-5m_8TD86QazHO6Tq5ooPuw0mOnM8uL/hls/index.m3u8
+[200] https://ysahwcw3awufuoc.fu8oefd4v2dvlmaarur6crfp.com/sunshine/sYeJrcMNe4z14gnRHy2wbw4tYWZJ7aHRAOAvkeV0TydUwxsfQqVkaYnLgAcu7kmzTnXOnoPJnpCnZJEfZS7ltayCpK5coyvy7-AS9eNwjUlsAXen8JWamM54fLievr2x_9Wa8d2yvAp9gqeny7Me_IYJTGzuFiKa-O2VKWW2Nf0r6lmlgHf8TbPTy0JlOLEWjOKAvVzAeprUHlTufba1_jN_kXa48G1ms-5m_8TD86QazHO6Tq5ooPuw0mOnM8uL/hls/6b1d8112_1797095699.ts
 
 --- CAMPIONI JSON ---
 URL: https://geil.to/mhub-addon.json?region=IT&language=it
@@ -28,11 +30,11 @@ DATA: {"id": "geil-addons", "name": "GEIL.TO", "specVersion": 2, "description": 
 URL: https://geil.to/vod/mhub-addon.json?region=IT&language=it
 DATA: {"id": "geil-vod", "name": "GEIL.TO Movies & Series", "specVersion": 2, "version": "1.0.0", "description": "Streaming sources for movies and series.", "icon": "https://geil.to/icon.png", "resources": ["source", "resolve"], "types": ["video", "series"], "idPrefixes": ["imdb", "tmdb"], "urlPatterns": ["*//dood.yt/*", "*//dood.to/*", "*//dood.la/*", "*//dood.li/*", "*//dood.pm/*", "*//dood.re/*", "*//dood.so/*", "*//dood.watch/*", "*//dood.wf/*", "*//dood.work/*", "*//doods.pro/*", "*//doodstream.com/*", "*//dooodster.com/*", "*//ds2video.com/*", "*//doply.net/*", "*//vide0.net/*", "*//d000d.com/*", "*//vidply.com/*", "*//myvidplay.com/*", "*//playmogo.com/*", "*//myplyvid.com/*", "*//filemoon.to/*", "*//filemoon.sx/*", "*//mixdrop*.*/*", "*//mdy48tn97.com/*", "*//md3b0j6hj.com/*", "*//m1xdrop.net/*", "*//miixdrop.net/*", "*//supervideo.cc/*", "*//supervideo.tv/*", "*//veev.to/*", "*//poophq.com/*", "*//doods.to/*", "*//vidsonic.net/*", "*//voe.sx/*"], "requires": [{"url": "https://www.mh
 
-URL: https://geil.to/live/mhub-addon.json?region=IT&language=it
-DATA: {"id": "geil-live", "name": "GEIL.TO Live TV", "specVersion": 2, "version": "1.0.0", "description": "Live TV channels.", "icon": "https://geil.to/icon.png", "resources": ["catalog", "item", "resolve"], "types": ["live"], "catalogs": [{"id": "channels", "name": "Live TV", "type": "live", "options": {"shape": "landscape", "displayName": true}, "features": {"search": true, "sort": [{"id": "trending", "name": "Trending"}, {"id": "name", "name": "A-Z"}]}}], "dashboard": [{"name": "Trending TV channels", "catalog": "channels", "sort": "trending"}], "urlPatterns": ["*/live/play/*"], "adult": false, "identity": "optional", "cache": {"catalog": 300, "item": 300}}
-
 URL: https://geil.to/subtitle/mhub-addon.json?region=IT&language=it
 DATA: {"id": "geil-subtitle", "name": "GEIL.TO Subtitles", "specVersion": 2, "version": "1.0.0", "description": "Subtitles for movies and series.", "icon": "https://geil.to/icon.png", "resources": ["subtitle"], "types": ["video", "series"], "idPrefixes": ["imdb", "tmdb"], "adult": false, "identity": "none", "cache": {"subtitle": 86400}}
+
+URL: https://geil.to/live/mhub-addon.json?region=IT&language=it
+DATA: {"id": "geil-live", "name": "GEIL.TO Live TV", "specVersion": 2, "version": "1.0.0", "description": "Live TV channels.", "icon": "https://geil.to/icon.png", "resources": ["catalog", "item", "resolve"], "types": ["live"], "catalogs": [{"id": "channels", "name": "Live TV", "type": "live", "options": {"shape": "landscape", "displayName": true}, "features": {"search": true, "sort": [{"id": "trending", "name": "Trending"}, {"id": "name", "name": "A-Z"}]}}], "dashboard": [{"name": "Trending TV channels", "catalog": "channels", "sort": "trending"}], "urlPatterns": ["*/live/play/*"], "adult": false, "identity": "optional", "cache": {"catalog": 300, "item": 300}}
 
 URL: https://www.mhub.mx/tmdb/mhub-addon.json?region=IT&language=it
 DATA: {"id": "tmdb", "name": "The Movie Database", "specVersion": 2, "version": "2.0.0", "description": "Movie and series infos provided by The Movie Database.", "icon": "https://www.themoviedb.org/assets/apple-touch-icon-57ed4b3b0450fd5e9a0c20f34e814b82adaa1085c79bdde2f00ca8787b63d2c4.png", "resources": ["catalog", "item"], "types": ["video", "series", "page"], "idPrefixes": ["tmdb", "imdb", "tvdb", "tvrage"], "identity": "optional", "adult": false, "catalogs": [{"id": "movie", "name": "Movies", "type": "video", "options": {"displayName": false}, "features": {"search": true, "sort": [{"id": "popularity", "name": "Popularity"}, {"id": "releaseDate", "name": "Release date"}, {"id": "trendingDay", "name": "Trending today"}, {"id": "trendingWeek", "name": "Trending this week"}], "filter": [{"id": "genre", "name": "Genre", "multiselect": true, "values": [{"id": "28", "name": "Azione"}, {"id": "12", "name": "Avventura"}, {"id": "16", "name": "Animazione"}, {"id": "35", "name": "Commedia"}, {"id":
