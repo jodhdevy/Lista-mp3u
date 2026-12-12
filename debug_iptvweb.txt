@@ -1,23 +1,4 @@
 TITOLO PAGINA: Italy Live TV Channels — IPTV Web
-CANALI ITALIANI ESTRATTI: 0
---- RICHIESTE INTERCETTATE ---
-[200] https://iptv-web.app/IT/
-[200] https://iptv-web.app/cdn-cgi/speculation
-[200] https://iptv-web.app/_/BwvAXDo0.js
-[200] https://iptv-web.app/_/BeKQUXOq.js
-[200] https://iptv-web.app/_/BNXmo4MS.js
-[200] https://iptv-web.app/_/CJfRqfjN.js
-[200] https://iptv-web.app/_/Bpy3ZkUn.js
-[200] https://iptv-web.app/_/C4LjuO52.js
-[200] https://iptv-web.app/_/CE9YDzqJ.js
-[200] https://iptv-web.app/_/C_TS3VOc.js
-[200] https://iptv-web.app/_/DtDvzcb4.js
-[200] https://iptv-web.app/_/tR1yjPqe.js
-[200] https://iptv-web.app/_/jU2jLUds.js
-[200] https://iptv-web.app/_/dCSWqQbS.js
-[200] https://iptv-web.app/_/CVrkcei_.js
-[200] https://iptv-web.app/_/Bzk1NuZK.js
-[200] https://iptv-web.app/_/DOuZXjrN.js
-[200] https://iptv-web.app/_/BhFohIqe.js
-[200] https://iptv-web.app/_/P3Pd_6ND.js
-[200] https://iptv-web.app/_/BIfJ7tdw.js
+CANALI ITALIANI ESTRATTI: 84
+--- ANTEPRIMA HTML MAIN ---
+<details name="accordion" data-astro-cid-q36ghdto=""><summary data-astro-cid-q36ghdto="">animation - 2<span aria-hidden="true" class="disclosure-icon" data-astro-cid-q36ghdto=""></span></summary><article role="none" data-astro-cid-q36ghdto=""><a data-channel-card="" href="/IT/Cartoonito.it/" id="Cartoonito.it" data-astro-cid-gspq4rp6=""><img alt="" data-monogram="CA" decoding="async" height="64" loading="lazy" referrerpolicy="no-referrer" src="https://i.imgur.com/6vYWCD0.png" width="64" data-astro-cid-gspq4rp6="">Cartoonito</a><script type="module">var e=Symbol.for(`iptv.channelCardImgErrorBound`),t=document;function n(e){let t=e.closest(`a[data-channel-card]`);if(!t)return;e.hidden=!0;let n=t.querySelector(`.logo-fallback`);n?n.hidden=!1:(n=document.createElement(`span`),n.setAttribute(`aria-hidden`,`true`),n.className=`logo-placeholder logo-fallback`,n.dataset.monogram=e.dataset.monogram?.trim()||`TV`,typeof e.after==`function`?e.after(n):e.parentNode?.insertBefore(n,e.nextSibling))}var r=`details[open] a[data-channel-card] img, a[data-channel-card]:not(details a) img`;function i(e,t=r){for(let r of e.querySelectorAll(t))!r.hidden&&r.complete&&r.naturalWidth===0&&n(r)}t[e]||(t[e]
