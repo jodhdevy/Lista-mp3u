@@ -104,7 +104,7 @@ MONTH_MAP = {
 
 def strip_raw_id(val: str) -> str:
     """Pulisce il testo grezzo dal sito rimuovendo vecchi suffissi ID: xxx e prefissi sporchi."""
-    txt = re.sub(r"\(?\bID\s*:?\s*\d+\)?", "", str(val or ""), flags=re.I)
+    txt = re.sub(r"\(?\bID\s*:?\\s*\d+\)?", "", str(val or ""), flags=re.I)
     txt = re.sub(r"^(?:LIVE\s*[•|\-:]?\s*|[▼▶►▾▸>v]\s+)+", "", txt, flags=re.I)
     txt = re.sub(r"\s*[▼▶►▾▸>v]$", "", txt)
     return re.sub(r"\s+", " ", txt).replace('"', "").replace(",", " ").strip()
@@ -657,8 +657,11 @@ def main():
     else:
         italian_live_entries = italian_live_without_event
 
-    # Lista Italia: canali 24/7 fissi + canali temporanei con tag distintivo [LIVE] + evento (o #1, #2 se senza evento)
-    italian_static = dict(italian_247_only)
+    # Lista Italia: canali 24/7 fissi + canali temporanei con nome canale per primo
+    # (così es. DAZN IT ID 59 resta in ordine alfabetico sotto D e ha V1-V4 ben visibili prima del titolo evento)
+    italian_static = {}
+    for ch_id, name in italian_247_only.items():
+        italian_static[ch_id] = {"base_name": name, "suffix": "", "is_temp": False}
 
     temp_no_event_counter = {}
     for ch_id in sorted(italian_live_channels.keys(), key=lambda x: int(x) if x.isdigit() else 999999):
@@ -671,12 +674,20 @@ def main():
             ev_summary = " / ".join(evs[:2])
             if len(evs) > 2:
                 ev_summary += f" (+{len(evs) - 2})"
-            italian_static[ch_id] = f"[LIVE] {own_name} - {ev_summary}"
+            italian_static[ch_id] = {
+                "base_name": own_name,
+                "suffix": f"[LIVE: {ev_summary}]",
+                "is_temp": True,
+            }
         else:
             key_low = own_name.lower()
             temp_no_event_counter[key_low] = temp_no_event_counter.get(key_low, 0) + 1
             idx = temp_no_event_counter[key_low]
-            italian_static[ch_id] = f"[LIVE #{idx}] {own_name}"
+            italian_static[ch_id] = {
+                "base_name": own_name,
+                "suffix": f"[LIVE #{idx}]",
+                "is_temp": True,
+            }
 
     lines = ["#EXTM3U"]
     base = EMBED_DOMAIN.rstrip("/")
@@ -686,16 +697,23 @@ def main():
     for ch_id, label in sorted(italian_live_entries, key=lambda x: x[1].lower()):
         base_label = label if label.upper().startswith("[IT]") else f"[IT] {label}"
         full_name = sanitize_m3u_text(f"{base_label} [{main_variant_label}]")
-        lines.append(f'#EXTINF:-1 tvg-name="{full_name}" group-title="Eventi Live IT",{full_name}')
+        tvg_id = f"dlhd-live-{ch_id}"
+        lines.append(f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{full_name}" group-title="Eventi Live IT",{full_name}')
         lines.append(f"{base}/{main_variant_folder}/stream-{ch_id}.php")
 
-    # Italia (24/7): mantieni tutte e 4 le versioni (V1, V2, V3, V4)
-    for ch_id, name in sorted(italian_static.items(), key=lambda x: x[1].lower()):
-        base_name = name if name.upper().startswith("[IT]") else f"[IT] {name}"
-        base_label = sanitize_m3u_text(f"{base_name} (ID {ch_id})")
+    # Italia (24/7 + canali live diretti): tutte e 4 le versioni (V1, V2, V3, V4)
+    # con V1-V4 subito dopo (ID xxx) e tvg-id univoco per evitare che i player li uniscano o li tronchino
+    for ch_id, item in sorted(italian_static.items(), key=lambda x: (x[1]["base_name"].lower(), int(x[0]) if x[0].isdigit() else 999999)):
+        raw_bname = item["base_name"]
+        suffix = item["suffix"]
+        base_name = raw_bname if raw_bname.upper().startswith("[IT]") else f"[IT] {raw_bname}"
         for p_label, folder in PLAYER_VARIANTS:
-            full_name = sanitize_m3u_text(f"{base_label} [{p_label}]")
-            lines.append(f'#EXTINF:-1 tvg-name="{full_name}" group-title="Italia",{full_name}')
+            if suffix:
+                full_name = sanitize_m3u_text(f"{base_name} (ID {ch_id}) - {p_label} {suffix}")
+            else:
+                full_name = sanitize_m3u_text(f"{base_name} (ID {ch_id}) - {p_label}")
+            tvg_id = f"dlhd-{ch_id}-{p_label.lower()}"
+            lines.append(f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{full_name}" group-title="Italia",{full_name}')
             lines.append(f"{base}/{folder}/stream-{ch_id}.php")
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
@@ -714,9 +732,10 @@ def main():
             extra_tag = " [EXTRA 24/7]" if (cid, lbl) in matched_247_debug_ids else ""
             f.write(f"  - [ID {cid}] {lbl}{extra_tag}\n")
         f.write(f"CANALI 24/7 RILEVATI: {len(channels_247)} (Lista Italia: {len(italian_static)})\n")
-        for cid, cname in sorted(italian_static.items(), key=lambda x: x[1].lower()):
-            tag = " [TEMP]" if cid not in channels_247 else ""
-            f.write(f"  * [ID {cid}] {cname}{tag}\n")
+        for cid, item in sorted(italian_static.items(), key=lambda x: (x[1]["base_name"].lower(), int(x[0]) if x[0].isdigit() else 999999)):
+            tag = " [TEMP]" if item["is_temp"] else ""
+            disp = f"{item['base_name']} {item['suffix']}".strip()
+            f.write(f"  * [ID {cid}] {disp}{tag}\n")
         if errors:
             f.write("\n--- ERRORI ---\n" + "\n".join(errors[:15]) + "\n")
 
