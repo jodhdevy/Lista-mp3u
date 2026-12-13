@@ -115,6 +115,25 @@ def sanitize_m3u_text(val: str) -> str:
     return re.sub(r"\s+", " ", str(val or "")).replace('"', "").replace(",", " ").strip()
 
 
+def normalize_channel_key(name: str) -> str:
+    """Normalizza il nome canale per confrontare Live vs 24/7 (es. 'Sky Sport Calcio IT' == 'Sky Sport Calcio Italy')."""
+    txt = strip_raw_id(name).lower()
+    txt = re.sub(r"\[(?:it|ita|live(?:\s*#?\d+)?|v\d+)\]", " ", txt, flags=re.I)
+    txt = re.sub(r"[^a-z0-9]+", " ", txt).strip()
+    if not txt:
+        return ""
+
+    # Uniforma varianti note dei canali italiani
+    txt = re.sub(r"\brai\s*([1-5])\b", r"rai \1", txt)
+    txt = re.sub(r"\bla\s*7\b", "la7", txt)
+    txt = re.sub(r"\bzona\s+dazn\b", "dazn zona", txt)
+    txt = re.sub(r"\bsky\s+(?:sport|calcio)\s*(?:\d+\s*)?(25[1-9])\b", r"sky sport \1", txt)
+
+    drop_tokens = {"it", "ita", "italy", "italia", "italian", "italiano", "hd", "fhd", "uhd", "4k", "sd", "tv", "channel"}
+    tokens = [t for t in txt.split() if t not in drop_tokens]
+    return " ".join(tokens)
+
+
 def parse_schedule_date(date_header: str):
     if not date_header:
         return None
@@ -528,17 +547,51 @@ def main():
     except Exception:
         errors.append(traceback.format_exc())
 
+    # Mappa dei canali italiani 24/7 fissi (e indicizzazione per nome normalizzato)
+    italian_247_only = {
+        ch_id: name
+        for ch_id, name in channels_247.items()
+        if is_italian_channel(name) and not is_generic_stream_label(name)
+    }
+    italian_247_by_norm_name = {}
+    for ch_id_247, name_247 in italian_247_only.items():
+        norm_k = normalize_channel_key(name_247)
+        if norm_k:
+            italian_247_by_norm_name.setdefault(norm_k, []).append((ch_id_247, name_247))
+
     # Filtra gli eventi live italiani nella finestra [-3h, +8h] rispetto ad adesso (Europe/Rome)
     italian_live_with_event = []
     italian_live_without_event = []
     italian_live_channels = {}
     seen_live_keys = set()
+    matched_247_debug_ids = set()
 
     def register_live_channel(cid: str, cname: str, full_ev: str):
         entry = italian_live_channels.setdefault(cid, {"name": cname, "events": []})
         entry["name"] = cname
         if full_ev and full_ev.lower() != cname.lower() and full_ev not in entry["events"]:
             entry["events"].append(full_ev)
+
+    def add_live_with_event(cid: str, cname: str, event_title: str):
+        label = sanitize_m3u_text(f"{event_title} ({cname} - ID {cid})")
+        dedup_key = (cid, label.lower())
+        if dedup_key not in seen_live_keys:
+            seen_live_keys.add(dedup_key)
+            italian_live_with_event.append((cid, label))
+
+        # Se esiste un canale 24/7 con lo stesso nome normalizzato ma ID (link) diverso,
+        # aggiungilo anche lui in Eventi Live IT con lo stesso titolo partita
+        norm_k = normalize_channel_key(cname)
+        if norm_k:
+            for id_247, name_247 in italian_247_by_norm_name.get(norm_k, []):
+                if id_247 == cid:
+                    continue
+                label_247 = sanitize_m3u_text(f"{event_title} ({name_247} - ID {id_247})")
+                dedup_247 = (id_247, label_247.lower())
+                if dedup_247 not in seen_live_keys:
+                    seen_live_keys.add(dedup_247)
+                    italian_live_with_event.append((id_247, label_247))
+                    matched_247_debug_ids.add((id_247, label_247))
 
     for ch_id, entries in live_events_raw.items():
         for info in entries:
@@ -569,11 +622,7 @@ def main():
                 register_live_channel(ch_id, ch_name, full_ev)
 
             if full_ev and full_ev.lower() != ch_name.lower():
-                label = sanitize_m3u_text(f"{full_ev} ({ch_name} - ID {ch_id})")
-                dedup_key = (ch_id, label.lower())
-                if dedup_key not in seen_live_keys:
-                    seen_live_keys.add(dedup_key)
-                    italian_live_with_event.append((ch_id, label))
+                add_live_with_event(ch_id, ch_name, full_ev)
             else:
                 label = sanitize_m3u_text(f"{ch_name} (ID {ch_id})")
                 dedup_key = (ch_id, label.lower())
@@ -593,11 +642,7 @@ def main():
                 register_live_channel(ch_id, ch_name, ev_name)
 
             if ev_name and ev_name.lower() != ch_name.lower():
-                label = sanitize_m3u_text(f"{ev_name} ({ch_name} - ID {ch_id})")
-                dedup_key = (ch_id, label.lower())
-                if dedup_key not in seen_live_keys:
-                    seen_live_keys.add(dedup_key)
-                    italian_live_with_event.append((ch_id, label))
+                add_live_with_event(ch_id, ch_name, ev_name)
             else:
                 label = sanitize_m3u_text(f"{ch_name} (ID {ch_id})")
                 dedup_key = (ch_id, label.lower())
@@ -613,11 +658,7 @@ def main():
         italian_live_entries = italian_live_without_event
 
     # Lista Italia: canali 24/7 fissi + canali temporanei con tag distintivo [LIVE] + evento (o #1, #2 se senza evento)
-    italian_static = {
-        ch_id: name
-        for ch_id, name in channels_247.items()
-        if is_italian_channel(name) and not is_generic_stream_label(name)
-    }
+    italian_static = dict(italian_247_only)
 
     temp_no_event_counter = {}
     for ch_id in sorted(italian_live_channels.keys(), key=lambda x: int(x) if x.isdigit() else 999999):
@@ -664,9 +705,14 @@ def main():
         f.write(f"ORA SCANSIONE (IT): {now_rome.strftime('%Y-%m-%d %H:%M')}\n")
         f.write(f"MIRROR USATO: {used_mirror}\n")
         f.write(f"CANALI LIVE RILEVATI: {len(live_events_raw)}\n")
-        f.write(f"EVENTI LIVE ITALIANI: {len(italian_live_entries)} (con titolo: {len(italian_live_with_event)}, solo canale: {len(italian_live_without_event)})\n")
+        f.write(
+            f"EVENTI LIVE ITALIANI: {len(italian_live_entries)}"
+            f" (con titolo: {len(italian_live_with_event)}, di cui extra da 24/7: {len(matched_247_debug_ids)},"
+            f" solo canale: {len(italian_live_without_event)})\n"
+        )
         for cid, lbl in italian_live_entries:
-            f.write(f"  - [ID {cid}] {lbl}\n")
+            extra_tag = " [EXTRA 24/7]" if (cid, lbl) in matched_247_debug_ids else ""
+            f.write(f"  - [ID {cid}] {lbl}{extra_tag}\n")
         f.write(f"CANALI 24/7 RILEVATI: {len(channels_247)} (Lista Italia: {len(italian_static)})\n")
         for cid, cname in sorted(italian_static.items(), key=lambda x: x[1].lower()):
             tag = " [TEMP]" if cid not in channels_247 else ""
