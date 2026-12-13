@@ -1,219 +1,83 @@
 #EXTM3U
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 105) [V1]" group-title="Eventi Live IT",[IT] DAZN IT (ID 105) [V1]
-https://thedaddy.li/stream/stream-105.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 105) [V2]" group-title="Eventi Live IT",[IT] DAZN IT (ID 105) [V2]
-https://thedaddy.li/cast/stream-105.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 105) [V3]" group-title="Eventi Live IT",[IT] DAZN IT (ID 105) [V3]
-https://thedaddy.li/watch/stream-105.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 105) [V4]" group-title="Eventi Live IT",[IT] DAZN IT (ID 105) [V4]
-https://thedaddy.li/plus/stream-105.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 3047) [V1]" group-title="Eventi Live IT",[IT] DAZN IT (ID 3047) [V1]
-https://thedaddy.li/stream/stream-3047.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 3047) [V2]" group-title="Eventi Live IT",[IT] DAZN IT (ID 3047) [V2]
-https://thedaddy.li/cast/stream-3047.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 3047) [V3]" group-title="Eventi Live IT",[IT] DAZN IT (ID 3047) [V3]
-https://thedaddy.li/watch/stream-3047.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 3047) [V4]" group-title="Eventi Live IT",[IT] DAZN IT (ID 3047) [V4]
-https://thedaddy.li/plus/stream-3047.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 59) [V1]" group-title="Eventi Live IT",[IT] DAZN IT (ID 59) [V1]
-https://thedaddy.li/stream/stream-59.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 59) [V2]" group-title="Eventi Live IT",[IT] DAZN IT (ID 59) [V2]
-https://thedaddy.li/cast/stream-59.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 59) [V3]" group-title="Eventi Live IT",[IT] DAZN IT (ID 59) [V3]
-https://thedaddy.li/watch/stream-59.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 59) [V4]" group-title="Eventi Live IT",[IT] DAZN IT (ID 59) [V4]
-https://thedaddy.li/plus/stream-59.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 77) [V1]" group-title="Eventi Live IT",[IT] DAZN IT (ID 77) [V1]
-https://thedaddy.li/stream/stream-77.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 77) [V2]" group-title="Eventi Live IT",[IT] DAZN IT (ID 77) [V2]
-https://thedaddy.li/cast/stream-77.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 77) [V3]" group-title="Eventi Live IT",[IT] DAZN IT (ID 77) [V3]
-https://thedaddy.li/watch/stream-77.php
-#EXTINF:-1 tvg-name="[IT] DAZN IT (ID 77) [V4]" group-title="Eventi Live IT",[IT] DAZN IT (ID 77) [V4]
-https://thedaddy.li/plus/stream-77.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 108) [V1]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 108) [V1]
-https://thedaddy.li/stream/stream-108.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 108) [V2]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 108) [V2]
-https://thedaddy.li/cast/stream-108.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 108) [V3]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 108) [V3]
-https://thedaddy.li/watch/stream-108.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 108) [V4]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 108) [V4]
-https://thedaddy.li/plus/stream-108.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 109) [V1]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 109) [V1]
-https://thedaddy.li/stream/stream-109.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 109) [V2]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 109) [V2]
-https://thedaddy.li/cast/stream-109.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 109) [V3]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 109) [V3]
-https://thedaddy.li/watch/stream-109.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 109) [V4]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 109) [V4]
-https://thedaddy.li/plus/stream-109.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 110) [V1]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 110) [V1]
-https://thedaddy.li/stream/stream-110.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 110) [V2]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 110) [V2]
-https://thedaddy.li/cast/stream-110.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 110) [V3]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 110) [V3]
-https://thedaddy.li/watch/stream-110.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 110) [V4]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 110) [V4]
-https://thedaddy.li/plus/stream-110.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 152) [V1]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 152) [V1]
-https://thedaddy.li/stream/stream-152.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 152) [V2]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 152) [V2]
-https://thedaddy.li/cast/stream-152.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 152) [V3]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 152) [V3]
-https://thedaddy.li/watch/stream-152.php
-#EXTINF:-1 tvg-name="[IT] DAZN Italia (ID 152) [V4]" group-title="Eventi Live IT",[IT] DAZN Italia (ID 152) [V4]
-https://thedaddy.li/plus/stream-152.php
-#EXTINF:-1 tvg-name="[IT] EuroSport 1 Italy (ID 878) [V1]" group-title="Eventi Live IT",[IT] EuroSport 1 Italy (ID 878) [V1]
+#EXTINF:-1 tvg-name="[IT] 18:45 ⛷️ Beaver Creek Ladies Super-G | Beaver Creek Ladies 🇺🇸 (EuroSport 1 Italy - ID 878) [V1]" group-title="Eventi Live IT",[IT] 18:45 ⛷️ Beaver Creek Ladies Super-G | Beaver Creek Ladies 🇺🇸 (EuroSport 1 Italy - ID 878) [V1]
 https://thedaddy.li/stream/stream-878.php
-#EXTINF:-1 tvg-name="[IT] EuroSport 1 Italy (ID 878) [V2]" group-title="Eventi Live IT",[IT] EuroSport 1 Italy (ID 878) [V2]
+#EXTINF:-1 tvg-name="[IT] 18:45 ⛷️ Beaver Creek Ladies Super-G | Beaver Creek Ladies 🇺🇸 (EuroSport 1 Italy - ID 878) [V2]" group-title="Eventi Live IT",[IT] 18:45 ⛷️ Beaver Creek Ladies Super-G | Beaver Creek Ladies 🇺🇸 (EuroSport 1 Italy - ID 878) [V2]
 https://thedaddy.li/cast/stream-878.php
-#EXTINF:-1 tvg-name="[IT] EuroSport 1 Italy (ID 878) [V3]" group-title="Eventi Live IT",[IT] EuroSport 1 Italy (ID 878) [V3]
+#EXTINF:-1 tvg-name="[IT] 18:45 ⛷️ Beaver Creek Ladies Super-G | Beaver Creek Ladies 🇺🇸 (EuroSport 1 Italy - ID 878) [V3]" group-title="Eventi Live IT",[IT] 18:45 ⛷️ Beaver Creek Ladies Super-G | Beaver Creek Ladies 🇺🇸 (EuroSport 1 Italy - ID 878) [V3]
 https://thedaddy.li/watch/stream-878.php
-#EXTINF:-1 tvg-name="[IT] EuroSport 1 Italy (ID 878) [V4]" group-title="Eventi Live IT",[IT] EuroSport 1 Italy (ID 878) [V4]
+#EXTINF:-1 tvg-name="[IT] 18:45 ⛷️ Beaver Creek Ladies Super-G | Beaver Creek Ladies 🇺🇸 (EuroSport 1 Italy - ID 878) [V4]" group-title="Eventi Live IT",[IT] 18:45 ⛷️ Beaver Creek Ladies Super-G | Beaver Creek Ladies 🇺🇸 (EuroSport 1 Italy - ID 878) [V4]
 https://thedaddy.li/plus/stream-878.php
-#EXTINF:-1 tvg-name="[IT] EuroSport 2 Italy (ID 879) [V1]" group-title="Eventi Live IT",[IT] EuroSport 2 Italy (ID 879) [V1]
-https://thedaddy.li/stream/stream-879.php
-#EXTINF:-1 tvg-name="[IT] EuroSport 2 Italy (ID 879) [V2]" group-title="Eventi Live IT",[IT] EuroSport 2 Italy (ID 879) [V2]
-https://thedaddy.li/cast/stream-879.php
-#EXTINF:-1 tvg-name="[IT] EuroSport 2 Italy (ID 879) [V3]" group-title="Eventi Live IT",[IT] EuroSport 2 Italy (ID 879) [V3]
-https://thedaddy.li/watch/stream-879.php
-#EXTINF:-1 tvg-name="[IT] EuroSport 2 Italy (ID 879) [V4]" group-title="Eventi Live IT",[IT] EuroSport 2 Italy (ID 879) [V4]
-https://thedaddy.li/plus/stream-879.php
-#EXTINF:-1 tvg-name="[IT] RAI 2 IT (ID 851) [V1]" group-title="Eventi Live IT",[IT] RAI 2 IT (ID 851) [V1]
-https://thedaddy.li/stream/stream-851.php
-#EXTINF:-1 tvg-name="[IT] RAI 2 IT (ID 851) [V2]" group-title="Eventi Live IT",[IT] RAI 2 IT (ID 851) [V2]
-https://thedaddy.li/cast/stream-851.php
-#EXTINF:-1 tvg-name="[IT] RAI 2 IT (ID 851) [V3]" group-title="Eventi Live IT",[IT] RAI 2 IT (ID 851) [V3]
-https://thedaddy.li/watch/stream-851.php
-#EXTINF:-1 tvg-name="[IT] RAI 2 IT (ID 851) [V4]" group-title="Eventi Live IT",[IT] RAI 2 IT (ID 851) [V4]
-https://thedaddy.li/plus/stream-851.php
-#EXTINF:-1 tvg-name="[IT] RAI Sport 1 IT (ID 882) [V1]" group-title="Eventi Live IT",[IT] RAI Sport 1 IT (ID 882) [V1]
-https://thedaddy.li/stream/stream-882.php
-#EXTINF:-1 tvg-name="[IT] RAI Sport 1 IT (ID 882) [V2]" group-title="Eventi Live IT",[IT] RAI Sport 1 IT (ID 882) [V2]
-https://thedaddy.li/cast/stream-882.php
-#EXTINF:-1 tvg-name="[IT] RAI Sport 1 IT (ID 882) [V3]" group-title="Eventi Live IT",[IT] RAI Sport 1 IT (ID 882) [V3]
-https://thedaddy.li/watch/stream-882.php
-#EXTINF:-1 tvg-name="[IT] RAI Sport 1 IT (ID 882) [V4]" group-title="Eventi Live IT",[IT] RAI Sport 1 IT (ID 882) [V4]
-https://thedaddy.li/plus/stream-882.php
-#EXTINF:-1 tvg-name="[IT] RSI La 2 IT (ID 154) [V1]" group-title="Eventi Live IT",[IT] RSI La 2 IT (ID 154) [V1]
-https://thedaddy.li/stream/stream-154.php
-#EXTINF:-1 tvg-name="[IT] RSI La 2 IT (ID 154) [V2]" group-title="Eventi Live IT",[IT] RSI La 2 IT (ID 154) [V2]
-https://thedaddy.li/cast/stream-154.php
-#EXTINF:-1 tvg-name="[IT] RSI La 2 IT (ID 154) [V3]" group-title="Eventi Live IT",[IT] RSI La 2 IT (ID 154) [V3]
-https://thedaddy.li/watch/stream-154.php
-#EXTINF:-1 tvg-name="[IT] RSI La 2 IT (ID 154) [V4]" group-title="Eventi Live IT",[IT] RSI La 2 IT (ID 154) [V4]
-https://thedaddy.li/plus/stream-154.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 251 IT (ID 871) [V1]" group-title="Eventi Live IT",[IT] Sky Sport 251 IT (ID 871) [V1]
-https://thedaddy.li/stream/stream-871.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 251 IT (ID 871) [V2]" group-title="Eventi Live IT",[IT] Sky Sport 251 IT (ID 871) [V2]
-https://thedaddy.li/cast/stream-871.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 251 IT (ID 871) [V3]" group-title="Eventi Live IT",[IT] Sky Sport 251 IT (ID 871) [V3]
-https://thedaddy.li/watch/stream-871.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 251 IT (ID 871) [V4]" group-title="Eventi Live IT",[IT] Sky Sport 251 IT (ID 871) [V4]
-https://thedaddy.li/plus/stream-871.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 252 IT (ID 872) [V1]" group-title="Eventi Live IT",[IT] Sky Sport 252 IT (ID 872) [V1]
-https://thedaddy.li/stream/stream-872.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 252 IT (ID 872) [V2]" group-title="Eventi Live IT",[IT] Sky Sport 252 IT (ID 872) [V2]
-https://thedaddy.li/cast/stream-872.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 252 IT (ID 872) [V3]" group-title="Eventi Live IT",[IT] Sky Sport 252 IT (ID 872) [V3]
-https://thedaddy.li/watch/stream-872.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 252 IT (ID 872) [V4]" group-title="Eventi Live IT",[IT] Sky Sport 252 IT (ID 872) [V4]
-https://thedaddy.li/plus/stream-872.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 253 IT (ID 873) [V1]" group-title="Eventi Live IT",[IT] Sky Sport 253 IT (ID 873) [V1]
-https://thedaddy.li/stream/stream-873.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 253 IT (ID 873) [V2]" group-title="Eventi Live IT",[IT] Sky Sport 253 IT (ID 873) [V2]
-https://thedaddy.li/cast/stream-873.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 253 IT (ID 873) [V3]" group-title="Eventi Live IT",[IT] Sky Sport 253 IT (ID 873) [V3]
-https://thedaddy.li/watch/stream-873.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 253 IT (ID 873) [V4]" group-title="Eventi Live IT",[IT] Sky Sport 253 IT (ID 873) [V4]
-https://thedaddy.li/plus/stream-873.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 254 IT (ID 874) [V1]" group-title="Eventi Live IT",[IT] Sky Sport 254 IT (ID 874) [V1]
-https://thedaddy.li/stream/stream-874.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 254 IT (ID 874) [V2]" group-title="Eventi Live IT",[IT] Sky Sport 254 IT (ID 874) [V2]
-https://thedaddy.li/cast/stream-874.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 254 IT (ID 874) [V3]" group-title="Eventi Live IT",[IT] Sky Sport 254 IT (ID 874) [V3]
-https://thedaddy.li/watch/stream-874.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 254 IT (ID 874) [V4]" group-title="Eventi Live IT",[IT] Sky Sport 254 IT (ID 874) [V4]
-https://thedaddy.li/plus/stream-874.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 255 IT (ID 174) [V1]" group-title="Eventi Live IT",[IT] Sky Sport 255 IT (ID 174) [V1]
-https://thedaddy.li/stream/stream-174.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 255 IT (ID 174) [V2]" group-title="Eventi Live IT",[IT] Sky Sport 255 IT (ID 174) [V2]
-https://thedaddy.li/cast/stream-174.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 255 IT (ID 174) [V3]" group-title="Eventi Live IT",[IT] Sky Sport 255 IT (ID 174) [V3]
-https://thedaddy.li/watch/stream-174.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 255 IT (ID 174) [V4]" group-title="Eventi Live IT",[IT] Sky Sport 255 IT (ID 174) [V4]
-https://thedaddy.li/plus/stream-174.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 256 IT (ID 172) [V1]" group-title="Eventi Live IT",[IT] Sky Sport 256 IT (ID 172) [V1]
-https://thedaddy.li/stream/stream-172.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 256 IT (ID 172) [V2]" group-title="Eventi Live IT",[IT] Sky Sport 256 IT (ID 172) [V2]
-https://thedaddy.li/cast/stream-172.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 256 IT (ID 172) [V3]" group-title="Eventi Live IT",[IT] Sky Sport 256 IT (ID 172) [V3]
-https://thedaddy.li/watch/stream-172.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 256 IT (ID 172) [V4]" group-title="Eventi Live IT",[IT] Sky Sport 256 IT (ID 172) [V4]
-https://thedaddy.li/plus/stream-172.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 257 IT (ID 170) [V1]" group-title="Eventi Live IT",[IT] Sky Sport 257 IT (ID 170) [V1]
-https://thedaddy.li/stream/stream-170.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 257 IT (ID 170) [V2]" group-title="Eventi Live IT",[IT] Sky Sport 257 IT (ID 170) [V2]
-https://thedaddy.li/cast/stream-170.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 257 IT (ID 170) [V3]" group-title="Eventi Live IT",[IT] Sky Sport 257 IT (ID 170) [V3]
-https://thedaddy.li/watch/stream-170.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 257 IT (ID 170) [V4]" group-title="Eventi Live IT",[IT] Sky Sport 257 IT (ID 170) [V4]
-https://thedaddy.li/plus/stream-170.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 258 IT (ID 151) [V1]" group-title="Eventi Live IT",[IT] Sky Sport 258 IT (ID 151) [V1]
-https://thedaddy.li/stream/stream-151.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 258 IT (ID 151) [V2]" group-title="Eventi Live IT",[IT] Sky Sport 258 IT (ID 151) [V2]
-https://thedaddy.li/cast/stream-151.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 258 IT (ID 151) [V3]" group-title="Eventi Live IT",[IT] Sky Sport 258 IT (ID 151) [V3]
-https://thedaddy.li/watch/stream-151.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport 258 IT (ID 151) [V4]" group-title="Eventi Live IT",[IT] Sky Sport 258 IT (ID 151) [V4]
-https://thedaddy.li/plus/stream-151.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Arena IT (ID 462) [V1]" group-title="Eventi Live IT",[IT] Sky Sport Arena IT (ID 462) [V1]
+#EXTINF:-1 tvg-name="[IT] 19:30 ⚽ Germany Bundesliga : Werder Bremen 🇩🇪 vs Bayer Leverkusen 🇩🇪 (Sky Sport Arena IT - ID 462) [V1]" group-title="Eventi Live IT",[IT] 19:30 ⚽ Germany Bundesliga : Werder Bremen 🇩🇪 vs Bayer Leverkusen 🇩🇪 (Sky Sport Arena IT - ID 462) [V1]
 https://thedaddy.li/stream/stream-462.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Arena IT (ID 462) [V2]" group-title="Eventi Live IT",[IT] Sky Sport Arena IT (ID 462) [V2]
+#EXTINF:-1 tvg-name="[IT] 19:30 ⚽ Germany Bundesliga : Werder Bremen 🇩🇪 vs Bayer Leverkusen 🇩🇪 (Sky Sport Arena IT - ID 462) [V2]" group-title="Eventi Live IT",[IT] 19:30 ⚽ Germany Bundesliga : Werder Bremen 🇩🇪 vs Bayer Leverkusen 🇩🇪 (Sky Sport Arena IT - ID 462) [V2]
 https://thedaddy.li/cast/stream-462.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Arena IT (ID 462) [V3]" group-title="Eventi Live IT",[IT] Sky Sport Arena IT (ID 462) [V3]
+#EXTINF:-1 tvg-name="[IT] 19:30 ⚽ Germany Bundesliga : Werder Bremen 🇩🇪 vs Bayer Leverkusen 🇩🇪 (Sky Sport Arena IT - ID 462) [V3]" group-title="Eventi Live IT",[IT] 19:30 ⚽ Germany Bundesliga : Werder Bremen 🇩🇪 vs Bayer Leverkusen 🇩🇪 (Sky Sport Arena IT - ID 462) [V3]
 https://thedaddy.li/watch/stream-462.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Arena IT (ID 462) [V4]" group-title="Eventi Live IT",[IT] Sky Sport Arena IT (ID 462) [V4]
+#EXTINF:-1 tvg-name="[IT] 19:30 ⚽ Germany Bundesliga : Werder Bremen 🇩🇪 vs Bayer Leverkusen 🇩🇪 (Sky Sport Arena IT - ID 462) [V4]" group-title="Eventi Live IT",[IT] 19:30 ⚽ Germany Bundesliga : Werder Bremen 🇩🇪 vs Bayer Leverkusen 🇩🇪 (Sky Sport Arena IT - ID 462) [V4]
 https://thedaddy.li/plus/stream-462.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Calcio IT (ID 870) [V1]" group-title="Eventi Live IT",[IT] Sky Sport Calcio IT (ID 870) [V1]
-https://thedaddy.li/stream/stream-870.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Calcio IT (ID 870) [V2]" group-title="Eventi Live IT",[IT] Sky Sport Calcio IT (ID 870) [V2]
-https://thedaddy.li/cast/stream-870.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Calcio IT (ID 870) [V3]" group-title="Eventi Live IT",[IT] Sky Sport Calcio IT (ID 870) [V3]
-https://thedaddy.li/watch/stream-870.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Calcio IT (ID 870) [V4]" group-title="Eventi Live IT",[IT] Sky Sport Calcio IT (ID 870) [V4]
-https://thedaddy.li/plus/stream-870.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Max IT (ID 460) [V1]" group-title="Eventi Live IT",[IT] Sky Sport Max IT (ID 460) [V1]
-https://thedaddy.li/stream/stream-460.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Max IT (ID 460) [V2]" group-title="Eventi Live IT",[IT] Sky Sport Max IT (ID 460) [V2]
-https://thedaddy.li/cast/stream-460.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Max IT (ID 460) [V3]" group-title="Eventi Live IT",[IT] Sky Sport Max IT (ID 460) [V3]
-https://thedaddy.li/watch/stream-460.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Max IT (ID 460) [V4]" group-title="Eventi Live IT",[IT] Sky Sport Max IT (ID 460) [V4]
-https://thedaddy.li/plus/stream-460.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Tennis Italy (ID 576) [V1]" group-title="Eventi Live IT",[IT] Sky Sport Tennis Italy (ID 576) [V1]
-https://thedaddy.li/stream/stream-576.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Tennis Italy (ID 576) [V2]" group-title="Eventi Live IT",[IT] Sky Sport Tennis Italy (ID 576) [V2]
-https://thedaddy.li/cast/stream-576.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Tennis Italy (ID 576) [V3]" group-title="Eventi Live IT",[IT] Sky Sport Tennis Italy (ID 576) [V3]
-https://thedaddy.li/watch/stream-576.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Tennis Italy (ID 576) [V4]" group-title="Eventi Live IT",[IT] Sky Sport Tennis Italy (ID 576) [V4]
-https://thedaddy.li/plus/stream-576.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Uno IT (ID 461) [V1]" group-title="Eventi Live IT",[IT] Sky Sport Uno IT (ID 461) [V1]
+#EXTINF:-1 tvg-name="[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (DAZN Italia - ID 108) [V1]" group-title="Eventi Live IT",[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (DAZN Italia - ID 108) [V1]
+https://thedaddy.li/stream/stream-108.php
+#EXTINF:-1 tvg-name="[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (DAZN Italia - ID 108) [V2]" group-title="Eventi Live IT",[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (DAZN Italia - ID 108) [V2]
+https://thedaddy.li/cast/stream-108.php
+#EXTINF:-1 tvg-name="[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (DAZN Italia - ID 108) [V3]" group-title="Eventi Live IT",[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (DAZN Italia - ID 108) [V3]
+https://thedaddy.li/watch/stream-108.php
+#EXTINF:-1 tvg-name="[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (DAZN Italia - ID 108) [V4]" group-title="Eventi Live IT",[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (DAZN Italia - ID 108) [V4]
+https://thedaddy.li/plus/stream-108.php
+#EXTINF:-1 tvg-name="[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (Event SD Stream - ID 1243) [V1]" group-title="Eventi Live IT",[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (Event SD Stream - ID 1243) [V1]
+https://thedaddy.li/stream/stream-1243.php
+#EXTINF:-1 tvg-name="[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (Event SD Stream - ID 1243) [V2]" group-title="Eventi Live IT",[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (Event SD Stream - ID 1243) [V2]
+https://thedaddy.li/cast/stream-1243.php
+#EXTINF:-1 tvg-name="[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (Event SD Stream - ID 1243) [V3]" group-title="Eventi Live IT",[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (Event SD Stream - ID 1243) [V3]
+https://thedaddy.li/watch/stream-1243.php
+#EXTINF:-1 tvg-name="[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (Event SD Stream - ID 1243) [V4]" group-title="Eventi Live IT",[IT] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (Event SD Stream - ID 1243) [V4]
+https://thedaddy.li/plus/stream-1243.php
+#EXTINF:-1 tvg-name="[IT] 20:00 ⚽ English Premier League : Crystal Palace 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]" group-title="Eventi Live IT",[IT] 20:00 ⚽ English Premier League : Crystal Palace 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]
 https://thedaddy.li/stream/stream-461.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Uno IT (ID 461) [V2]" group-title="Eventi Live IT",[IT] Sky Sport Uno IT (ID 461) [V2]
+#EXTINF:-1 tvg-name="[IT] 20:00 ⚽ English Premier League : Crystal Palace 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V2]" group-title="Eventi Live IT",[IT] 20:00 ⚽ English Premier League : Crystal Palace 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V2]
 https://thedaddy.li/cast/stream-461.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Uno IT (ID 461) [V3]" group-title="Eventi Live IT",[IT] Sky Sport Uno IT (ID 461) [V3]
+#EXTINF:-1 tvg-name="[IT] 20:00 ⚽ English Premier League : Crystal Palace 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V3]" group-title="Eventi Live IT",[IT] 20:00 ⚽ English Premier League : Crystal Palace 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V3]
 https://thedaddy.li/watch/stream-461.php
-#EXTINF:-1 tvg-name="[IT] Sky Sport Uno IT (ID 461) [V4]" group-title="Eventi Live IT",[IT] Sky Sport Uno IT (ID 461) [V4]
+#EXTINF:-1 tvg-name="[IT] 20:00 ⚽ English Premier League : Crystal Palace 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V4]" group-title="Eventi Live IT",[IT] 20:00 ⚽ English Premier League : Crystal Palace 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V4]
 https://thedaddy.li/plus/stream-461.php
-#EXTINF:-1 tvg-name="[IT] ZONA DAZN Italy (ID 877) [V1]" group-title="Eventi Live IT",[IT] ZONA DAZN Italy (ID 877) [V1]
+#EXTINF:-1 tvg-name="[IT] 20:30 🏀 Credem Banca Women's Serie A1 - Round 11 🇮🇹 (RAI Sport 1 Italy - ID 882) [V1]" group-title="Eventi Live IT",[IT] 20:30 🏀 Credem Banca Women's Serie A1 - Round 11 🇮🇹 (RAI Sport 1 Italy - ID 882) [V1]
+https://thedaddy.li/stream/stream-882.php
+#EXTINF:-1 tvg-name="[IT] 20:30 🏀 Credem Banca Women's Serie A1 - Round 11 🇮🇹 (RAI Sport 1 Italy - ID 882) [V2]" group-title="Eventi Live IT",[IT] 20:30 🏀 Credem Banca Women's Serie A1 - Round 11 🇮🇹 (RAI Sport 1 Italy - ID 882) [V2]
+https://thedaddy.li/cast/stream-882.php
+#EXTINF:-1 tvg-name="[IT] 20:30 🏀 Credem Banca Women's Serie A1 - Round 11 🇮🇹 (RAI Sport 1 Italy - ID 882) [V3]" group-title="Eventi Live IT",[IT] 20:30 🏀 Credem Banca Women's Serie A1 - Round 11 🇮🇹 (RAI Sport 1 Italy - ID 882) [V3]
+https://thedaddy.li/watch/stream-882.php
+#EXTINF:-1 tvg-name="[IT] 20:30 🏀 Credem Banca Women's Serie A1 - Round 11 🇮🇹 (RAI Sport 1 Italy - ID 882) [V4]" group-title="Eventi Live IT",[IT] 20:30 🏀 Credem Banca Women's Serie A1 - Round 11 🇮🇹 (RAI Sport 1 Italy - ID 882) [V4]
+https://thedaddy.li/plus/stream-882.php
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Backup Stream - ID 4009) [V1]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Backup Stream - ID 4009) [V1]
+https://thedaddy.li/stream/stream-4009.php
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Backup Stream - ID 4009) [V2]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Backup Stream - ID 4009) [V2]
+https://thedaddy.li/cast/stream-4009.php
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Backup Stream - ID 4009) [V3]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Backup Stream - ID 4009) [V3]
+https://thedaddy.li/watch/stream-4009.php
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Backup Stream - ID 4009) [V4]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Backup Stream - ID 4009) [V4]
+https://thedaddy.li/plus/stream-4009.php
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (DAZN IT - ID 59) [V1]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (DAZN IT - ID 59) [V1]
+https://thedaddy.li/stream/stream-59.php
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (DAZN IT - ID 59) [V2]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (DAZN IT - ID 59) [V2]
+https://thedaddy.li/cast/stream-59.php
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (DAZN IT - ID 59) [V3]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (DAZN IT - ID 59) [V3]
+https://thedaddy.li/watch/stream-59.php
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (DAZN IT - ID 59) [V4]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (DAZN IT - ID 59) [V4]
+https://thedaddy.li/plus/stream-59.php
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Event SD Stream - ID 1201) [V1]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Event SD Stream - ID 1201) [V1]
+https://thedaddy.li/stream/stream-1201.php
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Event SD Stream - ID 1201) [V2]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Event SD Stream - ID 1201) [V2]
+https://thedaddy.li/cast/stream-1201.php
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Event SD Stream - ID 1201) [V3]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Event SD Stream - ID 1201) [V3]
+https://thedaddy.li/watch/stream-1201.php
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Event SD Stream - ID 1201) [V4]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Event SD Stream - ID 1201) [V4]
+https://thedaddy.li/plus/stream-1201.php
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ZONA DAZN Italy - ID 877) [V1]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ZONA DAZN Italy - ID 877) [V1]
 https://thedaddy.li/stream/stream-877.php
-#EXTINF:-1 tvg-name="[IT] ZONA DAZN Italy (ID 877) [V2]" group-title="Eventi Live IT",[IT] ZONA DAZN Italy (ID 877) [V2]
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ZONA DAZN Italy - ID 877) [V2]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ZONA DAZN Italy - ID 877) [V2]
 https://thedaddy.li/cast/stream-877.php
-#EXTINF:-1 tvg-name="[IT] ZONA DAZN Italy (ID 877) [V3]" group-title="Eventi Live IT",[IT] ZONA DAZN Italy (ID 877) [V3]
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ZONA DAZN Italy - ID 877) [V3]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ZONA DAZN Italy - ID 877) [V3]
 https://thedaddy.li/watch/stream-877.php
-#EXTINF:-1 tvg-name="[IT] ZONA DAZN Italy (ID 877) [V4]" group-title="Eventi Live IT",[IT] ZONA DAZN Italy (ID 877) [V4]
+#EXTINF:-1 tvg-name="[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ZONA DAZN Italy - ID 877) [V4]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ZONA DAZN Italy - ID 877) [V4]
 https://thedaddy.li/plus/stream-877.php
 #EXTINF:-1 tvg-name="[IT] 20 Mediaset Italy (ID 857) [V1]" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) [V1]
 https://thedaddy.li/stream/stream-857.php
@@ -223,110 +87,22 @@ https://thedaddy.li/cast/stream-857.php
 https://thedaddy.li/watch/stream-857.php
 #EXTINF:-1 tvg-name="[IT] 20 Mediaset Italy (ID 857) [V4]" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) [V4]
 https://thedaddy.li/plus/stream-857.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] DAZN IT (ID 59) [V1]" group-title="Italia",[IT] [LIVE #1] DAZN IT (ID 59) [V1]
+#EXTINF:-1 tvg-name="[IT] [LIVE] DAZN IT - 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ID 59) [V1]" group-title="Italia",[IT] [LIVE] DAZN IT - 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ID 59) [V1]
 https://thedaddy.li/stream/stream-59.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] DAZN IT (ID 59) [V2]" group-title="Italia",[IT] [LIVE #1] DAZN IT (ID 59) [V2]
+#EXTINF:-1 tvg-name="[IT] [LIVE] DAZN IT - 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ID 59) [V2]" group-title="Italia",[IT] [LIVE] DAZN IT - 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ID 59) [V2]
 https://thedaddy.li/cast/stream-59.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] DAZN IT (ID 59) [V3]" group-title="Italia",[IT] [LIVE #1] DAZN IT (ID 59) [V3]
+#EXTINF:-1 tvg-name="[IT] [LIVE] DAZN IT - 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ID 59) [V3]" group-title="Italia",[IT] [LIVE] DAZN IT - 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ID 59) [V3]
 https://thedaddy.li/watch/stream-59.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] DAZN IT (ID 59) [V4]" group-title="Italia",[IT] [LIVE #1] DAZN IT (ID 59) [V4]
+#EXTINF:-1 tvg-name="[IT] [LIVE] DAZN IT - 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ID 59) [V4]" group-title="Italia",[IT] [LIVE] DAZN IT - 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ID 59) [V4]
 https://thedaddy.li/plus/stream-59.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] DAZN Italia (ID 108) [V1]" group-title="Italia",[IT] [LIVE #1] DAZN Italia (ID 108) [V1]
+#EXTINF:-1 tvg-name="[IT] [LIVE] DAZN Italia - 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (ID 108) [V1]" group-title="Italia",[IT] [LIVE] DAZN Italia - 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (ID 108) [V1]
 https://thedaddy.li/stream/stream-108.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] DAZN Italia (ID 108) [V2]" group-title="Italia",[IT] [LIVE #1] DAZN Italia (ID 108) [V2]
+#EXTINF:-1 tvg-name="[IT] [LIVE] DAZN Italia - 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (ID 108) [V2]" group-title="Italia",[IT] [LIVE] DAZN Italia - 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (ID 108) [V2]
 https://thedaddy.li/cast/stream-108.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] DAZN Italia (ID 108) [V3]" group-title="Italia",[IT] [LIVE #1] DAZN Italia (ID 108) [V3]
+#EXTINF:-1 tvg-name="[IT] [LIVE] DAZN Italia - 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (ID 108) [V3]" group-title="Italia",[IT] [LIVE] DAZN Italia - 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (ID 108) [V3]
 https://thedaddy.li/watch/stream-108.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] DAZN Italia (ID 108) [V4]" group-title="Italia",[IT] [LIVE #1] DAZN Italia (ID 108) [V4]
+#EXTINF:-1 tvg-name="[IT] [LIVE] DAZN Italia - 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (ID 108) [V4]" group-title="Italia",[IT] [LIVE] DAZN Italia - 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (ID 108) [V4]
 https://thedaddy.li/plus/stream-108.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] RSI La 2 IT (ID 154) [V1]" group-title="Italia",[IT] [LIVE #1] RSI La 2 IT (ID 154) [V1]
-https://thedaddy.li/stream/stream-154.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] RSI La 2 IT (ID 154) [V2]" group-title="Italia",[IT] [LIVE #1] RSI La 2 IT (ID 154) [V2]
-https://thedaddy.li/cast/stream-154.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] RSI La 2 IT (ID 154) [V3]" group-title="Italia",[IT] [LIVE #1] RSI La 2 IT (ID 154) [V3]
-https://thedaddy.li/watch/stream-154.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] RSI La 2 IT (ID 154) [V4]" group-title="Italia",[IT] [LIVE #1] RSI La 2 IT (ID 154) [V4]
-https://thedaddy.li/plus/stream-154.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 255 IT (ID 174) [V1]" group-title="Italia",[IT] [LIVE #1] Sky Sport 255 IT (ID 174) [V1]
-https://thedaddy.li/stream/stream-174.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 255 IT (ID 174) [V2]" group-title="Italia",[IT] [LIVE #1] Sky Sport 255 IT (ID 174) [V2]
-https://thedaddy.li/cast/stream-174.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 255 IT (ID 174) [V3]" group-title="Italia",[IT] [LIVE #1] Sky Sport 255 IT (ID 174) [V3]
-https://thedaddy.li/watch/stream-174.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 255 IT (ID 174) [V4]" group-title="Italia",[IT] [LIVE #1] Sky Sport 255 IT (ID 174) [V4]
-https://thedaddy.li/plus/stream-174.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 256 IT (ID 172) [V1]" group-title="Italia",[IT] [LIVE #1] Sky Sport 256 IT (ID 172) [V1]
-https://thedaddy.li/stream/stream-172.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 256 IT (ID 172) [V2]" group-title="Italia",[IT] [LIVE #1] Sky Sport 256 IT (ID 172) [V2]
-https://thedaddy.li/cast/stream-172.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 256 IT (ID 172) [V3]" group-title="Italia",[IT] [LIVE #1] Sky Sport 256 IT (ID 172) [V3]
-https://thedaddy.li/watch/stream-172.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 256 IT (ID 172) [V4]" group-title="Italia",[IT] [LIVE #1] Sky Sport 256 IT (ID 172) [V4]
-https://thedaddy.li/plus/stream-172.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 257 IT (ID 170) [V1]" group-title="Italia",[IT] [LIVE #1] Sky Sport 257 IT (ID 170) [V1]
-https://thedaddy.li/stream/stream-170.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 257 IT (ID 170) [V2]" group-title="Italia",[IT] [LIVE #1] Sky Sport 257 IT (ID 170) [V2]
-https://thedaddy.li/cast/stream-170.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 257 IT (ID 170) [V3]" group-title="Italia",[IT] [LIVE #1] Sky Sport 257 IT (ID 170) [V3]
-https://thedaddy.li/watch/stream-170.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 257 IT (ID 170) [V4]" group-title="Italia",[IT] [LIVE #1] Sky Sport 257 IT (ID 170) [V4]
-https://thedaddy.li/plus/stream-170.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 258 IT (ID 151) [V1]" group-title="Italia",[IT] [LIVE #1] Sky Sport 258 IT (ID 151) [V1]
-https://thedaddy.li/stream/stream-151.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 258 IT (ID 151) [V2]" group-title="Italia",[IT] [LIVE #1] Sky Sport 258 IT (ID 151) [V2]
-https://thedaddy.li/cast/stream-151.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 258 IT (ID 151) [V3]" group-title="Italia",[IT] [LIVE #1] Sky Sport 258 IT (ID 151) [V3]
-https://thedaddy.li/watch/stream-151.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport 258 IT (ID 151) [V4]" group-title="Italia",[IT] [LIVE #1] Sky Sport 258 IT (ID 151) [V4]
-https://thedaddy.li/plus/stream-151.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport Calcio IT (ID 3047) [V1]" group-title="Italia",[IT] [LIVE #1] Sky Sport Calcio IT (ID 3047) [V1]
-https://thedaddy.li/stream/stream-3047.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport Calcio IT (ID 3047) [V2]" group-title="Italia",[IT] [LIVE #1] Sky Sport Calcio IT (ID 3047) [V2]
-https://thedaddy.li/cast/stream-3047.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport Calcio IT (ID 3047) [V3]" group-title="Italia",[IT] [LIVE #1] Sky Sport Calcio IT (ID 3047) [V3]
-https://thedaddy.li/watch/stream-3047.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #1] Sky Sport Calcio IT (ID 3047) [V4]" group-title="Italia",[IT] [LIVE #1] Sky Sport Calcio IT (ID 3047) [V4]
-https://thedaddy.li/plus/stream-3047.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #2] DAZN IT (ID 77) [V1]" group-title="Italia",[IT] [LIVE #2] DAZN IT (ID 77) [V1]
-https://thedaddy.li/stream/stream-77.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #2] DAZN IT (ID 77) [V2]" group-title="Italia",[IT] [LIVE #2] DAZN IT (ID 77) [V2]
-https://thedaddy.li/cast/stream-77.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #2] DAZN IT (ID 77) [V3]" group-title="Italia",[IT] [LIVE #2] DAZN IT (ID 77) [V3]
-https://thedaddy.li/watch/stream-77.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #2] DAZN IT (ID 77) [V4]" group-title="Italia",[IT] [LIVE #2] DAZN IT (ID 77) [V4]
-https://thedaddy.li/plus/stream-77.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #2] DAZN Italia (ID 109) [V1]" group-title="Italia",[IT] [LIVE #2] DAZN Italia (ID 109) [V1]
-https://thedaddy.li/stream/stream-109.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #2] DAZN Italia (ID 109) [V2]" group-title="Italia",[IT] [LIVE #2] DAZN Italia (ID 109) [V2]
-https://thedaddy.li/cast/stream-109.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #2] DAZN Italia (ID 109) [V3]" group-title="Italia",[IT] [LIVE #2] DAZN Italia (ID 109) [V3]
-https://thedaddy.li/watch/stream-109.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #2] DAZN Italia (ID 109) [V4]" group-title="Italia",[IT] [LIVE #2] DAZN Italia (ID 109) [V4]
-https://thedaddy.li/plus/stream-109.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #3] DAZN IT (ID 105) [V1]" group-title="Italia",[IT] [LIVE #3] DAZN IT (ID 105) [V1]
-https://thedaddy.li/stream/stream-105.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #3] DAZN IT (ID 105) [V2]" group-title="Italia",[IT] [LIVE #3] DAZN IT (ID 105) [V2]
-https://thedaddy.li/cast/stream-105.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #3] DAZN IT (ID 105) [V3]" group-title="Italia",[IT] [LIVE #3] DAZN IT (ID 105) [V3]
-https://thedaddy.li/watch/stream-105.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #3] DAZN IT (ID 105) [V4]" group-title="Italia",[IT] [LIVE #3] DAZN IT (ID 105) [V4]
-https://thedaddy.li/plus/stream-105.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #3] DAZN Italia (ID 110) [V1]" group-title="Italia",[IT] [LIVE #3] DAZN Italia (ID 110) [V1]
-https://thedaddy.li/stream/stream-110.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #3] DAZN Italia (ID 110) [V2]" group-title="Italia",[IT] [LIVE #3] DAZN Italia (ID 110) [V2]
-https://thedaddy.li/cast/stream-110.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #3] DAZN Italia (ID 110) [V3]" group-title="Italia",[IT] [LIVE #3] DAZN Italia (ID 110) [V3]
-https://thedaddy.li/watch/stream-110.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #3] DAZN Italia (ID 110) [V4]" group-title="Italia",[IT] [LIVE #3] DAZN Italia (ID 110) [V4]
-https://thedaddy.li/plus/stream-110.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #4] DAZN Italia (ID 152) [V1]" group-title="Italia",[IT] [LIVE #4] DAZN Italia (ID 152) [V1]
-https://thedaddy.li/stream/stream-152.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #4] DAZN Italia (ID 152) [V2]" group-title="Italia",[IT] [LIVE #4] DAZN Italia (ID 152) [V2]
-https://thedaddy.li/cast/stream-152.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #4] DAZN Italia (ID 152) [V3]" group-title="Italia",[IT] [LIVE #4] DAZN Italia (ID 152) [V3]
-https://thedaddy.li/watch/stream-152.php
-#EXTINF:-1 tvg-name="[IT] [LIVE #4] DAZN Italia (ID 152) [V4]" group-title="Italia",[IT] [LIVE #4] DAZN Italia (ID 152) [V4]
-https://thedaddy.li/plus/stream-152.php
 #EXTINF:-1 tvg-name="[IT] DAZN ZONA Italy (ID 877) [V1]" group-title="Italia",[IT] DAZN ZONA Italy (ID 877) [V1]
 https://thedaddy.li/stream/stream-877.php
 #EXTINF:-1 tvg-name="[IT] DAZN ZONA Italy (ID 877) [V2]" group-title="Italia",[IT] DAZN ZONA Italy (ID 877) [V2]
