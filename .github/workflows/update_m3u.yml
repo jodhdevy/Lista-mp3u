@@ -2,8 +2,9 @@ name: Aggiorna Playlist M3U Italia
 
 on:
   schedule:
-    # 00:27, 06:27, 12:27, 18:27 UTC -> 01:27, 07:27, 13:27, 19:27 ora italiana (CET)
-    - cron: '27 */6 * * *'
+    # 00:27, 03:27, 06:27, 09:27, 12:27, 15:27, 18:27, 21:27 UTC
+    # (01:27, 04:27, 07:27, 10:27, 13:27, 16:27, 19:27, 22:27 ora italiana)
+    - cron: '27 */3 * * *'
   workflow_dispatch:
   push:
     paths:
