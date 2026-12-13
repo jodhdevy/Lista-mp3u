@@ -2,7 +2,8 @@ name: Aggiorna Playlist M3U Italia
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    # 00:27, 06:27, 12:27, 18:27 UTC -> 01:27, 07:27, 13:27, 19:27 ora italiana (CET)
+    - cron: '27 */6 * * *'
   workflow_dispatch:
   push:
     paths:
@@ -40,12 +41,12 @@ jobs:
 
       - name: Genera file M3U
         run: |
-          python generate_m3u.py
-          python generate_sport.py
-          python generate_ntvs.py
-          python generate_dlhd.py
-          python generate_iptvweb.py
-          python generate_pluto.py
+          python generate_m3u.py || true
+          python generate_sport.py || true
+          python generate_ntvs.py || true
+          python generate_dlhd.py || true
+          python generate_iptvweb.py || true
+          python generate_pluto.py || true
 
       - name: Commit e Push su GitHub
         run: |
@@ -54,6 +55,6 @@ jobs:
           git add *.m3u *.txt
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "Aggiorna playlist M3U"
-            git pull --rebase origin main
+            git pull --rebase --autostash origin main
             git push
           fi
