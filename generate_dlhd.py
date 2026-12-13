@@ -402,6 +402,7 @@ def main():
                     }
 
                     function findEventTitle(el) {
+                        // 0. Attributi diretti sull'elemento o su un contenitore evento
                         const directAttr = el.getAttribute('data-event') || el.getAttribute('data-match') || el.getAttribute('data-title');
                         if (directAttr && directAttr.trim().length >= 6) return directAttr.trim();
 
@@ -639,13 +640,15 @@ def main():
     lines = ["#EXTM3U"]
     base = EMBED_DOMAIN.rstrip("/")
 
+    # Eventi Live IT: solo la versione principale (V1 / stream) per ogni evento live
+    main_variant_label, main_variant_folder = PLAYER_VARIANTS[0]
     for ch_id, label in sorted(italian_live_entries, key=lambda x: x[1].lower()):
         base_label = label if label.upper().startswith("[IT]") else f"[IT] {label}"
-        for p_label, folder in PLAYER_VARIANTS:
-            full_name = sanitize_m3u_text(f"{base_label} [{p_label}]")
-            lines.append(f'#EXTINF:-1 tvg-name="{full_name}" group-title="Eventi Live IT",{full_name}')
-            lines.append(f"{base}/{folder}/stream-{ch_id}.php")
+        full_name = sanitize_m3u_text(f"{base_label} [{main_variant_label}]")
+        lines.append(f'#EXTINF:-1 tvg-name="{full_name}" group-title="Eventi Live IT",{full_name}')
+        lines.append(f"{base}/{main_variant_folder}/stream-{ch_id}.php")
 
+    # Italia (24/7): mantieni tutte e 4 le versioni (V1, V2, V3, V4)
     for ch_id, name in sorted(italian_static.items(), key=lambda x: x[1].lower()):
         base_name = name if name.upper().startswith("[IT]") else f"[IT] {name}"
         base_label = sanitize_m3u_text(f"{base_name} (ID {ch_id})")
