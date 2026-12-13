@@ -27,23 +27,35 @@ ITALIAN_DOMESTIC = (
     "canale 5", "italia 1", "italia 2", "rete 4", "la7", "la 7", "tv8", "nove",
     "mediaset", "20 mediaset", "twentyseven", "cine34", "la5", "iris",
     "boing", "cartoonito", "focus", "real time", "dmax", "giallo",
-    "top crime", "cielo", "tgcom24", "sportitalia", "supertennis",
+    "top crime", "cielo", "tgcom24", "sportitalia", "solo calcio", "supertennis",
     "sky sport uno", "sky sport calcio", "sky sport 24", "sky sport f1",
     "sky sport motogp", "sky sport arena", "sky sport max", "sky sport tennis",
-    "sky sport basket", "sky sports 25", "sky cinema", "sky uno",
-    "sky atlantic", "sky tg24", "dazn zona", "zona dazn",
+    "sky sport basket", "sky sport 25", "sky sports 25", "sky cinema", "sky uno",
+    "sky atlantic", "sky tg24", "dazn it", "dazn 1 it", "dazn 2 it", "zona dazn",
+    "eurosport 1 it", "eurosport 2 it",
 )
 
 ITALIAN_EVENTS_KEYWORDS = (
     "serie a", "serie b", "serie c", "coppa italia", "supercoppa italiana",
     "lega basket", "superlega",
-    "juventus", "inter", "ac milan", "milan", "napoli", "roma", "lazio",
+    "juventus", "inter", "internazionale", "ac milan", "milan", "napoli", "roma", "lazio",
     "atalanta", "fiorentina", "bologna", "torino", "udinese", "genoa",
     "cagliari", "venezia", "lecce", "empoli", "parma", "como", "verona",
     "hellas", "monza", "sassuolo", "palermo", "sampdoria", "bari",
     "cremonese", "spezia", "pisa", "brescia", "salernitana", "frosinone",
     "catanzaro", "cesena", "modena", "mantova", "reggiana", "cosenza",
-    "sudtirol", "juve stabia", "carrarese", "cittadella",
+    "sudtirol", "juve stabia", "carrarese", "cittadella", "arezzo", "avellino",
+    "perugia", "pergolettese", "novara", "gubbio", "potenza", "giugliano",
+)
+
+ITALIAN_EVENTS_REGEX = re.compile(
+    r"\b(?:" + "|".join(re.escape(k) for k in ITALIAN_EVENTS_KEYWORDS) + r")\b",
+    re.I,
+)
+
+NON_ITALIAN_LEAGUES_REGEX = re.compile(
+    r"\b(?:nfl|nba|nhl|mlb|mls|ncaa|afl|nrl|premier league|la liga|bundesliga|ligue 1|romania superliga|superliga)\b",
+    re.I,
 )
 
 FOREIGN_MARKERS = {
@@ -53,11 +65,12 @@ FOREIGN_MARKERS = {
     "latam", "mx", "argentina", "be", "belgium", "ch", "austria", "at",
     "greece", "gr", "romania", "ro", "bulgaria", "bg", "serbia",
     "croatia", "hungary", "czech", "sweden", "norway", "denmark", "nz",
+    "cyprus", "russia",
 }
 
 IGNORED_PATHS = (
-    "webmasters.php", "contact.php", "api.php", "index.php",
-    "discord.gg", "t.me", "nakopay.com", "chatango.com",
+    "webmasters.php", "contact.php", "api.php", "index.php", "24-7-channels.php",
+    "schedule.php", "discord.gg", "t.me", "nakopay.com", "chatango.com",
 )
 
 
@@ -75,16 +88,18 @@ def is_italian_channel(name: str) -> bool:
         return False
     if has_it:
         return True
-    return any(brand in low for brand in ITALIAN_DOMESTIC)
+    return any(re.search(r"\b" + re.escape(brand) + r"\b", low) for brand in ITALIAN_DOMESTIC)
 
 
 def is_italian_event(event_title: str) -> bool:
     low = f" {event_title.lower()} "
-    if re.search(r"\b(italy|italia|italian|ita)\b", low):
+    if re.search(r"\b(italy|italia|italian|ita)\b", low) or "🇮🇹" in event_title:
         return True
     if re.search(r"[\[\(\|\-]\s*it\s*[\]\)\|\-]?|\bit\s*$", event_title.strip(), re.I):
         return True
-    return any(kw in low for kw in ITALIAN_EVENTS_KEYWORDS)
+    if NON_ITALIAN_LEAGUES_REGEX.search(low):
+        return False
+    return bool(ITALIAN_EVENTS_REGEX.search(low))
 
 
 def is_generic_stream_label(ch_name: str) -> bool:
@@ -97,25 +112,21 @@ def is_generic_stream_label(ch_name: str) -> bool:
     )
 
 
-def extract_id(href: str, text: str = "") -> str:
-    if any(bad in href.lower() for bad in IGNORED_PATHS):
+def extract_id_from_url(href: str) -> str:
+    if not href or any(bad in href.lower() for bad in IGNORED_PATHS):
         return ""
     patterns = (
-        r"stream-(\d+)",
+        r"stream-(\d+)\.php",
         r"watch\.php\?[^\"'\s]*\bid=(\d+)",
-        r"[?&](?:id|ch|channel|stream)=(\d+)",
-        r"/(?:stream|watch|cast|plus|player)/(\d+)",
-        r"/channel/[^/]+/(\d+)",
+        r"[?&](?:id|ch|channel|stream)=(\d+)(?:&|$)",
+        r"/(?:stream|watch|cast|plus|player)/(\d+)(?:[/?#]|$)",
+        r"/channel/[^/]+/(\d+)(?:[/?#]|$)",
     )
     for pat in patterns:
         m = re.search(pat, href, re.I)
         if m:
             return m.group(1)
-    m_txt = re.search(r"\b(?:ID|CH|Channel)\s*[:#-]?\s*(\d+)\b", text, re.I)
-    if m_txt:
-        return m_txt.group(1)
-    m_prefix = re.match(r"^(\d{1,4})\s*-\s*Channel\b", text.strip(), re.I)
-    return m_prefix.group(1) if m_prefix else ""
+    return ""
 
 
 def parse_schedule_json(obj, live_found: dict):
@@ -141,13 +152,13 @@ def parse_schedule_json(obj, live_found: dict):
                 c_name = clean_str(ch.get("channel_name") or ch.get("name") or "")
                 c_id = str(ch.get("channel_id") or ch.get("id") or "").strip()
                 if not c_id.isdigit():
-                    c_id = extract_id(str(ch.get("url") or ""), c_name)
+                    c_id = extract_id_from_url(str(ch.get("url") or ""))
                 if c_id.isdigit():
-                    live_found[c_id] = {
+                    live_found.setdefault(c_id, []).append({
                         "channel": c_name or f"Channel {c_id}",
                         "event": ev_clean,
                         "time": event_time,
-                    }
+                    })
 
         for v in obj.values():
             if isinstance(v, (dict, list)):
@@ -159,13 +170,13 @@ def extract_247_json(obj, found: dict):
         for item in obj:
             extract_247_json(item, found)
     elif isinstance(obj, dict):
-        if "event" in obj and ("channels" in obj or "channels2" in obj):
+        if "event" in obj or "channels" in obj or "channels2" in obj:
             return
         name = obj.get("name") or obj.get("title") or obj.get("channel_name")
-        ch_id = str(obj.get("id") or obj.get("channel_id") or obj.get("stream_id") or "")
+        ch_id = str(obj.get("id") or obj.get("channel_id") or obj.get("stream_id") or "").strip()
         raw_url = str(obj.get("url") or obj.get("link") or obj.get("stream") or "")
         if not ch_id.isdigit():
-            ch_id = extract_id(raw_url, str(name or ""))
+            ch_id = extract_id_from_url(raw_url)
         if isinstance(name, str) and name.strip() and ch_id.isdigit():
             found[ch_id] = clean_str(name)
         for v in obj.values():
@@ -176,8 +187,10 @@ def extract_247_json(obj, found: dict):
 def main():
     channels_247 = {}
     live_events_raw = {}
+    dom_live_italian = {}
     errors = []
     used_mirror = "Nessuno"
+    current_mode = "schedule"
 
     try:
         with sync_playwright() as p:
@@ -208,80 +221,83 @@ def main():
                     raw_txt = resp.text().strip()
                     if raw_txt.startswith(("{", "[")):
                         data = json.loads(raw_txt)
-                        parse_schedule_json(data, live_events_raw)
-                        extract_247_json(data, channels_247)
+                        if current_mode == "schedule" or "schedule" in u.lower():
+                            parse_schedule_json(data, live_events_raw)
+                        else:
+                            extract_247_json(data, channels_247)
                 except Exception:
                     pass
 
             page.on("response", on_response)
 
-            def collect_all_dom(is_schedule_page: bool):
+            def collect_dom_schedule_italian():
                 items = page.evaluate("""() => {
                     const out = [];
                     document.querySelectorAll('a[href], [onclick], [data-id], [data-channel], [data-stream]').forEach(el => {
+                        if (el.closest('nav, header, footer')) return;
                         const href = el.getAttribute('href') || '';
                         const onclick = el.getAttribute('onclick') || '';
                         const dataId = el.getAttribute('data-id') || el.getAttribute('data-channel') || el.getAttribute('data-stream') || '';
-                        const text = (el.innerText || el.getAttribute('title') || '').trim().replace(/\\s+/g, ' ');
+                        const text = (el.textContent || el.getAttribute('title') || '').trim().replace(/\\s+/g, ' ');
                         if (!href && !onclick && !dataId) return;
-
-                        let eventContext = '';
-                        let p = el.parentElement;
-                        for (let i = 0; i < 6 && p; i++) {
-                            const t = (p.innerText || '').trim().replace(/\\s+/g, ' ');
-                            if (t.length > text.length && t.length < 350) {
-                                eventContext = t;
-                                if (/\\b\\d{1,2}:\\d{2}\\b/.test(t) || /\\bvs\\b|\\s-\\s|\\sx\\s/i.test(t)) {
-                                    break;
-                                }
-                            }
-                            p = p.parentElement;
-                        }
-                        out.push({ href, onclick, dataId, text, eventContext });
+                        out.push({ href, onclick, dataId, text });
                     });
                     return out;
                 }""")
 
                 for item in items:
                     raw_target = f"{item['href']} {item['onclick']}"
-                    ch_id = item["dataId"] if str(item["dataId"]).isdigit() else extract_id(raw_target, item["text"])
+                    ch_id = item["dataId"].strip() if str(item["dataId"]).strip().isdigit() else extract_id_from_url(raw_target)
                     name = clean_str(item["text"])
-                    if not ch_id or not name:
+                    if not ch_id.isdigit() or not name or len(name) < 2:
                         continue
+                    if is_italian_channel(name) and not is_generic_stream_label(name):
+                        dom_live_italian[ch_id] = name
 
-                    if is_schedule_page:
-                        # Non sovrascrivere i dati puliti già estratti dal JSON
-                        if ch_id not in live_events_raw:
-                            ev_clean = clean_str(item["eventContext"]).replace(name, "").strip(" -:|•")
-                            live_events_raw[ch_id] = {
-                                "channel": name,
-                                "event": ev_clean,
-                                "time": "",
-                            }
-                    else:
-                        channels_247[ch_id] = name
+            def collect_dom_247():
+                items = page.evaluate("""() => {
+                    const out = [];
+                    document.querySelectorAll('a[href], [data-id], [data-channel], [data-stream]').forEach(el => {
+                        if (el.closest('nav, header, footer')) return;
+                        const href = el.getAttribute('href') || '';
+                        const dataId = el.getAttribute('data-id') || el.getAttribute('data-channel') || el.getAttribute('data-stream') || '';
+                        const text = (el.textContent || el.getAttribute('title') || '').trim().replace(/\\s+/g, ' ');
+                        if (!href && !dataId) return;
+                        out.push({ href, dataId, text });
+                    });
+                    return out;
+                }""")
+
+                for item in items:
+                    ch_id = item["dataId"].strip() if str(item["dataId"]).strip().isdigit() else extract_id_from_url(item["href"])
+                    name = clean_str(item["text"])
+                    if not ch_id.isdigit() or not name or len(name) < 2:
+                        continue
+                    if is_generic_stream_label(name):
+                        continue
+                    channels_247[ch_id] = name
 
             for mirror in SCRAPE_MIRRORS:
                 try:
-                    # 1. Pagina principale (Schedule / Eventi Live)
+                    current_mode = "schedule"
                     resp = page.goto(mirror + "/", wait_until="domcontentloaded", timeout=30000)
                     if not resp or resp.status >= 400:
                         continue
                     page.wait_for_timeout(4000)
 
-                    # 2. Legge direttamente il JSON ufficiale del palinsesto
                     sched_txt = page.evaluate(
                         f"async () => {{ try {{ const r = await fetch('{mirror}/schedule/schedule-generated.json'); return r.ok ? await r.text() : ''; }} catch (e) {{ return ''; }} }}"
                     )
                     if sched_txt.strip().startswith(("{", "[")):
                         parse_schedule_json(json.loads(sched_txt), live_events_raw)
 
-                    collect_all_dom(is_schedule_page=True)
+                    # Legge anche eventuali pulsanti canale italiani presenti nel DOM della pagina Schedule
+                    collect_dom_schedule_italian()
 
-                    # 3. Pagina 24/7 Channels
+                    current_mode = "247"
                     page.goto(urljoin(mirror + "/", "24-7-channels.php"), wait_until="domcontentloaded", timeout=30000)
                     page.wait_for_timeout(3500)
-                    collect_all_dom(is_schedule_page=False)
+                    collect_dom_247()
 
                     if len(channels_247) > 15 or len(live_events_raw) > 15:
                         used_mirror = mirror
@@ -295,38 +311,60 @@ def main():
     except Exception:
         errors.append(traceback.format_exc())
 
-    # Filtra i canali italiani dagli Eventi Live
-    italian_live = {}
-    for ch_id, info in live_events_raw.items():
-        ch_name = info["channel"]
-        ev_name = info["event"]
-        t_str = info["time"]
+    # Filtra gli eventi live italiani
+    italian_live_entries = []
+    italian_live_channels = dict(dom_live_italian)
+    seen_live_keys = set()
 
-        if is_italian_channel(ch_name) or (is_generic_stream_label(ch_name) and is_italian_event(ev_name)):
+    for ch_id, entries in live_events_raw.items():
+        for info in entries:
+            ch_name = info["channel"]
+            ev_name = info["event"]
+            t_str = info["time"]
+
+            is_it_ch = is_italian_channel(ch_name)
+            is_it_ev = is_generic_stream_label(ch_name) and is_italian_event(ev_name)
+
+            if not (is_it_ch or is_it_ev):
+                continue
+
             prefix_t = f"{t_str} " if t_str else ""
             if ev_name and ev_name.lower() != ch_name.lower():
-                label = f"{prefix_t}{ev_name} ({ch_name} - ID {ch_id})"
+                label = clean_str(f"{prefix_t}{ev_name} ({ch_name} - ID {ch_id})")
             else:
-                label = f"{ch_name} (ID {ch_id})"
-            italian_live[ch_id] = clean_str(label)
+                label = clean_str(f"{ch_name} (ID {ch_id})")
 
-    # Filtra i canali italiani 24/7 (senza escludere quelli presenti in Eventi Live)
+            dedup_key = (ch_id, label.lower())
+            if dedup_key not in seen_live_keys:
+                seen_live_keys.add(dedup_key)
+                italian_live_entries.append((ch_id, label))
+
+            # Se è un vero canale TV italiano (non uno stream temporaneo generico), salvalo per la lista Italia
+            if is_it_ch and not is_generic_stream_label(ch_name):
+                italian_live_channels[ch_id] = clean_str(ch_name)
+
+    # Aggiunge in Eventi Live IT anche eventuali canali italiani trovati solo nel DOM dello schedule
+    live_ids_already_added = {cid for cid, _ in italian_live_entries}
+    for ch_id, ch_name in dom_live_italian.items():
+        if ch_id not in live_ids_already_added:
+            italian_live_entries.append((ch_id, clean_str(f"{ch_name} (ID {ch_id})")))
+
+    # Lista Italia (canali 24/7): tutti i canali 24/7 italiani + i canali italiani rilevati sotto gli eventi live
+    # finché l'evento è presente; alla scansione successiva, se l'evento è finito, spariscono automaticamente
     italian_static = {
         ch_id: name
         for ch_id, name in channels_247.items()
-        if is_italian_channel(name)
+        if is_italian_channel(name) and not is_generic_stream_label(name)
     }
 
-    # Aggiunge in lista Italia anche eventuali canali di Eventi Live non presenti nei 24/7, con il loro nome proprio
-    for ch_id in italian_live:
+    for ch_id, own_name in italian_live_channels.items():
         if ch_id not in italian_static:
-            own_name = channels_247.get(ch_id) or live_events_raw[ch_id]["channel"]
-            italian_static[ch_id] = clean_str(own_name)
+            italian_static[ch_id] = own_name
 
     lines = ["#EXTM3U"]
     base = EMBED_DOMAIN.rstrip("/")
 
-    for ch_id, label in sorted(italian_live.items(), key=lambda x: x[1].lower()):
+    for ch_id, label in sorted(italian_live_entries, key=lambda x: x[1].lower()):
         base_label = label if label.upper().startswith("[IT]") else f"[IT] {label}"
         for p_label, folder in PLAYER_VARIANTS:
             full_name = f"{base_label} [{p_label}]"
@@ -346,10 +384,13 @@ def main():
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
         f.write(f"MIRROR USATO: {used_mirror}\n")
         f.write(f"CANALI LIVE RILEVATI: {len(live_events_raw)}\n")
-        f.write(f"CANALI LIVE ITALIANI: {len(italian_live)}\n")
-        for cid, lbl in italian_live.items():
+        f.write(f"EVENTI LIVE ITALIANI: {len(italian_live_entries)}\n")
+        for cid, lbl in italian_live_entries:
             f.write(f"  - [ID {cid}] {lbl}\n")
-        f.write(f"CANALI 24/7 RILEVATI: {len(channels_247)} (Italiani: {len(italian_static)})\n")
+        f.write(f"CANALI 24/7 RILEVATI: {len(channels_247)} (Lista Italia: {len(italian_static)})\n")
+        for cid, cname in sorted(italian_static.items(), key=lambda x: x[1].lower()):
+            tag = " [LIVE TEMP]" if cid not in channels_247 else ""
+            f.write(f"  * [ID {cid}] {cname}{tag}\n")
         if errors:
             f.write("\n--- ERRORI ---\n" + "\n".join(errors[:15]) + "\n")
 
