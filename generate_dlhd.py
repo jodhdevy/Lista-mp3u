@@ -75,7 +75,8 @@ IGNORED_PATHS = (
 
 
 def clean_str(val: str) -> str:
-    txt = re.sub(r"\(ID\s*\d+\)", "", str(val or ""), flags=re.I)
+    txt = re.sub(r"\(?\bID\s*:?\s*\d+\)?", "", str(val or ""), flags=re.I)
+    txt = re.sub(r"^(?:LIVE\s*[•|\-:]?\s*|[▼▶►▾▸>v]\s+)+", "", txt, flags=re.I)
     return re.sub(r"\s+", " ", txt).replace('"', "").replace(",", " ").strip()
 
 
@@ -233,14 +234,43 @@ def main():
             def collect_dom_schedule_italian():
                 items = page.evaluate("""() => {
                     const out = [];
+                    const timeRe = /\b\d{1,2}:\d{2}\b/;
+
+                    function isValidHeader(el, targetEl) {
+                        if (!el || el === targetEl || el.contains(targetEl)) return '';
+                        if (el.querySelector('a[href*="stream-"], a[href*="watch.php"]')) return '';
+                        const txt = (el.textContent || '').trim().replace(/\s+/g, ' ');
+                        if (txt.length >= 8 && txt.length <= 200 && timeRe.test(txt)) {
+                            return txt;
+                        }
+                        return '';
+                    }
+
+                    function findEventTitle(el) {
+                        let node = el;
+                        for (let i = 0; i < 6 && node; i++) {
+                            let prev = node.previousElementSibling;
+                            while (prev) {
+                                const h = isValidHeader(prev, el);
+                                if (h) return h;
+                                prev = prev.previousElementSibling;
+                            }
+                            const firstChild = node.firstElementChild;
+                            const hFirst = isValidHeader(firstChild, el);
+                            if (hFirst) return hFirst;
+                            node = node.parentElement;
+                        }
+                        return '';
+                    }
+
                     document.querySelectorAll('a[href], [onclick], [data-id], [data-channel], [data-stream]').forEach(el => {
                         if (el.closest('nav, header, footer')) return;
                         const href = el.getAttribute('href') || '';
                         const onclick = el.getAttribute('onclick') || '';
                         const dataId = el.getAttribute('data-id') || el.getAttribute('data-channel') || el.getAttribute('data-stream') || '';
-                        const text = (el.textContent || el.getAttribute('title') || '').trim().replace(/\\s+/g, ' ');
+                        const text = (el.textContent || el.getAttribute('title') || '').trim().replace(/\s+/g, ' ');
                         if (!href && !onclick && !dataId) return;
-                        out.push({ href, onclick, dataId, text });
+                        out.push({ href, onclick, dataId, text, eventTitle: findEventTitle(el) });
                     });
                     return out;
                 }""")
@@ -249,10 +279,14 @@ def main():
                     raw_target = f"{item['href']} {item['onclick']}"
                     ch_id = item["dataId"].strip() if str(item["dataId"]).strip().isdigit() else extract_id_from_url(raw_target)
                     name = clean_str(item["text"])
+                    ev_title = clean_str(item.get("eventTitle") or "")
                     if not ch_id.isdigit() or not name or len(name) < 2:
                         continue
                     if is_italian_channel(name) and not is_generic_stream_label(name):
-                        dom_live_italian[ch_id] = name
+                        dom_live_italian.setdefault(ch_id, []).append({
+                            "channel": name,
+                            "event": ev_title,
+                        })
 
             def collect_dom_247():
                 items = page.evaluate("""() => {
@@ -261,7 +295,7 @@ def main():
                         if (el.closest('nav, header, footer')) return;
                         const href = el.getAttribute('href') || '';
                         const dataId = el.getAttribute('data-id') || el.getAttribute('data-channel') || el.getAttribute('data-stream') || '';
-                        const text = (el.textContent || el.getAttribute('title') || '').trim().replace(/\\s+/g, ' ');
+                        const text = (el.textContent || el.getAttribute('title') || '').trim().replace(/\s+/g, ' ');
                         if (!href && !dataId) return;
                         out.push({ href, dataId, text });
                     });
@@ -291,7 +325,6 @@ def main():
                     if sched_txt.strip().startswith(("{", "[")):
                         parse_schedule_json(json.loads(sched_txt), live_events_raw)
 
-                    # Legge anche eventuali pulsanti canale italiani presenti nel DOM della pagina Schedule
                     collect_dom_schedule_italian()
 
                     current_mode = "247"
@@ -313,8 +346,14 @@ def main():
 
     # Filtra gli eventi live italiani
     italian_live_entries = []
-    italian_live_channels = dict(dom_live_italian)
+    italian_live_channels = {}
     seen_live_keys = set()
+
+    def register_live_channel(cid: str, cname: str, full_ev: str):
+        entry = italian_live_channels.setdefault(cid, {"name": cname, "events": []})
+        entry["name"] = cname
+        if full_ev and full_ev.lower() != cname.lower() and full_ev not in entry["events"]:
+            entry["events"].append(full_ev)
 
     for ch_id, entries in live_events_raw.items():
         for info in entries:
@@ -329,8 +368,10 @@ def main():
                 continue
 
             prefix_t = f"{t_str} " if t_str else ""
-            if ev_name and ev_name.lower() != ch_name.lower():
-                label = clean_str(f"{prefix_t}{ev_name} ({ch_name} - ID {ch_id})")
+            full_ev = clean_str(f"{prefix_t}{ev_name}") if ev_name else ""
+
+            if full_ev and full_ev.lower() != ch_name.lower():
+                label = clean_str(f"{full_ev} ({ch_name} - ID {ch_id})")
             else:
                 label = clean_str(f"{ch_name} (ID {ch_id})")
 
@@ -339,27 +380,68 @@ def main():
                 seen_live_keys.add(dedup_key)
                 italian_live_entries.append((ch_id, label))
 
-            # Se è un vero canale TV italiano (non uno stream temporaneo generico), salvalo per la lista Italia
             if is_it_ch and not is_generic_stream_label(ch_name):
-                italian_live_channels[ch_id] = clean_str(ch_name)
+                register_live_channel(ch_id, clean_str(ch_name), full_ev)
 
-    # Aggiunge in Eventi Live IT anche eventuali canali italiani trovati solo nel DOM dello schedule
-    live_ids_already_added = {cid for cid, _ in italian_live_entries}
-    for ch_id, ch_name in dom_live_italian.items():
-        if ch_id not in live_ids_already_added:
-            italian_live_entries.append((ch_id, clean_str(f"{ch_name} (ID {ch_id})")))
+    # Aggiunge in Eventi Live IT e in Italia anche i canali italiani trovati nel DOM dello schedule
+    live_ids_with_event = {
+        cid for cid, lbl in italian_live_entries if "(" in lbl and " - ID " in lbl
+    }
+    live_ids_all = {cid for cid, _ in italian_live_entries}
 
-    # Lista Italia (canali 24/7): tutti i canali 24/7 italiani + i canali italiani rilevati sotto gli eventi live
-    # finché l'evento è presente; alla scansione successiva, se l'evento è finito, spariscono automaticamente
+    for ch_id, dom_entries in dom_live_italian.items():
+        for info in dom_entries:
+            ch_name = info["channel"]
+            ev_name = info["event"]
+            register_live_channel(ch_id, ch_name, ev_name)
+
+            if ev_name and ev_name.lower() != ch_name.lower():
+                label = clean_str(f"{ev_name} ({ch_name} - ID {ch_id})")
+                dedup_key = (ch_id, label.lower())
+                if dedup_key not in seen_live_keys:
+                    seen_live_keys.add(dedup_key)
+                    italian_live_entries.append((ch_id, label))
+                    live_ids_with_event.add(ch_id)
+                    live_ids_all.add(ch_id)
+            elif ch_id not in live_ids_all:
+                label = clean_str(f"{ch_name} (ID {ch_id})")
+                dedup_key = (ch_id, label.lower())
+                if dedup_key not in seen_live_keys:
+                    seen_live_keys.add(dedup_key)
+                    italian_live_entries.append((ch_id, label))
+                    live_ids_all.add(ch_id)
+
+    # Se per un ID abbiamo già la voce completa con il nome partita, rimuovi l'eventuale voce senza partita
+    italian_live_entries = [
+        (cid, lbl)
+        for cid, lbl in italian_live_entries
+        if not (cid in live_ids_with_event and " - ID " not in lbl)
+    ]
+
+    # Lista Italia: canali 24/7 fissi + canali temporanei con tag distintivo [LIVE] + evento (o #1, #2 se senza evento)
     italian_static = {
         ch_id: name
         for ch_id, name in channels_247.items()
         if is_italian_channel(name) and not is_generic_stream_label(name)
     }
 
-    for ch_id, own_name in italian_live_channels.items():
-        if ch_id not in italian_static:
-            italian_static[ch_id] = own_name
+    temp_no_event_counter = {}
+    for ch_id in sorted(italian_live_channels.keys(), key=lambda x: int(x) if x.isdigit() else 999999):
+        if ch_id in italian_static:
+            continue
+        info = italian_live_channels[ch_id]
+        own_name = info["name"]
+        evs = info["events"]
+        if evs:
+            ev_summary = " / ".join(evs[:2])
+            if len(evs) > 2:
+                ev_summary += f" (+{len(evs) - 2})"
+            italian_static[ch_id] = f"[LIVE] {own_name} - {ev_summary}"
+        else:
+            key_low = own_name.lower()
+            temp_no_event_counter[key_low] = temp_no_event_counter.get(key_low, 0) + 1
+            idx = temp_no_event_counter[key_low]
+            italian_static[ch_id] = f"[LIVE #{idx}] {own_name}"
 
     lines = ["#EXTM3U"]
     base = EMBED_DOMAIN.rstrip("/")
@@ -372,7 +454,8 @@ def main():
             lines.append(f"{base}/{folder}/stream-{ch_id}.php")
 
     for ch_id, name in sorted(italian_static.items(), key=lambda x: x[1].lower()):
-        base_label = name if name.upper().startswith("[IT]") else f"[IT] {name}"
+        base_name = name if name.upper().startswith("[IT]") else f"[IT] {name}"
+        base_label = f"{base_name} (ID {ch_id})"
         for p_label, folder in PLAYER_VARIANTS:
             full_name = f"{base_label} [{p_label}]"
             lines.append(f'#EXTINF:-1 tvg-name="{full_name}" group-title="Italia",{full_name}')
@@ -389,7 +472,7 @@ def main():
             f.write(f"  - [ID {cid}] {lbl}\n")
         f.write(f"CANALI 24/7 RILEVATI: {len(channels_247)} (Lista Italia: {len(italian_static)})\n")
         for cid, cname in sorted(italian_static.items(), key=lambda x: x[1].lower()):
-            tag = " [LIVE TEMP]" if cid not in channels_247 else ""
+            tag = " [TEMP]" if cid not in channels_247 else ""
             f.write(f"  * [ID {cid}] {cname}{tag}\n")
         if errors:
             f.write("\n--- ERRORI ---\n" + "\n".join(errors[:15]) + "\n")
