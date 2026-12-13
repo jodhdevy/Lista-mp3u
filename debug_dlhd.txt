@@ -1,34 +1,34 @@
+ORA SCANSIONE (IT): 2026-12-13 21:25
 MIRROR USATO: https://thedaddy.li
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 28
-  - [ID 850] 19:45 UEFA Nations League : Italy vs Germany (RAI 1 IT -
-  - [ID 462] 02:30 NBA : Milwaukee Bucks vs Los Angeles Lakers (Sky Sport Arena IT -
-  - [ID 877] 19:30 Champions League : Perugia Umbria Volley vs. VV Monza (Zona DAZN IT -
-  - [ID 460] 19:30 Champions League : Perugia Umbria Volley vs. VV Monza (Sky Sport Max IT -
-  - [ID 170] Sky Sport 257 IT
-  - [ID 870] Sky Sport Calcio IT
-  - [ID 151] Sky Sport 258 IT
-  - [ID 59] DAZN IT
-  - [ID 3047] DAZN IT
-  - [ID 872] Sky Sport 252 IT
-  - [ID 874] Sky Sport 254 IT
-  - [ID 174] Sky Sport 255 IT
-  - [ID 871] Sky Sport 251 IT
-  - [ID 873] Sky Sport 253 IT
-  - [ID 172] Sky Sport 256 IT
-  - [ID 461] Sky Sport Uno IT
-  - [ID 105] DAZN IT
-  - [ID 108] DAZN Italia
-  - [ID 109] DAZN Italia
-  - [ID 110] DAZN Italia
-  - [ID 882] RAI Sport 1 IT
-  - [ID 851] RAI 2 IT
-  - [ID 152] DAZN Italia
-  - [ID 77] DAZN IT
-  - [ID 576] Sky Sport Tennis Italy
-  - [ID 878] EuroSport 1 Italy
-  - [ID 879] EuroSport 2 Italy
-  - [ID 154] RSI La 2 IT
+EVENTI LIVE ITALIANI: 27
+  - [ID 170] Sky Sport 257 IT (ID 170)
+  - [ID 870] Sky Sport Calcio IT (ID 870)
+  - [ID 151] Sky Sport 258 IT (ID 151)
+  - [ID 462] Sky Sport Arena IT (ID 462)
+  - [ID 877] ZONA DAZN Italy (ID 877)
+  - [ID 59] DAZN IT (ID 59)
+  - [ID 3047] DAZN IT (ID 3047)
+  - [ID 872] Sky Sport 252 IT (ID 872)
+  - [ID 874] Sky Sport 254 IT (ID 874)
+  - [ID 174] Sky Sport 255 IT (ID 174)
+  - [ID 871] Sky Sport 251 IT (ID 871)
+  - [ID 873] Sky Sport 253 IT (ID 873)
+  - [ID 172] Sky Sport 256 IT (ID 172)
+  - [ID 461] Sky Sport Uno IT (ID 461)
+  - [ID 105] DAZN IT (ID 105)
+  - [ID 108] DAZN Italia (ID 108)
+  - [ID 109] DAZN Italia (ID 109)
+  - [ID 110] DAZN Italia (ID 110)
+  - [ID 882] RAI Sport 1 IT (ID 882)
+  - [ID 851] RAI 2 IT (ID 851)
+  - [ID 152] DAZN Italia (ID 152)
+  - [ID 460] Sky Sport Max IT (ID 460)
+  - [ID 77] DAZN IT (ID 77)
+  - [ID 576] Sky Sport Tennis Italy (ID 576)
+  - [ID 878] EuroSport 1 Italy (ID 878)
+  - [ID 879] EuroSport 2 Italy (ID 879)
+  - [ID 154] RSI La 2 IT (ID 154)
 CANALI 24/7 RILEVATI: 899 (Lista Italia: 52)
   * [ID 857] 20 Mediaset Italy
   * [ID 59] [LIVE #1] DAZN IT [TEMP]
