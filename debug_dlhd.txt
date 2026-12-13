@@ -1,7 +1,7 @@
-ORA SCANSIONE (IT): 2026-12-13 21:41
+ORA SCANSIONE (IT): 2026-12-13 21:48
 MIRROR USATO: https://thedaddy.li
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 10 (con titolo: 10, solo canale: 0)
+EVENTI LIVE ITALIANI: 9 (con titolo: 9, di cui extra da 24/7: 0, solo canale: 0)
   - [ID 462] 19:30 ⚽ Germany Bundesliga : Werder Bremen 🇩🇪 vs Bayer Leverkusen 🇩🇪 (Sky Sport Arena IT - ID 462)
   - [ID 877] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (ZONA DAZN Italy - ID 877)
   - [ID 59] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (DAZN IT - ID 59)
@@ -11,7 +11,6 @@ EVENTI LIVE ITALIANI: 10 (con titolo: 10, solo canale: 0)
   - [ID 1243] 19:30 ⚽ Italy Serie B : Modena 🇮🇹 vs Catanzaro 🇮🇹 (Event SD Stream - ID 1243)
   - [ID 1201] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Event SD Stream - ID 1201)
   - [ID 4009] 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 (Backup Stream - ID 4009)
-  - [ID 878] 18:45 ⛷️ Beaver Creek Ladies Super-G | Beaver Creek Ladies 🇺🇸 (EuroSport 1 Italy - ID 878)
 CANALI 24/7 RILEVATI: 899 (Lista Italia: 41)
   * [ID 857] 20 Mediaset Italy
   * [ID 59] [LIVE] DAZN IT - 20:45 ⚽ Italy Serie A : Napoli 🇮🇹 vs Milan 🇮🇹 [TEMP]
