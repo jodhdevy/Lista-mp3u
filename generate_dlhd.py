@@ -1,7 +1,9 @@
 import json
 import re
 import traceback
+from datetime import datetime, timedelta
 from urllib.parse import urljoin
+from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
 EMBED_DOMAIN = "https://thedaddy.li"
@@ -20,6 +22,13 @@ PLAYER_VARIANTS = [
 
 OUTPUT_FILE = "dlhd.m3u"
 DEBUG_FILE = "debug_dlhd.txt"
+
+ROME_TZ = ZoneInfo("Europe/Rome")
+UK_TZ = ZoneInfo("Europe/London")
+
+# Finestra temporale per gli eventi live: da 3 ore prima di adesso fino a 8 ore in avanti
+LIVE_HOURS_BEFORE = 3.0
+LIVE_HOURS_AFTER = 8.0
 
 ITALIAN_DOMESTIC = (
     "rai 1", "rai 2", "rai 3", "rai 4", "rai 5", "rai1", "rai2", "rai3",
@@ -77,11 +86,101 @@ IGNORED_PATHS = (
     "schedule.php", "discord.gg", "t.me", "nakopay.com", "chatango.com",
 )
 
+MONTH_MAP = {
+    "jan": 1, "january": 1,
+    "feb": 2, "february": 2,
+    "mar": 3, "march": 3,
+    "apr": 4, "april": 4,
+    "may": 5,
+    "jun": 6, "june": 6,
+    "jul": 7, "july": 7,
+    "aug": 8, "august": 8,
+    "sep": 9, "sept": 9, "september": 9,
+    "oct": 10, "october": 10,
+    "nov": 11, "november": 11,
+    "dec": 12, "december": 12,
+}
 
-def clean_str(val: str) -> str:
+
+def strip_raw_id(val: str) -> str:
+    """Pulisce il testo grezzo dal sito rimuovendo vecchi suffissi ID: xxx e prefissi sporchi."""
     txt = re.sub(r"\(?\bID\s*:?\s*\d+\)?", "", str(val or ""), flags=re.I)
     txt = re.sub(r"^(?:LIVE\s*[•|\-:]?\s*|[▼▶►▾▸>v]\s+)+", "", txt, flags=re.I)
     return re.sub(r"\s+", " ", txt).replace('"', "").replace(",", " ").strip()
+
+
+def sanitize_m3u_text(val: str) -> str:
+    """Pulisce eventuali virgolette/virgole senza rimuovere il tag (ID xxx) aggiunto da noi."""
+    return re.sub(r"\s+", " ", str(val or "")).replace('"', "").replace(",", " ").strip()
+
+
+def parse_schedule_date(date_header: str):
+    """Estrae una data (year, month, day) da intestazioni tipo 'Sunday 13th Dec 2026 - Schedule Time UK GMT'."""
+    if not date_header:
+        return None
+    m_iso = re.search(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})\b", date_header)
+    if m_iso:
+        try:
+            return datetime(int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3))).date()
+        except ValueError:
+            return None
+
+    m_txt = re.search(
+        r"\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\s+(20\d{2})\b",
+        date_header,
+        re.I,
+    )
+    if m_txt:
+        day = int(m_txt.group(1))
+        mon = MONTH_MAP.get(m_txt.group(2).lower())
+        year = int(m_txt.group(3))
+        if mon:
+            try:
+                return datetime(year, mon, day).date()
+            except ValueError:
+                return None
+    return None
+
+
+def parse_event_datetime(time_str: str, date_header: str, now_rome: datetime):
+    """Restituisce il datetime dell'evento in Europe/Rome se disponibile un orario HH:MM."""
+    src = f"{time_str or ''}".strip()
+    m = re.search(r"\b(\d{1,2}):(\d{2})\b", src)
+    if not m:
+        return None
+    hour, minute = int(m.group(1)), int(m.group(2))
+    if not (0 <= hour <= 23 and 0 <= minute <= 59):
+        return None
+
+    is_uk = bool(re.search(r"\b(?:uk|gmt|bst)\b", f"{time_str} {date_header}", re.I))
+    tz = UK_TZ if is_uk else ROME_TZ
+
+    parsed_date = parse_schedule_date(date_header)
+    if parsed_date is not None:
+        dt_local = datetime(parsed_date.year, parsed_date.month, parsed_date.day, hour, minute, tzinfo=tz)
+        return dt_local.astimezone(ROME_TZ)
+
+    now_in_tz = now_rome.astimezone(tz)
+    base = now_in_tz.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    candidates = [base - timedelta(days=1), base, base + timedelta(days=1)]
+    best = min(candidates, key=lambda c: abs((c - now_in_tz).total_seconds()))
+    return best.astimezone(ROME_TZ)
+
+
+def format_rome_time(dt_rome: datetime, fallback_time: str) -> str:
+    if dt_rome is not None:
+        return dt_rome.strftime("%H:%M")
+    m = re.search(r"\b(\d{1,2}:\d{2})\b", fallback_time or "")
+    return m.group(1) if m else ""
+
+
+def is_in_live_window(time_str: str, date_header: str, now_rome: datetime) -> bool:
+    """True se l'evento rientra nella finestra [adesso - 3h, adesso + 8h] (o se non ha orario)."""
+    dt_rome = parse_event_datetime(time_str, date_header, now_rome)
+    if dt_rome is None:
+        return True
+    diff_hours = (dt_rome - now_rome).total_seconds() / 3600.0
+    return -LIVE_HOURS_BEFORE <= diff_hours <= LIVE_HOURS_AFTER
 
 
 def is_italian_channel(name: str) -> bool:
@@ -134,13 +233,11 @@ def extract_id_from_url(href: str) -> str:
     return ""
 
 
-def parse_schedule_json(obj, live_found: dict):
+def parse_schedule_json(obj, live_found: dict, date_ctx: str = ""):
     if isinstance(obj, list):
         for item in obj:
-            parse_schedule_json(item, live_found)
+            parse_schedule_json(item, live_found, date_ctx)
     elif isinstance(obj, dict):
-        event_title = obj.get("event") or obj.get("match") or obj.get("title")
-        event_time = str(obj.get("time") or "").strip()
         ch_lists = []
         for key in ("channels", "channels2", "streams", "links"):
             val = obj.get(key)
@@ -149,25 +246,42 @@ def parse_schedule_json(obj, live_found: dict):
             elif isinstance(val, dict):
                 ch_lists.extend(val.values())
 
+        event_title = (
+            obj.get("event")
+            or obj.get("match")
+            or obj.get("title")
+            or obj.get("name")
+            or obj.get("game")
+            or obj.get("fixture")
+            or obj.get("event_name")
+            or obj.get("match_name")
+        )
+        event_time = str(obj.get("time") or obj.get("start_time") or obj.get("kickoff") or "").strip()
+        local_date = str(obj.get("date") or obj.get("day") or date_ctx or "").strip()
+
         if isinstance(event_title, str) and ch_lists:
-            ev_clean = clean_str(event_title)
+            ev_clean = strip_raw_id(event_title)
             for ch in ch_lists:
                 if not isinstance(ch, dict):
                     continue
-                c_name = clean_str(ch.get("channel_name") or ch.get("name") or "")
-                c_id = str(ch.get("channel_id") or ch.get("id") or "").strip()
+                c_name = strip_raw_id(ch.get("channel_name") or ch.get("name") or ch.get("title") or "")
+                c_id = str(ch.get("channel_id") or ch.get("id") or ch.get("stream_id") or "").strip()
                 if not c_id.isdigit():
-                    c_id = extract_id_from_url(str(ch.get("url") or ""))
+                    c_id = extract_id_from_url(str(ch.get("url") or ch.get("link") or ""))
                 if c_id.isdigit():
                     live_found.setdefault(c_id, []).append({
                         "channel": c_name or f"Channel {c_id}",
                         "event": ev_clean,
                         "time": event_time,
+                        "date": local_date,
                     })
 
-        for v in obj.values():
+        for k, v in obj.items():
             if isinstance(v, (dict, list)):
-                parse_schedule_json(v, live_found)
+                next_date = local_date
+                if isinstance(k, str) and ("schedule" in k.lower() or re.search(r"20\d{2}", k)):
+                    next_date = k
+                parse_schedule_json(v, live_found, next_date)
 
 
 def extract_247_json(obj, found: dict):
@@ -183,13 +297,14 @@ def extract_247_json(obj, found: dict):
         if not ch_id.isdigit():
             ch_id = extract_id_from_url(raw_url)
         if isinstance(name, str) and name.strip() and ch_id.isdigit():
-            found[ch_id] = clean_str(name)
+            found[ch_id] = strip_raw_id(name)
         for v in obj.values():
             if isinstance(v, (dict, list)):
                 extract_247_json(v, found)
 
 
 def main():
+    now_rome = datetime.now(ROME_TZ)
     channels_247 = {}
     live_events_raw = {}
     dom_live_italian = {}
@@ -213,6 +328,8 @@ def main():
                     " (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
                 ),
                 viewport={"width": 1280, "height": 900},
+                timezone_id="Europe/Rome",
+                locale="it-IT",
             )
             page = context.new_page()
 
@@ -239,28 +356,55 @@ def main():
                 items = page.evaluate("""() => {
                     const out = [];
                     const timeRe = /\b\d{1,2}:\d{2}\b/;
+                    const pureTimeRe = /^\d{1,2}:\d{2}$/;
 
-                    function isValidHeader(el, targetEl) {
-                        if (!el || el === targetEl || el.contains(targetEl)) return '';
-                        if (el.querySelector('a[href*="stream-"], a[href*="watch.php"]')) return '';
+                    function hasChannelLink(el) {
+                        return Boolean(el && el.querySelector && el.querySelector('a[href*="stream-"], a[href*="watch.php"], [data-id], [data-channel], [data-stream]'));
+                    }
+
+                    function extractHeaderFromCandidate(el, targetEl) {
+                        if (!el || el === targetEl || el.contains(targetEl) || hasChannelLink(el)) return '';
                         const txt = (el.textContent || '').trim().replace(/\s+/g, ' ');
-                        if (txt.length >= 8 && txt.length <= 200 && timeRe.test(txt)) {
+                        if (!txt || txt.length > 220) return '';
+
+                        // Caso 1: il blocco stesso contiene sia orario HH:MM sia il titolo partita
+                        if (txt.length >= 8 && timeRe.test(txt)) {
                             return txt;
+                        }
+
+                        // Caso 2: orario e titolo sono in due fratelli adiacenti (es. <span>20:45</span> + <span>Italy Serie A : Napoli vs Milan</span>)
+                        if (txt.length >= 6 && !pureTimeRe.test(txt)) {
+                            const prevSib = el.previousElementSibling;
+                            if (prevSib && !hasChannelLink(prevSib)) {
+                                const prevTxt = (prevSib.textContent || '').trim().replace(/\s+/g, ' ');
+                                if (pureTimeRe.test(prevTxt)) {
+                                    return `${prevTxt} ${txt}`;
+                                }
+                            }
+                            const nextSib = el.nextElementSibling;
+                            if (nextSib && !hasChannelLink(nextSib)) {
+                                const nextTxt = (nextSib.textContent || '').trim().replace(/\s+/g, ' ');
+                                if (pureTimeRe.test(nextTxt)) {
+                                    return `${nextTxt} ${txt}`;
+                                }
+                            }
                         }
                         return '';
                     }
 
                     function findEventTitle(el) {
                         let node = el;
-                        for (let i = 0; i < 6 && node; i++) {
+                        for (let i = 0; i < 7 && node; i++) {
                             let prev = node.previousElementSibling;
-                            while (prev) {
-                                const h = isValidHeader(prev, el);
+                            let steps = 0;
+                            while (prev && steps < 4) {
+                                const h = extractHeaderFromCandidate(prev, el);
                                 if (h) return h;
                                 prev = prev.previousElementSibling;
+                                steps++;
                             }
                             const firstChild = node.firstElementChild;
-                            const hFirst = isValidHeader(firstChild, el);
+                            const hFirst = extractHeaderFromCandidate(firstChild, el);
                             if (hFirst) return hFirst;
                             node = node.parentElement;
                         }
@@ -282,8 +426,8 @@ def main():
                 for item in items:
                     raw_target = f"{item['href']} {item['onclick']}"
                     ch_id = item["dataId"].strip() if str(item["dataId"]).strip().isdigit() else extract_id_from_url(raw_target)
-                    name = clean_str(item["text"])
-                    ev_title = clean_str(item.get("eventTitle") or "")
+                    name = strip_raw_id(item["text"])
+                    ev_title = strip_raw_id(item.get("eventTitle") or "")
                     if not ch_id.isdigit() or not name or len(name) < 2:
                         continue
 
@@ -313,7 +457,7 @@ def main():
 
                 for item in items:
                     ch_id = item["dataId"].strip() if str(item["dataId"]).strip().isdigit() else extract_id_from_url(item["href"])
-                    name = clean_str(item["text"])
+                    name = strip_raw_id(item["text"])
                     if not ch_id.isdigit() or not name or len(name) < 2:
                         continue
                     if is_generic_stream_label(name):
@@ -341,7 +485,7 @@ def main():
                     page.wait_for_timeout(3500)
                     collect_dom_247()
 
-                    if len(channels_247) > 15 or len(live_events_raw) > 15:
+                    if len(channels_247) > 15 or len(live_events_raw) > 15 or len(dom_live_italian) > 5:
                         used_mirror = mirror
                         break
                     elif used_mirror == "Nessuno":
@@ -353,7 +497,7 @@ def main():
     except Exception:
         errors.append(traceback.format_exc())
 
-    # Filtra gli eventi live italiani (inclusi eventi di leghe estere come NBA, Premier, F1, ecc. se su canali IT o marcati IT)
+    # Filtra gli eventi live italiani nella finestra [-3h, +8h] rispetto ad adesso (Europe/Rome)
     italian_live_entries = []
     italian_live_channels = {}
     seen_live_keys = set()
@@ -366,9 +510,10 @@ def main():
 
     for ch_id, entries in live_events_raw.items():
         for info in entries:
-            ch_name = info["channel"]
-            ev_name = info["event"]
-            t_str = info["time"]
+            ch_name = strip_raw_id(info["channel"])
+            ev_name = strip_raw_id(info["event"])
+            t_str = str(info.get("time") or "").strip()
+            d_str = str(info.get("date") or "").strip()
 
             is_it_ch = is_italian_channel(ch_name)
             is_it_ev = is_generic_stream_label(ch_name) and is_italian_event(ev_name)
@@ -376,13 +521,23 @@ def main():
             if not (is_it_ch or is_it_ev):
                 continue
 
-            prefix_t = f"{t_str} " if t_str else ""
-            full_ev = clean_str(f"{prefix_t}{ev_name}") if ev_name else ""
+            # Scarta eventi fuori dalla finestra [-3 ore, +8 ore]
+            if ev_name and not is_in_live_window(t_str or ev_name, d_str, now_rome):
+                continue
+
+            dt_rome = parse_event_datetime(t_str or ev_name, d_str, now_rome)
+            rome_hhmm = format_rome_time(dt_rome, t_str)
+
+            ev_no_leading_time = re.sub(r"^\d{1,2}:\d{2}\s*", "", ev_name).strip()
+            if ev_no_leading_time:
+                full_ev = f"{rome_hhmm} {ev_no_leading_time}".strip() if rome_hhmm else ev_no_leading_time
+            else:
+                full_ev = ""
 
             if full_ev and full_ev.lower() != ch_name.lower():
-                label = clean_str(f"{full_ev} ({ch_name} - ID {ch_id})")
+                label = sanitize_m3u_text(f"{full_ev} ({ch_name} - ID {ch_id})")
             else:
-                label = clean_str(f"{ch_name} (ID {ch_id})")
+                label = sanitize_m3u_text(f"{ch_name} (ID {ch_id})")
 
             dedup_key = (ch_id, label.lower())
             if dedup_key not in seen_live_keys:
@@ -390,23 +545,27 @@ def main():
                 italian_live_entries.append((ch_id, label))
 
             if is_it_ch and not is_generic_stream_label(ch_name):
-                register_live_channel(ch_id, clean_str(ch_name), full_ev)
+                register_live_channel(ch_id, ch_name, full_ev)
 
     # Aggiunge in Eventi Live IT e in Italia anche i canali/eventi italiani trovati nel DOM dello schedule
     live_ids_with_event = {
-        cid for cid, lbl in italian_live_entries if "(" in lbl and " - ID " in lbl
+        cid for cid, lbl in italian_live_entries if " - ID " in lbl
     }
     live_ids_all = {cid for cid, _ in italian_live_entries}
 
     for ch_id, dom_entries in dom_live_italian.items():
         for info in dom_entries:
-            ch_name = info["channel"]
-            ev_name = info["event"]
+            ch_name = strip_raw_id(info["channel"])
+            ev_name = strip_raw_id(info["event"])
+
+            if ev_name and not is_in_live_window(ev_name, "", now_rome):
+                continue
+
             if info.get("is_named_channel", True):
                 register_live_channel(ch_id, ch_name, ev_name)
 
             if ev_name and ev_name.lower() != ch_name.lower():
-                label = clean_str(f"{ev_name} ({ch_name} - ID {ch_id})")
+                label = sanitize_m3u_text(f"{ev_name} ({ch_name} - ID {ch_id})")
                 dedup_key = (ch_id, label.lower())
                 if dedup_key not in seen_live_keys:
                     seen_live_keys.add(dedup_key)
@@ -414,7 +573,7 @@ def main():
                     live_ids_with_event.add(ch_id)
                     live_ids_all.add(ch_id)
             elif ch_id not in live_ids_all:
-                label = clean_str(f"{ch_name} (ID {ch_id})")
+                label = sanitize_m3u_text(f"{ch_name} (ID {ch_id})")
                 dedup_key = (ch_id, label.lower())
                 if dedup_key not in seen_live_keys:
                     seen_live_keys.add(dedup_key)
@@ -459,15 +618,15 @@ def main():
     for ch_id, label in sorted(italian_live_entries, key=lambda x: x[1].lower()):
         base_label = label if label.upper().startswith("[IT]") else f"[IT] {label}"
         for p_label, folder in PLAYER_VARIANTS:
-            full_name = f"{base_label} [{p_label}]"
+            full_name = sanitize_m3u_text(f"{base_label} [{p_label}]")
             lines.append(f'#EXTINF:-1 tvg-name="{full_name}" group-title="Eventi Live IT",{full_name}')
             lines.append(f"{base}/{folder}/stream-{ch_id}.php")
 
     for ch_id, name in sorted(italian_static.items(), key=lambda x: x[1].lower()):
         base_name = name if name.upper().startswith("[IT]") else f"[IT] {name}"
-        base_label = f"{base_name} (ID {ch_id})"
+        base_label = sanitize_m3u_text(f"{base_name} (ID {ch_id})")
         for p_label, folder in PLAYER_VARIANTS:
-            full_name = f"{base_label} [{p_label}]"
+            full_name = sanitize_m3u_text(f"{base_label} [{p_label}]")
             lines.append(f'#EXTINF:-1 tvg-name="{full_name}" group-title="Italia",{full_name}')
             lines.append(f"{base}/{folder}/stream-{ch_id}.php")
 
@@ -475,6 +634,7 @@ def main():
         f.write("\n".join(lines) + "\n")
 
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
+        f.write(f"ORA SCANSIONE (IT): {now_rome.strftime('%Y-%m-%d %H:%M')}\n")
         f.write(f"MIRROR USATO: {used_mirror}\n")
         f.write(f"CANALI LIVE RILEVATI: {len(live_events_raw)}\n")
         f.write(f"EVENTI LIVE ITALIANI: {len(italian_live_entries)}\n")
