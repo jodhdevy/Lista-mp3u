@@ -30,9 +30,13 @@ ITALIAN_DOMESTIC = (
     "top crime", "cielo", "tgcom24", "sportitalia", "solo calcio", "supertennis",
     "sky sport uno", "sky sport calcio", "sky sport 24", "sky sport f1",
     "sky sport motogp", "sky sport arena", "sky sport max", "sky sport tennis",
-    "sky sport basket", "sky sport 25", "sky sports 25", "sky cinema", "sky uno",
-    "sky atlantic", "sky tg24", "dazn it", "dazn 1 it", "dazn 2 it", "zona dazn",
-    "eurosport 1 it", "eurosport 2 it",
+    "sky sport basket", "sky sport nba", "sky sport golf", "sky sport mix",
+    "sky sport collection", "sky sport action", "sky sport football",
+    "sky sport serie a", "sky sport 25", "sky sports 25",
+    "sky cinema", "sky uno", "sky atlantic", "sky tg24",
+    "dazn it", "dazn 1 it", "dazn 2 it", "dazn italia", "zona dazn",
+    "prime video it", "amazon prime it", "now sport it", "now tv it",
+    "eurosport 1 it", "eurosport 2 it", "rsi la 1", "rsi la 2", "rsi la1", "rsi la2",
 )
 
 ITALIAN_EVENTS_KEYWORDS = (
@@ -83,7 +87,7 @@ def clean_str(val: str) -> str:
 def is_italian_channel(name: str) -> bool:
     low = name.lower()
     tokens = set(re.split(r"[\s\-_\[\]\(\)|:,/]+", low))
-    has_it = bool({"italy", "italia", "italian", "it", "ita"} & tokens) or "🇮🇹" in low
+    has_it = bool({"italy", "italia", "italian", "italiano", "it", "ita"} & tokens) or "🇮🇹" in low
 
     if tokens & FOREIGN_MARKERS and not has_it:
         return False
@@ -94,9 +98,9 @@ def is_italian_channel(name: str) -> bool:
 
 def is_italian_event(event_title: str) -> bool:
     low = f" {event_title.lower()} "
-    if re.search(r"\b(italy|italia|italian|ita)\b", low) or "🇮🇹" in event_title:
+    if re.search(r"\b(italy|italia|italian|italiano|ita)\b", low) or "🇮🇹" in event_title:
         return True
-    if re.search(r"[\[\(\|\-]\s*it\s*[\]\)\|\-]?|\bit\s*$", event_title.strip(), re.I):
+    if re.search(r"[\[\(\|\-:]\s*it\s*[\]\)\|\-:]?|\bit\s*$", event_title.strip(), re.I):
         return True
     if NON_ITALIAN_LEAGUES_REGEX.search(low):
         return False
@@ -282,10 +286,15 @@ def main():
                     ev_title = clean_str(item.get("eventTitle") or "")
                     if not ch_id.isdigit() or not name or len(name) < 2:
                         continue
-                    if is_italian_channel(name) and not is_generic_stream_label(name):
+
+                    is_it_ch = is_italian_channel(name) and not is_generic_stream_label(name)
+                    is_it_ev = is_generic_stream_label(name) and bool(ev_title) and is_italian_event(ev_title)
+
+                    if is_it_ch or is_it_ev:
                         dom_live_italian.setdefault(ch_id, []).append({
                             "channel": name,
                             "event": ev_title,
+                            "is_named_channel": is_it_ch,
                         })
 
             def collect_dom_247():
@@ -344,7 +353,7 @@ def main():
     except Exception:
         errors.append(traceback.format_exc())
 
-    # Filtra gli eventi live italiani
+    # Filtra gli eventi live italiani (inclusi eventi di leghe estere come NBA, Premier, F1, ecc. se su canali IT o marcati IT)
     italian_live_entries = []
     italian_live_channels = {}
     seen_live_keys = set()
@@ -383,7 +392,7 @@ def main():
             if is_it_ch and not is_generic_stream_label(ch_name):
                 register_live_channel(ch_id, clean_str(ch_name), full_ev)
 
-    # Aggiunge in Eventi Live IT e in Italia anche i canali italiani trovati nel DOM dello schedule
+    # Aggiunge in Eventi Live IT e in Italia anche i canali/eventi italiani trovati nel DOM dello schedule
     live_ids_with_event = {
         cid for cid, lbl in italian_live_entries if "(" in lbl and " - ID " in lbl
     }
@@ -393,7 +402,8 @@ def main():
         for info in dom_entries:
             ch_name = info["channel"]
             ev_name = info["event"]
-            register_live_channel(ch_id, ch_name, ev_name)
+            if info.get("is_named_channel", True):
+                register_live_channel(ch_id, ch_name, ev_name)
 
             if ev_name and ev_name.lower() != ch_name.lower():
                 label = clean_str(f"{ev_name} ({ch_name} - ID {ch_id})")
