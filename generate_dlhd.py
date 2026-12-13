@@ -106,6 +106,7 @@ def strip_raw_id(val: str) -> str:
     """Pulisce il testo grezzo dal sito rimuovendo vecchi suffissi ID: xxx e prefissi sporchi."""
     txt = re.sub(r"\(?\bID\s*:?\s*\d+\)?", "", str(val or ""), flags=re.I)
     txt = re.sub(r"^(?:LIVE\s*[•|\-:]?\s*|[▼▶►▾▸>v]\s+)+", "", txt, flags=re.I)
+    txt = re.sub(r"\s*[▼▶►▾▸>v]$", "", txt)
     return re.sub(r"\s+", " ", txt).replace('"', "").replace(",", " ").strip()
 
 
@@ -115,7 +116,6 @@ def sanitize_m3u_text(val: str) -> str:
 
 
 def parse_schedule_date(date_header: str):
-    """Estrae una data (year, month, day) da intestazioni tipo 'Sunday 13th Dec 2026 - Schedule Time UK GMT'."""
     if not date_header:
         return None
     m_iso = re.search(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})\b", date_header)
@@ -143,7 +143,6 @@ def parse_schedule_date(date_header: str):
 
 
 def parse_event_datetime(time_str: str, date_header: str, now_rome: datetime):
-    """Restituisce il datetime dell'evento in Europe/Rome se disponibile un orario HH:MM."""
     src = f"{time_str or ''}".strip()
     m = re.search(r"\b(\d{1,2}):(\d{2})\b", src)
     if not m:
@@ -175,7 +174,6 @@ def format_rome_time(dt_rome: datetime, fallback_time: str) -> str:
 
 
 def is_in_live_window(time_str: str, date_header: str, now_rome: datetime) -> bool:
-    """True se l'evento rientra nella finestra [adesso - 3h, adesso + 8h] (o se non ha orario)."""
     dt_rome = parse_event_datetime(time_str, date_header, now_rome)
     if dt_rome is None:
         return True
@@ -239,7 +237,7 @@ def parse_schedule_json(obj, live_found: dict, date_ctx: str = ""):
             parse_schedule_json(item, live_found, date_ctx)
     elif isinstance(obj, dict):
         ch_lists = []
-        for key in ("channels", "channels2", "streams", "links"):
+        for key in ("channels", "channels2", "streams", "links", "servers", "sources", "items"):
             val = obj.get(key)
             if isinstance(val, list):
                 ch_lists.extend(val)
@@ -357,55 +355,87 @@ def main():
                     const out = [];
                     const timeRe = /\b\d{1,2}:\d{2}\b/;
                     const pureTimeRe = /^\d{1,2}:\d{2}$/;
+                    const catRe = /^(?:all\s+.*events|soccer|football|basketball|tennis|cricket|motorsport|baseball|hockey|boxing|mma|rugby|golf|schedule|24\/7)$/i;
 
-                    function hasChannelLink(el) {
-                        return Boolean(el && el.querySelector && el.querySelector('a[href*="stream-"], a[href*="watch.php"], [data-id], [data-channel], [data-stream]'));
+                    function hasStreamUrl(el) {
+                        if (!el) return false;
+                        const selfHref = (el.getAttribute && el.getAttribute('href')) || '';
+                        if (/stream-\d+\.php|watch\.php|\/(?:stream|watch|cast|plus|player)\/\d+/i.test(selfHref)) {
+                            return true;
+                        }
+                        return Boolean(el.querySelector && el.querySelector('a[href*="stream-"], a[href*="watch.php"], a[href*="/stream/"], a[href*="/watch/"], a[href*="/cast/"], a[href*="/plus/"]'));
                     }
 
-                    function extractHeaderFromCandidate(el, targetEl) {
-                        if (!el || el === targetEl || el.contains(targetEl) || hasChannelLink(el)) return '';
+                    function extractHeader(el, targetEl, requireTime) {
+                        if (!el || el === targetEl || el.contains(targetEl) || hasStreamUrl(el)) return '';
                         const txt = (el.textContent || '').trim().replace(/\s+/g, ' ');
-                        if (!txt || txt.length > 220) return '';
+                        if (!txt || txt.length > 220 || catRe.test(txt)) return '';
 
-                        // Caso 1: il blocco stesso contiene sia orario HH:MM sia il titolo partita
+                        // Caso 1: blocco unico con orario HH:MM + titolo evento
                         if (txt.length >= 8 && timeRe.test(txt)) {
                             return txt;
                         }
 
-                        // Caso 2: orario e titolo sono in due fratelli adiacenti (es. <span>20:45</span> + <span>Italy Serie A : Napoli vs Milan</span>)
+                        // Caso 2: orario e titolo sono in due elementi fratelli adiacenti
                         if (txt.length >= 6 && !pureTimeRe.test(txt)) {
                             const prevSib = el.previousElementSibling;
-                            if (prevSib && !hasChannelLink(prevSib)) {
+                            if (prevSib && !hasStreamUrl(prevSib)) {
                                 const prevTxt = (prevSib.textContent || '').trim().replace(/\s+/g, ' ');
                                 if (pureTimeRe.test(prevTxt)) {
                                     return `${prevTxt} ${txt}`;
                                 }
                             }
                             const nextSib = el.nextElementSibling;
-                            if (nextSib && !hasChannelLink(nextSib)) {
+                            if (nextSib && !hasStreamUrl(nextSib)) {
                                 const nextTxt = (nextSib.textContent || '').trim().replace(/\s+/g, ' ');
                                 if (pureTimeRe.test(nextTxt)) {
                                     return `${nextTxt} ${txt}`;
                                 }
                             }
                         }
+
+                        // Caso 3 (fallback senza orario esplicito nel nodo): titolo partita con 'vs' o ':'
+                        if (!requireTime && txt.length >= 10 && /(?:\bvs\.?\b|\bv\.?\b|:)/i.test(txt)) {
+                            return txt;
+                        }
                         return '';
                     }
 
                     function findEventTitle(el) {
+                        const directAttr = el.getAttribute('data-event') || el.getAttribute('data-match') || el.getAttribute('data-title');
+                        if (directAttr && directAttr.trim().length >= 6) return directAttr.trim();
+
+                        const wrapWithAttr = el.closest('[data-event], [data-match], [data-title]');
+                        if (wrapWithAttr && wrapWithAttr !== el) {
+                            const wAttr = wrapWithAttr.getAttribute('data-event') || wrapWithAttr.getAttribute('data-match') || wrapWithAttr.getAttribute('data-title');
+                            if (wAttr && wAttr.trim().length >= 6) return wAttr.trim();
+                        }
+
+                        // 1. Ricerca prioritaria di un header che contenga l'orario HH:MM
                         let node = el;
-                        for (let i = 0; i < 7 && node; i++) {
+                        for (let i = 0; i < 8 && node; i++) {
                             let prev = node.previousElementSibling;
                             let steps = 0;
-                            while (prev && steps < 4) {
-                                const h = extractHeaderFromCandidate(prev, el);
+                            while (prev && steps < 5) {
+                                const h = extractHeader(prev, el, true);
                                 if (h) return h;
                                 prev = prev.previousElementSibling;
                                 steps++;
                             }
                             const firstChild = node.firstElementChild;
-                            const hFirst = extractHeaderFromCandidate(firstChild, el);
+                            const hFirst = extractHeader(firstChild, el, true);
                             if (hFirst) return hFirst;
+                            node = node.parentElement;
+                        }
+
+                        // 2. Fallback: header immediatamente precedente con 'vs' o ':' anche senza orario
+                        node = el;
+                        for (let i = 0; i < 6 && node; i++) {
+                            let prev = node.previousElementSibling;
+                            if (prev) {
+                                const h = extractHeader(prev, el, false);
+                                if (h) return h;
+                            }
                             node = node.parentElement;
                         }
                         return '';
@@ -470,7 +500,7 @@ def main():
                     resp = page.goto(mirror + "/", wait_until="domcontentloaded", timeout=30000)
                     if not resp or resp.status >= 400:
                         continue
-                    page.wait_for_timeout(4000)
+                    page.wait_for_timeout(4500)
 
                     sched_txt = page.evaluate(
                         f"async () => {{ try {{ const r = await fetch('{mirror}/schedule/schedule-generated.json'); return r.ok ? await r.text() : ''; }} catch (e) {{ return ''; }} }}"
@@ -498,7 +528,8 @@ def main():
         errors.append(traceback.format_exc())
 
     # Filtra gli eventi live italiani nella finestra [-3h, +8h] rispetto ad adesso (Europe/Rome)
-    italian_live_entries = []
+    italian_live_with_event = []
+    italian_live_without_event = []
     italian_live_channels = {}
     seen_live_keys = set()
 
@@ -521,7 +552,6 @@ def main():
             if not (is_it_ch or is_it_ev):
                 continue
 
-            # Scarta eventi fuori dalla finestra [-3 ore, +8 ore]
             if ev_name and not is_in_live_window(t_str or ev_name, d_str, now_rome):
                 continue
 
@@ -534,24 +564,21 @@ def main():
             else:
                 full_ev = ""
 
-            if full_ev and full_ev.lower() != ch_name.lower():
-                label = sanitize_m3u_text(f"{full_ev} ({ch_name} - ID {ch_id})")
-            else:
-                label = sanitize_m3u_text(f"{ch_name} (ID {ch_id})")
-
-            dedup_key = (ch_id, label.lower())
-            if dedup_key not in seen_live_keys:
-                seen_live_keys.add(dedup_key)
-                italian_live_entries.append((ch_id, label))
-
             if is_it_ch and not is_generic_stream_label(ch_name):
                 register_live_channel(ch_id, ch_name, full_ev)
 
-    # Aggiunge in Eventi Live IT e in Italia anche i canali/eventi italiani trovati nel DOM dello schedule
-    live_ids_with_event = {
-        cid for cid, lbl in italian_live_entries if " - ID " in lbl
-    }
-    live_ids_all = {cid for cid, _ in italian_live_entries}
+            if full_ev and full_ev.lower() != ch_name.lower():
+                label = sanitize_m3u_text(f"{full_ev} ({ch_name} - ID {ch_id})")
+                dedup_key = (ch_id, label.lower())
+                if dedup_key not in seen_live_keys:
+                    seen_live_keys.add(dedup_key)
+                    italian_live_with_event.append((ch_id, label))
+            else:
+                label = sanitize_m3u_text(f"{ch_name} (ID {ch_id})")
+                dedup_key = (ch_id, label.lower())
+                if dedup_key not in seen_live_keys:
+                    seen_live_keys.add(dedup_key)
+                    italian_live_without_event.append((ch_id, label))
 
     for ch_id, dom_entries in dom_live_italian.items():
         for info in dom_entries:
@@ -569,23 +596,20 @@ def main():
                 dedup_key = (ch_id, label.lower())
                 if dedup_key not in seen_live_keys:
                     seen_live_keys.add(dedup_key)
-                    italian_live_entries.append((ch_id, label))
-                    live_ids_with_event.add(ch_id)
-                    live_ids_all.add(ch_id)
-            elif ch_id not in live_ids_all:
+                    italian_live_with_event.append((ch_id, label))
+            else:
                 label = sanitize_m3u_text(f"{ch_name} (ID {ch_id})")
                 dedup_key = (ch_id, label.lower())
                 if dedup_key not in seen_live_keys:
                     seen_live_keys.add(dedup_key)
-                    italian_live_entries.append((ch_id, label))
-                    live_ids_all.add(ch_id)
+                    italian_live_without_event.append((ch_id, label))
 
-    # Se per un ID abbiamo già la voce completa con il nome partita, rimuovi l'eventuale voce senza partita
-    italian_live_entries = [
-        (cid, lbl)
-        for cid, lbl in italian_live_entries
-        if not (cid in live_ids_with_event and " - ID " not in lbl)
-    ]
+    # In 'Eventi Live IT' mostra prioritariamente solo le voci che hanno il titolo partita;
+    # usa quelle senza titolo partita solo come paracadute se non ci sono eventi con titolo.
+    if italian_live_with_event:
+        italian_live_entries = italian_live_with_event
+    else:
+        italian_live_entries = italian_live_without_event
 
     # Lista Italia: canali 24/7 fissi + canali temporanei con tag distintivo [LIVE] + evento (o #1, #2 se senza evento)
     italian_static = {
@@ -637,7 +661,7 @@ def main():
         f.write(f"ORA SCANSIONE (IT): {now_rome.strftime('%Y-%m-%d %H:%M')}\n")
         f.write(f"MIRROR USATO: {used_mirror}\n")
         f.write(f"CANALI LIVE RILEVATI: {len(live_events_raw)}\n")
-        f.write(f"EVENTI LIVE ITALIANI: {len(italian_live_entries)}\n")
+        f.write(f"EVENTI LIVE ITALIANI: {len(italian_live_entries)} (con titolo: {len(italian_live_with_event)}, solo canale: {len(italian_live_without_event)})\n")
         for cid, lbl in italian_live_entries:
             f.write(f"  - [ID {cid}] {lbl}\n")
         f.write(f"CANALI 24/7 RILEVATI: {len(channels_247)} (Lista Italia: {len(italian_static)})\n")
