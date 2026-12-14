@@ -1,13 +1,13 @@
 import re
 import traceback
-from urllib.parse import urljoin, urlparse, parse_qs, urlencode, urlunparse
+from urllib.parse import urljoin, urlparse, urlunparse
 from playwright.sync_api import sync_playwright
 
 BASE_URL = "https://ntvs.cx"
 CHANNELS_URL = "https://ntvs.cx/channels"
 LIVE_SERVERS = [
-    ("phoenix", "https://ntvs.cx/matches/phoenix"),
     ("raptor", "https://ntvs.cx/matches/raptor"),
+    ("phoenix", "https://ntvs.cx/matches/phoenix"),
     ("falcon", "https://ntvs.cx/matches/falcon"),
     ("titan", "https://ntvs.cx/matches/titan"),
 ]
@@ -15,7 +15,7 @@ LIVE_SERVERS = [
 OUTPUT_FILE = "ntvs.m3u"
 DEBUG_FILE = "debug_ntvs.txt"
 
-# Parole chiave per i canali 24/7 italiani
+# Parole chiave per i canali 24/7 italiani su Phoenix
 ITALIAN_DOMESTIC_CHANNELS = (
     "rai 1", "rai 2", "rai 3", "rai 4", "rai 5", "rai1", "rai2", "rai3",
     "rai sport", "rai news", "rai movie", "rai premium", "rai gulp", "rai yoyo",
@@ -25,34 +25,43 @@ ITALIAN_DOMESTIC_CHANNELS = (
     "cine34", "la5", "sportitalia", "supertennis", "sky sport", "dazn",
 )
 
-# Parole chiave per riconoscere eventi sportivi italiani / di interesse italiano
+# Parole chiave per riconoscere eventi sportivi italiani
 ITALIAN_EVENT_KEYWORDS = (
-    # Competizioni e nazionali
     "serie a", "seriea", "serie b", "serieb", "serie c", "coppa italia",
     "supercoppa", "italy", "italia", "italian", "azzurri",
-    # Squadre di calcio italiane
     "juventus", "inter", "ac milan", "milan", "napoli", "as roma", "roma",
     "lazio", "atalanta", "fiorentina", "bologna", "torino", "udinese",
     "genoa", "cagliari", "empoli", "lecce", "parma", "verona", "hellas",
     "monza", "venezia", "como", "sassuolo", "sampdoria", "palermo",
     "bari", "brescia", "cremonese", "spezia", "pisa", "salernitana",
-    "frosinone", "catanzaro", "modena", "cesena", "regiana", "reggiana",
-    # Basket, Motori, Tennis
+    "frosinone", "catanzaro", "modena", "cesena", "reggiana", "mantova",
+    "carrarese", "juve stabia", "cittadella", "cosenza", "sudtirol",
     "lega basket", "olimpia milano", "virtus bologna", "reyer venezia",
+    "bc roma", "napoli basket", "pallacanestro",
     "formula 1", "f1", "ferrari", "monza gp", "imola", "gran premio",
     "motogp", "ducati", "mugello", "misano", "bagnaia",
     "sinner", "musetti", "paolini", "berrettini", "internazionali",
 )
 
+# Competizioni europee/internazionali da ispezionare su Phoenix/Falcon/Titan per eventuali sorgenti ITA
+EUROPEAN_KEYWORDS = (
+    "champions league", "europa league", "conference league", "nations league",
+    "world cup", "euro 20", "davis cup", "six nations", "sei nazioni",
+)
+
 FOREIGN_MARKERS = {
-    "uk", "spain", "es", "de", "germany", "france", "fr", "portugal", "pt",
-    "usa", "us", "canada", "ca", "nl", "dutch", "poland", "pl", "turkey", "tr",
-    "brazil", "br", "arabic", "ar", "latam", "mx", "argentina", "be", "belgium",
-    "ch", "austria", "at", "greece", "gr", "romania", "ro", "bulgaria", "bg",
-    "serbia", "croatia", "hungary", "czech", "sweden", "norway", "denmark",
+    "uk", "spain", "es", "esp", "de", "ger", "germany", "france", "fr", "fra",
+    "portugal", "pt", "por", "usa", "us", "canada", "ca", "nl", "dutch",
+    "poland", "pl", "pol", "turkey", "tr", "tur", "brazil", "br", "arabic",
+    "ar", "ara", "latam", "mx", "argentina", "be", "belgium", "ch", "austria",
+    "at", "greece", "gr", "romania", "ro", "bulgaria", "bg", "serbia",
+    "croatia", "hungary", "czech", "sweden", "norway", "denmark", "ru", "rus",
 }
 
-ITALIAN_TOKENS = {"italy", "italia", "italian", "it", "ita", "seriea"}
+ITALIAN_SOURCE_TOKENS = {
+    "italy", "italia", "italian", "it", "ita", "seriea", "serieb",
+    "sky", "dazn", "rai", "mediaset", "now", "prime",
+}
 
 
 def clean_str(val: str) -> str:
@@ -75,10 +84,10 @@ def is_italian_channel(name: str, context_text: str = "") -> bool:
     full_low = f"{name} {context_text}".lower()
     tokens = set(re.split(r"[\s\-_\[\]\(\)|:,/]+", name_low))
 
-    if tokens & FOREIGN_MARKERS and not (ITALIAN_TOKENS & tokens):
+    if tokens & FOREIGN_MARKERS and not ({"italy", "italia", "italian", "it", "ita"} & tokens):
         return False
 
-    if "🇮🇹" in full_low or (ITALIAN_TOKENS & tokens):
+    if "🇮🇹" in full_low or ({"italy", "italia", "italian", "it", "ita"} & tokens):
         return True
 
     return any(brand in name_low for brand in ITALIAN_DOMESTIC_CHANNELS)
@@ -88,40 +97,59 @@ def is_italian_event(title: str, meta: str = "") -> bool:
     full_low = f"{title} {meta}".lower()
     tokens = set(re.split(r"[\s\-_\[\]\(\)|:,/]+", full_low))
 
-    if "🇮🇹" in full_low or (ITALIAN_TOKENS & tokens):
+    if "🇮🇹" in full_low or ({"italy", "italia", "italian", "it", "ita", "seriea"} & tokens):
         return True
 
-    # Evita falsi positivi su "Inter" (es. Inter Miami, Internacional, Brisbane International)
-    cleaned_for_inter = re.sub(
+    cleaned = re.sub(
         r"\b(inter miami|internacional|international|inter turku|inter zapresic)\b",
         "",
         full_low,
     )
     for kw in ITALIAN_EVENT_KEYWORDS:
-        if re.search(rf"\b{re.escape(kw)}\b", cleaned_for_inter):
+        if re.search(rf"\b{re.escape(kw)}\b", cleaned):
             return True
 
     return False
 
 
-def is_italian_or_neutral_source(source_label: str) -> bool:
-    """Accetta sorgenti etichettate ITA/SERIEA o prive di tag esteri espliciti."""
+def is_european_event(title: str, meta: str = "") -> bool:
+    full_low = f"{title} {meta}".lower()
+    return any(kw in full_low for kw in EUROPEAN_KEYWORDS)
+
+
+def classify_source(source_label: str, event_is_italian: bool) -> bool:
+    """
+    - Se l'evento è italiano (es. Atalanta vs Genoa), accetta tutte le sorgenti
+      tranne quelle esplicitamente in altre lingue straniere (es. [es], [fr], [de], [ar]).
+    - Se l'evento NON è italiano (es. gara estera su Raptor), accetta la sorgente
+      solo se contiene un tag italiano esplicito (SERIEA, ITA, SKY, DAZN, 🇮🇹).
+    """
     low = source_label.lower()
     tokens = set(re.split(r"[\s\-_\[\]\(\)|:,/]+", low))
-    if "🇮🇹" in low or (ITALIAN_TOKENS & tokens) or "serie a" in low:
+
+    has_italian_tag = (
+        "🇮🇹" in low
+        or bool(ITALIAN_SOURCE_TOKENS & tokens)
+        or "serie a" in low
+        or "serie b" in low
+    )
+    if has_italian_tag:
         return True
+
+    if not event_is_italian:
+        return False
+
+    # Evento italiano: scarta solo sorgenti chiaramente straniere (es. [es], [fr], [de], [ar])
     if tokens & FOREIGN_MARKERS:
         return False
+
     return True
 
 
 def append_source_identifier(base_url: str, source_idx: int, option_value: str = "") -> str:
-    """Costruisce un URL univoco per la sorgente selezionata se page.url non cambia."""
-    parsed = urlparse(base_url)
-    # Se option_value è già un URL completo del sito, usalo direttamente
     if option_value.startswith("http"):
         return option_value
-    # Aggiunge il frammento #source=N (non altera la richiesta HTTP al server ma distingue i link nel player)
+    parsed = urlparse(base_url)
     return urlunparse(parsed._replace(fragment=f"source={source_idx}"))
 
 
@@ -156,8 +184,6 @@ def scrape_247_channels(page, errors: list) -> list:
 
     def on_response(resp):
         u = resp.url
-        if any(u.lower().endswith(ext) for ext in (".png", ".jpg", ".jpeg", ".svg", ".css", ".woff2", ".ico", ".webp")):
-            return
         try:
             ct = resp.headers.get("content-type", "").lower()
             if "json" in ct or "api" in u.lower():
@@ -192,12 +218,12 @@ def scrape_247_channels(page, errors: list) -> list:
                 })
 
     page.goto(CHANNELS_URL, wait_until="domcontentloaded", timeout=40000)
-    page.wait_for_timeout(3500)
+    page.wait_for_timeout(3000)
 
     for _ in range(5):
         collect_dom()
         page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-        page.wait_for_timeout(1000)
+        page.wait_for_timeout(800)
 
     search_box = page.locator(
         "input[type='search'], input[placeholder*='search' i], input[placeholder*='cerca' i], input[type='text']"
@@ -207,7 +233,7 @@ def scrape_247_channels(page, errors: list) -> list:
             try:
                 search_box.fill("")
                 search_box.fill(query)
-                page.wait_for_timeout(1800)
+                page.wait_for_timeout(1500)
                 collect_dom()
             except Exception as e:
                 errors.append(f"Ricerca 24/7 '{query}': {e}")
@@ -226,76 +252,131 @@ def scrape_247_channels(page, errors: list) -> list:
     return unique
 
 
+def extract_event_links_from_dom(page) -> list:
+    """Estrae tutti i link eventi dalla pagina corrente senza filtrare il path dell'URL."""
+    return page.evaluate("""() => {
+        const results = [];
+        const seen = new Set();
+        const excludedExact = new Set([
+            '/', '/channels', '/discord', '/favorites', '/menu',
+            '/matches', '/matches/phoenix', '/matches/raptor',
+            '/matches/falcon', '/matches/titan'
+        ]);
+
+        document.querySelectorAll('a[href]').forEach(a => {
+            const rawHref = (a.getAttribute('href') || '').trim();
+            if (!rawHref || rawHref === '#' || rawHref.startsWith('javascript:') || rawHref.startsWith('mailto:')) return;
+
+            let path = rawHref;
+            try {
+                path = new URL(rawHref, window.location.origin).pathname.replace(/\\/+$/, '') || '/';
+            } catch (e) {}
+
+            if (excludedExact.has(path.toLowerCase())) return;
+            if (path.toLowerCase().startsWith('/channel/')) return;
+
+            const rawText = (a.innerText || '').trim();
+            if (!rawText || rawText.length < 3) return;
+            if (seen.has(rawHref)) return;
+            seen.add(rawHref);
+
+            const lines = rawText.split('\\n').map(s => s.trim()).filter(Boolean);
+            results.push({ href: rawHref, lines });
+        });
+        return results;
+    }""")
+
+
+def parse_match_card(m: dict) -> dict:
+    lines = m["lines"]
+    time_str = ""
+    title_parts = []
+    for line in lines:
+        if re.match(r"^\d{1,2}:\d{2}$", line):
+            time_str = line
+        elif line.lower() in ("today", "live", "tomorrow") or re.match(r"^(mon|tue|wed|thu|fri|sat|sun)\s+\d+", line.lower()):
+            continue
+        else:
+            title_parts.append(line)
+
+    if len(title_parts) >= 2 and "vs" not in title_parts[0].lower():
+        title = f"{title_parts[0]} vs. {title_parts[1]}"
+        meta = " ".join(title_parts[2:])
+    else:
+        title = title_parts[0] if title_parts else " ".join(lines)
+        meta = " ".join(title_parts[1:]) if len(title_parts) > 1 else ""
+
+    return {
+        "time": time_str,
+        "title": clean_str(title),
+        "meta": clean_str(meta),
+        "url": urljoin(BASE_URL, m["href"]),
+    }
+
+
 def scrape_live_servers(page, debug_logs: list, errors: list) -> list:
     live_entries = []
     seen_entry_urls = set()
 
     for server_name, server_url in LIVE_SERVERS:
         server_upper = server_name.upper()
+        collected_by_url = {}
+
         try:
             page.goto(server_url, wait_until="domcontentloaded", timeout=40000)
-            page.wait_for_timeout(3500)
+            page.wait_for_timeout(3000)
 
-            for _ in range(4):
+            # 1. Raccolta tramite scroll completo della pagina
+            for _ in range(6):
+                for item in extract_event_links_from_dom(page):
+                    ev = parse_match_card(item)
+                    collected_by_url[ev["url"]] = ev
                 page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                page.wait_for_timeout(900)
+                page.wait_for_timeout(700)
 
-            # Estrae tutti i link degli eventi presenti nella pagina del server
-            matches = page.evaluate("""() => {
-                const results = [];
-                const seen = new Set();
-                document.querySelectorAll('a[href]').forEach(a => {
-                    const href = a.getAttribute('href') || '';
-                    if (!href || href === '#' || href.startsWith('javascript:')) return;
-                    // Esclude link di navigazione statici
-                    if (/^\\/(channels|discord|favorites|menu|matches\\/(phoenix|raptor|falcon|titan))\\/?$/i.test(href)) return;
-                    if (!/(match|event|stream|watch|game|live)/i.test(href) && !/\\/\\d+/.test(href)) return;
-
-                    const rawText = (a.innerText || '').trim();
-                    if (!rawText || rawText.length < 4) return;
-                    if (seen.has(href)) return;
-                    seen.add(href);
-
-                    const lines = rawText.split('\\n').map(s => s.trim()).filter(Boolean);
-                    results.push({ href, lines });
-                });
-                return results;
-            }""")
-
-            debug_logs.append(f"[{server_upper}] Eventi totali trovati in pagina: {len(matches)}")
-
-            italian_matches = []
-            for m in matches:
-                lines = m["lines"]
-                time_str = ""
-                title_parts = []
-                for line in lines:
-                    if re.match(r"^\d{1,2}:\d{2}$", line):
-                        time_str = line
-                    elif line.lower() in ("today", "live", "tomorrow"):
-                        continue
-                    else:
-                        title_parts.append(line)
-
-                title = title_parts[0] if title_parts else " ".join(lines)
-                meta = " ".join(title_parts[1:]) if len(title_parts) > 1 else ""
-                full_match_url = urljoin(BASE_URL, m["href"])
-
-                if is_italian_event(title, meta):
-                    italian_matches.append({
-                        "time": time_str,
-                        "title": clean_str(title),
-                        "meta": clean_str(meta),
-                        "url": full_match_url,
-                    })
-
-            debug_logs.append(f"[{server_upper}] Eventi italiani filtrati: {len(italian_matches)}")
-
-            # Visita ogni evento italiano sul server corrente per estrarre le singole Source dal <select>
-            for ev in italian_matches:
+            # 2. Raccolta tramite barra di ricerca (es. "Serie" su Raptor -> SEARCH RESULTS 12)
+            search_box = page.locator(
+                "input[placeholder*='search' i], input[type='search'], input[type='text']"
+            ).first
+            if search_box.count() > 0:
+                for q in ("Serie", "Italy", "Italia", "Coppa", "Juventus", "Milan", "Inter", "Napoli", "Roma", "Atalanta"):
+                    try:
+                        search_box.fill("")
+                        search_box.fill(q)
+                        page.wait_for_timeout(1000)
+                        for item in extract_event_links_from_dom(page):
+                            ev = parse_match_card(item)
+                            collected_by_url[ev["url"]] = ev
+                    except Exception:
+                        pass
                 try:
-                    page.goto(ev["url"], wait_until="domcontentloaded", timeout=35000)
-                    page.wait_for_timeout(2500)
+                    search_box.fill("")
+                    page.wait_for_timeout(500)
+                except Exception:
+                    pass
+
+            all_events = list(collected_by_url.values())
+            debug_logs.append(f"[{server_upper}] Eventi totali raccolti (lista + ricerca): {len(all_events)}")
+
+            if server_name == "raptor" and all_events:
+                sample = [f"{e['title']} -> {e['url']}" for e in all_events[:8]]
+                debug_logs.append(f"[RAPTOR] Esempi link rilevati: {sample}")
+
+            # Su RAPTOR ispezioniamo TUTTI gli eventi trovati; sugli altri server quelli italiani o coppe europee
+            events_to_visit = []
+            for ev in all_events:
+                ev_it = is_italian_event(ev["title"], ev["meta"])
+                if server_name == "raptor" or ev_it or is_european_event(ev["title"], ev["meta"]):
+                    ev["is_italian"] = ev_it
+                    events_to_visit.append(ev)
+
+            debug_logs.append(f"[{server_upper}] Pagine evento da ispezionare: {len(events_to_visit)}")
+
+            # 3. Apertura di ogni pagina evento per ispezionare il <select> delle sorgenti
+            for ev in events_to_visit:
+                try:
+                    page.goto(ev["url"], wait_until="domcontentloaded", timeout=25000)
+                    page.wait_for_timeout(1200)
 
                     select_loc = page.locator("select").first
                     sources_found = []
@@ -304,19 +385,16 @@ def scrape_live_servers(page, debug_logs: list, errors: list) -> list:
                         options = select_loc.locator("option").evaluate_all(
                             "opts => opts.map((o, idx) => ({ idx, value: o.value || '', text: (o.innerText || '').trim() }))"
                         )
-                        debug_logs.append(
-                            f"  -> {ev['title']} ({server_upper}): {len(options)} sorgenti -> {[o['text'] for o in options]}"
-                        )
+                        opt_names = [o["text"] for o in options]
 
                         for opt in options:
                             label = clean_str(opt["text"]) or f"Source {opt['idx'] + 1}"
-                            if not is_italian_or_neutral_source(label):
+                            if not classify_source(label, ev["is_italian"]):
                                 continue
 
-                            # Seleziona l'opzione per verificare se cambia l'URL della pagina
                             try:
                                 select_loc.select_option(index=opt["idx"])
-                                page.wait_for_timeout(800)
+                                page.wait_for_timeout(400)
                             except Exception:
                                 pass
 
@@ -329,10 +407,17 @@ def scrape_live_servers(page, debug_logs: list, errors: list) -> list:
                                 )
 
                             sources_found.append((label, final_stream_page))
+
+                        if sources_found or ev["is_italian"]:
+                            debug_logs.append(
+                                f"  -> {ev['title']} ({server_upper}): opzioni={opt_names} | salvate={len(sources_found)}"
+                            )
                     else:
-                        # Nessun <select>: usa direttamente l'URL dell'evento sul server
-                        sources_found.append(("Source 1", ev["url"]))
-                        debug_logs.append(f"  -> {ev['title']} ({server_upper}): nessun <select>, link diretto")
+                        if ev["is_italian"]:
+                            sources_found.append(("Source 1", ev["url"]))
+                            debug_logs.append(
+                                f"  -> {ev['title']} ({server_upper}): nessun <select>, link diretto salvato"
+                            )
 
                     prefix_time = f"{ev['time']} - " if ev["time"] else ""
                     for src_label, src_url in sources_found:
@@ -380,6 +465,14 @@ def main():
             )
             page = context.new_page()
 
+            # Blocca immagini, video e font per velocizzare la navigazione sulle singole pagine evento
+            page.route(
+                "**/*",
+                lambda route: route.abort()
+                if route.request.resource_type in ("image", "media", "font")
+                else route.continue_(),
+            )
+
             channels_247 = scrape_247_channels(page, errors)
             live_events = scrape_live_servers(page, debug_logs, errors)
 
@@ -389,7 +482,7 @@ def main():
 
     lines = ["#EXTM3U"]
 
-    # 1. Eventi Live dai 4 server (Phoenix, Raptor, Falcon, Titan)
+    # 1. Eventi Live dai 4 server (Raptor, Phoenix, Falcon, Titan)
     for ev in live_events:
         lines.append(
             f'#EXTINF:-1 tvg-name="{ev["name"]}" group-title="NTVS Live",{ev["name"]}'
