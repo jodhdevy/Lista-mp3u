@@ -2,9 +2,9 @@ name: Aggiorna Playlist M3U Italia
 
 on:
   schedule:
-    # 00:27, 03:27, 06:27, 09:27, 12:27, 15:27, 18:27, 21:27 UTC
-    # (01:27, 04:27, 07:27, 10:27, 13:27, 16:27, 19:27, 22:27 ora italiana)
-    - cron: '27 */3 * * *'
+    # 00:17, 03:17, 06:17, 09:17, 12:17, 15:17, 18:17, 21:17 UTC
+    # (01:17, 04:17, 07:17, 10:17, 13:17, 16:17, 19:17, 22:17 ora italiana)
+    - cron: '17 */3 * * *'
   workflow_dispatch:
   push:
     paths:
@@ -35,19 +35,17 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Installa Playwright e Chromium
+      - name: Installa dipendenze
         run: |
-          pip install playwright
+          pip install playwright requests beautifulsoup4
           playwright install --with-deps chromium
 
       - name: Genera file M3U
         run: |
-          python generate_m3u.py || true
-          python generate_sport.py || true
-          python generate_ntvs.py || true
-          python generate_dlhd.py || true
-          python generate_iptvweb.py || true
-          python generate_pluto.py || true
+          for script in generate_m3u.py generate_sport.py generate_ntvs.py generate_dlhd.py generate_iptvweb.py generate_pluto.py; do
+            echo "=== Avvio $script ==="
+            python "$script" || echo "ERRORE in $script"
+          done
 
       - name: Commit e Push su GitHub
         run: |
@@ -58,4 +56,6 @@ jobs:
             git commit -m "Aggiorna playlist M3U"
             git pull --rebase --autostash origin main
             git push
+          else
+            echo "Nessuna modifica rilevata nei file .m3u o .txt"
           fi
