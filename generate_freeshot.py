@@ -1,7 +1,7 @@
 import os
 import re
 import traceback
-from urllib.parse import urljoin, urlparse, quote
+from urllib.parse import urlparse, quote
 from playwright.sync_api import sync_playwright
 
 EASYPROXY_URL = os.environ.get("EASYPROXY_URL", "").strip()
@@ -27,7 +27,11 @@ def clean_str(val: str) -> str:
 
 def name_from_slug(url: str) -> str:
     path = urlparse(url).path.rstrip("/")
-    slug = path.split("/")[-1] if path else ""
+    parts = [p for p in path.split("/") if p]
+    if len(parts) >= 2 and parts[-1].isdigit():
+        slug = parts[-2]
+    else:
+        slug = parts[-1] if parts else ""
     slug = re.sub(r"[-_]+", " ", slug).strip()
     return slug.title() if slug else "Canale Italia"
 
@@ -63,7 +67,8 @@ def extract_channels_from_dom(page) -> list:
         const excludedPaths = new Set([
             '/', '/live-tv', '/live-tv/italia', '/sports', '/schedule',
             '/events', '/matches', '/channels', '/contact', '/dmca',
-            '/privacy', '/terms', '/about', '/faq', '/login', '/register'
+            '/privacy', '/terms', '/about', '/faq', '/login', '/register',
+            '/disclaimer', '/donate'
         ]);
 
         document.querySelectorAll('a[href]').forEach(a => {
@@ -88,6 +93,7 @@ def extract_channels_from_dom(page) -> list:
             const pathLow = path.toLowerCase();
 
             if (excludedPaths.has(pathLow)) return;
+            if (/^\\/live-tv\\/italia\\/\\d+$/.test(pathLow)) return;
             if (pathLow.startsWith('/live-tv/') && pathLow.split('/').length <= 3 && !pathLow.startsWith('/live-tv/italia/')) {
                 return;
             }
@@ -108,15 +114,14 @@ def extract_channels_from_dom(page) -> list:
                 }
             }
 
-            const isItaliaSubpath = pathLow.startsWith('/live-tv/italia/') && pathLow.length > '/live-tv/italia/'.length;
             const isChannelPattern = (
+                /^\\/live-tv\\/[^/]+\\/\\d+$/.test(pathLow) ||
                 pathLow.includes('/channel/') ||
                 pathLow.includes('/watch/') ||
-                pathLow.includes('/stream/') ||
-                pathLow.includes('/play/')
+                pathLow.includes('/stream/')
             );
 
-            if (!isItaliaSubpath && !isChannelPattern && !img) return;
+            if (!isChannelPattern && !img) return;
 
             const cleanHref = parsed.origin + path + parsed.search;
             if (seen.has(cleanHref)) return;
@@ -141,17 +146,63 @@ def extract_channels_from_dom(page) -> list:
     }""")
 
 
-def click_load_more_if_present(page) -> bool:
-    try:
-        btn = page.locator(
-            "button:has-text('Load More'), button:has-text('Show More'), button:has-text('Carica')"
-        ).first
-        if btn.count() > 0 and btn.is_visible():
-            btn.click(timeout=1500)
-            page.wait_for_timeout(1200)
-            return True
-    except Exception:
-        pass
+def go_to_next_page(page, next_page_num: int) -> bool:
+    clicked_num = page.evaluate("""(targetNum) => {
+        const targetStr = String(targetNum);
+        const candidates = Array.from(document.querySelectorAll('a, button, li'));
+        for (const el of candidates) {
+            const raw = el.innerText ? el.innerText : (el.textContent ? el.textContent : '');
+            const txt = raw.trim();
+            if (txt === targetStr) {
+                const cls = el.className ? el.className.toString().toLowerCase() : '';
+                if (el.disabled || el.getAttribute('aria-disabled') === 'true' || cls.includes('disabled')) {
+                    continue;
+                }
+                const clickable = (el.tagName === 'A' || el.tagName === 'BUTTON') ? el : el.querySelector('a, button');
+                if (clickable) {
+                    clickable.scrollIntoView({ block: 'center' });
+                    clickable.click();
+                    return true;
+                }
+            }
+        }
+        return false;
+    }""", next_page_num)
+
+    if clicked_num:
+        page.wait_for_timeout(2000)
+        return True
+
+    clicked_next = page.evaluate("""() => {
+        const candidates = Array.from(document.querySelectorAll('a, button, li'));
+        for (const el of candidates) {
+            const raw = el.innerText ? el.innerText : (el.textContent ? el.textContent : '');
+            const txt = raw.trim();
+            if (txt === '»' || txt === 'Next' || txt === '›') {
+                const cls = el.className ? el.className.toString().toLowerCase() : '';
+                if (
+                    el.disabled ||
+                    el.getAttribute('aria-disabled') === 'true' ||
+                    cls.includes('disabled') ||
+                    cls.includes('pointer-events-none')
+                ) {
+                    return false;
+                }
+                const clickable = (el.tagName === 'A' || el.tagName === 'BUTTON') ? el : el.querySelector('a, button');
+                if (clickable) {
+                    clickable.scrollIntoView({ block: 'center' });
+                    clickable.click();
+                    return true;
+                }
+            }
+        }
+        return false;
+    }""")
+
+    if clicked_next:
+        page.wait_for_timeout(2000)
+        return True
+
     return False
 
 
@@ -199,33 +250,55 @@ def main():
             resp = page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=35000)
             status = resp.status if resp else "N/A"
             debug_logs.append(f"URL: {TARGET_URL} | HTTP Status: {status}")
-            page.wait_for_timeout(2500)
+            page.wait_for_timeout(2200)
 
-            for _ in range(5):
+            seen_urls = set()
+            page_num = 1
+            max_pages = 25
+
+            while page_num <= max_pages:
                 page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
                 page.wait_for_timeout(700)
-                if not click_load_more_if_present(page):
-                    continue
 
-            raw_items = extract_channels_from_dom(page)
-            seen_urls = set()
+                raw_items = extract_channels_from_dom(page)
+                page_urls = {item["href"] for item in raw_items}
+                new_count = 0
 
-            for item in raw_items:
-                href = item["href"]
-                if href in seen_urls:
-                    continue
-                seen_urls.add(href)
+                for item in raw_items:
+                    href = item["href"]
+                    if href in seen_urls:
+                        continue
+                    seen_urls.add(href)
+                    new_count += 1
 
-                name = clean_channel_name(item["lines"], href)
-                logo = clean_str(item["logo"])
-                channels.append({
-                    "name": name,
-                    "url": href,
-                    "logo": logo,
-                })
+                    name = clean_channel_name(item["lines"], href)
+                    logo = clean_str(item["logo"])
+                    channels.append({
+                        "name": name,
+                        "url": href,
+                        "logo": logo,
+                    })
+
+                debug_logs.append(f"Pagina {page_num}: trovati {len(raw_items)} elementi ({new_count} nuovi)")
+
+                if page_num > 1 and new_count == 0:
+                    break
+
+                next_num = page_num + 1
+                if not go_to_next_page(page, next_num):
+                    break
+
+                # Se il primo click ha chiuso un overlay pubblicitario senza cambiare pagina, riprova una volta
+                after_items = extract_channels_from_dom(page)
+                after_urls = {item["href"] for item in after_items}
+                if after_urls == page_urls:
+                    if not go_to_next_page(page, next_num):
+                        break
+
+                page_num = next_num
 
             channels.sort(key=lambda x: x["name"].lower())
-            debug_logs.append(f"Canali estratti: {len(channels)}")
+            debug_logs.append(f"\nCanali totali estratti: {len(channels)}")
             for ch in channels:
                 debug_logs.append(f"  [OK] {ch['name']} -> {ch['url']}")
 
