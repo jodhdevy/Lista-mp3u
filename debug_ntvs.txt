@@ -1,48 +1,48 @@
-CANALI 24/7 ESTRATTI (.m3u8): 16
-EVENTI LIVE ESTRATTI (.m3u8): 7
+CANALI 24/7 ESTRATTI (.m3u8): 37
+EVENTI LIVE ESTRATTI (.m3u8): 10
 
 --- LOG ESTRAZIONE ---
 DOMINIO ATTIVO: https://ntvs.cx (principale)
 
 [24/7 PHOENIX] Canali italiani trovati: 38
   [--] 24/7 20 Mediaset Italy -> nessun .m3u8 intercettato
-  [--] 24/7 DAZN ZONA Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 EuroSport 1 Italy -> https://edge.wedd48c.top/premium878/index.m3u8?_=1797241582385
-  [--] 24/7 EuroSport 2 Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 Italia 1 Italy -> https://edge.wedd48c.top/premium854/index.m3u8?_=1797241593996
-  [--] 24/7 La7 Italy -> nessun .m3u8 intercettato
-  [--] 24/7 LA7d HD+ Italy -> nessun .m3u8 intercettato
-  [--] 24/7 Rai 1 Italy -> nessun .m3u8 intercettato
-  [--] 24/7 Rai 2 Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 Rai 3 Italy -> https://edge.wedd48c.top/premium851/index.m3u8?_=1797241616617
-  [--] 24/7 Rai 4 Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 Rai Premium Italy -> https://edge.wedd48c.top/premium853/index.m3u8?_=1797241623273
-  [--] 24/7 Rai Sport Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 Sky Calcio 1 (251) Italy -> https://edge.wedd48c.top/premium882/index.m3u8?_=1797241629882
-  [OK] 24/7 Sky Calcio 2 (252) Italy -> https://edge.wedd48c.top/premium872/index.m3u8?_=1797241636324
-  [OK] 24/7 Sky Calcio 3 (253) Italy -> https://edge.wedd48c.top/premium873/index.m3u8?_=1797241641932
-  [--] 24/7 Sky Calcio 4 (254) Italy -> nessun .m3u8 intercettato
-  [--] 24/7 Sky Cinema Action Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 Sky Cinema Collection Italy -> https://edge.wedd48c.top/premium861/index.m3u8?_=1797241653562
-  [--] 24/7 Sky Cinema Comedy Italy -> nessun .m3u8 intercettato
-  [--] 24/7 Sky Cinema Drama Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 Sky Cinema Family Italy -> https://edge.wedd48c.top/premium867/index.m3u8?_=1797241665717
-  [--] 24/7 Sky Cinema Romance Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 Sky Cinema Suspense Italy -> https://edge.wedd48c.top/premium864/index.m3u8?_=1797241672511
-  [--] 24/7 Sky Cinema Uno +24 Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 Sky Cinema Uno Italy -> https://edge.wedd48c.top/premium863/index.m3u8?_=1797241679161
-  [--] 24/7 Sky Serie Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 Sky Sport 24 Italy -> https://edge.wedd48c.top/premium869/index.m3u8?_=1797241696367
-  [--] 24/7 Sky Sport Arena Italy -> nessun .m3u8 intercettato
-  [--] 24/7 Sky Sport Basket Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 Sky Sport Calcio Italy -> https://edge.wedd48c.top/premium875/index.m3u8?_=1797241708454
-  [--] 24/7 Sky Sport F1 Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 Sky Sport MAX Italy -> https://edge.wedd48c.top/premium577/index.m3u8?_=1797241716261
-  [--] 24/7 Sky Sport MotoGP Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 Sky Sport Tennis Italy -> https://edge.wedd48c.top/premium575/index.m3u8?_=1797241723423
-  [--] 24/7 Sky Sport UNO Italy -> nessun .m3u8 intercettato
-  [--] 24/7 Sky Sports Golf Italy -> nessun .m3u8 intercettato
-  [OK] 24/7 Sky UNO Italy -> https://edge.wedd48c.top/premium881/index.m3u8?_=1797241740970
+  [OK] 24/7 DAZN ZONA Italy -> https://edge.wedd48c.top/premium877/index.m3u8?_=1797243495660
+  [OK] 24/7 EuroSport 1 Italy -> https://edge.wedd48c.top/premium878/index.m3u8?_=1797243501811
+  [OK] 24/7 EuroSport 2 Italy -> https://edge.wedd48c.top/premium879/index.m3u8?_=1797243507875
+  [OK] 24/7 Italia 1 Italy -> https://edge.wedd48c.top/premium854/index.m3u8?_=1797243514249
+  [OK] 24/7 La7 Italy -> https://edge.wedd48c.top/premium855/index.m3u8?_=1797243520807
+  [OK] 24/7 LA7d HD+ Italy -> https://edge.wedd48c.top/premium856/index.m3u8?_=1797243527219
+  [OK] 24/7 Rai 1 Italy -> https://edge.wedd48c.top/premium850/index.m3u8?_=1797243533189
+  [OK] 24/7 Rai 2 Italy -> https://edge.wedd48c.top/premium851/index.m3u8?_=1797243539366
+  [OK] 24/7 Rai 3 Italy -> https://edge.wedd48c.top/premium852/index.m3u8?_=1797243545547
+  [OK] 24/7 Rai 4 Italy -> https://edge.wedd48c.top/premium853/index.m3u8?_=1797243552825
+  [OK] 24/7 Rai Premium Italy -> https://edge.wedd48c.top/premium858/index.m3u8?_=1797243560407
+  [OK] 24/7 Rai Sport Italy -> https://edge.wedd48c.top/premium882/index.m3u8?_=1797243566389
+  [OK] 24/7 Sky Calcio 1 (251) Italy -> https://edge.wedd48c.top/premium871/index.m3u8?_=1797243572378
+  [OK] 24/7 Sky Calcio 2 (252) Italy -> https://edge.wedd48c.top/premium872/index.m3u8?_=1797243578532
+  [OK] 24/7 Sky Calcio 3 (253) Italy -> https://edge.wedd48c.top/premium873/index.m3u8?_=1797243585003
+  [OK] 24/7 Sky Calcio 4 (254) Italy -> https://edge.wedd48c.top/premium874/index.m3u8?_=1797243591211
+  [OK] 24/7 Sky Cinema Action Italy -> https://edge.wedd48c.top/premium861/index.m3u8?_=1797243598168
+  [OK] 24/7 Sky Cinema Collection Italy -> https://edge.wedd48c.top/premium859/index.m3u8?_=1797243604075
+  [OK] 24/7 Sky Cinema Comedy Italy -> https://edge.wedd48c.top/premium862/index.m3u8?_=1797243609779
+  [OK] 24/7 Sky Cinema Drama Italy -> https://edge.wedd48c.top/premium867/index.m3u8?_=1797243615914
+  [OK] 24/7 Sky Cinema Family Italy -> https://edge.wedd48c.top/premium865/index.m3u8?_=1797243622202
+  [OK] 24/7 Sky Cinema Romance Italy -> https://edge.wedd48c.top/premium864/index.m3u8?_=1797243628574
+  [OK] 24/7 Sky Cinema Suspense Italy -> https://edge.wedd48c.top/premium868/index.m3u8?_=1797243634823
+  [OK] 24/7 Sky Cinema Uno +24 Italy -> https://edge.wedd48c.top/premium863/index.m3u8?_=1797243641358
+  [OK] 24/7 Sky Cinema Uno Italy -> https://edge.wedd48c.top/premium860/index.m3u8?_=1797243648750
+  [OK] 24/7 Sky Serie Italy -> https://edge.wedd48c.top/premium880/index.m3u8?_=1797243654974
+  [OK] 24/7 Sky Sport 24 Italy -> https://edge.wedd48c.top/premium869/index.m3u8?_=1797243661177
+  [OK] 24/7 Sky Sport Arena Italy -> https://edge.wedd48c.top/premium462/index.m3u8?_=1797243667395
+  [OK] 24/7 Sky Sport Basket Italy -> https://edge.wedd48c.top/premium875/index.m3u8?_=1797243673164
+  [OK] 24/7 Sky Sport Calcio Italy -> https://edge.wedd48c.top/premium870/index.m3u8?_=1797243679288
+  [OK] 24/7 Sky Sport F1 Italy -> https://edge.wedd48c.top/premium577/index.m3u8?_=1797243685281
+  [OK] 24/7 Sky Sport MAX Italy -> https://edge.wedd48c.top/premium460/index.m3u8?_=1797243692311
+  [OK] 24/7 Sky Sport MotoGP Italy -> https://edge.wedd48c.top/premium575/index.m3u8?_=1797243698427
+  [OK] 24/7 Sky Sport Tennis Italy -> https://edge.wedd48c.top/premium576/index.m3u8?_=1797243704583
+  [OK] 24/7 Sky Sport UNO Italy -> https://edge.wedd48c.top/premium461/index.m3u8?_=1797243710441
+  [OK] 24/7 Sky Sports Golf Italy -> https://edge.wedd48c.top/premium574/index.m3u8?_=1797243716634
+  [OK] 24/7 Sky UNO Italy -> https://edge.wedd48c.top/premium881/index.m3u8?_=1797243722398
 
 [LIVE 4 SERVER] Scansione eventi:
 [RAPTOR] Eventi raccolti: 73 | Rilevanti IT: 13
@@ -73,17 +73,17 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [--] Atalanta vs. Napoli [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8
   [--] Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)] -> nessun .m3u8
 [PHOENIX] Eventi raccolti: 104 | Rilevanti IT: 7
-  [OK] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 3 (ZONA DAZN Italy)] -> https://edge.wedd48c.top/premium877/index.m3u8?_=1797241942990
-  [--] Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 4 (DAZN IT)] -> nessun .m3u8
-  [OK] 19:30 - Italy - Serie C : Barletta vs. Sorrento [PHOENIX - Source 1 (Sky Sport 253 Italia)] -> https://edge.wedd48c.top/premium59/index.m3u8?_=1797241948703
-  [OK] 19:45 - Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 1 (Sky Sport 252 Italia)] -> https://edge.wedd48c.top/premium7/index.m3u8?_=1797241957116
-  [--] Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 2 (RAI Sport 1 IT)] -> nessun .m3u8
-  [OK] 19:45 - Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 3 (Sky Sport Max IT)] -> https://edge.wedd48c.top/premium882/index.m3u8?_=1797241962888
-  [--] Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 2 (Sky Sport 251 IT)] -> nessun .m3u8
-  [--] Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 3 (Sky Sport Uno IT)] -> nessun .m3u8
-  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 4 (Sky Sport Calcio IT)] -> https://edge.wedd48c.top/premium870/index.m3u8?_=1797241989038
-  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 5 (DAZN IT)] -> https://edge.wedd48c.top/premium69/index.m3u8?_=1797241994736
-[FALCON] Eventi raccolti: 61 | Rilevanti IT: 7
+  [OK] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 3 (ZONA DAZN Italy)] -> https://edge.wedd48c.top/premium877/index.m3u8?_=1797243953318
+  [OK] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 4 (DAZN IT)] -> https://edge.wedd48c.top/premium59/index.m3u8?_=1797243958982
+  [OK] 19:30 - Italy - Serie C : Barletta vs. Sorrento [PHOENIX - Source 1 (Sky Sport 253 Italia)] -> https://edge.wedd48c.top/premium6/index.m3u8?_=1797243964727
+  [OK] 19:45 - Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 1 (Sky Sport 252 Italia)] -> https://edge.wedd48c.top/premium7/index.m3u8?_=1797243970452
+  [OK] 19:45 - Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 2 (RAI Sport 1 IT)] -> https://edge.wedd48c.top/premium882/index.m3u8?_=1797243976195
+  [OK] 19:45 - Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 3 (Sky Sport Max IT)] -> https://edge.wedd48c.top/premium460/index.m3u8?_=1797243982158
+  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 2 (Sky Sport 251 IT)] -> https://edge.wedd48c.top/premium871/index.m3u8?_=1797243989832
+  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 3 (Sky Sport Uno IT)] -> https://edge.wedd48c.top/premium461/index.m3u8?_=1797243995578
+  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 4 (Sky Sport Calcio IT)] -> https://edge.wedd48c.top/premium870/index.m3u8?_=1797244001640
+  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 5 (DAZN IT)] -> https://edge.wedd48c.top/premium69/index.m3u8?_=1797244008151
+[FALCON] Eventi raccolti: 61 | Rilevanti IT: 5
 [TITAN] Eventi raccolti: 78 | Rilevanti IT: 19
   [--] BC Balkan Botevgrad vs. BC Roma SPQR [TITAN - Source 1] -> nessun .m3u8
   [--] Napoli BasketvsŚląsk Wrocław [TITAN - Source 1] -> nessun .m3u8
@@ -93,7 +93,7 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [--] Trento vs. Napoli Basket [TITAN - Source 1] -> nessun .m3u8
   [--] Napoli Basket vs. Niners Chemnitz [TITAN - Source 1] -> nessun .m3u8
   [--] Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1] -> nessun .m3u8
-  [OK] 19:00 - Reyer Venezia Mestre vs. Maxima Roma [TITAN - Source 1] -> https://cdnlivetv.tv/secure/api/v1/6b1248d52d4a99e073ea38f2/playlist.m3u8?token=NmIxMjQ4ZDUyZDRhOTllMDczZWEzOGYyOjE3OTcyNTY0OTU5MzI6Y2RubGl2ZXR2LnR2Ojg0YWMyZjliMjAyNTE3NzguN2Y4Nzg2MDJkYWMxYWJkNzRiYzFjMmQxZmZhODZlZjRlNTUxOTM0MGY0MTFhYmUwZTgzMTFkZjQzODQxZTczOA
+  [--] Reyer Venezia Mestre vs. Maxima Roma [TITAN - Source 1] -> nessun .m3u8
   [--] AS Monaco Basket vs. BC Roma SPQR [TITAN - Source 1] -> nessun .m3u8
   [--] Maxima Roma vs. BC Šiauliai [TITAN - Source 1] -> nessun .m3u8
   [--] KK Bosna Royal vs. BC Roma SPQR [TITAN - Source 1] -> nessun .m3u8
