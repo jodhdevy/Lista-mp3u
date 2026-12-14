@@ -4,8 +4,6 @@ import traceback
 from urllib.parse import urljoin, urlparse, quote
 from playwright.sync_api import sync_playwright
 
-# Rimane vuoto nel repository pubblico per non esporre il tuo dominio EasyProxy.
-# Opzionale: puoi impostarlo come GitHub Secret privato chiamato EASYPROXY_URL.
 EASYPROXY_URL = os.environ.get("EASYPROXY_URL", "").strip()
 
 TARGET_URL = "https://freeshot.live/live-tv/italia"
@@ -252,4 +250,9 @@ def main():
         f.write("--- LOG ESTRAZIONE ---\n")
         f.write("\n".join(debug_logs) + "\n\n")
         if errors:
-            f.
+            f.write("--- ERRORI ---\n")
+            f.write("\n".join(errors) + "\n")
+
+
+if __name__ == "__main__":
+    main()
