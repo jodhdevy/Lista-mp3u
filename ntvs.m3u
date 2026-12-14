@@ -1,6 +1,14 @@
 #EXTM3U
+#EXTINF:-1 tvg-name="Empoli FCvsVenezia [FALCON - Source 1 (Stream SD [en])]" group-title="NTVS Live",Empoli FCvsVenezia [FALCON - Source 1 (Stream SD [en])]
+https://ntvs.cx/watch/falcon/ic_6254420#source=1
+#EXTINF:-1 tvg-name="17:00 - BC Balkan BotevgradvsBC Roma SPQR [TITAN - Source 1]" group-title="NTVS Live",17:00 - BC Balkan BotevgradvsBC Roma SPQR [TITAN - Source 1]
+https://ntvs.cx/watch/titan/titan-2588536
+#EXTINF:-1 tvg-name="19:00 - Napoli BasketvsŚląsk Wrocław [TITAN - Source 1]" group-title="NTVS Live",19:00 - Napoli BasketvsŚląsk Wrocław [TITAN - Source 1]
+https://ntvs.cx/watch/titan/titan-2588535
 #EXTINF:-1 tvg-name="[IT] 20 Mediaset Italy" tvg-logo="" group-title="Italia",[IT] 20 Mediaset Italy
 https://ntvs.cx/channel/phoenix/857
+#EXTINF:-1 tvg-name="[IT] DAZN LaLiga" tvg-logo="" group-title="Italia",[IT] DAZN LaLiga
+https://ntvs.cx/channel/phoenix/538
 #EXTINF:-1 tvg-name="[IT] DAZN ZONA Italy" tvg-logo="" group-title="Italia",[IT] DAZN ZONA Italy
 https://ntvs.cx/channel/phoenix/877
 #EXTINF:-1 tvg-name="[IT] EuroSport 1 Italy" tvg-logo="" group-title="Italia",[IT] EuroSport 1 Italy
@@ -59,6 +67,8 @@ https://ntvs.cx/channel/phoenix/869
 https://ntvs.cx/channel/phoenix/462
 #EXTINF:-1 tvg-name="[IT] Sky Sport Basket Italy" tvg-logo="" group-title="Italia",[IT] Sky Sport Basket Italy
 https://ntvs.cx/channel/phoenix/875
+#EXTINF:-1 tvg-name="[IT] Sky Sport Bundesliga 1 HD" tvg-logo="" group-title="Italia",[IT] Sky Sport Bundesliga 1 HD
+https://ntvs.cx/channel/phoenix/558
 #EXTINF:-1 tvg-name="[IT] Sky Sport Calcio Italy" tvg-logo="" group-title="Italia",[IT] Sky Sport Calcio Italy
 https://ntvs.cx/channel/phoenix/870
 #EXTINF:-1 tvg-name="[IT] Sky Sport F1 Italy" tvg-logo="" group-title="Italia",[IT] Sky Sport F1 Italy
@@ -71,7 +81,15 @@ https://ntvs.cx/channel/phoenix/575
 https://ntvs.cx/channel/phoenix/576
 #EXTINF:-1 tvg-name="[IT] Sky Sport UNO Italy" tvg-logo="" group-title="Italia",[IT] Sky Sport UNO Italy
 https://ntvs.cx/channel/phoenix/461
+#EXTINF:-1 tvg-name="[IT] Sky Sports Cricket" tvg-logo="" group-title="Italia",[IT] Sky Sports Cricket
+https://ntvs.cx/channel/phoenix/65
 #EXTINF:-1 tvg-name="[IT] Sky Sports Golf Italy" tvg-logo="" group-title="Italia",[IT] Sky Sports Golf Italy
 https://ntvs.cx/channel/phoenix/574
+#EXTINF:-1 tvg-name="[IT] Sky Sports Main Event" tvg-logo="" group-title="Italia",[IT] Sky Sports Main Event
+https://ntvs.cx/channel/phoenix/38
+#EXTINF:-1 tvg-name="[IT] Sky sports Premier League" tvg-logo="" group-title="Italia",[IT] Sky sports Premier League
+https://ntvs.cx/channel/phoenix/130
+#EXTINF:-1 tvg-name="[IT] Sky Sports+ Plus" tvg-logo="" group-title="Italia",[IT] Sky Sports+ Plus
+https://ntvs.cx/channel/phoenix/36
 #EXTINF:-1 tvg-name="[IT] Sky UNO Italy" tvg-logo="" group-title="Italia",[IT] Sky UNO Italy
 https://ntvs.cx/channel/phoenix/881
