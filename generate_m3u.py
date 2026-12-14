@@ -9,159 +9,128 @@ OUTPUT_FILE = "italia.m3u"
 DEBUG_FILE = "debug.txt"
 
 
-def clean_attr(value) -> str:
-    if not value:
-        return ""
-    return re.sub(r"\s+", " ", str(value)).replace('"', "").strip()
+def clean(val) -> str:
+    return re.sub(r"\s+", " ", str(val or "")).replace('"', "").replace(",", " ").strip()
 
 
-def is_italian_channels_endpoint(url: str) -> bool:
-    decoded = unquote(url).lower()
-    if "channels.json" not in decoded:
-        return False
-    return "filter[group]=italy" in decoded or "group=italy" in decoded
+def is_it_url(url: str) -> bool:
+    u = unquote(url).lower()
+    return "channels.json" in u and ("filter[group]=italy" in u or "group=italy" in u)
 
 
-def is_italian_group(group_value) -> bool:
-    if not group_value:
+def is_it_group(val) -> bool:
+    if not val:
         return True
-    g = str(group_value).strip().lower()
+    g = str(val).strip().lower()
     return g in ("italy", "italia", "it", "ita") or "italy" in g or "italia" in g
 
 
-def extract_streams_from_item(obj: dict) -> list:
-    urls = []
-
-    for key in ("url", "stream", "stream_url", "link", "m3u8", "hls", "src", "source", "play_url", "file"):
-        val = obj.get(key)
-        if isinstance(val, str) and val.startswith("http"):
-            urls.append(val.strip())
-
-    for key in ("streams", "sources", "links", "urls", "servers", "episodes", "channels_list"):
-        val = obj.get(key)
-        if isinstance(val, list):
-            for entry in val:
-                if isinstance(entry, str) and entry.startswith("http"):
-                    urls.append(entry.strip())
-                elif isinstance(entry, dict):
-                    for sub_key in ("url", "stream", "stream_url", "link", "m3u8", "hls", "src", "source", "file"):
-                        sub_val = entry.get(sub_key)
-                        if isinstance(sub_val, str) and sub_val.startswith("http"):
-                            urls.append(sub_val.strip())
+def get_urls(obj: dict) -> list:
+    out = []
+    for k in ("url", "stream", "stream_url", "link", "m3u8", "hls", "src", "source", "play_url", "file"):
+        v = obj.get(k)
+        if isinstance(v, str) and v.startswith("http"):
+            out.append(v.strip())
+    for k in ("streams", "sources", "links", "urls", "servers"):
+        v = obj.get(k)
+        if isinstance(v, list):
+            for e in v:
+                if isinstance(e, str) and e.startswith("http"):
+                    out.append(e.strip())
+                elif isinstance(e, dict):
+                    for sk in ("url", "stream", "stream_url", "link", "m3u8", "hls", "src", "source", "file"):
+                        sv = e.get(sk)
+                        if isinstance(sv, str) and sv.startswith("http"):
+                            out.append(sv.strip())
                             break
+    return out
 
-    return urls
 
-
-def extract_from_json_obj(obj, results):
+def parse_json(obj, results):
     if isinstance(obj, list):
         for item in obj:
-            extract_from_json_obj(item, results)
+            parse_json(item, results)
     elif isinstance(obj, dict):
-        raw_country = (
-            obj.get("country")
-            or obj.get("code")
-            or obj.get("country_code")
-            or obj.get("group")
-            or obj.get("group_title")
-            or obj.get("category")
-            or obj.get("language")
-        )
-
-        if raw_country and not is_italian_group(raw_country):
+        grp = obj.get("country") or obj.get("group") or obj.get("group_title") or obj.get("category")
+        if grp and not is_it_group(grp):
             return
-
-        name = (
-            obj.get("name")
-            or obj.get("title")
-            or obj.get("channel")
-            or obj.get("channel_name")
-            or obj.get("tvg_name")
-            or obj.get("label")
-        )
-        logo = (
-            obj.get("logo")
-            or obj.get("poster")
-            or obj.get("image")
-            or obj.get("icon")
-            or obj.get("tvg_logo")
-            or ""
-        )
-
+        name = obj.get("name") or obj.get("title") or obj.get("channel") or obj.get("label")
+        logo = obj.get("logo") or obj.get("poster") or obj.get("image") or obj.get("icon") or ""
         if isinstance(name, str) and name.strip():
-            stream_urls = extract_streams_from_item(obj)
-            for idx, s_url in enumerate(stream_urls, start=1):
-                display_name = name.strip() if len(stream_urls) == 1 else f"{name.strip()} [Link {idx}]"
-                results.append({
-                    "name": display_name,
-                    "url": s_url,
-                    "group": "Italy",
-                    "logo": logo.strip() if isinstance(logo, str) else "",
-                })
-
-        for val in obj.values():
-            if isinstance(val, (dict, list)):
-                extract_from_json_obj(val, results)
+            urls = get_urls(obj)
+            for i, u in enumerate(urls, 1):
+                label = name.strip() if len(urls) == 1 else f"{name.strip()} [Link {i}]"
+                results.append({"name": label, "url": u, "logo": logo if isinstance(logo, str) else ""})
+        for v in obj.values():
+            if isinstance(v, (dict, list)):
+                parse_json(v, results)
 
 
 def main():
-    captured_channels = []
-    network_log = []
-    json_samples = []
-    errors_log = []
-    page_title = "N/A"
-    body_preview = "N/A"
-
+    channels, logs, errors = [], [], []
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(
-                headless=True,
-                args=[
-                    "--no-sandbox",
-                    "--disable-dev-shm-usage",
-                    "--disable-blink-features=AutomationControlled",
-                ],
-            )
-            context = browser.new_context(
-                locale="it-IT",
-                user_agent=(
-                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-                    " (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-                ),
-                viewport={"width": 1280, "height": 900},
-            )
-            page = context.new_page()
+            browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+            page = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
 
-            def handle_response(response):
-                url = response.url
-                if any(url.lower().endswith(ext) for ext in (".png", ".jpg", ".jpeg", ".svg", ".css", ".woff", ".woff2", ".ico", ".webp")):
-                    return
-                network_log.append(f"[{response.status}] {url}")
-                try:
-                    if is_italian_channels_endpoint(url):
-                        raw_text = response.text()
-                        data = json.loads(raw_text)
-                        json_samples.append(f"URL: {url} | DATA: {json.dumps(data)[:1000]}")
-                        extract_from_json_obj(data, captured_channels)
-                except Exception:
-                    pass
+            def on_resp(res):
+                if is_it_url(res.url):
+                    logs.append(f"[{res.status}] {res.url}")
+                    try:
+                        parse_json(json.loads(res.text()), channels)
+                    except Exception as e:
+                        errors.append(f"JSON parse: {e}")
 
-            page.on("response", handle_response)
+            page.on("response", on_resp)
+            page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_timeout(4000)
 
-            try:
-                page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=45000)
-                page.wait_for_timeout(4000)
+            selects = page.locator("select")
+            for i in range(selects.count()):
+                sel = selects.nth(i)
+                if "Italy" in sel.inner_text():
+                    sel.select_option(label="Italy")
+                    page.wait_for_timeout(3000)
+                    break
 
-                italy_selected = False
-                try:
-                    selects = page.locator("select")
-                    for i in range(selects.count()):
-                        sel = selects.nth(i)
-                        options_text = sel.inner_text()
-                        if "Italy" in options_text:
-                            sel.select_option(label="Italy")
-                            italy_selected = True
-                            page.wait_for_timeout(3000)
-                            break
-                except Exception as e:
-                    errors_log.
+            for _ in range(3):
+                page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                page.wait_for_timeout(800)
+
+            if not channels:
+                raw = page.evaluate(
+                    "async () => (await fetch('/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy')).text()"
+                )
+                if raw:
+                    parse_json(json.loads(raw), channels)
+
+            browser.close()
+    except Exception:
+        errors.append(traceback.format_exc())
+
+    unique, seen = [], set()
+    for ch in channels:
+        key = (ch["name"].lower(), ch["url"])
+        if key not in seen:
+            seen.add(key)
+            unique.append(ch)
+
+    nl = chr(10)
+    m3u = ["#EXTM3U"]
+    for ch in unique:
+        n, lg = clean(ch["name"]), clean(ch["logo"])
+        m3u.append(f'#EXTINF:-1 tvg-name="{n}" tvg-logo="{lg}" group-title="Italy",{n}')
+        m3u.append(ch["url"])
+
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        f.write(nl.join(m3u) + nl)
+
+    dbg = [f"CANALI ITALIANI ESTRATTI: {len(unique)}", "--- ENDPOINT ---"] + logs
+    if errors:
+        dbg += ["--- ERRORI ---"] + errors
+    with open(DEBUG_FILE, "w", encoding="utf-8") as f:
+        f.write(nl.join(dbg) + nl)
+
+
+if __name__ == "__main__":
+    main()
