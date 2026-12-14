@@ -1,15 +1,14 @@
 import re
 import traceback
-from urllib.parse import urljoin, urlparse, urlunparse
+from urllib.parse import urljoin, urlparse, parse_qs, urlencode, urlunparse
 from playwright.sync_api import sync_playwright
 
-BASE_URL = "https://ntvs.cx"
-CHANNELS_URL = "https://ntvs.cx/channels"
-LIVE_SERVERS = [
-    ("raptor", "https://ntvs.cx/matches/raptor"),
-    ("phoenix", "https://ntvs.cx/matches/phoenix"),
-    ("falcon", "https://ntvs.cx/matches/falcon"),
-    ("titan", "https://ntvs.cx/matches/titan"),
+MIRROR_INDEX_URL = "https://ntvx.link"
+DEFAULT_DOMAINS = [
+    "https://ntvs.cx",
+    "https://ntv.cx",
+    "https://ntv.st",
+    "https://ntvstream.cx",
 ]
 
 OUTPUT_FILE = "ntvs.m3u"
@@ -25,7 +24,7 @@ ITALIAN_DOMESTIC_CHANNELS = (
     "cine34", "la5", "sportitalia", "supertennis", "sky sport", "dazn",
 )
 
-# Eventi e squadre italiane (evita "inter" generico per non prendere Inter D'Escaldes / Inter Bratislava)
+# Eventi e squadre italiane
 ITALIAN_EVENT_KEYWORDS = (
     "serie a", "seriea", "serie b", "serieb", "serie c", "coppa italia",
     "supercoppa", "italy", "italia", "italian", "azzurri",
@@ -56,7 +55,8 @@ INTERNATIONAL_IT_BROADCAST_EVENTS = (
 
 FOREIGN_MARKERS = {
     "en", "eng", "uk", "usa", "us", "ca", "canada",
-    "es", "esp", "spain", "latam", "mx", "mexico", "argentina", "br", "brazil",
+    "es", "esp", "spain", "latam", "mx", "mexico", "arg", "argentina",
+    "br", "bra", "brazil", "chi", "col", "uru", "per", "ven", "ecu",
     "de", "ger", "germany", "at", "austria", "ch",
     "fr", "fra", "france",
     "pt", "por", "portugal",
@@ -65,7 +65,7 @@ FOREIGN_MARKERS = {
     "tr", "tur", "turkey",
     "ar", "ara", "arabic",
     "ru", "rus", "russia",
-    "gr", "greece", "cyprus",
+    "gr", "greece", "cy", "cyprus",
     "ro", "romania", "bg", "bulgaria",
     "rs", "serbia", "hr", "croatia",
     "cz", "czech", "sk", "slovakia", "hu", "hungary",
@@ -78,7 +78,7 @@ FOREIGN_BROADCASTER_SUBSTRINGS = (
     "astro", "arena sport", "arena 1", "arena 2", "arena 3", "digi sport",
     "prima sport", "ziggo", "max sport", "telemundo", "supersport", "sport tv",
     "polsat", "eleven sport", "cytavision", "magentasport", "tv2 sport",
-    "tv4", "srf", "das erste", "tvp", "ct sport", "rtvs", "m+ ",
+    "tv4", "srf", "das erste", "tvp", "ct sport", "rtvs", "m+ ", "espn",
     "dazn1 de", "dazn2 de", "dazn 1 de", "dazn 2 de",
     "event sd stream", "backup stream", "stream sd", "stream hd",
 )
@@ -110,12 +110,76 @@ def normalize_vs_spacing(text: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
-def normalize_channel_url(raw_url: str = "", ch_id: str = "") -> str:
+def check_domain_alive(page, base_url: str) -> bool:
+    try:
+        resp = page.goto(f"{base_url}/channels", wait_until="domcontentloaded", timeout=15000)
+        if not resp or resp.status >= 400:
+            return False
+        page.wait_for_timeout(1500)
+        has_links = page.locator("a[href*='/channel/'], a[href*='/matches']").count() > 0
+        return has_links
+    except Exception:
+        return False
+
+
+def fetch_online_mirrors_from_index(page) -> list:
+    """Legge da ntvx.link eventuali nuovi domini contrassegnati come Online."""
+    discovered = []
+    try:
+        resp = page.goto(MIRROR_INDEX_URL, wait_until="domcontentloaded", timeout=15000)
+        if not resp or resp.status >= 400:
+            return discovered
+        page.wait_for_timeout(1200)
+        raw_domains = page.evaluate("""() => {
+            const out = [];
+            const text = document.body ? document.body.innerText : '';
+            const lines = text.split('\\n').map(l => l.trim()).filter(Boolean);
+            for (let i = 0; i < lines.length; i++) {
+                const m = lines[i].match(/^([a-z0-9-]+\\.[a-z]{2,})$/i);
+                if (m) {
+                    const context = (lines[i] + ' ' + (lines[i + 1] || '')).toLowerCase();
+                    if (context.includes('online')) {
+                        out.push('https://' + m[1].toLowerCase());
+                    }
+                }
+            }
+            return out;
+        }""")
+        for d in raw_domains:
+            if d not in discovered:
+                discovered.append(d)
+    except Exception:
+        pass
+    return discovered
+
+
+def resolve_working_base_url(page, debug_logs: list) -> str:
+    primary = DEFAULT_DOMAINS[0]
+    if check_domain_alive(page, primary):
+        debug_logs.append(f"DOMINIO ATTIVO: {primary} (principale)")
+        return primary
+
+    debug_logs.append(f"DOMINIO PRINCIPALE NON RAGGIUNGIBILE ({primary}), controllo mirror su {MIRROR_INDEX_URL}...")
+    candidates = []
+    for d in fetch_online_mirrors_from_index(page) + DEFAULT_DOMAINS[1:]:
+        if d not in candidates and d != primary:
+            candidates.append(d)
+
+    for candidate in candidates:
+        if check_domain_alive(page, candidate):
+            debug_logs.append(f"DOMINIO ATTIVO (FALLBACK): {candidate}")
+            return candidate
+
+    debug_logs.append(f"NESSUN MIRROR RISPONDE, uso fallback predefinito: {primary}")
+    return primary
+
+
+def normalize_channel_url(base_url: str, raw_url: str = "", ch_id: str = "") -> str:
     if ch_id and str(ch_id).isdigit():
-        return f"{BASE_URL}/channel/phoenix/{ch_id}"
+        return f"{base_url}/channel/phoenix/{ch_id}"
     m = re.search(r"/channel/[^/]+/(\d+)", raw_url)
     if m:
-        return f"{BASE_URL}/channel/phoenix/{m.group(1)}"
+        return f"{base_url}/channel/phoenix/{m.group(1)}"
     if raw_url.startswith("http"):
         return raw_url.strip()
     return ""
@@ -179,8 +243,16 @@ def classify_source(source_label: str, event_is_italian: bool, server_name: str)
     return event_is_italian
 
 
+def build_source_url(base_event_url: str, source_idx: int, current_page_url: str = "") -> str:
+    target = current_page_url if current_page_url and current_page_url != base_event_url else base_event_url
+    parsed = urlparse(target)
+    qs = parse_qs(parsed.query)
+    qs["source"] = [str(source_idx)]
+    new_query = urlencode(qs, doseq=True)
+    return urlunparse(parsed._replace(query=new_query, fragment=""))
+
+
 def get_active_player_iframe(page) -> str:
-    """Legge l'URL dell'iframe video attualmente attivo nella pagina evento."""
     return page.evaluate("""() => {
         const iframes = Array.from(document.querySelectorAll('iframe[src]'));
         for (const f of iframes) {
@@ -193,10 +265,10 @@ def get_active_player_iframe(page) -> str:
     }""")
 
 
-def extract_json_channels(obj, results: list):
+def extract_json_channels(obj, base_url: str, results: list):
     if isinstance(obj, list):
         for item in obj:
-            extract_json_channels(item, results)
+            extract_json_channels(item, base_url, results)
     elif isinstance(obj, dict):
         name = obj.get("name") or obj.get("title") or obj.get("channel_name")
         ch_id = obj.get("id") or obj.get("channel_id")
@@ -205,7 +277,7 @@ def extract_json_channels(obj, results: list):
         logo = str(obj.get("logo") or obj.get("image") or obj.get("icon") or "")
 
         if isinstance(name, str) and name.strip() and ("/channel/" in raw_url or ch_id):
-            final_url = normalize_channel_url(raw_url, str(ch_id or ""))
+            final_url = normalize_channel_url(base_url, raw_url, str(ch_id or ""))
             if final_url and "/channel/" in final_url:
                 results.append({
                     "name": clean_str(name),
@@ -216,18 +288,19 @@ def extract_json_channels(obj, results: list):
 
         for v in obj.values():
             if isinstance(v, (dict, list)):
-                extract_json_channels(v, results)
+                extract_json_channels(v, base_url, results)
 
 
-def scrape_247_channels(page, errors: list) -> list:
+def scrape_247_channels(page, base_url: str, errors: list) -> list:
     raw_channels = []
+    channels_url = f"{base_url}/channels"
 
     def on_response(resp):
         u = resp.url
         try:
             ct = resp.headers.get("content-type", "").lower()
             if "json" in ct or "api" in u.lower():
-                extract_json_channels(resp.json(), raw_channels)
+                extract_json_channels(resp.json(), base_url, raw_channels)
         except Exception:
             pass
 
@@ -247,7 +320,7 @@ def scrape_247_channels(page, errors: list) -> list:
         }""")
 
         for item in items:
-            full_url = normalize_channel_url(urljoin(BASE_URL, item["href"]))
+            full_url = normalize_channel_url(base_url, urljoin(base_url, item["href"]))
             name = item["text"].split("\n")[0].strip()
             if full_url and name:
                 raw_channels.append({
@@ -257,8 +330,9 @@ def scrape_247_channels(page, errors: list) -> list:
                     "logo": clean_str(item["logo"]),
                 })
 
-    page.goto(CHANNELS_URL, wait_until="domcontentloaded", timeout=40000)
-    page.wait_for_timeout(3000)
+    if not page.url.startswith(channels_url):
+        page.goto(channels_url, wait_until="domcontentloaded", timeout=40000)
+        page.wait_for_timeout(2500)
 
     for _ in range(5):
         collect_dom()
@@ -362,11 +436,17 @@ def parse_match_card(m: dict) -> dict:
     }
 
 
-def scrape_live_servers(page, debug_logs: list, errors: list) -> list:
+def scrape_live_servers(page, base_url: str, debug_logs: list, errors: list) -> list:
+    live_servers = [
+        ("raptor", f"{base_url}/matches/raptor"),
+        ("phoenix", f"{base_url}/matches/phoenix"),
+        ("falcon", f"{base_url}/matches/falcon"),
+        ("titan", f"{base_url}/matches/titan"),
+    ]
     live_entries = []
     seen_entry_urls = set()
 
-    for server_name, server_url in LIVE_SERVERS:
+    for server_name, server_url in live_servers:
         server_upper = server_name.upper()
         collected_by_url = {}
 
@@ -416,7 +496,7 @@ def scrape_live_servers(page, debug_logs: list, errors: list) -> list:
             for ev in events_to_visit:
                 try:
                     page.goto(ev["url"], wait_until="domcontentloaded", timeout=25000)
-                    page.wait_for_timeout(1400)
+                    page.wait_for_timeout(1200)
 
                     select_loc = page.locator("select").first
                     sources_found = []
@@ -433,29 +513,13 @@ def scrape_live_servers(page, debug_logs: list, errors: list) -> list:
                             if not classify_source(label, ev["is_italian"], server_name):
                                 continue
 
-                            # Seleziona la sorgente dal <select> per aggiornare l'iframe del player
                             try:
                                 select_loc.select_option(index=opt["idx"])
-                                page.wait_for_timeout(700)
+                                page.wait_for_url(f"**source={opt['idx']}**", timeout=1200)
                             except Exception:
                                 pass
 
-                            current_url = page.url
-                            iframe_url = get_active_player_iframe(page)
-
-                            if opt["idx"] == 0 and current_url == ev["url"]:
-                                # Source 1 (caricata di default): URL nativo della pagina evento
-                                final_stream_url = ev["url"]
-                            elif current_url != ev["url"]:
-                                final_stream_url = current_url
-                            elif opt["value"].startswith("http"):
-                                final_stream_url = opt["value"]
-                            elif iframe_url:
-                                final_stream_url = iframe_url
-                            else:
-                                parsed = urlparse(ev["url"])
-                                final_stream_url = urlunparse(parsed._replace(fragment=f"source={opt['idx'] + 1}"))
-
+                            final_stream_url = build_source_url(ev["url"], opt["idx"], page.url)
                             sources_found.append((label, final_stream_url))
                             resolved_details.append(f"{label} -> {final_stream_url}")
 
@@ -465,10 +529,14 @@ def scrape_live_servers(page, debug_logs: list, errors: list) -> list:
                         for det in resolved_details:
                             debug_logs.append(f"       * {det}")
                     else:
-                        if ev["is_italian"]:
+                        if ev["is_italian"] and get_active_player_iframe(page):
                             sources_found.append(("Source 1", ev["url"]))
                             debug_logs.append(
-                                f"  -> {ev['title']} ({server_upper}): nessun <select>, link diretto salvato"
+                                f"  -> {ev['title']} ({server_upper}): player diretto attivo salvato"
+                            )
+                        else:
+                            debug_logs.append(
+                                f"  -> {ev['title']} ({server_upper}): nessuno stream attivo (evento futuro)"
                             )
 
                     prefix_time = f"{ev['time']} - " if ev["time"] else ""
@@ -524,8 +592,9 @@ def main():
                 else route.continue_(),
             )
 
-            channels_247 = scrape_247_channels(page, errors)
-            live_events = scrape_live_servers(page, debug_logs, errors)
+            active_base_url = resolve_working_base_url(page, debug_logs)
+            channels_247 = scrape_247_channels(page, active_base_url, errors)
+            live_events = scrape_live_servers(page, active_base_url, debug_logs, errors)
 
             browser.close()
     except Exception:
