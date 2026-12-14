@@ -83,8 +83,8 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 17:00 - Genoa vs. Udinese [RAPTOR - Source 2 (GENOAVSUDINESE-1)] -> https://ntvs.cx/watch/raptor/ppv-33810?source=1
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=0
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=1
-[FALCON] Eventi raccolti: 67 | Rilevanti IT: 5
-[TITAN] Eventi raccolti: 80 | Rilevanti IT: 19
+[FALCON] Eventi raccolti: 63 | Rilevanti IT: 3
+[TITAN] Eventi raccolti: 79 | Rilevanti IT: 19
   [OK] 17:00 - BC Balkan Botevgrad vs. BC Roma SPQR [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588536
   [OK] 19:00 - Napoli BasketvsŚląsk Wrocław [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588535
   [OK] 20:00 - Inter Milan vs. Lazio [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2612849
