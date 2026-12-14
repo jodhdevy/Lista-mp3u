@@ -1,5 +1,5 @@
 CANALI 24/7 TROVATI: 38
-EVENTI LIVE TROVATI: 52
+EVENTI LIVE TROVATI: 50
 
 --- LOG ESTRAZIONE ---
 DOMINIO ATTIVO: https://ntvs.cx (principale)
@@ -57,8 +57,7 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 4 (Sky Sport Calcio IT)] -> https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=3
   [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 5 (DAZN IT)] -> https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=4
 [RAPTOR] Eventi raccolti: 73 | Rilevanti IT: 13
-  [OK] 17:30 - Atalanta vs. Genoa [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33497?source=0
-  [OK] 17:30 - Atalanta vs. Genoa [RAPTOR - Source 2 (ATALANTAVSGENOA-1)] -> https://ntvs.cx/watch/raptor/ppv-33497?source=1
+  [OK] 17:30 - Atalanta vs. Genoa [RAPTOR - Source 1] -> https://ntvs.cx/watch/raptor/ppv-33497
   [OK] 19:45 - Juventus vs. Monza [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33498?source=0
   [OK] 19:45 - Juventus vs. Monza [RAPTOR - Source 2 (JUVENTUSVSMONZA-1)] -> https://ntvs.cx/watch/raptor/ppv-33498?source=1
   [OK] 20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)] -> https://ntvs.cx/watch/raptor/ppv-33815?source=0
@@ -67,8 +66,7 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 17:30 - Frosinone vs. Lazio [RAPTOR - Source 2 (FROSINONEVSLAZIO-1)] -> https://ntvs.cx/watch/raptor/ppv-33802?source=1
   [OK] 19:45 - Lecce vs. Inter Milan [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33803?source=0
   [OK] 19:45 - Lecce vs. Inter Milan [RAPTOR - Source 2 (LECCEVSINTERMILAN-1)] -> https://ntvs.cx/watch/raptor/ppv-33803?source=1
-  [OK] 14:00 - Sassuolo vs. Parma [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33804?source=0
-  [OK] 14:00 - Sassuolo vs. Parma [RAPTOR - Source 2 (SASSUOLOVSPARMA-1)] -> https://ntvs.cx/watch/raptor/ppv-33804?source=1
+  [OK] 14:00 - Sassuolo vs. Parma [RAPTOR - Source 1] -> https://ntvs.cx/watch/raptor/ppv-33804
   [OK] 17:00 - AC Milan vs. Como [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33805?source=0
   [OK] 17:00 - AC Milan vs. Como [RAPTOR - Source 2 (ACMILANVSCOMO-1)] -> https://ntvs.cx/watch/raptor/ppv-33805?source=1
   [OK] 19:45 - AS Roma vs. Juventus [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33806?source=0
@@ -83,8 +81,8 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 17:00 - Genoa vs. Udinese [RAPTOR - Source 2 (GENOAVSUDINESE-1)] -> https://ntvs.cx/watch/raptor/ppv-33810?source=1
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=0
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=1
-[FALCON] Eventi raccolti: 60 | Rilevanti IT: 4
-[TITAN] Eventi raccolti: 78 | Rilevanti IT: 19
+[FALCON] Eventi raccolti: 61 | Rilevanti IT: 3
+[TITAN] Eventi raccolti: 82 | Rilevanti IT: 19
   [OK] 17:00 - BC Balkan Botevgrad vs. BC Roma SPQR [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588536
   [OK] 19:00 - Napoli BasketvsŚląsk Wrocław [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588535
   [OK] 20:00 - Inter Milan vs. Lazio [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2612849
