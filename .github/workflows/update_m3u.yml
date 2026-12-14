@@ -14,6 +14,7 @@ on:
       - 'generate_dlhd.py'
       - 'generate_iptvweb.py'
       - 'generate_pluto.py'
+      - 'generate_freeshot.py'
       - '.github/workflows/update_m3u.yml'
 
 concurrency:
@@ -42,7 +43,7 @@ jobs:
 
       - name: Genera file M3U
         run: |
-          for script in generate_m3u.py generate_sport.py generate_ntvs.py generate_dlhd.py generate_iptvweb.py generate_pluto.py; do
+          for script in generate_m3u.py generate_sport.py generate_ntvs.py generate_dlhd.py generate_iptvweb.py generate_pluto.py generate_freeshot.py; do
             echo "=== Avvio $script ==="
             python "$script" || echo "ERRORE in $script"
           done
