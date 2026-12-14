@@ -1,6 +1,6 @@
 TITOLO PAGINA: GEIL.TO
-CANALI TOTALI ESTRATTI: 467
-ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Impostazioni | S | SKY SPORT CALCIO (7) | Italy | ANTEPRIMA LIVE | Preferiti | Live TV | Trending | A-Z | Country: tutti | Albania | Arabia | Balkans | Bulgaria | Croatia | France | France Sport | Germany | Italy | Netherlands | Poland | Portugal | Romania | Russia | Spain | Turkey | United Kingdom | 1 | S | SKY SPORT CALCIO (7) | 08:00 – 09:45 | TSG 1899 Hoffenheim - FC Bayern Monaco | ancora 1 h 22 min | 2 | S | SKY SPORT 24 [LIVE DURING EVENTS ONLY] (7) | 04:00 – 08:30 | News Line | ancora 7 min | 3 | S | SKY UNO (7) | 07:25 – 08:30 | Foodish | ancora 7 min | 4 | S | SKY CINEMA ACTION (6) | 07:31 – 09:05 | The Transporter | ancora 42 min | 5 | S | SKY SPORT UNO (6) | 07:00 – 09:00 | Olimpia Milano - Reggio Emilia | ancora 37 min | 6 | S | SKY CINEMA DUE (7) | 06:40 – 08:25 | Il piacere è tutto mio | ancora 2 min | 7 | S | SKY ATLANTIC (7) | 07:50 – 08:40 | The Blacklist | ancora 17 min | 8 | S | SKY CINEMA UNO (6) | 08:05 – 09:40 | Se son rose | ancora 1 h 17 min | 9 | S | SKY SPORT MOTO GP (6) | 07:45 – 08:30 | GP Aragona: Sprint Race | ancora 7 min | 10 | S | SKY SPORT ARENA (7) | 07:40 – 08:35 | Messina 2
+CANALI TOTALI ESTRATTI: 452
+ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Impostazioni | S | SKY SPORT CALCIO (7) | Italy | ANTEPRIMA LIVE | Preferiti | Live TV | Trending | A-Z | Country: tutti | Albania | Arabia | Balkans | Bulgaria | Croatia | France | France Sport | Germany | Italy | Netherlands | Poland | Portugal | Romania | Russia | Spain | Turkey | United Kingdom | 1 | S | SKY SPORT CALCIO (7) | 08:00 – 09:45 | TSG 1899 Hoffenheim - FC Bayern Monaco | ancora 49 min | 2 | S | SKY CINEMA ACTION (6) | 07:31 – 09:05 | The Transporter | ancora 9 min | 3 | S | SKY SPORT 24 [LIVE DURING EVENTS ONLY] (7) | 08:30 – 09:30 | Ep.17 Goleador: L'ora dei gol 2025 ┊ 17 | ancora 34 min | 4 | S | SKY CINEMA COMEDY (6) | 08:25 – 09:50 | I delitti del BarLume - La carta più alta | ancora 54 min | 5 | S | SKY ATLANTIC (7) | 08:40 – 09:30 | The Blacklist | ancora 34 min | 6 | S | SKY SPORT NBA (7) | 08:55 – 10:55 | Miami Heat - New York Knicks | ancora 1 h 59 min | 7 | S | SKY UNO (7) | 08:30 – 09:55 | MasterChef Italia | ancora 59 min | 8 | S | SKY SPORT UNO (6) | 07:00 – 09:00 | Olimpia Milano - Reggio Emilia | ancora 4 min | 9 | S | SKY CINEMA UNO (6) | 08:05 – 09:40 | Se son rose | a
 
 --- RICHIESTE INTERCETTATE ---
 [200] https://geil.to/
@@ -8,8 +8,8 @@ ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Im
 [200] https://geil.to/vuma/b26f9c83ccc09ea8/mhub-boot.js
 [200] https://geil.to/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/vod/mhub-addon.json?region=IT&language=it
-[200] https://geil.to/subtitle/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/live/mhub-addon.json?region=IT&language=it
+[200] https://geil.to/subtitle/mhub-addon.json?region=IT&language=it
 [204] https://geil.to/visit
 [200] https://www.mhub.mx/tmdb/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/subtitle/mhub-addon.json?region=IT&language=it
@@ -19,11 +19,7 @@ ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Im
 [200] https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending
 [200] https://geil.to/live/resolve?region=IT&language=it&url=https%3A%2F%2Fgeil.to%2Flive%2Fplay%2F449990998
 [200] https://geil.to/vuma/b26f9c83ccc09ea8/hls.mjs
-[200] https://dh1d0x4vhplnwwy.fu8oefd4v2dvlmaarur6crfp.com/sunshine/_g3WWT6SPPgvuo4TYK4V_r75pK2JVio5XeU85lxCfBWDJuUk28lcW1HpFt0jIMoMelqmvS3I330qp6Iy1f8n0hHY3KDUr7aNJpy2pUr_ZjpKecrguMwVG3oB7Z5mXfqruQLeA2NQR2_5BJSvhMQ78B1wKMbUdFq8DxZEAclwRRFtClfud4eYpQfdnA233HD0kof7ASyjs_3ylb6SZQGAxlc0WzuIdX6z25NaFfQz3x0OdH9KWfIjXbrtMt5Deavk/hls/index.m3u8
-[200] https://dh1d0x4vhplnwwy.fu8oefd4v2dvlmaarur6crfp.com/sunshine/_g3WWT6SPPgvuo4TYK4V_r75pK2JVio5XeU85lxCfBWDJuUk28lcW1HpFt0jIMoMelqmvS3I330qp6Iy1f8n0hHY3KDUr7aNJpy2pUr_ZjpKecrguMwVG3oB7Z5mXfqruQLeA2NQR2_5BJSvhMQ78B1wKMbUdFq8DxZEAclwRRFtClfud4eYpQfdnA233HD0kof7ASyjs_3ylb6SZQGAxlc0WzuIdX6z25NaFfQz3x0OdH9KWfIjXbrtMt5Deavk/hls/6b1fa52b_1797236062.ts
 [200] https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
-[200] https://dh1d0x4vhplnwwy.fu8oefd4v2dvlmaarur6crfp.com/sunshine/_g3WWT6SPPgvuo4TYK4V_r75pK2JVio5XeU85lxCfBWDJuUk28lcW1HpFt0jIMoMelqmvS3I330qp6Iy1f8n0hHY3KDUr7aNJpy2pUr_ZjpKecrguMwVG3oB7Z5mXfqruQLeA2NQR2_5BJSvhMQ78B1wKMbUdFq8DxZEAclwRRFtClfud4eYpQfdnA233HD0kof7ASyjs_3ylb6SZQGAxlc0WzuIdX6z25NaFfQz3x0OdH9KWfIjXbrtMt5Deavk/hls/6b1fa52b_1797236063.ts
-[200] https://dh1d0x4vhplnwwy.fu8oefd4v2dvlmaarur6crfp.com/sunshine/_g3WWT6SPPgvuo4TYK4V_r75pK2JVio5XeU85lxCfBWDJuUk28lcW1HpFt0jIMoMelqmvS3I330qp6Iy1f8n0hHY3KDUr7aNJpy2pUr_ZjpKecrguMwVG3oB7Z5mXfqruQLeA2NQR2_5BJSvhMQ78B1wKMbUdFq8DxZEAclwRRFtClfud4eYpQfdnA233HD0kof7ASyjs_3ylb6SZQGAxlc0WzuIdX6z25NaFfQz3x0OdH9KWfIjXbrtMt5Deavk/hls/6b1fa52b_1797236064.ts
 
 --- CAMPIONI JSON ---
 URL: https://geil.to/mhub-addon.json?region=IT&language=it
@@ -32,11 +28,11 @@ DATA: {"id": "geil-addons", "name": "GEIL.TO", "specVersion": 2, "description": 
 URL: https://geil.to/vod/mhub-addon.json?region=IT&language=it
 DATA: {"id": "geil-vod", "name": "GEIL.TO Movies & Series", "specVersion": 2, "version": "1.0.0", "description": "Streaming sources for movies and series.", "icon": "https://geil.to/icon.png", "resources": ["source", "resolve"], "types": ["video", "series"], "idPrefixes": ["imdb", "tmdb"], "urlPatterns": ["*//dood.yt/*", "*//dood.to/*", "*//dood.la/*", "*//dood.li/*", "*//dood.pm/*", "*//dood.re/*", "*//dood.so/*", "*//dood.watch/*", "*//dood.wf/*", "*//dood.work/*", "*//doods.pro/*", "*//doodstream.com/*", "*//dooodster.com/*", "*//ds2video.com/*", "*//doply.net/*", "*//vide0.net/*", "*//d000d.com/*", "*//vidply.com/*", "*//myvidplay.com/*", "*//playmogo.com/*", "*//myplyvid.com/*", "*//filemoon.to/*", "*//filemoon.sx/*", "*//mixdrop*.*/*", "*//mdy48tn97.com/*", "*//md3b0j6hj.com/*", "*//m1xdrop.net/*", "*//miixdrop.net/*", "*//supervideo.cc/*", "*//supervideo.tv/*", "*//veev.to/*", "*//poophq.com/*", "*//doods.to/*", "*//vidsonic.net/*", "*//voe.sx/*"], "requires": [{"url": "https://www.mh
 
-URL: https://geil.to/subtitle/mhub-addon.json?region=IT&language=it
-DATA: {"id": "geil-subtitle", "name": "GEIL.TO Subtitles", "specVersion": 2, "version": "1.0.0", "description": "Subtitles for movies and series.", "icon": "https://geil.to/icon.png", "resources": ["subtitle"], "types": ["video", "series"], "idPrefixes": ["imdb", "tmdb"], "adult": false, "identity": "none", "cache": {"subtitle": 86400}}
-
 URL: https://geil.to/live/mhub-addon.json?region=IT&language=it
 DATA: {"id": "geil-live", "name": "GEIL.TO Live TV", "specVersion": 2, "version": "1.0.0", "description": "Live TV channels.", "icon": "https://geil.to/icon.png", "resources": ["catalog", "item", "resolve"], "types": ["live"], "catalogs": [{"id": "channels", "name": "Live TV", "type": "live", "options": {"shape": "landscape", "displayName": true}, "features": {"search": true, "sort": [{"id": "trending", "name": "Trending"}, {"id": "name", "name": "A-Z"}]}}], "dashboard": [{"name": "Trending TV channels", "catalog": "channels", "sort": "trending"}], "urlPatterns": ["*/live/play/*"], "adult": false, "identity": "optional", "cache": {"catalog": 300, "item": 300}}
+
+URL: https://geil.to/subtitle/mhub-addon.json?region=IT&language=it
+DATA: {"id": "geil-subtitle", "name": "GEIL.TO Subtitles", "specVersion": 2, "version": "1.0.0", "description": "Subtitles for movies and series.", "icon": "https://geil.to/icon.png", "resources": ["subtitle"], "types": ["video", "series"], "idPrefixes": ["imdb", "tmdb"], "adult": false, "identity": "none", "cache": {"subtitle": 86400}}
 
 URL: https://www.mhub.mx/tmdb/mhub-addon.json?region=IT&language=it
 DATA: {"id": "tmdb", "name": "The Movie Database", "specVersion": 2, "version": "2.0.0", "description": "Movie and series infos provided by The Movie Database.", "icon": "https://www.themoviedb.org/assets/apple-touch-icon-57ed4b3b0450fd5e9a0c20f34e814b82adaa1085c79bdde2f00ca8787b63d2c4.png", "resources": ["catalog", "item"], "types": ["video", "series", "page"], "idPrefixes": ["tmdb", "imdb", "tvdb", "tvrage"], "identity": "optional", "adult": false, "catalogs": [{"id": "movie", "name": "Movies", "type": "video", "options": {"displayName": false}, "features": {"search": true, "sort": [{"id": "popularity", "name": "Popularity"}, {"id": "releaseDate", "name": "Release date"}, {"id": "trendingDay", "name": "Trending today"}, {"id": "trendingWeek", "name": "Trending this week"}], "filter": [{"id": "genre", "name": "Genre", "multiselect": true, "values": [{"id": "28", "name": "Azione"}, {"id": "12", "name": "Avventura"}, {"id": "16", "name": "Animazione"}, {"id": "35", "name": "Commedia"}, {"id":
