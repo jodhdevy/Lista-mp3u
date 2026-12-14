@@ -5,6 +5,8 @@ https://ntvs.cx/watch/raptor/ppv-33497?source=0
 https://ntvs.cx/watch/raptor/ppv-33497?source=1
 #EXTINF:-1 tvg-name="19:45 - Juventus vs. Monza [RAPTOR - Source 1 (SERIEA)]" group-title="NTVS Live",19:45 - Juventus vs. Monza [RAPTOR - Source 1 (SERIEA)]
 https://ntvs.cx/watch/raptor/ppv-33498?source=0
+#EXTINF:-1 tvg-name="19:45 - Juventus vs. Monza [RAPTOR - Source 2 (JUVENTUSVSMONZA-1)]" group-title="NTVS Live",19:45 - Juventus vs. Monza [RAPTOR - Source 2 (JUVENTUSVSMONZA-1)]
+https://ntvs.cx/watch/raptor/ppv-33498?source=1
 #EXTINF:-1 tvg-name="20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)]" group-title="NTVS Live",20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)]
 https://ntvs.cx/watch/raptor/ppv-33815?source=0
 #EXTINF:-1 tvg-name="20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 2 (ATALANTAVSMJLLBYAIF-1)]" group-title="NTVS Live",20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 2 (ATALANTAVSMJLLBYAIF-1)]
@@ -66,7 +68,7 @@ https://ntvs.cx/watch/phoenix/dlhd-a71261114ea51efa2812736ae2b8d322?source=7
 #EXTINF:-1 tvg-name="08:05 - HS141 Team | Mixed World Cup | Val di Fiemme [PHOENIX - Source 5 (EuroSport 1 Italy)]" group-title="NTVS Live",08:05 - HS141 Team | Mixed World Cup | Val di Fiemme [PHOENIX - Source 5 (EuroSport 1 Italy)]
 https://ntvs.cx/watch/phoenix/dlhd-033704c379576a11be8feb0a0a094948?source=4
 #EXTINF:-1 tvg-name="06:30 - Freestyle. Breckenridge World Cup: Slopestyle [PHOENIX - Source 1 (Rai Sport 1 IT)]" group-title="NTVS Live",06:30 - Freestyle. Breckenridge World Cup: Slopestyle [PHOENIX - Source 1 (Rai Sport 1 IT)]
-https://ntvs.cx/watch/phoenix/dlhd-54d2f31eb58d98e8e352d46099014cc3
+https://ntvs.cx/watch/phoenix/dlhd-54d2f31eb58d98e8e352d46099014cc3?source=0
 #EXTINF:-1 tvg-name="06:45 - Luge World Cup [PHOENIX - Source 5 (EuroSport 2 Italy)]" group-title="NTVS Live",06:45 - Luge World Cup [PHOENIX - Source 5 (EuroSport 2 Italy)]
 https://ntvs.cx/watch/phoenix/dlhd-cc3f548068ca33e839057034cb32751d?source=4
 #EXTINF:-1 tvg-name="08:00 - IBSF World Cup Innsbruck | Two-Woman Bobsleigh [PHOENIX - Source 7 (EuroSport 1 Italy)]" group-title="NTVS Live",08:00 - IBSF World Cup Innsbruck | Two-Woman Bobsleigh [PHOENIX - Source 7 (EuroSport 1 Italy)]
@@ -90,17 +92,19 @@ https://ntvs.cx/watch/phoenix/dlhd-bced287613954270d8391c18f253d103?source=3
 #EXTINF:-1 tvg-name="11:30 - Italy Serie A : Lazio vs. Roma [PHOENIX - Source 28 (DAZN IT)]" group-title="NTVS Live",11:30 - Italy Serie A : Lazio vs. Roma [PHOENIX - Source 28 (DAZN IT)]
 https://ntvs.cx/watch/phoenix/dlhd-bced287613954270d8391c18f253d103?source=27
 #EXTINF:-1 tvg-name="13:30 - Italy - Serie C : Potenza Calcio vs. Giugliano [PHOENIX - Source 1 (Sky Sport 252 IT)]" group-title="NTVS Live",13:30 - Italy - Serie C : Potenza Calcio vs. Giugliano [PHOENIX - Source 1 (Sky Sport 252 IT)]
-https://ntvs.cx/watch/phoenix/dlhd-e52eb759b055c41ef43a65e8c9bb5095
+https://ntvs.cx/watch/phoenix/dlhd-e52eb759b055c41ef43a65e8c9bb5095?source=0
 #EXTINF:-1 tvg-name="13:30 - Italy - Serie C : Gubbio vs. Sambenedettese [PHOENIX - Source 1 (Sky Sport 254 IT)]" group-title="NTVS Live",13:30 - Italy - Serie C : Gubbio vs. Sambenedettese [PHOENIX - Source 1 (Sky Sport 254 IT)]
-https://ntvs.cx/watch/phoenix/dlhd-634f479154407728425ee1caf51565d6
+https://ntvs.cx/watch/phoenix/dlhd-634f479154407728425ee1caf51565d6?source=0
 #EXTINF:-1 tvg-name="13:30 - Italy - Serie C : Pergolettese vs. Desenzano Calvina [PHOENIX - Source 1 (Sky Sport 255 IT)]" group-title="NTVS Live",13:30 - Italy - Serie C : Pergolettese vs. Desenzano Calvina [PHOENIX - Source 1 (Sky Sport 255 IT)]
-https://ntvs.cx/watch/phoenix/dlhd-2d9569b89f0c948c62da0ba841536200
+https://ntvs.cx/watch/phoenix/dlhd-2d9569b89f0c948c62da0ba841536200?source=0
 #EXTINF:-1 tvg-name="13:30 - Italy - Serie C : Novara vs. Union Brescia [PHOENIX - Source 1 (Sky Sport 251 IT)]" group-title="NTVS Live",13:30 - Italy - Serie C : Novara vs. Union Brescia [PHOENIX - Source 1 (Sky Sport 251 IT)]
 https://ntvs.cx/watch/phoenix/dlhd-13363fd25d067d683f38e63dd28366f9?source=0
+#EXTINF:-1 tvg-name="13:30 - Italy - Serie C : Novara vs. Union Brescia [PHOENIX - Source 2 (Sky Sport Calcio IT)]" group-title="NTVS Live",13:30 - Italy - Serie C : Novara vs. Union Brescia [PHOENIX - Source 2 (Sky Sport Calcio IT)]
+https://ntvs.cx/watch/phoenix/dlhd-13363fd25d067d683f38e63dd28366f9?source=1
 #EXTINF:-1 tvg-name="13:30 - Italy - Serie C : Cittadella vs. Alcione [PHOENIX - Source 1 (Sky Sport 253 IT)]" group-title="NTVS Live",13:30 - Italy - Serie C : Cittadella vs. Alcione [PHOENIX - Source 1 (Sky Sport 253 IT)]
-https://ntvs.cx/watch/phoenix/dlhd-9c5d997c198615c9d88b720f68d91e40
+https://ntvs.cx/watch/phoenix/dlhd-9c5d997c198615c9d88b720f68d91e40?source=0
 #EXTINF:-1 tvg-name="13:30 - Italy - Serie C : Union ArzignanoChiampo vs. Dolomiti Bellunesi [PHOENIX - Source 1 (Sky Sport 256 IT)]" group-title="NTVS Live",13:30 - Italy - Serie C : Union ArzignanoChiampo vs. Dolomiti Bellunesi [PHOENIX - Source 1 (Sky Sport 256 IT)]
-https://ntvs.cx/watch/phoenix/dlhd-693ae5df4b0ed421d1ad90e48226bb44
+https://ntvs.cx/watch/phoenix/dlhd-693ae5df4b0ed421d1ad90e48226bb44?source=0
 #EXTINF:-1 tvg-name="14:00 - Serie A : Internazionale vs. Torino [PHOENIX - Source 4 (ZONA DAZN Italy)]" group-title="NTVS Live",14:00 - Serie A : Internazionale vs. Torino [PHOENIX - Source 4 (ZONA DAZN Italy)]
 https://ntvs.cx/watch/phoenix/dlhd-5f7c57c4a92d30c0e13e7c000ee57648?source=3
 #EXTINF:-1 tvg-name="14:00 - Serie A : Internazionale vs. Torino [PHOENIX - Source 5 (DAZN IT)]" group-title="NTVS Live",14:00 - Serie A : Internazionale vs. Torino [PHOENIX - Source 5 (DAZN IT)]
@@ -108,7 +112,7 @@ https://ntvs.cx/watch/phoenix/dlhd-5f7c57c4a92d30c0e13e7c000ee57648?source=4
 #EXTINF:-1 tvg-name="14:00 - Serie A : Internazionale vs. Torino [PHOENIX - Source 26 (DAZN IT)]" group-title="NTVS Live",14:00 - Serie A : Internazionale vs. Torino [PHOENIX - Source 26 (DAZN IT)]
 https://ntvs.cx/watch/phoenix/dlhd-5f7c57c4a92d30c0e13e7c000ee57648?source=25
 #EXTINF:-1 tvg-name="14:00 - Italy Serie B : Simulcast [PHOENIX - Source 1 (Zona Serie B)]" group-title="NTVS Live",14:00 - Italy Serie B : Simulcast [PHOENIX - Source 1 (Zona Serie B)]
-https://ntvs.cx/watch/phoenix/dlhd-0666bd434acd85b383f7a11f00627d51
+https://ntvs.cx/watch/phoenix/dlhd-0666bd434acd85b383f7a11f00627d51?source=0
 #EXTINF:-1 tvg-name="14:00 - Italy Serie B : Virtus Entella vs. Arezzo [PHOENIX - Source 1 (DAZN Italia)]" group-title="NTVS Live",14:00 - Italy Serie B : Virtus Entella vs. Arezzo [PHOENIX - Source 1 (DAZN Italia)]
 https://ntvs.cx/watch/phoenix/dlhd-ced3ecb05c1bfc6c9732eb4861b30b3e?source=0
 #EXTINF:-1 tvg-name="14:00 - Italy Serie B : Cremonese vs. Carrarese [PHOENIX - Source 1 (DAZN Italia)]" group-title="NTVS Live",14:00 - Italy Serie B : Cremonese vs. Carrarese [PHOENIX - Source 1 (DAZN Italia)]
@@ -122,13 +126,13 @@ https://ntvs.cx/watch/phoenix/dlhd-0472e236cfb82a45a68fe08e51b788dc?source=5
 #EXTINF:-1 tvg-name="16:15 - Italy Serie B : Avellino vs. Empoli [PHOENIX - Source 1 (DAZN Italia)]" group-title="NTVS Live",16:15 - Italy Serie B : Avellino vs. Empoli [PHOENIX - Source 1 (DAZN Italia)]
 https://ntvs.cx/watch/phoenix/dlhd-2add21344a567c547cb8238d0cc58a7b?source=0
 #EXTINF:-1 tvg-name="16:30 - Italy - Serie C : Ravenna vs. Grosseto [PHOENIX - Source 1 (Sky Sport 254 IT)]" group-title="NTVS Live",16:30 - Italy - Serie C : Ravenna vs. Grosseto [PHOENIX - Source 1 (Sky Sport 254 IT)]
-https://ntvs.cx/watch/phoenix/dlhd-efbd6e97d5f5bb549ba253a572824eaa
+https://ntvs.cx/watch/phoenix/dlhd-efbd6e97d5f5bb549ba253a572824eaa?source=0
 #EXTINF:-1 tvg-name="16:30 - Italy - Serie C : Reggiana vs. Pescara [PHOENIX - Source 1 (Sky Sport 255 IT)]" group-title="NTVS Live",16:30 - Italy - Serie C : Reggiana vs. Pescara [PHOENIX - Source 1 (Sky Sport 255 IT)]
-https://ntvs.cx/watch/phoenix/dlhd-6760481c74097b19c358fb2f718393f0
+https://ntvs.cx/watch/phoenix/dlhd-6760481c74097b19c358fb2f718393f0?source=0
 #EXTINF:-1 tvg-name="16:30 - Italy - Serie C : Spezia vs. Nuova Monterosi [PHOENIX - Source 1 (Sky Sport 253 IT)]" group-title="NTVS Live",16:30 - Italy - Serie C : Spezia vs. Nuova Monterosi [PHOENIX - Source 1 (Sky Sport 253 IT)]
-https://ntvs.cx/watch/phoenix/dlhd-d1bdaf6e56212e9c0b96eec5b6b22b1f
+https://ntvs.cx/watch/phoenix/dlhd-d1bdaf6e56212e9c0b96eec5b6b22b1f?source=0
 #EXTINF:-1 tvg-name="16:30 - Italy - Serie C : Vis Pesaro vs. Vado [PHOENIX - Source 1 (Sky Sport 256 IT)]" group-title="NTVS Live",16:30 - Italy - Serie C : Vis Pesaro vs. Vado [PHOENIX - Source 1 (Sky Sport 256 IT)]
-https://ntvs.cx/watch/phoenix/dlhd-549f1d70e70c3179a56063cca2742838
+https://ntvs.cx/watch/phoenix/dlhd-549f1d70e70c3179a56063cca2742838?source=0
 #EXTINF:-1 tvg-name="16:30 - Italy - Serie C : Bari 1908 vs. Monopoli [PHOENIX - Source 1 (Sky Sport 251 IT)]" group-title="NTVS Live",16:30 - Italy - Serie C : Bari 1908 vs. Monopoli [PHOENIX - Source 1 (Sky Sport 251 IT)]
 https://ntvs.cx/watch/phoenix/dlhd-803e4fb7464d8c70d99cdac7e3ef5c11?source=0
 #EXTINF:-1 tvg-name="16:30 - Italy - Serie C : Bari 1908 vs. Monopoli [PHOENIX - Source 2 (Sky Sport Uno IT)]" group-title="NTVS Live",16:30 - Italy - Serie C : Bari 1908 vs. Monopoli [PHOENIX - Source 2 (Sky Sport Uno IT)]
@@ -147,42 +151,8 @@ https://ntvs.cx/watch/phoenix/dlhd-803e9a204841987e970438647241d142?source=3
 https://ntvs.cx/watch/phoenix/dlhd-803e9a204841987e970438647241d142?source=4
 #EXTINF:-1 tvg-name="17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 3 (ZONA DAZN Italy)]" group-title="NTVS Live",17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 3 (ZONA DAZN Italy)]
 https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=2
-#EXTINF:-1 tvg-name="17:00 - BC Balkan Botevgrad vs. BC Roma SPQR [TITAN - Source 1]" group-title="NTVS Live",17:00 - BC Balkan Botevgrad vs. BC Roma SPQR [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588536
-#EXTINF:-1 tvg-name="19:00 - Napoli BasketvsŚląsk Wrocław [TITAN - Source 1]" group-title="NTVS Live",19:00 - Napoli BasketvsŚląsk Wrocław [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588535
-#EXTINF:-1 tvg-name="17:30 - Atalanta vs. Genoa [TITAN - Source 10 (ESPN 2 Primera FHD ARG)]" group-title="NTVS Live",17:30 - Atalanta vs. Genoa [TITAN - Source 10 (ESPN 2 Primera FHD ARG)]
-https://ntvs.cx/watch/titan/titan-daddy:2026-12-14:atalanta-genoa?source=9
-#EXTINF:-1 tvg-name="19:45 - Juventus vs. Monza [TITAN - Source 8 (ESPN 2 Primera FHD ARG)]" group-title="NTVS Live",19:45 - Juventus vs. Monza [TITAN - Source 8 (ESPN 2 Primera FHD ARG)]
-https://ntvs.cx/watch/titan/titan-daddy:2026-12-14:juventus-monza?source=7
-#EXTINF:-1 tvg-name="20:00 - Inter Milan vs. Lazio [TITAN - Source 1]" group-title="NTVS Live",20:00 - Inter Milan vs. Lazio [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2612849
-#EXTINF:-1 tvg-name="17:00 - Tofaş SK vs. Napoli Basket [TITAN - Source 1]" group-title="NTVS Live",17:00 - Tofaş SK vs. Napoli Basket [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588542
-#EXTINF:-1 tvg-name="19:00 - Napoli Basket vs. BC Neptūnas [TITAN - Source 1]" group-title="NTVS Live",19:00 - Napoli Basket vs. BC Neptūnas [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588568
-#EXTINF:-1 tvg-name="19:00 - Trento vs. Napoli Basket [TITAN - Source 1]" group-title="NTVS Live",19:00 - Trento vs. Napoli Basket [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588585
-#EXTINF:-1 tvg-name="19:00 - Napoli Basket vs. Niners Chemnitz [TITAN - Source 1]" group-title="NTVS Live",19:00 - Napoli Basket vs. Niners Chemnitz [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2611690
-#EXTINF:-1 tvg-name="19:30 - Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1]" group-title="NTVS Live",19:30 - Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588527
-#EXTINF:-1 tvg-name="19:00 - Reyer Venezia Mestre vs. Maxima Roma [TITAN - Source 1]" group-title="NTVS Live",19:00 - Reyer Venezia Mestre vs. Maxima Roma [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588539
-#EXTINF:-1 tvg-name="16:00 - AS Monaco Basket vs. BC Roma SPQR [TITAN - Source 1]" group-title="NTVS Live",16:00 - AS Monaco Basket vs. BC Roma SPQR [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588562
-#EXTINF:-1 tvg-name="19:30 - Maxima Roma vs. BC Šiauliai [TITAN - Source 1]" group-title="NTVS Live",19:30 - Maxima Roma vs. BC Šiauliai [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588569
-#EXTINF:-1 tvg-name="18:30 - KK Bosna Royal vs. BC Roma SPQR [TITAN - Source 1]" group-title="NTVS Live",18:30 - KK Bosna Royal vs. BC Roma SPQR [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2608080
-#EXTINF:-1 tvg-name="19:30 - London Lions vs. Maxima Roma [TITAN - Source 1]" group-title="NTVS Live",19:30 - London Lions vs. Maxima Roma [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588576
-#EXTINF:-1 tvg-name="19:00 - BC Roma SPQR vs. PAOK BC [TITAN - Source 1]" group-title="NTVS Live",19:00 - BC Roma SPQR vs. PAOK BC [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588581
-#EXTINF:-1 tvg-name="18:00 - Ulm vs. BC Roma SPQR [TITAN - Source 1]" group-title="NTVS Live",18:00 - Ulm vs. BC Roma SPQR [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2611680
-#EXTINF:-1 tvg-name="19:30 - Maxima Roma vs. Skyliners Frankfurt [TITAN - Source 1]" group-title="NTVS Live",19:30 - Maxima Roma vs. Skyliners Frankfurt [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2611683
+#EXTINF:-1 tvg-name="17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 4 (DAZN IT)]" group-title="NTVS Live",17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 4 (DAZN IT)]
+https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=3
 #EXTINF:-1 tvg-name="[IT] 20 Mediaset Italy" tvg-logo="" group-title="Italia",[IT] 20 Mediaset Italy
 https://ntvs.cx/channel/phoenix/857
 #EXTINF:-1 tvg-name="[IT] DAZN LaLiga" tvg-logo="" group-title="Italia",[IT] DAZN LaLiga

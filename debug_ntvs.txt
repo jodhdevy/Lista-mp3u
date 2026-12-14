@@ -1,7 +1,8 @@
 CANALI 24/7 ITALIANI (PHOENIX): 44
-LINK LIVE ITALIANI (4 SERVER): 92
+LINK LIVE ITALIANI (4 SERVER): 77
 
 --- DETTAGLIO SERVER & SORGENTI ---
+DOMINIO ATTIVO: https://ntvs.cx (principale)
 [RAPTOR] Eventi totali raccolti: 73
 [RAPTOR] Eventi italiani/rilevanti da aprire: 13
   -> Atalanta vs. Genoa (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (ATALANTAVSGENOA-1)'] | salvate=2
@@ -9,7 +10,7 @@ LINK LIVE ITALIANI (4 SERVER): 92
        * Source 2 (ATALANTAVSGENOA-1) -> https://ntvs.cx/watch/raptor/ppv-33497?source=1
   -> Juventus vs. Monza (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (JUVENTUSVSMONZA-1)'] | salvate=2
        * Source 1 (SERIEA) -> https://ntvs.cx/watch/raptor/ppv-33498?source=0
-       * Source 2 (JUVENTUSVSMONZA-1) -> https://ntvs.cx/watch/raptor/ppv-33498?source=0
+       * Source 2 (JUVENTUSVSMONZA-1) -> https://ntvs.cx/watch/raptor/ppv-33498?source=1
   -> Atalanta vs. Mjällby AIF (RAPTOR): opzioni=['Source 1 (CONFERENCELEAGUE)', 'Source 2 (ATALANTAVSMJLLBYAIF-1)'] | salvate=2
        * Source 1 (CONFERENCELEAGUE) -> https://ntvs.cx/watch/raptor/ppv-33815?source=0
        * Source 2 (ATALANTAVSMJLLBYAIF-1) -> https://ntvs.cx/watch/raptor/ppv-33815?source=1
@@ -66,7 +67,7 @@ LINK LIVE ITALIANI (4 SERVER): 92
        * Source 5 (EuroSport 1 Italy) -> https://ntvs.cx/watch/phoenix/dlhd-033704c379576a11be8feb0a0a094948?source=4
   -> Val d'Isere | Men's Slalom World Cup | Run 2 (PHOENIX): opzioni=['Source 1 (Das Erste)'] | salvate=0
   -> Freestyle. Breckenridge World Cup: Slopestyle (PHOENIX): opzioni=['Source 1 (Rai Sport 1 IT)'] | salvate=1
-       * Source 1 (Rai Sport 1 IT) -> https://ntvs.cx/watch/phoenix/dlhd-54d2f31eb58d98e8e352d46099014cc3
+       * Source 1 (Rai Sport 1 IT) -> https://ntvs.cx/watch/phoenix/dlhd-54d2f31eb58d98e8e352d46099014cc3?source=0
   -> Luge World Cup (PHOENIX): opzioni=['Source 1 (EuroSport 2 Poland)', 'Source 2 (EuroSport 2 Spain)', 'Source 3 (EuroSport 2 France)', 'Source 4 (Eurosport 2 SE)', 'Source 5 (EuroSport 2 Italy)', 'Source 6 (EuroSport 2 Greece)', 'Source 7 (EuroSport 2 PT)', 'Source 8 (EuroSport 2 CZ)'] | salvate=1
        * Source 5 (EuroSport 2 Italy) -> https://ntvs.cx/watch/phoenix/dlhd-cc3f548068ca33e839057034cb32751d?source=4
   -> IBSF World Cup Innsbruck | Two-Woman Bobsleigh (PHOENIX): opzioni=['Source 1 (TNT Sports 4 UK)', 'Source 2 (ČT Sport CZ)', 'Source 3 (EuroSport 1 Poland)', 'Source 4 (EuroSport 1 Spain)', 'Source 5 (EuroSport 1 France)', 'Source 6 (Eurosport 1 SE)', 'Source 7 (EuroSport 1 Italy)', 'Source 8 (EuroSport 1 Greece)', 'Source 9 (EuroSport 1 PT)', 'Source 10 (EuroSport 1 CZ)'] | salvate=1
@@ -92,24 +93,24 @@ LINK LIVE ITALIANI (4 SERVER): 92
        * Source 4 (DAZN IT) -> https://ntvs.cx/watch/phoenix/dlhd-bced287613954270d8391c18f253d103?source=3
        * Source 28 (DAZN IT) -> https://ntvs.cx/watch/phoenix/dlhd-bced287613954270d8391c18f253d103?source=27
   -> Italy - Serie C : Potenza Calcio vs. Giugliano (PHOENIX): opzioni=['Source 1 (Sky Sport 252 IT)'] | salvate=1
-       * Source 1 (Sky Sport 252 IT) -> https://ntvs.cx/watch/phoenix/dlhd-e52eb759b055c41ef43a65e8c9bb5095
+       * Source 1 (Sky Sport 252 IT) -> https://ntvs.cx/watch/phoenix/dlhd-e52eb759b055c41ef43a65e8c9bb5095?source=0
   -> Italy - Serie C : Gubbio vs. Sambenedettese (PHOENIX): opzioni=['Source 1 (Sky Sport 254 IT)'] | salvate=1
-       * Source 1 (Sky Sport 254 IT) -> https://ntvs.cx/watch/phoenix/dlhd-634f479154407728425ee1caf51565d6
+       * Source 1 (Sky Sport 254 IT) -> https://ntvs.cx/watch/phoenix/dlhd-634f479154407728425ee1caf51565d6?source=0
   -> Italy - Serie C : Pergolettese vs. Desenzano Calvina (PHOENIX): opzioni=['Source 1 (Sky Sport 255 IT)'] | salvate=1
-       * Source 1 (Sky Sport 255 IT) -> https://ntvs.cx/watch/phoenix/dlhd-2d9569b89f0c948c62da0ba841536200
+       * Source 1 (Sky Sport 255 IT) -> https://ntvs.cx/watch/phoenix/dlhd-2d9569b89f0c948c62da0ba841536200?source=0
   -> Italy - Serie C : Novara vs. Union Brescia (PHOENIX): opzioni=['Source 1 (Sky Sport 251 IT)', 'Source 2 (Sky Sport Calcio IT)'] | salvate=2
        * Source 1 (Sky Sport 251 IT) -> https://ntvs.cx/watch/phoenix/dlhd-13363fd25d067d683f38e63dd28366f9?source=0
-       * Source 2 (Sky Sport Calcio IT) -> https://ntvs.cx/watch/phoenix/dlhd-13363fd25d067d683f38e63dd28366f9?source=0
+       * Source 2 (Sky Sport Calcio IT) -> https://ntvs.cx/watch/phoenix/dlhd-13363fd25d067d683f38e63dd28366f9?source=1
   -> Italy - Serie C : Cittadella vs. Alcione (PHOENIX): opzioni=['Source 1 (Sky Sport 253 IT)'] | salvate=1
-       * Source 1 (Sky Sport 253 IT) -> https://ntvs.cx/watch/phoenix/dlhd-9c5d997c198615c9d88b720f68d91e40
+       * Source 1 (Sky Sport 253 IT) -> https://ntvs.cx/watch/phoenix/dlhd-9c5d997c198615c9d88b720f68d91e40?source=0
   -> Italy - Serie C : Union ArzignanoChiampo vs. Dolomiti Bellunesi (PHOENIX): opzioni=['Source 1 (Sky Sport 256 IT)'] | salvate=1
-       * Source 1 (Sky Sport 256 IT) -> https://ntvs.cx/watch/phoenix/dlhd-693ae5df4b0ed421d1ad90e48226bb44
+       * Source 1 (Sky Sport 256 IT) -> https://ntvs.cx/watch/phoenix/dlhd-693ae5df4b0ed421d1ad90e48226bb44?source=0
   -> Serie A : Internazionale vs. Torino (PHOENIX): opzioni=['Source 1 (Paramount+)', 'Source 2 (Event SD Stream)', 'Source 3 (CBS Sports Network)', 'Source 4 (ZONA DAZN Italy)', 'Source 5 (DAZN IT)', 'Source 6 (Astro Football)', 'Source 7 (Arena 2 Premium Serbia)', 'Source 8 (Match! Football 1 Russia)', 'Source 9 (MagentaSport 1 Greece)', 'Source 10 (Sport 1 CZ)', 'Source 11 (Cytavision Sports 4 Cyprus)', 'Source 12 (Eleven Sport 1 Poland)', 'Source 13 (Ziggo Sport 2 NL)', 'Source 14 (Sport TV3 Portugal)', 'Source 15 (ESPN2 Argentina)', 'Source 16 (ESPN Mexico)', 'Source 17 (Polsat Sport Premium 2 Poland)', 'Source 18 (Arena Sport 2 Croatia)', 'Source 19 (TV4 Fotball)', 'Source 20 (MAX Sport 3 Bulgaria)', 'Source 21 (Telemundo)', 'Source 22 (Digi Sport 2 Romania)', 'Source 23 (Prima Sport 2 Romania)', 'Source 24 (SuperSport Football)', 'Source 25 (Sport 4 Israel)', 'Source 26 (DAZN IT)', 'Source 27 (Backup Stream)', 'Source 28 (Backup Stream)'] | salvate=3
        * Source 4 (ZONA DAZN Italy) -> https://ntvs.cx/watch/phoenix/dlhd-5f7c57c4a92d30c0e13e7c000ee57648?source=3
        * Source 5 (DAZN IT) -> https://ntvs.cx/watch/phoenix/dlhd-5f7c57c4a92d30c0e13e7c000ee57648?source=4
        * Source 26 (DAZN IT) -> https://ntvs.cx/watch/phoenix/dlhd-5f7c57c4a92d30c0e13e7c000ee57648?source=25
   -> Italy Serie B : Simulcast (PHOENIX): opzioni=['Source 1 (Zona Serie B)'] | salvate=1
-       * Source 1 (Zona Serie B) -> https://ntvs.cx/watch/phoenix/dlhd-0666bd434acd85b383f7a11f00627d51
+       * Source 1 (Zona Serie B) -> https://ntvs.cx/watch/phoenix/dlhd-0666bd434acd85b383f7a11f00627d51?source=0
   -> Italy Serie B : Virtus Entella vs. Arezzo (PHOENIX): opzioni=['Source 1 (DAZN Italia)', 'Source 2 (Event SD Stream)'] | salvate=1
        * Source 1 (DAZN Italia) -> https://ntvs.cx/watch/phoenix/dlhd-ced3ecb05c1bfc6c9732eb4861b30b3e?source=0
   -> Italy Serie B : Cremonese vs. Carrarese (PHOENIX): opzioni=['Source 1 (DAZN Italia)', 'Source 2 (Event SD Stream)'] | salvate=1
@@ -122,13 +123,13 @@ LINK LIVE ITALIANI (4 SERVER): 92
   -> Italy Serie B : Avellino vs. Empoli (PHOENIX): opzioni=['Source 1 (DAZN Italia)', 'Source 2 (Event SD Stream)'] | salvate=1
        * Source 1 (DAZN Italia) -> https://ntvs.cx/watch/phoenix/dlhd-2add21344a567c547cb8238d0cc58a7b?source=0
   -> Italy - Serie C : Ravenna vs. Grosseto (PHOENIX): opzioni=['Source 1 (Sky Sport 254 IT)'] | salvate=1
-       * Source 1 (Sky Sport 254 IT) -> https://ntvs.cx/watch/phoenix/dlhd-efbd6e97d5f5bb549ba253a572824eaa
+       * Source 1 (Sky Sport 254 IT) -> https://ntvs.cx/watch/phoenix/dlhd-efbd6e97d5f5bb549ba253a572824eaa?source=0
   -> Italy - Serie C : Reggiana vs. Pescara (PHOENIX): opzioni=['Source 1 (Sky Sport 255 IT)'] | salvate=1
-       * Source 1 (Sky Sport 255 IT) -> https://ntvs.cx/watch/phoenix/dlhd-6760481c74097b19c358fb2f718393f0
+       * Source 1 (Sky Sport 255 IT) -> https://ntvs.cx/watch/phoenix/dlhd-6760481c74097b19c358fb2f718393f0?source=0
   -> Italy - Serie C : Spezia vs. Nuova Monterosi (PHOENIX): opzioni=['Source 1 (Sky Sport 253 IT)'] | salvate=1
-       * Source 1 (Sky Sport 253 IT) -> https://ntvs.cx/watch/phoenix/dlhd-d1bdaf6e56212e9c0b96eec5b6b22b1f
+       * Source 1 (Sky Sport 253 IT) -> https://ntvs.cx/watch/phoenix/dlhd-d1bdaf6e56212e9c0b96eec5b6b22b1f?source=0
   -> Italy - Serie C : Vis Pesaro vs. Vado (PHOENIX): opzioni=['Source 1 (Sky Sport 256 IT)'] | salvate=1
-       * Source 1 (Sky Sport 256 IT) -> https://ntvs.cx/watch/phoenix/dlhd-549f1d70e70c3179a56063cca2742838
+       * Source 1 (Sky Sport 256 IT) -> https://ntvs.cx/watch/phoenix/dlhd-549f1d70e70c3179a56063cca2742838?source=0
   -> Italy - Serie C : Bari 1908 vs. Monopoli (PHOENIX): opzioni=['Source 1 (Sky Sport 251 IT)', 'Source 2 (Sky Sport Uno IT)'] | salvate=2
        * Source 1 (Sky Sport 251 IT) -> https://ntvs.cx/watch/phoenix/dlhd-803e4fb7464d8c70d99cdac7e3ef5c11?source=0
        * Source 2 (Sky Sport Uno IT) -> https://ntvs.cx/watch/phoenix/dlhd-803e4fb7464d8c70d99cdac7e3ef5c11?source=1
@@ -142,33 +143,31 @@ LINK LIVE ITALIANI (4 SERVER): 92
        * Source 5 (DAZN IT) -> https://ntvs.cx/watch/phoenix/dlhd-803e9a204841987e970438647241d142?source=4
   -> Italy - Serie A : Atalanta vs. Genoa (PHOENIX): opzioni=['Source 1 (Paramount+)', 'Source 2 (NBC UNIVERSO)', 'Source 3 (ZONA DAZN Italy)', 'Source 4 (DAZN IT)', 'Source 5 (DAZN1 DE)', 'Source 6 (Arena 2 Premium Serbia)', 'Source 7 (Astro Football)', 'Source 8 (TV4 Sportkanalen)', 'Source 9 (Sport TV2 Portugal)', 'Source 10 (Match! Tv Russia)', 'Source 11 (Match! Football 1 Russia)', 'Source 12 (Eleven Sports 1 Poland)', 'Source 13 (Sport 1 CZ)', 'Source 14 (Cytavision Sports 4 Cyprus)', 'Source 15 (Arena Sport 1 Croatia)', 'Source 16 (Ziggo Sport NL)', 'Source 17 (ESPN2 Mexico)', 'Source 18 (MagentaSport 2 Greece)', 'Source 19 (MAX Sport 3 Bulgaria)', 'Source 20 (ESPN2 Argentina)', 'Source 21 (Digi Sport 2 Romania)', 'Source 22 (Prima Sport 2 Romania)', 'Source 23 (SuperSport Football)', 'Source 24 (Sport 3 Israel)'] | salvate=2
        * Source 3 (ZONA DAZN Italy) -> https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=2
-       * Source 4 (DAZN IT) -> https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=2
-[FALCON] Eventi totali raccolti: 57
+       * Source 4 (DAZN IT) -> https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=3
+[FALCON] Eventi totali raccolti: 50
 [FALCON] Eventi italiani/rilevanti da aprire: 3
-  -> Udinese Calcio vs. Lombardia FC (FALCON): opzioni=['Source 1 (Stream SD [en])'] | salvate=0
-  -> Latium vs. Bologna FC (FALCON): opzioni=['Source 1 (Stream SD [en])'] | salvate=0
-  -> Barca eSports vs. Olimpia Milano (FALCON): opzioni=['Source 1 (Stream SD [en])'] | salvate=0
+  -> AS Roma vs. Venezia (FALCON): opzioni=['Source 1 (Stream SD [en])'] | salvate=0
+  -> Inter vs. Fiorentina (FALCON): opzioni=['Source 1 (Stream SD [en])'] | salvate=0
+  -> Fiorentina vs. Napoli (FALCON): opzioni=['Source 1 (Stream SD [en])'] | salvate=0
 [TITAN] Eventi totali raccolti: 80
 [TITAN] Eventi italiani/rilevanti da aprire: 19
-  -> BC Balkan Botevgrad vs. BC Roma SPQR (TITAN): nessun <select>, link diretto salvato
-  -> Napoli BasketvsŚląsk Wrocław (TITAN): nessun <select>, link diretto salvato
-  -> Atalanta vs. Genoa (TITAN): opzioni=['Source 1 (DAZN 1 HD DE)', 'Source 2 (TV4 Sportkanalen SE)', 'Source 3 (Sport TV 2 FHD PT)', 'Source 4 (MatchTV RU)', 'Source 5 (Match Football 1 RU)', 'Source 6 (Eleven Sports 1 FHD PL)', 'Source 7 (Cytavision Sports 4 HD CY)', 'Source 8 (Ziggo Sport FHD NL)', 'Source 9 (Max Sport 3 FHD BG)', 'Source 10 (ESPN 2 Primera FHD ARG)', 'Source 11 (Digi Sport 2 FHD RO)', 'Source 12 (Prima Sport 2 FHD RO)', 'Source 13 (Sport 3 HD IL)'] | salvate=1
-       * Source 10 (ESPN 2 Primera FHD ARG) -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-14:atalanta-genoa?source=9
-  -> Juventus vs. Monza (TITAN): opzioni=['Source 1 (DAZN 1 HD DE)', 'Source 2 (Match Football 1 RU)', 'Source 3 (Sport TV 2 FHD PT)', 'Source 4 (Polsat Sport 2 FHD PL)', 'Source 5 (TV4 Fotboll SE)', 'Source 6 (Cytavision Sports 4 HD CY)', 'Source 7 (Eleven Sports 1 FHD PL)', 'Source 8 (ESPN 2 Primera FHD ARG)', 'Source 9 (Ziggo Sport 2 FHD NL)', 'Source 10 (TV2 Sport X HD DK)', 'Source 11 (Digi Sport 2 FHD RO)', 'Source 12 (Prima Sport 2 FHD RO)'] | salvate=1
-       * Source 8 (ESPN 2 Primera FHD ARG) -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-14:juventus-monza?source=7
-  -> Inter Milan vs. Lazio (TITAN): nessun <select>, link diretto salvato
-  -> Tofaş SK vs. Napoli Basket (TITAN): nessun <select>, link diretto salvato
-  -> Napoli Basket vs. BC Neptūnas (TITAN): nessun <select>, link diretto salvato
-  -> Trento vs. Napoli Basket (TITAN): nessun <select>, link diretto salvato
-  -> Napoli Basket vs. Niners Chemnitz (TITAN): nessun <select>, link diretto salvato
-  -> Maxima Roma vs. CB 1939 Canarias (TITAN): nessun <select>, link diretto salvato
+  -> BC Balkan Botevgrad vs. BC Roma SPQR (TITAN): nessuno stream attivo (evento futuro)
+  -> Napoli BasketvsŚląsk Wrocław (TITAN): nessuno stream attivo (evento futuro)
+  -> Atalanta vs. Genoa (TITAN): opzioni=['Source 1 (DAZN 1 FHD DE)', 'Source 2 (TV4 Sportkanalen SE)', 'Source 3 (Sport TV 2 FHD PT)', 'Source 4 (MatchTV RU)', 'Source 5 (Match Football 1 RU)', 'Source 6 (Eleven Sports 1 FHD PL)', 'Source 7 (Cytavision Sports 4 HD CY)', 'Source 8 (Ziggo Sport FHD NL)', 'Source 9 (Max Sport 3 FHD BG)', 'Source 10 (ESPN 2 Primera FHD ARG)', 'Source 11 (Digi Sport 2 FHD RO)', 'Source 12 (Prima Sport 2 FHD RO)', 'Source 13 (Sport 3 HD IL)'] | salvate=0
+  -> Juventus vs. Monza (TITAN): opzioni=['Source 1 (DAZN 1 FHD DE)', 'Source 2 (Match Football 1 RU)', 'Source 3 (Sport TV 2 FHD PT)', 'Source 4 (Polsat Sport 2 FHD PL)', 'Source 5 (TV4 Fotboll SE)', 'Source 6 (Cytavision Sports 4 HD CY)', 'Source 7 (Eleven Sports 1 FHD PL)', 'Source 8 (ESPN 2 Primera FHD ARG)', 'Source 9 (Ziggo Sport 2 FHD NL)', 'Source 10 (TV2 Sport X HD DK)', 'Source 11 (Digi Sport 2 FHD RO)', 'Source 12 (Prima Sport 2 FHD RO)'] | salvate=0
+  -> Inter Milan vs. Lazio (TITAN): nessuno stream attivo (evento futuro)
+  -> Tofaş SK vs. Napoli Basket (TITAN): nessuno stream attivo (evento futuro)
+  -> Napoli Basket vs. BC Neptūnas (TITAN): nessuno stream attivo (evento futuro)
+  -> Trento vs. Napoli Basket (TITAN): nessuno stream attivo (evento futuro)
+  -> Napoli Basket vs. Niners Chemnitz (TITAN): nessuno stream attivo (evento futuro)
+  -> Maxima Roma vs. CB 1939 Canarias (TITAN): nessuno stream attivo (evento futuro)
   -> BC Roma SPQR vs. Basquet Manresa (TITAN): opzioni=['Source 1 (M+ Baloncesto 3 HD ES)', 'Source 2 (M+ Baloncesto 2 HD ES)', 'Source 3 (M+ Baloncesto HD SE)'] | salvate=0
-  -> Reyer Venezia Mestre vs. Maxima Roma (TITAN): nessun <select>, link diretto salvato
-  -> AS Monaco Basket vs. BC Roma SPQR (TITAN): nessun <select>, link diretto salvato
-  -> Maxima Roma vs. BC Šiauliai (TITAN): nessun <select>, link diretto salvato
-  -> KK Bosna Royal vs. BC Roma SPQR (TITAN): nessun <select>, link diretto salvato
-  -> London Lions vs. Maxima Roma (TITAN): nessun <select>, link diretto salvato
-  -> BC Roma SPQR vs. PAOK BC (TITAN): nessun <select>, link diretto salvato
-  -> Ulm vs. BC Roma SPQR (TITAN): nessun <select>, link diretto salvato
-  -> Maxima Roma vs. Skyliners Frankfurt (TITAN): nessun <select>, link diretto salvato
+  -> Reyer Venezia Mestre vs. Maxima Roma (TITAN): nessuno stream attivo (evento futuro)
+  -> AS Monaco Basket vs. BC Roma SPQR (TITAN): nessuno stream attivo (evento futuro)
+  -> Maxima Roma vs. BC Šiauliai (TITAN): nessuno stream attivo (evento futuro)
+  -> KK Bosna Royal vs. BC Roma SPQR (TITAN): nessuno stream attivo (evento futuro)
+  -> London Lions vs. Maxima Roma (TITAN): nessuno stream attivo (evento futuro)
+  -> BC Roma SPQR vs. PAOK BC (TITAN): nessuno stream attivo (evento futuro)
+  -> Ulm vs. BC Roma SPQR (TITAN): nessuno stream attivo (evento futuro)
+  -> Maxima Roma vs. Skyliners Frankfurt (TITAN): nessuno stream attivo (evento futuro)
 

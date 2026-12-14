@@ -1,993 +1,935 @@
 #EXTM3U
-#EXTINF:-1 tvg-name="SKY SPORT CALCIO (6)" tvg-logo="" group-title="Italy",SKY SPORT CALCIO (6)
-https://geil.to/live/play/1665920101
-#EXTINF:-1 tvg-name="SKY UNO (6)" tvg-logo="" group-title="Italy",SKY UNO (6)
-https://geil.to/live/play/2130523218
+#EXTINF:-1 tvg-name="SKY SPORT CALCIO (7)" tvg-logo="" group-title="Italy",SKY SPORT CALCIO (7)
+https://geil.to/live/play/449990998
 #EXTINF:-1 tvg-name="SKY SPORT 24 [LIVE DURING EVENTS ONLY] (7)" tvg-logo="" group-title="Italy",SKY SPORT 24 [LIVE DURING EVENTS ONLY] (7)
 https://geil.to/live/play/3445562519
-#EXTINF:-1 tvg-name="SKY SPORT UNO (6)" tvg-logo="" group-title="Italy",SKY SPORT UNO (6)
-https://geil.to/live/play/210669162
-#EXTINF:-1 tvg-name="SKY SPORT ARENA (7)" tvg-logo="" group-title="Italy",SKY SPORT ARENA (7)
-https://geil.to/live/play/2555960713
-#EXTINF:-1 tvg-name="SKY CINEMA UNO (7)" tvg-logo="" group-title="Italy",SKY CINEMA UNO (7)
-https://geil.to/live/play/1759625738
-#EXTINF:-1 tvg-name="SKY CINEMA DUE (7)" tvg-logo="" group-title="Italy",SKY CINEMA DUE (7)
-https://geil.to/live/play/2330574729
+#EXTINF:-1 tvg-name="SKY UNO (7)" tvg-logo="" group-title="Italy",SKY UNO (7)
+https://geil.to/live/play/322024849
 #EXTINF:-1 tvg-name="SKY CINEMA ACTION (6)" tvg-logo="" group-title="Italy",SKY CINEMA ACTION (6)
 https://geil.to/live/play/3812796171
-#EXTINF:-1 tvg-name="RAI 2 (6)" tvg-logo="" group-title="Italy",RAI 2 (6)
-https://geil.to/live/play/1939210164
-#EXTINF:-1 tvg-name="SKY CRIME (6)" tvg-logo="" group-title="Italy",SKY CRIME (6)
-https://geil.to/live/play/354961873
-#EXTINF:-1 tvg-name="DAZN 1 (6)" tvg-logo="" group-title="Italy",DAZN 1 (6)
-https://geil.to/live/play/1376440573
-#EXTINF:-1 tvg-name="SKY SPORT FOOTBALL [LIVE DURING EVENTS ONLY] (7)" tvg-logo="" group-title="Italy",SKY SPORT FOOTBALL [LIVE DURING EVENTS ONLY] (7)
-https://geil.to/live/play/1989309231
-#EXTINF:-1 tvg-name="SKY SPORT (6)" tvg-logo="" group-title="Italy",SKY SPORT (6)
-https://geil.to/live/play/924661659
+#EXTINF:-1 tvg-name="SKY SPORT UNO (6)" tvg-logo="" group-title="Italy",SKY SPORT UNO (6)
+https://geil.to/live/play/210669162
+#EXTINF:-1 tvg-name="SKY CINEMA DUE (7)" tvg-logo="" group-title="Italy",SKY CINEMA DUE (7)
+https://geil.to/live/play/2330574729
 #EXTINF:-1 tvg-name="SKY ATLANTIC (7)" tvg-logo="" group-title="Italy",SKY ATLANTIC (7)
 https://geil.to/live/play/1482866609
-#EXTINF:-1 tvg-name="SKY SPORT F1 (6)" tvg-logo="" group-title="Italy",SKY SPORT F1 (6)
-https://geil.to/live/play/4246774056
-#EXTINF:-1 tvg-name="SKY SPORTS F1 (7)" tvg-logo="" group-title="Italy",SKY SPORTS F1 (7)
-https://geil.to/live/play/2289038972
-#EXTINF:-1 tvg-name="SKY DOCUMENTARIES (6)" tvg-logo="" group-title="Italy",SKY DOCUMENTARIES (6)
-https://geil.to/live/play/464281981
-#EXTINF:-1 tvg-name="TF1 FHD (1)" tvg-logo="" group-title="Italy",TF1 FHD (1)
-https://geil.to/live/play/1334669376
-#EXTINF:-1 tvg-name="FRANCE 2 HD (1)" tvg-logo="" group-title="Italy",FRANCE 2 HD (1)
-https://geil.to/live/play/3118025835
-#EXTINF:-1 tvg-name="CANAL+ (6)" tvg-logo="" group-title="Italy",CANAL+ (6)
-https://geil.to/live/play/1839597702
-#EXTINF:-1 tvg-name="SKY CINEMA COLLECTION (7)" tvg-logo="" group-title="Italy",SKY CINEMA COLLECTION (7)
-https://geil.to/live/play/3525837057
+#EXTINF:-1 tvg-name="SKY CINEMA UNO (6)" tvg-logo="" group-title="Italy",SKY CINEMA UNO (6)
+https://geil.to/live/play/2872151911
+#EXTINF:-1 tvg-name="SKY SPORT MOTO GP (6)" tvg-logo="" group-title="Italy",SKY SPORT MOTO GP (6)
+https://geil.to/live/play/3036316886
+#EXTINF:-1 tvg-name="SKY SPORT ARENA (7)" tvg-logo="" group-title="Italy",SKY SPORT ARENA (7)
+https://geil.to/live/play/2555960713
+#EXTINF:-1 tvg-name="RAI 2 (6)" tvg-logo="" group-title="Italy",RAI 2 (6)
+https://geil.to/live/play/1939210164
 #EXTINF:-1 tvg-name="SKY CINEMA COMEDY (6)" tvg-logo="" group-title="Italy",SKY CINEMA COMEDY (6)
 https://geil.to/live/play/500203271
-#EXTINF:-1 tvg-name="SKY SPORT MOTOGP (7)" tvg-logo="" group-title="Italy",SKY SPORT MOTOGP (7)
-https://geil.to/live/play/2090703806
+#EXTINF:-1 tvg-name="SKY SPORT FOOTBALL [LIVE DURING EVENTS ONLY] (7)" tvg-logo="" group-title="Italy",SKY SPORT FOOTBALL [LIVE DURING EVENTS ONLY] (7)
+https://geil.to/live/play/1989309231
+#EXTINF:-1 tvg-name="SKY SPORT TENNIS (7)" tvg-logo="" group-title="Italy",SKY SPORT TENNIS (7)
+https://geil.to/live/play/78546677
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 10 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 10 (6)
+https://geil.to/live/play/4272937805
+#EXTINF:-1 tvg-name="SKY TG 24 (6)" tvg-logo="" group-title="Italy",SKY TG 24 (6)
+https://geil.to/live/play/3376031355
+#EXTINF:-1 tvg-name="SKY DOCUMENTARIES (6)" tvg-logo="" group-title="Italy",SKY DOCUMENTARIES (6)
+https://geil.to/live/play/464281981
+#EXTINF:-1 tvg-name="SKY SPORT (6)" tvg-logo="" group-title="Italy",SKY SPORT (6)
+https://geil.to/live/play/924661659
 #EXTINF:-1 tvg-name="SKY SPORT MAX (6)" tvg-logo="" group-title="Italy",SKY SPORT MAX (6)
 https://geil.to/live/play/2066326916
+#EXTINF:-1 tvg-name="SKY CINEMA SUSPENSE (7)" tvg-logo="" group-title="Italy",SKY CINEMA SUSPENSE (7)
+https://geil.to/live/play/3060043751
+#EXTINF:-1 tvg-name="SKY CINEMA FAMILY (7)" tvg-logo="" group-title="Italy",SKY CINEMA FAMILY (7)
+https://geil.to/live/play/3216516117
+#EXTINF:-1 tvg-name="FRANCE 2 HD (1)" tvg-logo="" group-title="Italy",FRANCE 2 HD (1)
+https://geil.to/live/play/3118025835
+#EXTINF:-1 tvg-name="BEIN SPORTS 1 (1)" tvg-logo="" group-title="Italy",BEIN SPORTS 1 (1)
+https://geil.to/live/play/3844916882
+#EXTINF:-1 tvg-name="SKY SPORTS F1 (7)" tvg-logo="" group-title="Italy",SKY SPORTS F1 (7)
+https://geil.to/live/play/2289038972
+#EXTINF:-1 tvg-name="SKY ARTE (7)" tvg-logo="" group-title="Italy",SKY ARTE (7)
+https://geil.to/live/play/1902695925
+#EXTINF:-1 tvg-name="SKY SPORT NBA (7)" tvg-logo="" group-title="Italy",SKY SPORT NBA (7)
+https://geil.to/live/play/326825326
+#EXTINF:-1 tvg-name="RAI SPORT (6)" tvg-logo="" group-title="Italy",RAI SPORT (6)
+https://geil.to/live/play/2924135092
+#EXTINF:-1 tvg-name="SKY CRIME (6)" tvg-logo="" group-title="Italy",SKY CRIME (6)
+https://geil.to/live/play/354961873
+#EXTINF:-1 tvg-name="TF1 FHD (1)" tvg-logo="" group-title="Italy",TF1 FHD (1)
+https://geil.to/live/play/1334669376
+#EXTINF:-1 tvg-name="SKY SPORT SERIE A (6)" tvg-logo="" group-title="Italy",SKY SPORT SERIE A (6)
+https://geil.to/live/play/2077387085
+#EXTINF:-1 tvg-name="SKY CINEMA COLLECTION (7)" tvg-logo="" group-title="Italy",SKY CINEMA COLLECTION (7)
+https://geil.to/live/play/3525837057
+#EXTINF:-1 tvg-name="CANAL+ (6)" tvg-logo="" group-title="Italy",CANAL+ (6)
+https://geil.to/live/play/1839597702
+#EXTINF:-1 tvg-name="13EME RUE (1)" tvg-logo="" group-title="Italy",13EME RUE (1)
+https://geil.to/live/play/1295685361
+#EXTINF:-1 tvg-name="EUROSPORT 1 (7)" tvg-logo="" group-title="Italy",EUROSPORT 1 (7)
+https://geil.to/live/play/3448075317
+#EXTINF:-1 tvg-name="CANALE 5 (6)" tvg-logo="" group-title="Italy",CANALE 5 (6)
+https://geil.to/live/play/1534161807
+#EXTINF:-1 tvg-name="CANAL+ FOOT HD (7)" tvg-logo="" group-title="Italy",CANAL+ FOOT HD (7)
+https://geil.to/live/play/1821057687
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 2 (7)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 2 (7)
+https://geil.to/live/play/525374356
 #EXTINF:-1 tvg-name="111 TV (6)" tvg-logo="" group-title="Italy",111 TV (6)
 https://geil.to/live/play/1600139819
-#EXTINF:-1 tvg-name="SKY CINEMA ROMANCE (7)" tvg-logo="" group-title="Italy",SKY CINEMA ROMANCE (7)
-https://geil.to/live/play/1281264885
 #EXTINF:-1 tvg-name="DISCOVERY CHANNEL (6)" tvg-logo="" group-title="Italy",DISCOVERY CHANNEL (6)
 https://geil.to/live/play/1955739367
 #EXTINF:-1 tvg-name="NAT GEO (7)" tvg-logo="" group-title="Italy",NAT GEO (7)
 https://geil.to/live/play/179844839
-#EXTINF:-1 tvg-name="RAI SPORT [LIVE DURING EVENTS ONLY] (7)" tvg-logo="" group-title="Italy",RAI SPORT [LIVE DURING EVENTS ONLY] (7)
-https://geil.to/live/play/551730224
-#EXTINF:-1 tvg-name="FOOD NETWORK (6)" tvg-logo="" group-title="Italy",FOOD NETWORK (6)
-https://geil.to/live/play/2820683351
-#EXTINF:-1 tvg-name="HISTORY (6)" tvg-logo="" group-title="Italy",HISTORY (6)
-https://geil.to/live/play/317837654
-#EXTINF:-1 tvg-name="SPORT ITALIA (7)" tvg-logo="" group-title="Italy",SPORT ITALIA (7)
-https://geil.to/live/play/2881739927
-#EXTINF:-1 tvg-name="SKY PRIMAFILA PREMIERE 02 (7)" tvg-logo="" group-title="Italy",SKY PRIMAFILA PREMIERE 02 (7)
-https://geil.to/live/play/991484828
-#EXTINF:-1 tvg-name="INFOSPORT+ (6)" tvg-logo="" group-title="Italy",INFOSPORT+ (6)
-https://geil.to/live/play/179881422
-#EXTINF:-1 tvg-name="13EME RUE (1)" tvg-logo="" group-title="Italy",13EME RUE (1)
-https://geil.to/live/play/1295685361
-#EXTINF:-1 tvg-name="BEIN SPORTS 1 (1)" tvg-logo="" group-title="Italy",BEIN SPORTS 1 (1)
-https://geil.to/live/play/3844916882
-#EXTINF:-1 tvg-name="3SAT HD (1)" tvg-logo="" group-title="Italy",3SAT HD (1)
-https://geil.to/live/play/3702637984
-#EXTINF:-1 tvg-name="DAZN 1 BAR HD (1)" tvg-logo="" group-title="Italy",DAZN 1 BAR HD (1)
-https://geil.to/live/play/1224690200
-#EXTINF:-1 tvg-name="CARTOON NETWORK (7)" tvg-logo="" group-title="Italy",CARTOON NETWORK (7)
-https://geil.to/live/play/1289777017
-#EXTINF:-1 tvg-name="CANAL+ SERIES (6)" tvg-logo="" group-title="Italy",CANAL+ SERIES (6)
-https://geil.to/live/play/907568283
-#EXTINF:-1 tvg-name="SKY CINEMA SUSPENSE (7)" tvg-logo="" group-title="Italy",SKY CINEMA SUSPENSE (7)
-https://geil.to/live/play/3060043751
-#EXTINF:-1 tvg-name="SKY SPORT SERIE A (6)" tvg-logo="" group-title="Italy",SKY SPORT SERIE A (6)
-https://geil.to/live/play/2077387085
-#EXTINF:-1 tvg-name="SKY SPORT TENNIS (7)" tvg-logo="" group-title="Italy",SKY SPORT TENNIS (7)
-https://geil.to/live/play/78546677
-#EXTINF:-1 tvg-name="SKY SPORTS 24 (7)" tvg-logo="" group-title="Italy",SKY SPORTS 24 (7)
-https://geil.to/live/play/3493607131
-#EXTINF:-1 tvg-name="SKY SPORT NBA (7)" tvg-logo="" group-title="Italy",SKY SPORT NBA (7)
-https://geil.to/live/play/326825326
-#EXTINF:-1 tvg-name="CANAL+ FOOT HD (7)" tvg-logo="" group-title="Italy",CANAL+ FOOT HD (7)
-https://geil.to/live/play/1821057687
-#EXTINF:-1 tvg-name="RAI 1 (6)" tvg-logo="" group-title="Italy",RAI 1 (6)
-https://geil.to/live/play/875922788
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 10 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 10 (6)
-https://geil.to/live/play/4272937805
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 2 (7)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 2 (7)
-https://geil.to/live/play/525374356
-#EXTINF:-1 tvg-name="RSI LA 2 (6)" tvg-logo="" group-title="Italy",RSI LA 2 (6)
-https://geil.to/live/play/3590183307
-#EXTINF:-1 tvg-name="SKY ARTE (7)" tvg-logo="" group-title="Italy",SKY ARTE (7)
-https://geil.to/live/play/1902695925
-#EXTINF:-1 tvg-name="RSI LA 1 (6)" tvg-logo="" group-title="Italy",RSI LA 1 (6)
-https://geil.to/live/play/2455610203
-#EXTINF:-1 tvg-name="27 TWENTY SEVEN (7)" tvg-logo="" group-title="Italy",27 TWENTY SEVEN (7)
-https://geil.to/live/play/608774683
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 8 (7)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 8 (7)
-https://geil.to/live/play/1440779061
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 5 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 5 (6)
-https://geil.to/live/play/2255083866
 #EXTINF:-1 tvg-name="RAI PREMIUM (6)" tvg-logo="" group-title="Italy",RAI PREMIUM (6)
 https://geil.to/live/play/2861734300
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 4 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 4 (6)
-https://geil.to/live/play/3137990890
-#EXTINF:-1 tvg-name="DEEJAY TV (6)" tvg-logo="" group-title="Italy",DEEJAY TV (6)
-https://geil.to/live/play/963607327
-#EXTINF:-1 tvg-name="RAI (7)" tvg-logo="" group-title="Italy",RAI (7)
-https://geil.to/live/play/3582607806
-#EXTINF:-1 tvg-name="SKY INVESTIGATION (6)" tvg-logo="" group-title="Italy",SKY INVESTIGATION (6)
-https://geil.to/live/play/1968640789
-#EXTINF:-1 tvg-name="COMEDY CENTRAL (7)" tvg-logo="" group-title="Italy",COMEDY CENTRAL (7)
-https://geil.to/live/play/433893159
-#EXTINF:-1 tvg-name="GAMBERO ROSSO (6)" tvg-logo="" group-title="Italy",GAMBERO ROSSO (6)
-https://geil.to/live/play/2481284739
+#EXTINF:-1 tvg-name="SKYSHOWTIME 1 (6)" tvg-logo="" group-title="Italy",SKYSHOWTIME 1 (6)
+https://geil.to/live/play/2873793231
+#EXTINF:-1 tvg-name="GAMBERO ROSSO HD (7)" tvg-logo="" group-title="Italy",GAMBERO ROSSO HD (7)
+https://geil.to/live/play/2373121667
+#EXTINF:-1 tvg-name="SKY UNO+ (6)" tvg-logo="" group-title="Italy",SKY UNO+ (6)
+https://geil.to/live/play/2083332887
 #EXTINF:-1 tvg-name="TOP CRIME (6)" tvg-logo="" group-title="Italy",TOP CRIME (6)
 https://geil.to/live/play/269503091
 #EXTINF:-1 tvg-name="RAI SPORT+ (7)" tvg-logo="" group-title="Italy",RAI SPORT+ (7)
 https://geil.to/live/play/843891896
-#EXTINF:-1 tvg-name="PRIMA TV (7)" tvg-logo="" group-title="Italy",PRIMA TV (7)
-https://geil.to/live/play/91764224
-#EXTINF:-1 tvg-name="PRIMO CANALE (7)" tvg-logo="" group-title="Italy",PRIMO CANALE (7)
-https://geil.to/live/play/3497884599
-#EXTINF:-1 tvg-name="BOOMERANG (1)" tvg-logo="" group-title="Italy",BOOMERANG (1)
-https://geil.to/live/play/578397132
-#EXTINF:-1 tvg-name="TMC (7)" tvg-logo="" group-title="Italy",TMC (7)
-https://geil.to/live/play/1149078876
-#EXTINF:-1 tvg-name="6TER (6)" tvg-logo="" group-title="Italy",6TER (6)
-https://geil.to/live/play/3160257084
-#EXTINF:-1 tvg-name="FRANCE 3 (6)" tvg-logo="" group-title="Italy",FRANCE 3 (6)
-https://geil.to/live/play/156852682
+#EXTINF:-1 tvg-name="3SAT (1)" tvg-logo="" group-title="Italy",3SAT (1)
+https://geil.to/live/play/3228877884
+#EXTINF:-1 tvg-name="INFOSPORT+ (6)" tvg-logo="" group-title="Italy",INFOSPORT+ (6)
+https://geil.to/live/play/179881422
+#EXTINF:-1 tvg-name="RAI 1 (6)" tvg-logo="" group-title="Italy",RAI 1 (6)
+https://geil.to/live/play/875922788
 #EXTINF:-1 tvg-name="CANAL+ SPORT (6)" tvg-logo="" group-title="Italy",CANAL+ SPORT (6)
 https://geil.to/live/play/1012399982
-#EXTINF:-1 tvg-name="RTL 9 (1)" tvg-logo="" group-title="Italy",RTL 9 (1)
-https://geil.to/live/play/2938874346
-#EXTINF:-1 tvg-name="BEIN SPORTS 2 (1)" tvg-logo="" group-title="Italy",BEIN SPORTS 2 (1)
-https://geil.to/live/play/2727132226
-#EXTINF:-1 tvg-name="DISNEY JUNIOR (1)" tvg-logo="" group-title="Italy",DISNEY JUNIOR (1)
-https://geil.to/live/play/1244883752
-#EXTINF:-1 tvg-name="ACTION (1)" tvg-logo="" group-title="Italy",ACTION (1)
-https://geil.to/live/play/3400101484
-#EXTINF:-1 tvg-name="4K TR: A SPOR HD (1)" tvg-logo="" group-title="Italy",4K TR: A SPOR HD (1)
-https://geil.to/live/play/1771137539
-#EXTINF:-1 tvg-name="CANAL+ FILM (6)" tvg-logo="" group-title="Italy",CANAL+ FILM (6)
-https://geil.to/live/play/4089386856
-#EXTINF:-1 tvg-name="C NEWS (6)" tvg-logo="" group-title="Italy",C NEWS (6)
-https://geil.to/live/play/1916985380
-#EXTINF:-1 tvg-name="SKY CINEMA UNO +24 (7)" tvg-logo="" group-title="Italy",SKY CINEMA UNO +24 (7)
-https://geil.to/live/play/1699876530
-#EXTINF:-1 tvg-name="4K TR: TRT 1 HD (1)" tvg-logo="" group-title="Italy",4K TR: TRT 1 HD (1)
-https://geil.to/live/play/1762199258
-#EXTINF:-1 tvg-name="SKY CINEMA FAMILY (7)" tvg-logo="" group-title="Italy",SKY CINEMA FAMILY (7)
-https://geil.to/live/play/3216516117
-#EXTINF:-1 tvg-name="C8 HD (1)" tvg-logo="" group-title="Italy",C8 HD (1)
-https://geil.to/live/play/975685108
-#EXTINF:-1 tvg-name="RTL HD (1)" tvg-logo="" group-title="Italy",RTL HD (1)
-https://geil.to/live/play/2728959195
-#EXTINF:-1 tvg-name="SKY SPORTS MAIN EVENT (1)" tvg-logo="" group-title="Italy",SKY SPORTS MAIN EVENT (1)
-https://geil.to/live/play/1079620770
-#EXTINF:-1 tvg-name="NAT GEO (7)" tvg-logo="" group-title="Italy",NAT GEO (7)
-https://geil.to/live/play/1428792459
-#EXTINF:-1 tvg-name="CANAL PLAY 4 (6)" tvg-logo="" group-title="Italy",CANAL PLAY 4 (6)
-https://geil.to/live/play/4051776468
-#EXTINF:-1 tvg-name="EUROSPORT 1 (7)" tvg-logo="" group-title="Italy",EUROSPORT 1 (7)
-https://geil.to/live/play/3448075317
-#EXTINF:-1 tvg-name="4K TR: KOZA TV (1)" tvg-logo="" group-title="Italy",4K TR: KOZA TV (1)
-https://geil.to/live/play/2273502354
-#EXTINF:-1 tvg-name="A+ (7)" tvg-logo="" group-title="Italy",A+ (7)
-https://geil.to/live/play/594965518
-#EXTINF:-1 tvg-name="CANAL PLAY 5 (1)" tvg-logo="" group-title="Italy",CANAL PLAY 5 (1)
-https://geil.to/live/play/992030178
-#EXTINF:-1 tvg-name="HISTORY (1)" tvg-logo="" group-title="Italy",HISTORY (1)
-https://geil.to/live/play/4106953987
-#EXTINF:-1 tvg-name="BEIN SPORTS 3 (6)" tvg-logo="" group-title="Italy",BEIN SPORTS 3 (6)
-https://geil.to/live/play/3520000914
-#EXTINF:-1 tvg-name="ARTE (1)" tvg-logo="" group-title="Italy",ARTE (1)
-https://geil.to/live/play/2263708799
-#EXTINF:-1 tvg-name="4K TR: ATV HD (1)" tvg-logo="" group-title="Italy",4K TR: ATV HD (1)
-https://geil.to/live/play/2325261286
-#EXTINF:-1 tvg-name="CANAL+ CINEMA (7)" tvg-logo="" group-title="Italy",CANAL+ CINEMA (7)
-https://geil.to/live/play/781538197
-#EXTINF:-1 tvg-name="A LA CARTE 5 HD (1)" tvg-logo="" group-title="Italy",A LA CARTE 5 HD (1)
-https://geil.to/live/play/4277589663
-#EXTINF:-1 tvg-name="CARTOON NETWORK (BACKUP) (1)" tvg-logo="" group-title="Italy",CARTOON NETWORK (BACKUP) (1)
-https://geil.to/live/play/553970234
-#EXTINF:-1 tvg-name="NAT GEO WILD HD (1)" tvg-logo="" group-title="Italy",NAT GEO WILD HD (1)
-https://geil.to/live/play/1775161524
-#EXTINF:-1 tvg-name="DISNEY CINEMA (1)" tvg-logo="" group-title="Italy",DISNEY CINEMA (1)
-https://geil.to/live/play/1375393706
-#EXTINF:-1 tvg-name="12 TV PARMA (6)" tvg-logo="" group-title="Italy",12 TV PARMA (6)
-https://geil.to/live/play/631792369
-#EXTINF:-1 tvg-name="CANALE 5 (6)" tvg-logo="" group-title="Italy",CANALE 5 (6)
-https://geil.to/live/play/1534161807
-#EXTINF:-1 tvg-name="BEIN SPORTS 1 (720P) (1)" tvg-logo="" group-title="Italy",BEIN SPORTS 1 (720P) (1)
-https://geil.to/live/play/3840475653
-#EXTINF:-1 tvg-name="CINE+ FRISSON (6)" tvg-logo="" group-title="Italy",CINE+ FRISSON (6)
-https://geil.to/live/play/3654122461
-#EXTINF:-1 tvg-name="4K TR: EUROSPORT 2 HD (1)" tvg-logo="" group-title="Italy",4K TR: EUROSPORT 2 HD (1)
-https://geil.to/live/play/4117227962
-#EXTINF:-1 tvg-name="CANAL PLAY 17 (7)" tvg-logo="" group-title="Italy",CANAL PLAY 17 (7)
-https://geil.to/live/play/1316282200
-#EXTINF:-1 tvg-name="DISNEY CHANNEL+1 HD (7)" tvg-logo="" group-title="Italy",DISNEY CHANNEL+1 HD (7)
-https://geil.to/live/play/500812292
-#EXTINF:-1 tvg-name="COMEDIE+ HD (7)" tvg-logo="" group-title="Italy",COMEDIE+ HD (7)
-https://geil.to/live/play/2309383002
-#EXTINF:-1 tvg-name="BEIN SPORTS MAX 2 FHD (1)" tvg-logo="" group-title="Italy",BEIN SPORTS MAX 2 FHD (1)
-https://geil.to/live/play/3407936242
-#EXTINF:-1 tvg-name="DAZN LALIGA 1 (6)" tvg-logo="" group-title="Italy",DAZN LALIGA 1 (6)
-https://geil.to/live/play/1591618250
-#EXTINF:-1 tvg-name="SKY CINEMA GREATS (1)" tvg-logo="" group-title="Italy",SKY CINEMA GREATS (1)
-https://geil.to/live/play/2755952298
-#EXTINF:-1 tvg-name="SERIE CLUB (7)" tvg-logo="" group-title="Italy",SERIE CLUB (7)
-https://geil.to/live/play/1501090169
-#EXTINF:-1 tvg-name="RMC SPORT 3 (1)" tvg-logo="" group-title="Italy",RMC SPORT 3 (1)
-https://geil.to/live/play/1844187641
-#EXTINF:-1 tvg-name="ALSAT M HD (1)" tvg-logo="" group-title="Italy",ALSAT M HD (1)
-https://geil.to/live/play/4043346710
-#EXTINF:-1 tvg-name="CANAL SERIES HD (1)" tvg-logo="" group-title="Italy",CANAL SERIES HD (1)
-https://geil.to/live/play/4289865749
-#EXTINF:-1 tvg-name="4K TR: SPOR SMART (1)" tvg-logo="" group-title="Italy",4K TR: SPOR SMART (1)
-https://geil.to/live/play/31596047
-#EXTINF:-1 tvg-name="SKY BUNDESLIGA 2 HD+ (1)" tvg-logo="" group-title="Italy",SKY BUNDESLIGA 2 HD+ (1)
-https://geil.to/live/play/1702762612
-#EXTINF:-1 tvg-name="CANAL+ SPORT 3 HD (1)" tvg-logo="" group-title="Italy",CANAL+ SPORT 3 HD (1)
-https://geil.to/live/play/554541779
-#EXTINF:-1 tvg-name="EUROSPORT 4 TIMVISION (6)" tvg-logo="" group-title="Italy",EUROSPORT 4 TIMVISION (6)
-https://geil.to/live/play/1668185301
-#EXTINF:-1 tvg-name="CANAL+ BOX OFFICE (6)" tvg-logo="" group-title="Italy",CANAL+ BOX OFFICE (6)
-https://geil.to/live/play/3655983806
-#EXTINF:-1 tvg-name="SKY UNO+ (6)" tvg-logo="" group-title="Italy",SKY UNO+ (6)
-https://geil.to/live/play/2083332887
-#EXTINF:-1 tvg-name="SKY CINEMA DRAMA (6)" tvg-logo="" group-title="Italy",SKY CINEMA DRAMA (6)
-https://geil.to/live/play/1235530177
-#EXTINF:-1 tvg-name="CHASSE & PECHE (6)" tvg-logo="" group-title="Italy",CHASSE & PECHE (6)
-https://geil.to/live/play/3027709212
-#EXTINF:-1 tvg-name="RTS 1 (7)" tvg-logo="" group-title="Italy",RTS 1 (7)
-https://geil.to/live/play/3977868689
-#EXTINF:-1 tvg-name="4K TR: LOVE NATURE HD (1)" tvg-logo="" group-title="Italy",4K TR: LOVE NATURE HD (1)
-https://geil.to/live/play/3578706863
-#EXTINF:-1 tvg-name="CANAL FAMILY HD (1)" tvg-logo="" group-title="Italy",CANAL FAMILY HD (1)
-https://geil.to/live/play/3412671176
-#EXTINF:-1 tvg-name="MTV FRANCE (6)" tvg-logo="" group-title="Italy",MTV FRANCE (6)
-https://geil.to/live/play/808220806
-#EXTINF:-1 tvg-name="BIBELTV HD (1)" tvg-logo="" group-title="Italy",BIBELTV HD (1)
-https://geil.to/live/play/2227354543
-#EXTINF:-1 tvg-name="TRT MUZIK HD+ (1)" tvg-logo="" group-title="Italy",TRT MUZIK HD+ (1)
-https://geil.to/live/play/3063329534
-#EXTINF:-1 tvg-name="BOING (7)" tvg-logo="" group-title="Italy",BOING (7)
-https://geil.to/live/play/3022771961
-#EXTINF:-1 tvg-name="BEIN SPORTS 1 (BACKUP) (1)" tvg-logo="" group-title="Italy",BEIN SPORTS 1 (BACKUP) (1)
-https://geil.to/live/play/1110589244
-#EXTINF:-1 tvg-name="RMC SPORT 2 (1)" tvg-logo="" group-title="Italy",RMC SPORT 2 (1)
-https://geil.to/live/play/1351366729
-#EXTINF:-1 tvg-name="PARIS PREMIERE (1)" tvg-logo="" group-title="Italy",PARIS PREMIERE (1)
-https://geil.to/live/play/2139759008
-#EXTINF:-1 tvg-name="SKY SPORTS NFL (7)" tvg-logo="" group-title="Italy",SKY SPORTS NFL (7)
-https://geil.to/live/play/2337599909
-#EXTINF:-1 tvg-name="SKY TG 24 (6)" tvg-logo="" group-title="Italy",SKY TG 24 (6)
-https://geil.to/live/play/3376031355
-#EXTINF:-1 tvg-name="DISCOVERY NOVE (BACKUP) (7)" tvg-logo="" group-title="Italy",DISCOVERY NOVE (BACKUP) (7)
-https://geil.to/live/play/626836488
-#EXTINF:-1 tvg-name="POLSAT (6)" tvg-logo="" group-title="Italy",POLSAT (6)
-https://geil.to/live/play/899596284
-#EXTINF:-1 tvg-name="4K TR: FX HD (1)" tvg-logo="" group-title="Italy",4K TR: FX HD (1)
-https://geil.to/live/play/1561495319
-#EXTINF:-1 tvg-name="24 TV (6)" tvg-logo="" group-title="Italy",24 TV (6)
-https://geil.to/live/play/3822901239
-#EXTINF:-1 tvg-name="UNINETTUNO (7)" tvg-logo="" group-title="Italy",UNINETTUNO (7)
-https://geil.to/live/play/797328723
-#EXTINF:-1 tvg-name="CANAL+ GRAND ECRAN (6)" tvg-logo="" group-title="Italy",CANAL+ GRAND ECRAN (6)
-https://geil.to/live/play/2574747173
-#EXTINF:-1 tvg-name="SKY CINEMA SELECT (1)" tvg-logo="" group-title="Italy",SKY CINEMA SELECT (1)
-https://geil.to/live/play/89366923
-#EXTINF:-1 tvg-name="4K TR: VIASAT HISTORY HD (1)" tvg-logo="" group-title="Italy",4K TR: VIASAT HISTORY HD (1)
-https://geil.to/live/play/1335130209
-#EXTINF:-1 tvg-name="360 RAW (1)" tvg-logo="" group-title="Italy",360 RAW (1)
-https://geil.to/live/play/1702645191
-#EXTINF:-1 tvg-name="SKY BEST OF (1)" tvg-logo="" group-title="Italy",SKY BEST OF (1)
-https://geil.to/live/play/1102498392
-#EXTINF:-1 tvg-name="CINE EMOTION (6)" tvg-logo="" group-title="Italy",CINE EMOTION (6)
-https://geil.to/live/play/15883979
-#EXTINF:-1 tvg-name="POLAR+ (6)" tvg-logo="" group-title="Italy",POLAR+ (6)
-https://geil.to/live/play/302288233
-#EXTINF:-1 tvg-name="ORF 2 (6)" tvg-logo="" group-title="Italy",ORF 2 (6)
-https://geil.to/live/play/4203783497
-#EXTINF:-1 tvg-name="LCP (7)" tvg-logo="" group-title="Italy",LCP (7)
-https://geil.to/live/play/218551255
-#EXTINF:-1 tvg-name="AUTOMOTO LA CHAINE FHD (7)" tvg-logo="" group-title="Italy",AUTOMOTO LA CHAINE FHD (7)
-https://geil.to/live/play/1808973403
-#EXTINF:-1 tvg-name="ATV AVRUPA (6)" tvg-logo="" group-title="Italy",ATV AVRUPA (6)
-https://geil.to/live/play/3195910351
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 3 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 3 (6)
-https://geil.to/live/play/153693434
-#EXTINF:-1 tvg-name="FOCUS (7)" tvg-logo="" group-title="Italy",FOCUS (7)
-https://geil.to/live/play/2982550433
-#EXTINF:-1 tvg-name="ABC NEWS (1)" tvg-logo="" group-title="Italy",ABC NEWS (1)
-https://geil.to/live/play/571231321
-#EXTINF:-1 tvg-name="LCI (1)" tvg-logo="" group-title="Italy",LCI (1)
-https://geil.to/live/play/3143227243
-#EXTINF:-1 tvg-name="ORF 1 HD (1)" tvg-logo="" group-title="Italy",ORF 1 HD (1)
-https://geil.to/live/play/2928145745
-#EXTINF:-1 tvg-name="AXN (6)" tvg-logo="" group-title="Italy",AXN (6)
-https://geil.to/live/play/4238619703
-#EXTINF:-1 tvg-name="ESPORTS 1 FHD (1)" tvg-logo="" group-title="Italy",ESPORTS 1 FHD (1)
-https://geil.to/live/play/2061834313
-#EXTINF:-1 tvg-name="BT SPORT 1 (1)" tvg-logo="" group-title="Italy",BT SPORT 1 (1)
-https://geil.to/live/play/3872970879
-#EXTINF:-1 tvg-name="J-ONE (1)" tvg-logo="" group-title="Italy",J-ONE (1)
-https://geil.to/live/play/874035777
-#EXTINF:-1 tvg-name="DAZN 1 BAR RAW (1)" tvg-logo="" group-title="Italy",DAZN 1 BAR RAW (1)
-https://geil.to/live/play/257775192
-#EXTINF:-1 tvg-name="FREQUENCE NOVELAS (7)" tvg-logo="" group-title="Italy",FREQUENCE NOVELAS (7)
-https://geil.to/live/play/3928989342
-#EXTINF:-1 tvg-name="EUROSPORT 1 (1)" tvg-logo="" group-title="Italy",EUROSPORT 1 (1)
-https://geil.to/live/play/2290804722
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 6 (7)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 6 (7)
-https://geil.to/live/play/3939513684
-#EXTINF:-1 tvg-name="SKY CINEMA STORIES (6)" tvg-logo="" group-title="Italy",SKY CINEMA STORIES (6)
-https://geil.to/live/play/2451443049
-#EXTINF:-1 tvg-name="YESILCAM (6)" tvg-logo="" group-title="Italy",YESILCAM (6)
-https://geil.to/live/play/1584335383
-#EXTINF:-1 tvg-name="AB MOTEURS HD (7)" tvg-logo="" group-title="Italy",AB MOTEURS HD (7)
-https://geil.to/live/play/1047955282
-#EXTINF:-1 tvg-name="TRING SPORT 1 HD (1)" tvg-logo="" group-title="Italy",TRING SPORT 1 HD (1)
-https://geil.to/live/play/2546603004
-#EXTINF:-1 tvg-name="FIX CINEMA YERLI (1)" tvg-logo="" group-title="Italy",FIX CINEMA YERLI (1)
-https://geil.to/live/play/239201347
-#EXTINF:-1 tvg-name="BBC ONE (7)" tvg-logo="" group-title="Italy",BBC ONE (7)
-https://geil.to/live/play/470818901
+#EXTINF:-1 tvg-name="SPORT ITALIA (7)" tvg-logo="" group-title="Italy",SPORT ITALIA (7)
+https://geil.to/live/play/2881739927
 #EXTINF:-1 tvg-name="CINE 34 (6)" tvg-logo="" group-title="Italy",CINE 34 (6)
 https://geil.to/live/play/62558606
-#EXTINF:-1 tvg-name="NRJ HITS (6)" tvg-logo="" group-title="Italy",NRJ HITS (6)
-https://geil.to/live/play/4032821325
-#EXTINF:-1 tvg-name="4K TR: DA VINCI (1)" tvg-logo="" group-title="Italy",4K TR: DA VINCI (1)
-https://geil.to/live/play/410345406
-#EXTINF:-1 tvg-name="ULUSAL KANAL (1)" tvg-logo="" group-title="Italy",ULUSAL KANAL (1)
-https://geil.to/live/play/1910048817
-#EXTINF:-1 tvg-name="ZIGGO SPORT 1 (6)" tvg-logo="" group-title="Italy",ZIGGO SPORT 1 (6)
-https://geil.to/live/play/3580269276
-#EXTINF:-1 tvg-name="CANAL ALPHA NEUCHATEL (6)" tvg-logo="" group-title="Italy",CANAL ALPHA NEUCHATEL (6)
-https://geil.to/live/play/1231355464
-#EXTINF:-1 tvg-name="BRT 2 (6)" tvg-logo="" group-title="Italy",BRT 2 (6)
-https://geil.to/live/play/3789412220
-#EXTINF:-1 tvg-name="DAZN 1 (6)" tvg-logo="" group-title="Italy",DAZN 1 (6)
-https://geil.to/live/play/2941093452
-#EXTINF:-1 tvg-name="BR (1)" tvg-logo="" group-title="Italy",BR (1)
-https://geil.to/live/play/2871479849
-#EXTINF:-1 tvg-name="CANALE 7 (6)" tvg-logo="" group-title="Italy",CANALE 7 (6)
-https://geil.to/live/play/565256431
-#EXTINF:-1 tvg-name="CUATRO (6)" tvg-logo="" group-title="Italy",CUATRO (6)
-https://geil.to/live/play/1590334161
-#EXTINF:-1 tvg-name="SKY SPORT TOP EVENT (6)" tvg-logo="" group-title="Italy",SKY SPORT TOP EVENT (6)
-https://geil.to/live/play/3259673333
-#EXTINF:-1 tvg-name="ROUGE TV (7)" tvg-logo="" group-title="Italy",ROUGE TV (7)
-https://geil.to/live/play/3834411184
-#EXTINF:-1 tvg-name="HGTV (6)" tvg-logo="" group-title="Italy",HGTV (6)
-https://geil.to/live/play/2897782781
-#EXTINF:-1 tvg-name="SKY SUPER TENNIS (7)" tvg-logo="" group-title="Italy",SKY SUPER TENNIS (7)
-https://geil.to/live/play/558282118
-#EXTINF:-1 tvg-name="SKY BUNDESLIGA (6)" tvg-logo="" group-title="Italy",SKY BUNDESLIGA (6)
-https://geil.to/live/play/672710480
-#EXTINF:-1 tvg-name="DISNEY CHANNEL (1)" tvg-logo="" group-title="Italy",DISNEY CHANNEL (1)
-https://geil.to/live/play/1762694647
-#EXTINF:-1 tvg-name="BLUETV 4K HORROR (1)" tvg-logo="" group-title="Italy",BLUETV 4K HORROR (1)
-https://geil.to/live/play/3719687925
-#EXTINF:-1 tvg-name="WARNER TV FILM (6)" tvg-logo="" group-title="Italy",WARNER TV FILM (6)
-https://geil.to/live/play/2824983184
-#EXTINF:-1 tvg-name="DISNEY XD (7)" tvg-logo="" group-title="Italy",DISNEY XD (7)
-https://geil.to/live/play/1329940600
-#EXTINF:-1 tvg-name="ANTENNA 2 (6)" tvg-logo="" group-title="Italy",ANTENNA 2 (6)
-https://geil.to/live/play/3014001260
-#EXTINF:-1 tvg-name="CANAL+ LIVE 1 (1)" tvg-logo="" group-title="Italy",CANAL+ LIVE 1 (1)
-https://geil.to/live/play/2961896896
-#EXTINF:-1 tvg-name="5 ACTION (7)" tvg-logo="" group-title="Italy",5 ACTION (7)
-https://geil.to/live/play/3619480224
-#EXTINF:-1 tvg-name="KRT HD+ SD (1)" tvg-logo="" group-title="Italy",KRT HD+ SD (1)
-https://geil.to/live/play/1432853025
-#EXTINF:-1 tvg-name="SKYSHOWTIME 1 (6)" tvg-logo="" group-title="Italy",SKYSHOWTIME 1 (6)
-https://geil.to/live/play/2873793231
-#EXTINF:-1 tvg-name="13TH STREET (6)" tvg-logo="" group-title="Italy",13TH STREET (6)
-https://geil.to/live/play/247062665
-#EXTINF:-1 tvg-name="KIKA (1)" tvg-logo="" group-title="Italy",KIKA (1)
-https://geil.to/live/play/1978971661
-#EXTINF:-1 tvg-name="ACI SPORT TV (6)" tvg-logo="" group-title="Italy",ACI SPORT TV (6)
-https://geil.to/live/play/1351631603
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 16 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 16 (6)
-https://geil.to/live/play/1911500525
-#EXTINF:-1 tvg-name="4K TR: NATIONAL GEOGRAPHIC WILD HD (1)" tvg-logo="" group-title="Italy",4K TR: NATIONAL GEOGRAPHIC WILD HD (1)
-https://geil.to/live/play/132416616
-#EXTINF:-1 tvg-name="BEIN MOVIES PREMIERE 2 (6)" tvg-logo="" group-title="Italy",BEIN MOVIES PREMIERE 2 (6)
-https://geil.to/live/play/2244069093
-#EXTINF:-1 tvg-name="ADA TV (1)" tvg-logo="" group-title="Italy",ADA TV (1)
-https://geil.to/live/play/4225961715
-#EXTINF:-1 tvg-name="DIEMA SPORT 2 (6)" tvg-logo="" group-title="Italy",DIEMA SPORT 2 (6)
-https://geil.to/live/play/3591341829
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 15 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 15 (6)
-https://geil.to/live/play/911168573
-#EXTINF:-1 tvg-name="BE: ELEVENSPORT 2 HD (1)" tvg-logo="" group-title="Italy",BE: ELEVENSPORT 2 HD (1)
-https://geil.to/live/play/1097088723
-#EXTINF:-1 tvg-name="ATV 1 (1)" tvg-logo="" group-title="Italy",ATV 1 (1)
-https://geil.to/live/play/1352525316
-#EXTINF:-1 tvg-name="RAI YOYO (7)" tvg-logo="" group-title="Italy",RAI YOYO (7)
-https://geil.to/live/play/1890950169
-#EXTINF:-1 tvg-name="SUPER TENNIS (7)" tvg-logo="" group-title="Italy",SUPER TENNIS (7)
-https://geil.to/live/play/3009377513
-#EXTINF:-1 tvg-name="ANIMAL PLANET (7)" tvg-logo="" group-title="Italy",ANIMAL PLANET (7)
-https://geil.to/live/play/1908877526
-#EXTINF:-1 tvg-name="DISNEY JUNIOR (1)" tvg-logo="" group-title="Italy",DISNEY JUNIOR (1)
-https://geil.to/live/play/4130868041
-#EXTINF:-1 tvg-name="PREMIUM CRIME (7)" tvg-logo="" group-title="Italy",PREMIUM CRIME (7)
-https://geil.to/live/play/444768053
-#EXTINF:-1 tvg-name="SKY CINEMA HITS (1)" tvg-logo="" group-title="Italy",SKY CINEMA HITS (1)
-https://geil.to/live/play/2518336302
-#EXTINF:-1 tvg-name="CINE POLAR+ (7)" tvg-logo="" group-title="Italy",CINE POLAR+ (7)
-https://geil.to/live/play/754364086
-#EXTINF:-1 tvg-name="GIALLO (7)" tvg-logo="" group-title="Italy",GIALLO (7)
-https://geil.to/live/play/4060499455
-#EXTINF:-1 tvg-name="TELE ABRUZZO (6)" tvg-logo="" group-title="Italy",TELE ABRUZZO (6)
-https://geil.to/live/play/1668393582
-#EXTINF:-1 tvg-name="YABAN TV HD (1)" tvg-logo="" group-title="Italy",YABAN TV HD (1)
-https://geil.to/live/play/1788503935
-#EXTINF:-1 tvg-name="NAT GEO WILD (7)" tvg-logo="" group-title="Italy",NAT GEO WILD (7)
-https://geil.to/live/play/3229664409
-#EXTINF:-1 tvg-name="SMART COCUK (7)" tvg-logo="" group-title="Italy",SMART COCUK (7)
-https://geil.to/live/play/4277750275
-#EXTINF:-1 tvg-name="ALMA TV (7)" tvg-logo="" group-title="Italy",ALMA TV (7)
-https://geil.to/live/play/2616675128
-#EXTINF:-1 tvg-name="CRIME + INV (7)" tvg-logo="" group-title="Italy",CRIME + INV (7)
-https://geil.to/live/play/1968339149
-#EXTINF:-1 tvg-name="M6 (6)" tvg-logo="" group-title="Italy",M6 (6)
-https://geil.to/live/play/2264106144
-#EXTINF:-1 tvg-name="RTS 2 (7)" tvg-logo="" group-title="Italy",RTS 2 (7)
-https://geil.to/live/play/2864254785
-#EXTINF:-1 tvg-name="MCM POP (1)" tvg-logo="" group-title="Italy",MCM POP (1)
-https://geil.to/live/play/3005054584
-#EXTINF:-1 tvg-name="CINEDOME HORROR (6)" tvg-logo="" group-title="Italy",CINEDOME HORROR (6)
-https://geil.to/live/play/1570197824
-#EXTINF:-1 tvg-name="SKY CINEMA PREMIEREN +24 (1)" tvg-logo="" group-title="Italy",SKY CINEMA PREMIEREN +24 (1)
-https://geil.to/live/play/2077331655
-#EXTINF:-1 tvg-name="ONDA TV (6)" tvg-logo="" group-title="Italy",ONDA TV (6)
-https://geil.to/live/play/203130779
-#EXTINF:-1 tvg-name="BLUETV THRILLER ʜᴅ (1)" tvg-logo="" group-title="Italy",BLUETV THRILLER ʜᴅ (1)
-https://geil.to/live/play/2482888149
-#EXTINF:-1 tvg-name="RTL+ SPORT EVENT 1 (1)" tvg-logo="" group-title="Italy",RTL+ SPORT EVENT 1 (1)
-https://geil.to/live/play/1853551406
-#EXTINF:-1 tvg-name="BEIN SPORTS 1 PL (7)" tvg-logo="" group-title="Italy",BEIN SPORTS 1 PL (7)
-https://geil.to/live/play/2902511239
-#EXTINF:-1 tvg-name="ARENA SPORT PREMIUM 1 (7)" tvg-logo="" group-title="Italy",ARENA SPORT PREMIUM 1 (7)
-https://geil.to/live/play/2057912072
-#EXTINF:-1 tvg-name="ORF III (1)" tvg-logo="" group-title="Italy",ORF III (1)
-https://geil.to/live/play/2798813739
-#EXTINF:-1 tvg-name="EUROSPORT 1 (6)" tvg-logo="" group-title="Italy",EUROSPORT 1 (6)
-https://geil.to/live/play/1198132906
-#EXTINF:-1 tvg-name="BIG BROTHER (1)" tvg-logo="" group-title="Italy",BIG BROTHER (1)
-https://geil.to/live/play/2550632094
-#EXTINF:-1 tvg-name="SKY SPORTS GOLF (7)" tvg-logo="" group-title="Italy",SKY SPORTS GOLF (7)
-https://geil.to/live/play/2717740015
-#EXTINF:-1 tvg-name="CINEMAXIMUM 3 ʜᴅ (1)" tvg-logo="" group-title="Italy",CINEMAXIMUM 3 ʜᴅ (1)
-https://geil.to/live/play/3524610926
-#EXTINF:-1 tvg-name="DAZN EVENT 6 HD (1)" tvg-logo="" group-title="Italy",DAZN EVENT 6 HD (1)
-https://geil.to/live/play/1168744930
-#EXTINF:-1 tvg-name="BBC ONE NI HD (7)" tvg-logo="" group-title="Italy",BBC ONE NI HD (7)
-https://geil.to/live/play/1627378305
-#EXTINF:-1 tvg-name="VIASAT HISTORY (6)" tvg-logo="" group-title="Italy",VIASAT HISTORY (6)
-https://geil.to/live/play/235695536
-#EXTINF:-1 tvg-name="DAZN 14 (MATCH TIME) HD (1)" tvg-logo="" group-title="Italy",DAZN 14 (MATCH TIME) HD (1)
-https://geil.to/live/play/3187611782
-#EXTINF:-1 tvg-name="BENFICA TV (1)" tvg-logo="" group-title="Italy",BENFICA TV (1)
-https://geil.to/live/play/1531114528
-#EXTINF:-1 tvg-name="7 GOLD (6)" tvg-logo="" group-title="Italy",7 GOLD (6)
-https://geil.to/live/play/195163217
-#EXTINF:-1 tvg-name="CG ENTERTAINMENT (7)" tvg-logo="" group-title="Italy",CG ENTERTAINMENT (7)
-https://geil.to/live/play/3881151331
-#EXTINF:-1 tvg-name="FRANCOPHONIE 24 (7)" tvg-logo="" group-title="Italy",FRANCOPHONIE 24 (7)
-https://geil.to/live/play/46629016
-#EXTINF:-1 tvg-name="ANIMAL PLANET (1)" tvg-logo="" group-title="Italy",ANIMAL PLANET (1)
-https://geil.to/live/play/4041383080
-#EXTINF:-1 tvg-name="ANIMAUX (1)" tvg-logo="" group-title="Italy",ANIMAUX (1)
-https://geil.to/live/play/1553062354
-#EXTINF:-1 tvg-name="LUD ZBUNJEN NORMALAN (7)" tvg-logo="" group-title="Italy",LUD ZBUNJEN NORMALAN (7)
-https://geil.to/live/play/1205199104
-#EXTINF:-1 tvg-name="ONETORO (6)" tvg-logo="" group-title="Italy",ONETORO (6)
-https://geil.to/live/play/1442267705
-#EXTINF:-1 tvg-name="MEDIASET 1 (7)" tvg-logo="" group-title="Italy",MEDIASET 1 (7)
-https://geil.to/live/play/633342961
-#EXTINF:-1 tvg-name="RADIO 24 (7)" tvg-logo="" group-title="Italy",RADIO 24 (7)
-https://geil.to/live/play/1586498225
-#EXTINF:-1 tvg-name="AL AHLY TV (1)" tvg-logo="" group-title="Italy",AL AHLY TV (1)
-https://geil.to/live/play/1117226648
-#EXTINF:-1 tvg-name="BBC ONE CI (1)" tvg-logo="" group-title="Italy",BBC ONE CI (1)
-https://geil.to/live/play/578027428
-#EXTINF:-1 tvg-name="HISTORY HD (1)" tvg-logo="" group-title="Italy",HISTORY HD (1)
-https://geil.to/live/play/4207487562
-#EXTINF:-1 tvg-name="DAZN EVENT 7 (7)" tvg-logo="" group-title="Italy",DAZN EVENT 7 (7)
-https://geil.to/live/play/4146307199
-#EXTINF:-1 tvg-name="BOOMERANG (6)" tvg-logo="" group-title="Italy",BOOMERANG (6)
-https://geil.to/live/play/2705627802
-#EXTINF:-1 tvg-name="IRIS (6)" tvg-logo="" group-title="Italy",IRIS (6)
-https://geil.to/live/play/576490047
-#EXTINF:-1 tvg-name="NICKELODEON (6)" tvg-logo="" group-title="Italy",NICKELODEON (6)
-https://geil.to/live/play/3039389215
-#EXTINF:-1 tvg-name="ELEVEN SPORT 5 HD (1)" tvg-logo="" group-title="Italy",ELEVEN SPORT 5 HD (1)
-https://geil.to/live/play/513907015
-#EXTINF:-1 tvg-name="DISNEY CHANNEL (1)" tvg-logo="" group-title="Italy",DISNEY CHANNEL (1)
-https://geil.to/live/play/2795339378
-#EXTINF:-1 tvg-name="BOOMERANG (1)" tvg-logo="" group-title="Italy",BOOMERANG (1)
-https://geil.to/live/play/1671967899
-#EXTINF:-1 tvg-name="CINE+ STAR HD (1)" tvg-logo="" group-title="Italy",CINE+ STAR HD (1)
-https://geil.to/live/play/3088532826
-#EXTINF:-1 tvg-name="GERMANY BOX HORROR (6)" tvg-logo="" group-title="Italy",GERMANY BOX HORROR (6)
-https://geil.to/live/play/1339475252
-#EXTINF:-1 tvg-name="TABII SPOR 4 HD (1)" tvg-logo="" group-title="Italy",TABII SPOR 4 HD (1)
-https://geil.to/live/play/1375986171
-#EXTINF:-1 tvg-name="DSTV (7)" tvg-logo="" group-title="Italy",DSTV (7)
-https://geil.to/live/play/3694629916
-#EXTINF:-1 tvg-name="CANAL+ SPORT 4 (1)" tvg-logo="" group-title="Italy",CANAL+ SPORT 4 (1)
-https://geil.to/live/play/1986659225
-#EXTINF:-1 tvg-name="CAMERA DEI DEPUTATI (6)" tvg-logo="" group-title="Italy",CAMERA DEI DEPUTATI (6)
-https://geil.to/live/play/4253692893
-#EXTINF:-1 tvg-name="MEDIASET 20 (7)" tvg-logo="" group-title="Italy",MEDIASET 20 (7)
-https://geil.to/live/play/3134481201
-#EXTINF:-1 tvg-name="SPORT KLUB 3 (6)" tvg-logo="" group-title="Italy",SPORT KLUB 3 (6)
-https://geil.to/live/play/3267023153
-#EXTINF:-1 tvg-name="ARENA SPORT 4 BIH (7)" tvg-logo="" group-title="Italy",ARENA SPORT 4 BIH (7)
-https://geil.to/live/play/652966221
-#EXTINF:-1 tvg-name="BBC EARTH (7)" tvg-logo="" group-title="Italy",BBC EARTH (7)
-https://geil.to/live/play/502532410
-#EXTINF:-1 tvg-name="VCO AZZURRA TV (6)" tvg-logo="" group-title="Italy",VCO AZZURRA TV (6)
-https://geil.to/live/play/2070070755
-#EXTINF:-1 tvg-name="RTL+ SPORT EVENT 4 (1)" tvg-logo="" group-title="Italy",RTL+ SPORT EVENT 4 (1)
-https://geil.to/live/play/2795142238
-#EXTINF:-1 tvg-name="CINEMAX 2 (6)" tvg-logo="" group-title="Italy",CINEMAX 2 (6)
-https://geil.to/live/play/2937823354
-#EXTINF:-1 tvg-name="JOLLY HD (1)" tvg-logo="" group-title="Italy",JOLLY HD (1)
-https://geil.to/live/play/1558588609
-#EXTINF:-1 tvg-name="GERMANY BESONDERE 11 (6)" tvg-logo="" group-title="Italy",GERMANY BESONDERE 11 (6)
-https://geil.to/live/play/3916757806
-#EXTINF:-1 tvg-name="X COMEDY HD (1)" tvg-logo="" group-title="Italy",X COMEDY HD (1)
-https://geil.to/live/play/2804093796
-#EXTINF:-1 tvg-name="ANTENNA SUD (6)" tvg-logo="" group-title="Italy",ANTENNA SUD (6)
-https://geil.to/live/play/4084059868
-#EXTINF:-1 tvg-name="DAZN 1 (MATCH TIME) HD (1)" tvg-logo="" group-title="Italy",DAZN 1 (MATCH TIME) HD (1)
-https://geil.to/live/play/3579549301
-#EXTINF:-1 tvg-name="TELEFOGGIA (6)" tvg-logo="" group-title="Italy",TELEFOGGIA (6)
-https://geil.to/live/play/2365107871
-#EXTINF:-1 tvg-name="MAVTV EUROPE (7)" tvg-logo="" group-title="Italy",MAVTV EUROPE (7)
-https://geil.to/live/play/185073504
-#EXTINF:-1 tvg-name="SALON 2 (6)" tvg-logo="" group-title="Italy",SALON 2 (6)
-https://geil.to/live/play/3645943584
-#EXTINF:-1 tvg-name="SPORT1+ HD+ (1)" tvg-logo="" group-title="Italy",SPORT1+ HD+ (1)
-https://geil.to/live/play/3709026245
-#EXTINF:-1 tvg-name="SKY SPORTS NEWS HD (1)" tvg-logo="" group-title="Italy",SKY SPORTS NEWS HD (1)
-https://geil.to/live/play/3635211961
-#EXTINF:-1 tvg-name="LEGEND (7)" tvg-logo="" group-title="Italy",LEGEND (7)
-https://geil.to/live/play/3759528428
-#EXTINF:-1 tvg-name="CARTOON NETWORK (1)" tvg-logo="" group-title="Italy",CARTOON NETWORK (1)
-https://geil.to/live/play/3047805633
-#EXTINF:-1 tvg-name="CANAL+ SPORT 360 (6)" tvg-logo="" group-title="Italy",CANAL+ SPORT 360 (6)
-https://geil.to/live/play/3411759213
-#EXTINF:-1 tvg-name="NOLLYWOOD TV (6)" tvg-logo="" group-title="Italy",NOLLYWOOD TV (6)
-https://geil.to/live/play/1562445425
-#EXTINF:-1 tvg-name="FRANCE INFO HD (7)" tvg-logo="" group-title="Italy",FRANCE INFO HD (7)
-https://geil.to/live/play/1158759400
-#EXTINF:-1 tvg-name="CINE+ EMOTION (6)" tvg-logo="" group-title="Italy",CINE+ EMOTION (6)
-https://geil.to/live/play/754676906
-#EXTINF:-1 tvg-name="FRANCE 24 (6)" tvg-logo="" group-title="Italy",FRANCE 24 (6)
-https://geil.to/live/play/2875346882
-#EXTINF:-1 tvg-name="BEIN SPORTS 4K FEED(KUTU) (1)" tvg-logo="" group-title="Italy",BEIN SPORTS 4K FEED(KUTU) (1)
-https://geil.to/live/play/267105889
-#EXTINF:-1 tvg-name="BFM TV HD (1)" tvg-logo="" group-title="Italy",BFM TV HD (1)
-https://geil.to/live/play/1080830216
-#EXTINF:-1 tvg-name="CANAL+ PREMIER LEAGUE HD (1)" tvg-logo="" group-title="Italy",CANAL+ PREMIER LEAGUE HD (1)
-https://geil.to/live/play/3850478651
-#EXTINF:-1 tvg-name="TV 8 INTERNATIONAL (6)" tvg-logo="" group-title="Italy",TV 8 INTERNATIONAL (6)
-https://geil.to/live/play/3546432682
-#EXTINF:-1 tvg-name="NOVELAS (7)" tvg-logo="" group-title="Italy",NOVELAS (7)
-https://geil.to/live/play/3248193038
-#EXTINF:-1 tvg-name="MANGAS (6)" tvg-logo="" group-title="Italy",MANGAS (6)
-https://geil.to/live/play/1703130591
-#EXTINF:-1 tvg-name="AB1 (1)" tvg-logo="" group-title="Italy",AB1 (1)
-https://geil.to/live/play/3631271424
-#EXTINF:-1 tvg-name="ARTE (1)" tvg-logo="" group-title="Italy",ARTE (1)
-https://geil.to/live/play/2852509052
-#EXTINF:-1 tvg-name="TFX (1)" tvg-logo="" group-title="Italy",TFX (1)
-https://geil.to/live/play/3794086467
-#EXTINF:-1 tvg-name="4K TR: KANAL D HD (1)" tvg-logo="" group-title="Italy",4K TR: KANAL D HD (1)
-https://geil.to/live/play/1677679684
-#EXTINF:-1 tvg-name="PIWI+ (6)" tvg-logo="" group-title="Italy",PIWI+ (6)
-https://geil.to/live/play/2272423077
-#EXTINF:-1 tvg-name="BEIN SPORTS MAX 5 (1)" tvg-logo="" group-title="Italy",BEIN SPORTS MAX 5 (1)
-https://geil.to/live/play/3554258258
-#EXTINF:-1 tvg-name="SKY SPORT CALCIO (6)" tvg-logo="" group-title="Italy",SKY SPORT CALCIO (6)
-https://ysahwcw3awufuoc.fu8oefd4v2dvlmaarur6crfp.com/sunshine/S0Zpb-PwS17xswjlcN4hemXnVQV1pzTKyAYjzgpABCuRq2kD76T9XJBBc7BbuRL9p1QUteb-K7x5pAuTxU5muuFzI-_5z9fdJww6Q8zPNBdD_D0zOXmYym5i36dl2nMZgnFI6gz0OvyS9YEKl1yicr_zX4DAkkVq-3TOLnWH1ejRndIl8EAXxWJUoDCVoKiY6PdoJdKVv36IADfkNl7LQky-pCKIXbMRgjl1ovUegjwM0m8TrxkMnsthYLNpH42i/hls/index.m3u8
-#EXTINF:-1 tvg-name="CARTOONITO (6)" tvg-logo="" group-title="Italy",CARTOONITO (6)
-https://geil.to/live/play/1987220436
-#EXTINF:-1 tvg-name="ITALIA 1 (6)" tvg-logo="" group-title="Italy",ITALIA 1 (6)
-https://geil.to/live/play/663536394
+#EXTINF:-1 tvg-name="COMEDY CENTRAL (7)" tvg-logo="" group-title="Italy",COMEDY CENTRAL (7)
+https://geil.to/live/play/433893159
+#EXTINF:-1 tvg-name="SKY CINEMA ROMANCE (7)" tvg-logo="" group-title="Italy",SKY CINEMA ROMANCE (7)
+https://geil.to/live/play/1281264885
 #EXTINF:-1 tvg-name="20 MEDIASET (6)" tvg-logo="" group-title="Italy",20 MEDIASET (6)
 https://geil.to/live/play/1230338185
-#EXTINF:-1 tvg-name="EUROSPORT 6 TIMVISION (6)" tvg-logo="" group-title="Italy",EUROSPORT 6 TIMVISION (6)
-https://geil.to/live/play/3421031748
+#EXTINF:-1 tvg-name="SKY CINEMA DRAMA (6)" tvg-logo="" group-title="Italy",SKY CINEMA DRAMA (6)
+https://geil.to/live/play/1235530177
+#EXTINF:-1 tvg-name="12 TV PARMA (6)" tvg-logo="" group-title="Italy",12 TV PARMA (6)
+https://geil.to/live/play/631792369
+#EXTINF:-1 tvg-name="BOING (6)" tvg-logo="" group-title="Italy",BOING (6)
+https://geil.to/live/play/3373510242
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 8 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 8 (6)
+https://geil.to/live/play/2130255339
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 5 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 5 (6)
+https://geil.to/live/play/2255083866
+#EXTINF:-1 tvg-name="SKY SPORTS 24 (7)" tvg-logo="" group-title="Italy",SKY SPORTS 24 (7)
+https://geil.to/live/play/3493607131
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 3 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 3 (6)
+https://geil.to/live/play/153693434
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 7 (7)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 7 (7)
+https://geil.to/live/play/3618643172
+#EXTINF:-1 tvg-name="SKY CINEMA STORIES (6)" tvg-logo="" group-title="Italy",SKY CINEMA STORIES (6)
+https://geil.to/live/play/2451443049
+#EXTINF:-1 tvg-name="A+ (7)" tvg-logo="" group-title="Italy",A+ (7)
+https://geil.to/live/play/594965518
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 4 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 4 (6)
+https://geil.to/live/play/3137990890
+#EXTINF:-1 tvg-name="NAT GEO (7)" tvg-logo="" group-title="Italy",NAT GEO (7)
+https://geil.to/live/play/1428792459
+#EXTINF:-1 tvg-name="SKY INVESTIGATION (6)" tvg-logo="" group-title="Italy",SKY INVESTIGATION (6)
+https://geil.to/live/play/1968640789
+#EXTINF:-1 tvg-name="RAI 4 (6)" tvg-logo="" group-title="Italy",RAI 4 (6)
+https://geil.to/live/play/4241820180
+#EXTINF:-1 tvg-name="FOOD NETWORK (6)" tvg-logo="" group-title="Italy",FOOD NETWORK (6)
+https://geil.to/live/play/2820683351
+#EXTINF:-1 tvg-name="RAI (7)" tvg-logo="" group-title="Italy",RAI (7)
+https://geil.to/live/play/3582607806
+#EXTINF:-1 tvg-name="ACTION (1)" tvg-logo="" group-title="Italy",ACTION (1)
+https://geil.to/live/play/3400101484
+#EXTINF:-1 tvg-name="HISTORY (7)" tvg-logo="" group-title="Italy",HISTORY (7)
+https://geil.to/live/play/2134724757
+#EXTINF:-1 tvg-name="PRIMA TV (7)" tvg-logo="" group-title="Italy",PRIMA TV (7)
+https://geil.to/live/play/91764224
+#EXTINF:-1 tvg-name="DEEJAY TV (6)" tvg-logo="" group-title="Italy",DEEJAY TV (6)
+https://geil.to/live/play/963607327
+#EXTINF:-1 tvg-name="SKY PRIMAFILA PREMIERE 02 (7)" tvg-logo="" group-title="Italy",SKY PRIMAFILA PREMIERE 02 (7)
+https://geil.to/live/play/991484828
+#EXTINF:-1 tvg-name="RTL 102.5 (6)" tvg-logo="" group-title="Italy",RTL 102.5 (6)
+https://geil.to/live/play/3168132911
+#EXTINF:-1 tvg-name="C NEWS (6)" tvg-logo="" group-title="Italy",C NEWS (6)
+https://geil.to/live/play/1916985380
+#EXTINF:-1 tvg-name="ONDA TV (6)" tvg-logo="" group-title="Italy",ONDA TV (6)
+https://geil.to/live/play/203130779
+#EXTINF:-1 tvg-name="CG ENTERTAINMENT (7)" tvg-logo="" group-title="Italy",CG ENTERTAINMENT (7)
+https://geil.to/live/play/3881151331
+#EXTINF:-1 tvg-name="CANAL+ CINEMA (7)" tvg-logo="" group-title="Italy",CANAL+ CINEMA (7)
+https://geil.to/live/play/781538197
+#EXTINF:-1 tvg-name="BEIN SPORTS 2 (1)" tvg-logo="" group-title="Italy",BEIN SPORTS 2 (1)
+https://geil.to/live/play/2727132226
+#EXTINF:-1 tvg-name="CANAL+ SERIES (6)" tvg-logo="" group-title="Italy",CANAL+ SERIES (6)
+https://geil.to/live/play/907568283
+#EXTINF:-1 tvg-name="CARTOON NETWORK (7)" tvg-logo="" group-title="Italy",CARTOON NETWORK (7)
+https://geil.to/live/play/1289777017
+#EXTINF:-1 tvg-name="CANAL+ BOX OFFICE (6)" tvg-logo="" group-title="Italy",CANAL+ BOX OFFICE (6)
+https://geil.to/live/play/3655983806
+#EXTINF:-1 tvg-name="CANAL+ GRAND ECRAN (6)" tvg-logo="" group-title="Italy",CANAL+ GRAND ECRAN (6)
+https://geil.to/live/play/2574747173
+#EXTINF:-1 tvg-name="27 TWENTY SEVEN (7)" tvg-logo="" group-title="Italy",27 TWENTY SEVEN (7)
+https://geil.to/live/play/608774683
+#EXTINF:-1 tvg-name="4K TR: ATV HD (1)" tvg-logo="" group-title="Italy",4K TR: ATV HD (1)
+https://geil.to/live/play/2325261286
+#EXTINF:-1 tvg-name="NICKELODEON (1)" tvg-logo="" group-title="Italy",NICKELODEON (1)
+https://geil.to/live/play/3562748294
+#EXTINF:-1 tvg-name="BEIN SPORTS 3 (6)" tvg-logo="" group-title="Italy",BEIN SPORTS 3 (6)
+https://geil.to/live/play/3520000914
+#EXTINF:-1 tvg-name="NOLLYWOOD TV (6)" tvg-logo="" group-title="Italy",NOLLYWOOD TV (6)
+https://geil.to/live/play/1562445425
+#EXTINF:-1 tvg-name="CANAL+ LIVE 1 (1)" tvg-logo="" group-title="Italy",CANAL+ LIVE 1 (1)
+https://geil.to/live/play/2961896896
+#EXTINF:-1 tvg-name="DAZN 1 (MATCH TIME) HD (1)" tvg-logo="" group-title="Italy",DAZN 1 (MATCH TIME) HD (1)
+https://geil.to/live/play/3579549301
+#EXTINF:-1 tvg-name="13TH STREET (6)" tvg-logo="" group-title="Italy",13TH STREET (6)
+https://geil.to/live/play/247062665
+#EXTINF:-1 tvg-name="DISNEY CHANNEL (1)" tvg-logo="" group-title="Italy",DISNEY CHANNEL (1)
+https://geil.to/live/play/1762694647
+#EXTINF:-1 tvg-name="M6 (6)" tvg-logo="" group-title="Italy",M6 (6)
+https://geil.to/live/play/2264106144
+#EXTINF:-1 tvg-name="SKY CINEMA UNO +24 (7)" tvg-logo="" group-title="Italy",SKY CINEMA UNO +24 (7)
+https://geil.to/live/play/1699876530
+#EXTINF:-1 tvg-name="BEIN SPORTS 1 (720P) (1)" tvg-logo="" group-title="Italy",BEIN SPORTS 1 (720P) (1)
+https://geil.to/live/play/3840475653
+#EXTINF:-1 tvg-name="ANIMAUX (1)" tvg-logo="" group-title="Italy",ANIMAUX (1)
+https://geil.to/live/play/1553062354
+#EXTINF:-1 tvg-name="TMC (7)" tvg-logo="" group-title="Italy",TMC (7)
+https://geil.to/live/play/1149078876
+#EXTINF:-1 tvg-name="CINE+ EMOTION (6)" tvg-logo="" group-title="Italy",CINE+ EMOTION (6)
+https://geil.to/live/play/754676906
+#EXTINF:-1 tvg-name="LCI (1)" tvg-logo="" group-title="Italy",LCI (1)
+https://geil.to/live/play/3143227243
+#EXTINF:-1 tvg-name="CARTOON NETWORK (1)" tvg-logo="" group-title="Italy",CARTOON NETWORK (1)
+https://geil.to/live/play/3047805633
+#EXTINF:-1 tvg-name="SERIE CLUB (7)" tvg-logo="" group-title="Italy",SERIE CLUB (7)
+https://geil.to/live/play/1501090169
+#EXTINF:-1 tvg-name="COMEDIE+ HD (7)" tvg-logo="" group-title="Italy",COMEDIE+ HD (7)
+https://geil.to/live/play/2309383002
+#EXTINF:-1 tvg-name="SKY SPORTS NEWS HD (1)" tvg-logo="" group-title="Italy",SKY SPORTS NEWS HD (1)
+https://geil.to/live/play/3635211961
+#EXTINF:-1 tvg-name="FRANCE 24 (6)" tvg-logo="" group-title="Italy",FRANCE 24 (6)
+https://geil.to/live/play/2875346882
+#EXTINF:-1 tvg-name="NOVELAS (7)" tvg-logo="" group-title="Italy",NOVELAS (7)
+https://geil.to/live/play/3248193038
+#EXTINF:-1 tvg-name="RTV 21 POPULLORE (7)" tvg-logo="" group-title="Italy",RTV 21 POPULLORE (7)
+https://geil.to/live/play/2165126990
+#EXTINF:-1 tvg-name="CANAL+ SPORT 360 (6)" tvg-logo="" group-title="Italy",CANAL+ SPORT 360 (6)
+https://geil.to/live/play/3411759213
+#EXTINF:-1 tvg-name="RSI LA 2 (7)" tvg-logo="" group-title="Italy",RSI LA 2 (7)
+https://geil.to/live/play/3475299702
+#EXTINF:-1 tvg-name="MANGAS (6)" tvg-logo="" group-title="Italy",MANGAS (6)
+https://geil.to/live/play/1703130591
+#EXTINF:-1 tvg-name="CANAL+ DOCS (6)" tvg-logo="" group-title="Italy",CANAL+ DOCS (6)
+https://geil.to/live/play/1161602732
+#EXTINF:-1 tvg-name="CANAL+ KIDS (6)" tvg-logo="" group-title="Italy",CANAL+ KIDS (6)
+https://geil.to/live/play/3804868994
 #EXTINF:-1 tvg-name="EUROSPORT 2 (6)" tvg-logo="" group-title="Italy",EUROSPORT 2 (6)
 https://geil.to/live/play/2283887097
 #EXTINF:-1 tvg-name="DMAX (7)" tvg-logo="" group-title="Italy",DMAX (7)
 https://geil.to/live/play/3803638765
+#EXTINF:-1 tvg-name="TFX (1)" tvg-logo="" group-title="Italy",TFX (1)
+https://geil.to/live/play/3794086467
+#EXTINF:-1 tvg-name="TRING SPORT 1 HD (1)" tvg-logo="" group-title="Italy",TRING SPORT 1 HD (1)
+https://geil.to/live/play/2546603004
+#EXTINF:-1 tvg-name="DISCOVERY NOVE (BACKUP) (7)" tvg-logo="" group-title="Italy",DISCOVERY NOVE (BACKUP) (7)
+https://geil.to/live/play/626836488
+#EXTINF:-1 tvg-name="FRANCE INFO HD (7)" tvg-logo="" group-title="Italy",FRANCE INFO HD (7)
+https://geil.to/live/play/1158759400
 #EXTINF:-1 tvg-name="SPORT ITALIA SOLO CALCIO [LIVE DURING EVENTS ONLY] (7)" tvg-logo="" group-title="Italy",SPORT ITALIA SOLO CALCIO [LIVE DURING EVENTS ONLY] (7)
 https://geil.to/live/play/830949486
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 7 (7)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 7 (7)
-https://geil.to/live/play/3618643172
-#EXTINF:-1 tvg-name="RAI 3 (6)" tvg-logo="" group-title="Italy",RAI 3 (6)
-https://geil.to/live/play/1324733956
-#EXTINF:-1 tvg-name="CIELO (6)" tvg-logo="" group-title="Italy",CIELO (6)
-https://geil.to/live/play/2719953688
-#EXTINF:-1 tvg-name="RETE 4 (6)" tvg-logo="" group-title="Italy",RETE 4 (6)
-https://geil.to/live/play/4198218214
+#EXTINF:-1 tvg-name="NICKELODEON TEEN (1)" tvg-logo="" group-title="Italy",NICKELODEON TEEN (1)
+https://geil.to/live/play/2578758168
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 6 (7)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 6 (7)
+https://geil.to/live/play/3939513684
 #EXTINF:-1 tvg-name="RAI MOVIE (6)" tvg-logo="" group-title="Italy",RAI MOVIE (6)
 https://geil.to/live/play/2835672487
-#EXTINF:-1 tvg-name="K2 (7)" tvg-logo="" group-title="Italy",K2 (7)
-https://geil.to/live/play/11090349
-#EXTINF:-1 tvg-name="RAI 4 (6)" tvg-logo="" group-title="Italy",RAI 4 (6)
-https://geil.to/live/play/4241820180
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 9 (7)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 9 (7)
-https://geil.to/live/play/1753260677
-#EXTINF:-1 tvg-name="RAI NEWS 24 (7)" tvg-logo="" group-title="Italy",RAI NEWS 24 (7)
-https://geil.to/live/play/2239645272
+#EXTINF:-1 tvg-name="ITALIA 1 (6)" tvg-logo="" group-title="Italy",ITALIA 1 (6)
+https://geil.to/live/play/663536394
+#EXTINF:-1 tvg-name="FOCUS (7)" tvg-logo="" group-title="Italy",FOCUS (7)
+https://geil.to/live/play/2982550433
+#EXTINF:-1 tvg-name="CIELO (7)" tvg-logo="" group-title="Italy",CIELO (7)
+https://geil.to/live/play/3743894403
+#EXTINF:-1 tvg-name="PIWI+ (6)" tvg-logo="" group-title="Italy",PIWI+ (6)
+https://geil.to/live/play/2272423077
+#EXTINF:-1 tvg-name="BFM TV HD (1)" tvg-logo="" group-title="Italy",BFM TV HD (1)
+https://geil.to/live/play/1080830216
+#EXTINF:-1 tvg-name="CANAL+ PREMIER LEAGUE HD (1)" tvg-logo="" group-title="Italy",CANAL+ PREMIER LEAGUE HD (1)
+https://geil.to/live/play/3850478651
+#EXTINF:-1 tvg-name="SKY SUPER TENNIS (7)" tvg-logo="" group-title="Italy",SKY SUPER TENNIS (7)
+https://geil.to/live/play/558282118
+#EXTINF:-1 tvg-name="CARTOONITO (7)" tvg-logo="" group-title="Italy",CARTOONITO (7)
+https://geil.to/live/play/1907000512
 #EXTINF:-1 tvg-name="SKY SPORT GOLF (6)" tvg-logo="" group-title="Italy",SKY SPORT GOLF (6)
 https://geil.to/live/play/729945219
-#EXTINF:-1 tvg-name="SKY SPORT LEGEND (6)" tvg-logo="" group-title="Italy",SKY SPORT LEGEND (6)
-https://geil.to/live/play/2613300769
-#EXTINF:-1 tvg-name="RAI 5 (6)" tvg-logo="" group-title="Italy",RAI 5 (6)
-https://geil.to/live/play/3249873828
-#EXTINF:-1 tvg-name="NOVE (6)" tvg-logo="" group-title="Italy",NOVE (6)
-https://geil.to/live/play/867216452
-#EXTINF:-1 tvg-name="ITALIA 2 (6)" tvg-logo="" group-title="Italy",ITALIA 2 (6)
-https://geil.to/live/play/1613543898
-#EXTINF:-1 tvg-name="DISCOVERY K2 (7)" tvg-logo="" group-title="Italy",DISCOVERY K2 (7)
-https://geil.to/live/play/3037871903
-#EXTINF:-1 tvg-name="ENTELLA TV (6)" tvg-logo="" group-title="Italy",ENTELLA TV (6)
-https://geil.to/live/play/1371658771
-#EXTINF:-1 tvg-name="DISCOVERY DMAX (7)" tvg-logo="" group-title="Italy",DISCOVERY DMAX (7)
-https://geil.to/live/play/3710269273
-#EXTINF:-1 tvg-name="DAZN 3 (6)" tvg-logo="" group-title="Italy",DAZN 3 (6)
-https://geil.to/live/play/684360605
-#EXTINF:-1 tvg-name="LA 7 (6)" tvg-logo="" group-title="Italy",LA 7 (6)
-https://geil.to/live/play/2143522071
-#EXTINF:-1 tvg-name="EURO TV (6)" tvg-logo="" group-title="Italy",EURO TV (6)
-https://geil.to/live/play/4222258377
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 13 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 13 (6)
-https://geil.to/live/play/3104809373
-#EXTINF:-1 tvg-name="ELIVE TV BRESCIA (6)" tvg-logo="" group-title="Italy",ELIVE TV BRESCIA (6)
-https://geil.to/live/play/1521821490
-#EXTINF:-1 tvg-name="CANALE 8 (6)" tvg-logo="" group-title="Italy",CANALE 8 (6)
-https://geil.to/live/play/2749478718
-#EXTINF:-1 tvg-name="ALICE (7)" tvg-logo="" group-title="Italy",ALICE (7)
-https://geil.to/live/play/3312954721
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 12 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 12 (6)
-https://geil.to/live/play/2221901869
-#EXTINF:-1 tvg-name="AURORA ARTE (6)" tvg-logo="" group-title="Italy",AURORA ARTE (6)
-https://geil.to/live/play/3267376899
-#EXTINF:-1 tvg-name="TELETRICOLORE (6)" tvg-logo="" group-title="Italy",TELETRICOLORE (6)
-https://geil.to/live/play/2521763009
-#EXTINF:-1 tvg-name="RAI STORIA (6)" tvg-logo="" group-title="Italy",RAI STORIA (6)
-https://geil.to/live/play/78838793
-#EXTINF:-1 tvg-name="51 CUSANO ITALIA TV (7)" tvg-logo="" group-title="Italy",51 CUSANO ITALIA TV (7)
-https://geil.to/live/play/4124613557
-#EXTINF:-1 tvg-name="LA 5 (7)" tvg-logo="" group-title="Italy",LA 5 (7)
-https://geil.to/live/play/1425667375
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 18 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 18 (6)
-https://geil.to/live/play/3470758028
-#EXTINF:-1 tvg-name="TV 8 (7)" tvg-logo="" group-title="Italy",TV 8 (7)
-https://geil.to/live/play/2706291008
-#EXTINF:-1 tvg-name="RETE TV ITALIA (6)" tvg-logo="" group-title="Italy",RETE TV ITALIA (6)
-https://geil.to/live/play/4131055018
-#EXTINF:-1 tvg-name="CINE 34 MEDIASET (7)" tvg-logo="" group-title="Italy",CINE 34 MEDIASET (7)
-https://geil.to/live/play/1768670187
-#EXTINF:-1 tvg-name="CACCIA (6)" tvg-logo="" group-title="Italy",CACCIA (6)
-https://geil.to/live/play/1692155417
-#EXTINF:-1 tvg-name="MEDIASET EXTRA (6)" tvg-logo="" group-title="Italy",MEDIASET EXTRA (6)
-https://geil.to/live/play/477466531
-#EXTINF:-1 tvg-name="SUPERSIX LOMBARDIA (6)" tvg-logo="" group-title="Italy",SUPERSIX LOMBARDIA (6)
-https://geil.to/live/play/849124464
-#EXTINF:-1 tvg-name="51 RADIO TV (6)" tvg-logo="" group-title="Italy",51 RADIO TV (6)
-https://geil.to/live/play/4216245552
-#EXTINF:-1 tvg-name="IUNIOR TV (7)" tvg-logo="" group-title="Italy",IUNIOR TV (7)
-https://geil.to/live/play/4096393677
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 14 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 14 (6)
-https://geil.to/live/play/187661709
-#EXTINF:-1 tvg-name="RETE ORO (6)" tvg-logo="" group-title="Italy",RETE ORO (6)
-https://geil.to/live/play/3351863213
-#EXTINF:-1 tvg-name="REAL TIME (6)" tvg-logo="" group-title="Italy",REAL TIME (6)
-https://geil.to/live/play/1574975196
-#EXTINF:-1 tvg-name="TOP CALCIO 24 (6)" tvg-logo="" group-title="Italy",TOP CALCIO 24 (6)
-https://geil.to/live/play/3835549326
-#EXTINF:-1 tvg-name="ITALIAN FISHING TV (6)" tvg-logo="" group-title="Italy",ITALIAN FISHING TV (6)
-https://geil.to/live/play/4235410936
-#EXTINF:-1 tvg-name="BBC TOP GEAR ITALY (6)" tvg-logo="" group-title="Italy",BBC TOP GEAR ITALY (6)
-https://geil.to/live/play/2330946937
-#EXTINF:-1 tvg-name="EURO INDIE MUSIC CHART TV (6)" tvg-logo="" group-title="Italy",EURO INDIE MUSIC CHART TV (6)
-https://geil.to/live/play/3569731325
-#EXTINF:-1 tvg-name="70-80.IT (6)" tvg-logo="" group-title="Italy",70-80.IT (6)
-https://geil.to/live/play/3701871205
-#EXTINF:-1 tvg-name="AB (7)" tvg-logo="" group-title="Italy",AB (7)
-https://geil.to/live/play/1491139076
-#EXTINF:-1 tvg-name="DISCOVERY MOTOR TREND (7)" tvg-logo="" group-title="Italy",DISCOVERY MOTOR TREND (7)
-https://geil.to/live/play/97773955
-#EXTINF:-1 tvg-name="SKY PRIMAFILA 11 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 11 (6)
-https://geil.to/live/play/3285185277
-#EXTINF:-1 tvg-name="CANALE 122 (6)" tvg-logo="" group-title="Italy",CANALE 122 (6)
-https://geil.to/live/play/466718273
-#EXTINF:-1 tvg-name="KISS KISS (6)" tvg-logo="" group-title="Italy",KISS KISS (6)
-https://geil.to/live/play/950030926
-#EXTINF:-1 tvg-name="BLOOMBERG TV 4K (6)" tvg-logo="" group-title="Italy",BLOOMBERG TV 4K (6)
-https://geil.to/live/play/3911047486
+#EXTINF:-1 tvg-name="ARTE (1)" tvg-logo="" group-title="Italy",ARTE (1)
+https://geil.to/live/play/2852509052
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 16 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 16 (6)
+https://geil.to/live/play/1911500525
+#EXTINF:-1 tvg-name="ACI SPORT TV (6)" tvg-logo="" group-title="Italy",ACI SPORT TV (6)
+https://geil.to/live/play/1351631603
 #EXTINF:-1 tvg-name="COMPANY TV (6)" tvg-logo="" group-title="Italy",COMPANY TV (6)
 https://geil.to/live/play/1322483308
-#EXTINF:-1 tvg-name="RAI SCUOLA (6)" tvg-logo="" group-title="Italy",RAI SCUOLA (6)
-https://geil.to/live/play/2007798511
-#EXTINF:-1 tvg-name="FASHIONTV (6)" tvg-logo="" group-title="Italy",FASHIONTV (6)
-https://geil.to/live/play/3255207570
-#EXTINF:-1 tvg-name="DISCOVERY SCIENCE (7)" tvg-logo="" group-title="Italy",DISCOVERY SCIENCE (7)
-https://geil.to/live/play/3088028964
+#EXTINF:-1 tvg-name="SUPER TENNIS (7)" tvg-logo="" group-title="Italy",SUPER TENNIS (7)
+https://geil.to/live/play/3009377513
+#EXTINF:-1 tvg-name="HGTV (6)" tvg-logo="" group-title="Italy",HGTV (6)
+https://geil.to/live/play/2897782781
+#EXTINF:-1 tvg-name="51 CUSANO ITALIA TV (7)" tvg-logo="" group-title="Italy",51 CUSANO ITALIA TV (7)
+https://geil.to/live/play/4124613557
+#EXTINF:-1 tvg-name="RSI LA 1 (7)" tvg-logo="" group-title="Italy",RSI LA 1 (7)
+https://geil.to/live/play/2290395046
+#EXTINF:-1 tvg-name="RTL 9 (1)" tvg-logo="" group-title="Italy",RTL 9 (1)
+https://geil.to/live/play/2938874346
+#EXTINF:-1 tvg-name="K2 (7)" tvg-logo="" group-title="Italy",K2 (7)
+https://geil.to/live/play/11090349
+#EXTINF:-1 tvg-name="SKY SPORT LEGEND (6)" tvg-logo="" group-title="Italy",SKY SPORT LEGEND (6)
+https://geil.to/live/play/2613300769
+#EXTINF:-1 tvg-name="MEDIASET EXTRA (6)" tvg-logo="" group-title="Italy",MEDIASET EXTRA (6)
+https://geil.to/live/play/477466531
+#EXTINF:-1 tvg-name="6TER (6)" tvg-logo="" group-title="Italy",6TER (6)
+https://geil.to/live/play/3160257084
+#EXTINF:-1 tvg-name="TOP CALCIO 24 (6)" tvg-logo="" group-title="Italy",TOP CALCIO 24 (6)
+https://geil.to/live/play/3835549326
+#EXTINF:-1 tvg-name="EUROSPORT 4 TIMVISION (6)" tvg-logo="" group-title="Italy",EUROSPORT 4 TIMVISION (6)
+https://geil.to/live/play/1668185301
+#EXTINF:-1 tvg-name="BOOMERANG (1)" tvg-logo="" group-title="Italy",BOOMERANG (1)
+https://geil.to/live/play/578397132
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 14 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 14 (6)
+https://geil.to/live/play/187661709
+#EXTINF:-1 tvg-name="TV 8 (6)" tvg-logo="" group-title="Italy",TV 8 (6)
+https://geil.to/live/play/4038365720
+#EXTINF:-1 tvg-name="CANALE 7 (7)" tvg-logo="" group-title="Italy",CANALE 7 (7)
+https://geil.to/live/play/996680722
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 12 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 12 (6)
+https://geil.to/live/play/2221901869
+#EXTINF:-1 tvg-name="RAI 5 (6)" tvg-logo="" group-title="Italy",RAI 5 (6)
+https://geil.to/live/play/3249873828
+#EXTINF:-1 tvg-name="AB (7)" tvg-logo="" group-title="Italy",AB (7)
+https://geil.to/live/play/1491139076
+#EXTINF:-1 tvg-name="RAI YOYO (7)" tvg-logo="" group-title="Italy",RAI YOYO (7)
+https://geil.to/live/play/1890950169
+#EXTINF:-1 tvg-name="LA 7 (6)" tvg-logo="" group-title="Italy",LA 7 (6)
+https://geil.to/live/play/2143522071
+#EXTINF:-1 tvg-name="ORF III (1)" tvg-logo="" group-title="Italy",ORF III (1)
+https://geil.to/live/play/2798813739
+#EXTINF:-1 tvg-name="EURO TV (7)" tvg-logo="" group-title="Italy",EURO TV (7)
+https://geil.to/live/play/2523270410
+#EXTINF:-1 tvg-name="70-80.IT (6)" tvg-logo="" group-title="Italy",70-80.IT (6)
+https://geil.to/live/play/3701871205
+#EXTINF:-1 tvg-name="CRIME + INV (7)" tvg-logo="" group-title="Italy",CRIME + INV (7)
+https://geil.to/live/play/1968339149
+#EXTINF:-1 tvg-name="SKY SPORTS GOLF (7)" tvg-logo="" group-title="Italy",SKY SPORTS GOLF (7)
+https://geil.to/live/play/2717740015
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 11 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 11 (6)
+https://geil.to/live/play/3285185277
+#EXTINF:-1 tvg-name="BIG BROTHER 1 (1)" tvg-logo="" group-title="Italy",BIG BROTHER 1 (1)
+https://geil.to/live/play/2757997483
+#EXTINF:-1 tvg-name="PREMIUM CRIME (7)" tvg-logo="" group-title="Italy",PREMIUM CRIME (7)
+https://geil.to/live/play/444768053
+#EXTINF:-1 tvg-name="ITALIAN FISHING TV (6)" tvg-logo="" group-title="Italy",ITALIAN FISHING TV (6)
+https://geil.to/live/play/4235410936
+#EXTINF:-1 tvg-name="CINE 34 MEDIASET (7)" tvg-logo="" group-title="Italy",CINE 34 MEDIASET (7)
+https://geil.to/live/play/1768670187
+#EXTINF:-1 tvg-name="51 RADIO TV (6)" tvg-logo="" group-title="Italy",51 RADIO TV (6)
+https://geil.to/live/play/4216245552
+#EXTINF:-1 tvg-name="NICKELODEON JR (7)" tvg-logo="" group-title="Italy",NICKELODEON JR (7)
+https://geil.to/live/play/2419624528
+#EXTINF:-1 tvg-name="NAT GEO WILD (7)" tvg-logo="" group-title="Italy",NAT GEO WILD (7)
+https://geil.to/live/play/3229664409
+#EXTINF:-1 tvg-name="CANALE 21 EXTRA (7)" tvg-logo="" group-title="Italy",CANALE 21 EXTRA (7)
+https://geil.to/live/play/2454558136
 #EXTINF:-1 tvg-name="ARANCIA TV (6)" tvg-logo="" group-title="Italy",ARANCIA TV (6)
 https://geil.to/live/play/1792428355
-#EXTINF:-1 tvg-name="DISCOVERY GIALLO (7)" tvg-logo="" group-title="Italy",DISCOVERY GIALLO (7)
-https://geil.to/live/play/4257908524
-#EXTINF:-1 tvg-name="A3 (6)" tvg-logo="" group-title="Italy",A3 (6)
-https://geil.to/live/play/445158856
+#EXTINF:-1 tvg-name="NICKELODEON JUNIOR (6)" tvg-logo="" group-title="Italy",NICKELODEON JUNIOR (6)
+https://geil.to/live/play/2600378206
+#EXTINF:-1 tvg-name="DISCOVERY MOTOR TREND (7)" tvg-logo="" group-title="Italy",DISCOVERY MOTOR TREND (7)
+https://geil.to/live/play/97773955
+#EXTINF:-1 tvg-name="KIKA (1)" tvg-logo="" group-title="Italy",KIKA (1)
+https://geil.to/live/play/1978971661
+#EXTINF:-1 tvg-name="FRANCE 3 (6)" tvg-logo="" group-title="Italy",FRANCE 3 (6)
+https://geil.to/live/play/156852682
+#EXTINF:-1 tvg-name="RTV FONTANA (6)" tvg-logo="" group-title="Italy",RTV FONTANA (6)
+https://geil.to/live/play/1049698532
 #EXTINF:-1 tvg-name="RADIO ITALIA TV (7)" tvg-logo="" group-title="Italy",RADIO ITALIA TV (7)
 https://geil.to/live/play/3965701937
+#EXTINF:-1 tvg-name="CINE+ CLUB (6)" tvg-logo="" group-title="Italy",CINE+ CLUB (6)
+https://geil.to/live/play/1800537483
+#EXTINF:-1 tvg-name="PRIMO CANALE (7)" tvg-logo="" group-title="Italy",PRIMO CANALE (7)
+https://geil.to/live/play/3497884599
+#EXTINF:-1 tvg-name="TV 2000 (6)" tvg-logo="" group-title="Italy",TV 2000 (6)
+https://geil.to/live/play/1949044924
+#EXTINF:-1 tvg-name="BOOMERANG (6)" tvg-logo="" group-title="Italy",BOOMERANG (6)
+https://geil.to/live/play/2705627802
+#EXTINF:-1 tvg-name="TELE ABRUZZO (6)" tvg-logo="" group-title="Italy",TELE ABRUZZO (6)
+https://geil.to/live/play/1668393582
+#EXTINF:-1 tvg-name="AB1 (1)" tvg-logo="" group-title="Italy",AB1 (1)
+https://geil.to/live/play/3631271424
+#EXTINF:-1 tvg-name="TF1 SERIES & FILM (7)" tvg-logo="" group-title="Italy",TF1 SERIES & FILM (7)
+https://geil.to/live/play/1760063888
+#EXTINF:-1 tvg-name="ITALIA 2 NEWS (6)" tvg-logo="" group-title="Italy",ITALIA 2 NEWS (6)
+https://geil.to/live/play/3924446857
+#EXTINF:-1 tvg-name="MEDIASET 20 (7)" tvg-logo="" group-title="Italy",MEDIASET 20 (7)
+https://geil.to/live/play/3134481201
+#EXTINF:-1 tvg-name="GULLI (1)" tvg-logo="" group-title="Italy",GULLI (1)
+https://geil.to/live/play/53641636
+#EXTINF:-1 tvg-name="CAFE 24 (6)" tvg-logo="" group-title="Italy",CAFE 24 (6)
+https://geil.to/live/play/1625923783
+#EXTINF:-1 tvg-name="UNINETTUNO (7)" tvg-logo="" group-title="Italy",UNINETTUNO (7)
+https://geil.to/live/play/797328723
+#EXTINF:-1 tvg-name="NICKELODEON (7)" tvg-logo="" group-title="Italy",NICKELODEON (7)
+https://geil.to/live/play/3073192195
+#EXTINF:-1 tvg-name="NICK JR (6)" tvg-logo="" group-title="Italy",NICK JR (6)
+https://geil.to/live/play/380958472
+#EXTINF:-1 tvg-name="LA NUOVA TV (6)" tvg-logo="" group-title="Italy",LA NUOVA TV (6)
+https://geil.to/live/play/3894526183
+#EXTINF:-1 tvg-name="SYFY (1)" tvg-logo="" group-title="Italy",SYFY (1)
+https://geil.to/live/play/2106748611
+#EXTINF:-1 tvg-name="CINE+ CLASSIC (7)" tvg-logo="" group-title="Italy",CINE+ CLASSIC (7)
+https://geil.to/live/play/3342642717
+#EXTINF:-1 tvg-name="CINE+ FAMIZ (6)" tvg-logo="" group-title="Italy",CINE+ FAMIZ (6)
+https://geil.to/live/play/2833341917
+#EXTINF:-1 tvg-name="DISNEY JUNIOR (1)" tvg-logo="" group-title="Italy",DISNEY JUNIOR (1)
+https://geil.to/live/play/1244883752
+#EXTINF:-1 tvg-name="CANAL+ CINEMAS 4K (1)" tvg-logo="" group-title="Italy",CANAL+ CINEMAS 4K (1)
+https://geil.to/live/play/3602737855
+#EXTINF:-1 tvg-name="SAT 1 (7)" tvg-logo="" group-title="Italy",SAT 1 (7)
+https://geil.to/live/play/2558350352
+#EXTINF:-1 tvg-name="TV 8 INTERNATIONAL (6)" tvg-logo="" group-title="Italy",TV 8 INTERNATIONAL (6)
+https://geil.to/live/play/3546432682
+#EXTINF:-1 tvg-name="CINE+ PREMIER 4K (1)" tvg-logo="" group-title="Italy",CINE+ PREMIER 4K (1)
+https://geil.to/live/play/480096508
+#EXTINF:-1 tvg-name="BEIN SPORTS MAX 5 (1)" tvg-logo="" group-title="Italy",BEIN SPORTS MAX 5 (1)
+https://geil.to/live/play/3554258258
+#EXTINF:-1 tvg-name="CANAL J (1)" tvg-logo="" group-title="Italy",CANAL J (1)
+https://geil.to/live/play/3860888136
+#EXTINF:-1 tvg-name="CINE+ FRISSON (7)" tvg-logo="" group-title="Italy",CINE+ FRISSON (7)
+https://geil.to/live/play/438122160
+#EXTINF:-1 tvg-name="4K TR: KANAL D HD (1)" tvg-logo="" group-title="Italy",4K TR: KANAL D HD (1)
+https://geil.to/live/play/1677679684
+#EXTINF:-1 tvg-name="BEIN SPORTS 4K FEED(KUTU) (1)" tvg-logo="" group-title="Italy",BEIN SPORTS 4K FEED(KUTU) (1)
+https://geil.to/live/play/267105889
+#EXTINF:-1 tvg-name="CANAL PLAY 1 (6)" tvg-logo="" group-title="Italy",CANAL PLAY 1 (6)
+https://geil.to/live/play/962706596
+#EXTINF:-1 tvg-name="DAZN 2 (7)" tvg-logo="" group-title="Italy",DAZN 2 (7)
+https://geil.to/live/play/1389052779
+#EXTINF:-1 tvg-name="W9 (6)" tvg-logo="" group-title="Italy",W9 (6)
+https://geil.to/live/play/2800628364
+#EXTINF:-1 tvg-name="DAS ERSTE HD+ (1)" tvg-logo="" group-title="Italy",DAS ERSTE HD+ (1)
+https://geil.to/live/play/533426354
+#EXTINF:-1 tvg-name="NAT GEO WILD FHD (7)" tvg-logo="" group-title="Italy",NAT GEO WILD FHD (7)
+https://geil.to/live/play/2958993581
+#EXTINF:-1 tvg-name="RMC SPORT 1 (1)" tvg-logo="" group-title="Italy",RMC SPORT 1 (1)
+https://geil.to/live/play/388776601
+#EXTINF:-1 tvg-name="PLANETE+ (6)" tvg-logo="" group-title="Italy",PLANETE+ (6)
+https://geil.to/live/play/429070924
+#EXTINF:-1 tvg-name="CRIME DISTRICT (1)" tvg-logo="" group-title="Italy",CRIME DISTRICT (1)
+https://geil.to/live/play/2364923189
+#EXTINF:-1 tvg-name="OCS MAX (6)" tvg-logo="" group-title="Italy",OCS MAX (6)
+https://geil.to/live/play/63673480
+#EXTINF:-1 tvg-name="M6 MUSIC (6)" tvg-logo="" group-title="Italy",M6 MUSIC (6)
+https://geil.to/live/play/4154285296
+#EXTINF:-1 tvg-name="DAZN 1 BAR HD (1)" tvg-logo="" group-title="Italy",DAZN 1 BAR HD (1)
+https://geil.to/live/play/1224690200
+#EXTINF:-1 tvg-name="A LA CARTE 1 HD (1)" tvg-logo="" group-title="Italy",A LA CARTE 1 HD (1)
+https://geil.to/live/play/2059196517
+#EXTINF:-1 tvg-name="TRACE URBAN HD (1)" tvg-logo="" group-title="Italy",TRACE URBAN HD (1)
+https://geil.to/live/play/3595848084
+#EXTINF:-1 tvg-name="CANAL+ FAMILY HD (1)" tvg-logo="" group-title="Italy",CANAL+ FAMILY HD (1)
+https://geil.to/live/play/4007062954
+#EXTINF:-1 tvg-name="RMC STORY (6)" tvg-logo="" group-title="Italy",RMC STORY (6)
+https://geil.to/live/play/1047236463
+#EXTINF:-1 tvg-name="CANAL+ SPORT 1 HD (1)" tvg-logo="" group-title="Italy",CANAL+ SPORT 1 HD (1)
+https://geil.to/live/play/1663608238
+#EXTINF:-1 tvg-name="TELETOON+ (6)" tvg-logo="" group-title="Italy",TELETOON+ (6)
+https://geil.to/live/play/2382507077
+#EXTINF:-1 tvg-name="BEIN SPORTS MAX 7 HD (1)" tvg-logo="" group-title="Italy",BEIN SPORTS MAX 7 HD (1)
+https://geil.to/live/play/3229952863
+#EXTINF:-1 tvg-name="BEIN SPORTS MAX 4 HD (1)" tvg-logo="" group-title="Italy",BEIN SPORTS MAX 4 HD (1)
+https://geil.to/live/play/1309289660
+#EXTINF:-1 tvg-name="INFOSPORT (1)" tvg-logo="" group-title="Italy",INFOSPORT (1)
+https://geil.to/live/play/3208238801
+#EXTINF:-1 tvg-name="SKY BUNDESLIGA 1 (1)" tvg-logo="" group-title="Italy",SKY BUNDESLIGA 1 (1)
+https://geil.to/live/play/1639750505
+#EXTINF:-1 tvg-name="C8 HD (1)" tvg-logo="" group-title="Italy",C8 HD (1)
+https://geil.to/live/play/975685108
+#EXTINF:-1 tvg-name="CANAL PLAY 2 (6)" tvg-logo="" group-title="Italy",CANAL PLAY 2 (6)
+https://geil.to/live/play/2126628468
+#EXTINF:-1 tvg-name="CANAL+ FILM (6)" tvg-logo="" group-title="Italy",CANAL+ FILM (6)
+https://geil.to/live/play/4089386856
+#EXTINF:-1 tvg-name="ORF 1 HD (1)" tvg-logo="" group-title="Italy",ORF 1 HD (1)
+https://geil.to/live/play/2928145745
+#EXTINF:-1 tvg-name="SKY CINEMA ACTION (6)" tvg-logo="" group-title="Italy",SKY CINEMA ACTION (6)
+https://geil.to/live/play/1617648799
+#EXTINF:-1 tvg-name="DISCOVERY CHANNEL (7)" tvg-logo="" group-title="Italy",DISCOVERY CHANNEL (7)
+https://geil.to/live/play/3404543565
+#EXTINF:-1 tvg-name="4K TR: A HABER HD (1)" tvg-logo="" group-title="Italy",4K TR: A HABER HD (1)
+https://geil.to/live/play/1064954896
+#EXTINF:-1 tvg-name="DISCOVERY INVESTIGATION (7)" tvg-logo="" group-title="Italy",DISCOVERY INVESTIGATION (7)
+https://geil.to/live/play/995275984
+#EXTINF:-1 tvg-name="1-2-3.TV (6)" tvg-logo="" group-title="Italy",1-2-3.TV (6)
+https://geil.to/live/play/4102427354
+#EXTINF:-1 tvg-name="SKY SPORT 1 (1)" tvg-logo="" group-title="Italy",SKY SPORT 1 (1)
+https://geil.to/live/play/3383055989
+#EXTINF:-1 tvg-name="RTL HD (1)" tvg-logo="" group-title="Italy",RTL HD (1)
+https://geil.to/live/play/2728959195
+#EXTINF:-1 tvg-name="SHOW TV FHD (1)" tvg-logo="" group-title="Italy",SHOW TV FHD (1)
+https://geil.to/live/play/1449499865
+#EXTINF:-1 tvg-name="CANAL PLAY 4 (6)" tvg-logo="" group-title="Italy",CANAL PLAY 4 (6)
+https://geil.to/live/play/4051776468
+#EXTINF:-1 tvg-name="AB 3 (6)" tvg-logo="" group-title="Italy",AB 3 (6)
+https://geil.to/live/play/3803005781
+#EXTINF:-1 tvg-name="SKY SPORTS MAIN EVENT (1)" tvg-logo="" group-title="Italy",SKY SPORTS MAIN EVENT (1)
+https://geil.to/live/play/1079620770
+#EXTINF:-1 tvg-name="ANIMAL PLANET HD (1)" tvg-logo="" group-title="Italy",ANIMAL PLANET HD (1)
+https://geil.to/live/play/2440347370
+#EXTINF:-1 tvg-name="A LA CARTE 10 HD (1)" tvg-logo="" group-title="Italy",A LA CARTE 10 HD (1)
+https://geil.to/live/play/651711736
+#EXTINF:-1 tvg-name="COMEDY CENTRAL (1)" tvg-logo="" group-title="Italy",COMEDY CENTRAL (1)
+https://geil.to/live/play/373766808
+#EXTINF:-1 tvg-name="DAZN 2 BAR HD (1)" tvg-logo="" group-title="Italy",DAZN 2 BAR HD (1)
+https://geil.to/live/play/1063360744
+#EXTINF:-1 tvg-name="FRANCE 4 (6)" tvg-logo="" group-title="Italy",FRANCE 4 (6)
+https://geil.to/live/play/3145317850
+#EXTINF:-1 tvg-name="BEIN SPORTS MAX 10 (6)" tvg-logo="" group-title="Italy",BEIN SPORTS MAX 10 (6)
+https://geil.to/live/play/3800425623
+#EXTINF:-1 tvg-name="DAZN LIGUE 1 LIVE 1 FHD (1)" tvg-logo="" group-title="Italy",DAZN LIGUE 1 LIVE 1 FHD (1)
+https://geil.to/live/play/2117784948
+#EXTINF:-1 tvg-name="BR (1)" tvg-logo="" group-title="Italy",BR (1)
+https://geil.to/live/play/2871479849
+#EXTINF:-1 tvg-name="OCS CHOC FHD (7)" tvg-logo="" group-title="Italy",OCS CHOC FHD (7)
+https://geil.to/live/play/1340739337
+#EXTINF:-1 tvg-name="OCS GEANTS FHD (7)" tvg-logo="" group-title="Italy",OCS GEANTS FHD (7)
+https://geil.to/live/play/1463363704
+#EXTINF:-1 tvg-name="4K TR: TRT 1 HD (1)" tvg-logo="" group-title="Italy",4K TR: TRT 1 HD (1)
+https://geil.to/live/play/1762199258
+#EXTINF:-1 tvg-name="CINE+ ACTION HD (1)" tvg-logo="" group-title="Italy",CINE+ ACTION HD (1)
+https://geil.to/live/play/1152274993
+#EXTINF:-1 tvg-name="BEIN SPORTS MAX 6 (1)" tvg-logo="" group-title="Italy",BEIN SPORTS MAX 6 (1)
+https://geil.to/live/play/2491012994
+#EXTINF:-1 tvg-name="ANTENNA 2 (6)" tvg-logo="" group-title="Italy",ANTENNA 2 (6)
+https://geil.to/live/play/3014001260
+#EXTINF:-1 tvg-name="BEIN SPORTS MAX 9 (1)" tvg-logo="" group-title="Italy",BEIN SPORTS MAX 9 (1)
+https://geil.to/live/play/371802195
+#EXTINF:-1 tvg-name="4K TR: A SPOR HD (1)" tvg-logo="" group-title="Italy",4K TR: A SPOR HD (1)
+https://geil.to/live/play/1771137539
+#EXTINF:-1 tvg-name="4K TR: TV8 HD (1)" tvg-logo="" group-title="Italy",4K TR: TV8 HD (1)
+https://geil.to/live/play/2693299013
+#EXTINF:-1 tvg-name="RMC DECOUVERTE (6)" tvg-logo="" group-title="Italy",RMC DECOUVERTE (6)
+https://geil.to/live/play/2957270266
+#EXTINF:-1 tvg-name="CANAL+ ACTION HD (1)" tvg-logo="" group-title="Italy",CANAL+ ACTION HD (1)
+https://geil.to/live/play/3856042964
+#EXTINF:-1 tvg-name="PLANETE A&E (1)" tvg-logo="" group-title="Italy",PLANETE A&E (1)
+https://geil.to/live/play/1485094105
+#EXTINF:-1 tvg-name="CANAL+ DECALE (6)" tvg-logo="" group-title="Italy",CANAL+ DECALE (6)
+https://geil.to/live/play/3090919986
+#EXTINF:-1 tvg-name="CANAL SPORT (1)" tvg-logo="" group-title="Italy",CANAL SPORT (1)
+https://geil.to/live/play/2246854724
+#EXTINF:-1 tvg-name="PLANETE+ AVENTURE (7)" tvg-logo="" group-title="Italy",PLANETE+ AVENTURE (7)
+https://geil.to/live/play/1032026956
+#EXTINF:-1 tvg-name="NOVELAS TV (6)" tvg-logo="" group-title="Italy",NOVELAS TV (6)
+https://geil.to/live/play/1626033852
+#EXTINF:-1 tvg-name="4K TR: STAR TV HD (1)" tvg-logo="" group-title="Italy",4K TR: STAR TV HD (1)
+https://geil.to/live/play/2192971293
+#EXTINF:-1 tvg-name="4K TR: BEYAZ TV HD (1)" tvg-logo="" group-title="Italy",4K TR: BEYAZ TV HD (1)
+https://geil.to/live/play/805689873
+#EXTINF:-1 tvg-name="CARTOON NETWORK (1)" tvg-logo="" group-title="Italy",CARTOON NETWORK (1)
+https://geil.to/live/play/1493324324
+#EXTINF:-1 tvg-name="DAZN LIGUE 1 LIVE 2 FHD (1)" tvg-logo="" group-title="Italy",DAZN LIGUE 1 LIVE 2 FHD (1)
+https://geil.to/live/play/1203235249
+#EXTINF:-1 tvg-name="BEIN SPORTS MAX 8 (1)" tvg-logo="" group-title="Italy",BEIN SPORTS MAX 8 (1)
+https://geil.to/live/play/726231523
+#EXTINF:-1 tvg-name="ANIMAL PLANET (7)" tvg-logo="" group-title="Italy",ANIMAL PLANET (7)
+https://geil.to/live/play/1908877526
+#EXTINF:-1 tvg-name="CANAL+ ACTION (6)" tvg-logo="" group-title="Italy",CANAL+ ACTION (6)
+https://geil.to/live/play/3477497568
+#EXTINF:-1 tvg-name="7 GOLD (6)" tvg-logo="" group-title="Italy",7 GOLD (6)
+https://geil.to/live/play/195163217
+#EXTINF:-1 tvg-name="4K TR: KOZA TV (1)" tvg-logo="" group-title="Italy",4K TR: KOZA TV (1)
+https://geil.to/live/play/2273502354
+#EXTINF:-1 tvg-name="ANTENNA SUD (6)" tvg-logo="" group-title="Italy",ANTENNA SUD (6)
+https://geil.to/live/play/4084059868
+#EXTINF:-1 tvg-name="BEIN SPORTS 2 (6)" tvg-logo="" group-title="Italy",BEIN SPORTS 2 (6)
+https://geil.to/live/play/1447241506
+#EXTINF:-1 tvg-name="AUTO MOTO HD (1)" tvg-logo="" group-title="Italy",AUTO MOTO HD (1)
+https://geil.to/live/play/120986578
+#EXTINF:-1 tvg-name="RTV 21 PLUS (7)" tvg-logo="" group-title="Italy",RTV 21 PLUS (7)
+https://geil.to/live/play/674789922
+#EXTINF:-1 tvg-name="CANAL+ SPORT 2 HD (1)" tvg-logo="" group-title="Italy",CANAL+ SPORT 2 HD (1)
+https://geil.to/live/play/3987186253
+#EXTINF:-1 tvg-name="SKY ACTION (1)" tvg-logo="" group-title="Italy",SKY ACTION (1)
+https://geil.to/live/play/1976246828
+#EXTINF:-1 tvg-name="CAMERA DEI DEPUTATI (6)" tvg-logo="" group-title="Italy",CAMERA DEI DEPUTATI (6)
+https://geil.to/live/play/4253692893
+#EXTINF:-1 tvg-name="ARTE (1)" tvg-logo="" group-title="Italy",ARTE (1)
+https://geil.to/live/play/2263708799
+#EXTINF:-1 tvg-name="TV5 MONDE HD (7)" tvg-logo="" group-title="Italy",TV5 MONDE HD (7)
+https://geil.to/live/play/3408455707
+#EXTINF:-1 tvg-name="OCS CITY HD (7)" tvg-logo="" group-title="Italy",OCS CITY HD (7)
+https://geil.to/live/play/1682128829
+#EXTINF:-1 tvg-name="TELEFOGGIA (6)" tvg-logo="" group-title="Italy",TELEFOGGIA (6)
+https://geil.to/live/play/2365107871
+#EXTINF:-1 tvg-name="A LA CARTE 2 HD (1)" tvg-logo="" group-title="Italy",A LA CARTE 2 HD (1)
+https://geil.to/live/play/4097040262
+#EXTINF:-1 tvg-name="CANAL PLAY 5 (1)" tvg-logo="" group-title="Italy",CANAL PLAY 5 (1)
+https://geil.to/live/play/992030178
+#EXTINF:-1 tvg-name="RMC SPORT 4 (1)" tvg-logo="" group-title="Italy",RMC SPORT 4 (1)
+https://geil.to/live/play/3754741225
+#EXTINF:-1 tvg-name="TOONAMI (1)" tvg-logo="" group-title="Italy",TOONAMI (1)
+https://geil.to/live/play/593664712
+#EXTINF:-1 tvg-name="SKY SPORT NEWS (1)" tvg-logo="" group-title="Italy",SKY SPORT NEWS (1)
+https://geil.to/live/play/2649186974
+#EXTINF:-1 tvg-name="NTV HD (1)" tvg-logo="" group-title="Italy",NTV HD (1)
+https://geil.to/live/play/1916915806
+#EXTINF:-1 tvg-name="TCM CINEMA FHD (7)" tvg-logo="" group-title="Italy",TCM CINEMA FHD (7)
+https://geil.to/live/play/3385205051
+#EXTINF:-1 tvg-name="SPORT TV 1 (1)" tvg-logo="" group-title="Italy",SPORT TV 1 (1)
+https://geil.to/live/play/1000427064
+#EXTINF:-1 tvg-name="4K TR: CNN T RK HD (1)" tvg-logo="" group-title="Italy",4K TR: CNN T RK HD (1)
+https://geil.to/live/play/2056768647
+#EXTINF:-1 tvg-name="CANAL PLAY 3 (1)" tvg-logo="" group-title="Italy",CANAL PLAY 3 (1)
+https://geil.to/live/play/3026311234
+#EXTINF:-1 tvg-name="EUROSPORT 1 (1)" tvg-logo="" group-title="Italy",EUROSPORT 1 (1)
+https://geil.to/live/play/2935192752
+#EXTINF:-1 tvg-name="TIJI FHD (7)" tvg-logo="" group-title="Italy",TIJI FHD (7)
+https://geil.to/live/play/3812280294
+#EXTINF:-1 tvg-name="DISCOVERY HD (1)" tvg-logo="" group-title="Italy",DISCOVERY HD (1)
+https://geil.to/live/play/453445278
+#EXTINF:-1 tvg-name="SYFY HD+ (1)" tvg-logo="" group-title="Italy",SYFY HD+ (1)
+https://geil.to/live/play/3160192054
+#EXTINF:-1 tvg-name="SKY SPORT CALCIO (7)" tvg-logo="" group-title="Italy",SKY SPORT CALCIO (7)
+https://dh1d0x4vhplnwwy.fu8oefd4v2dvlmaarur6crfp.com/sunshine/_g3WWT6SPPgvuo4TYK4V_r75pK2JVio5XeU85lxCfBWDJuUk28lcW1HpFt0jIMoMelqmvS3I330qp6Iy1f8n0hHY3KDUr7aNJpy2pUr_ZjpKecrguMwVG3oB7Z5mXfqruQLeA2NQR2_5BJSvhMQ78B1wKMbUdFq8DxZEAclwRRFtClfud4eYpQfdnA233HD0kof7ASyjs_3ylb6SZQGAxlc0WzuIdX6z25NaFfQz3x0OdH9KWfIjXbrtMt5Deavk/hls/index.m3u8
+#EXTINF:-1 tvg-name="RETE 4 (6)" tvg-logo="" group-title="Italy",RETE 4 (6)
+https://geil.to/live/play/4198218214
+#EXTINF:-1 tvg-name="NOVE (6)" tvg-logo="" group-title="Italy",NOVE (6)
+https://geil.to/live/play/867216452
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 9 (7)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 9 (7)
+https://geil.to/live/play/1753260677
+#EXTINF:-1 tvg-name="RAI 3 (6)" tvg-logo="" group-title="Italy",RAI 3 (6)
+https://geil.to/live/play/1324733956
+#EXTINF:-1 tvg-name="DAZN 3 (6)" tvg-logo="" group-title="Italy",DAZN 3 (6)
+https://geil.to/live/play/684360605
+#EXTINF:-1 tvg-name="RAI NEWS 24 (7)" tvg-logo="" group-title="Italy",RAI NEWS 24 (7)
+https://geil.to/live/play/2239645272
+#EXTINF:-1 tvg-name="BBC TOP GEAR ITALY (6)" tvg-logo="" group-title="Italy",BBC TOP GEAR ITALY (6)
+https://geil.to/live/play/2330946937
+#EXTINF:-1 tvg-name="ALMA TV (7)" tvg-logo="" group-title="Italy",ALMA TV (7)
+https://geil.to/live/play/2616675128
+#EXTINF:-1 tvg-name="CANALE 8 (6)" tvg-logo="" group-title="Italy",CANALE 8 (6)
+https://geil.to/live/play/2749478718
+#EXTINF:-1 tvg-name="DISCOVERY DMAX (7)" tvg-logo="" group-title="Italy",DISCOVERY DMAX (7)
+https://geil.to/live/play/3710269273
+#EXTINF:-1 tvg-name="EUROSPORT 6 TIMVISION (6)" tvg-logo="" group-title="Italy",EUROSPORT 6 TIMVISION (6)
+https://geil.to/live/play/3421031748
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 18 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 18 (6)
+https://geil.to/live/play/3470758028
+#EXTINF:-1 tvg-name="BELLLA & MONELLA TV (6)" tvg-logo="" group-title="Italy",BELLLA & MONELLA TV (6)
+https://geil.to/live/play/161144675
+#EXTINF:-1 tvg-name="CACCIA (6)" tvg-logo="" group-title="Italy",CACCIA (6)
+https://geil.to/live/play/1692155417
+#EXTINF:-1 tvg-name="BLOOMBERG TV 4K (6)" tvg-logo="" group-title="Italy",BLOOMBERG TV 4K (6)
+https://geil.to/live/play/3911047486
+#EXTINF:-1 tvg-name="ITALIA 2 (6)" tvg-logo="" group-title="Italy",ITALIA 2 (6)
+https://geil.to/live/play/1613543898
+#EXTINF:-1 tvg-name="MOTOR TREND (7)" tvg-logo="" group-title="Italy",MOTOR TREND (7)
+https://geil.to/live/play/3445330307
+#EXTINF:-1 tvg-name="ICARO TV (6)" tvg-logo="" group-title="Italy",ICARO TV (6)
+https://geil.to/live/play/2488017405
+#EXTINF:-1 tvg-name="RETE TV ITALIA (6)" tvg-logo="" group-title="Italy",RETE TV ITALIA (6)
+https://geil.to/live/play/4131055018
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 15 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 15 (6)
+https://geil.to/live/play/911168573
 #EXTINF:-1 tvg-name="ALTO ADIGE TV (6)" tvg-logo="" group-title="Italy",ALTO ADIGE TV (6)
 https://geil.to/live/play/68845853
-#EXTINF:-1 tvg-name="SPORTITALIA PLUS (6)" tvg-logo="" group-title="Italy",SPORTITALIA PLUS (6)
-https://geil.to/live/play/3342849313
-#EXTINF:-1 tvg-name="ITALIA 3 (7)" tvg-logo="" group-title="Italy",ITALIA 3 (7)
-https://geil.to/live/play/1200985239
-#EXTINF:-1 tvg-name="DAZN 4 (6)" tvg-logo="" group-title="Italy",DAZN 4 (6)
-https://geil.to/live/play/2599051149
+#EXTINF:-1 tvg-name="BABY TV (7)" tvg-logo="" group-title="Italy",BABY TV (7)
+https://geil.to/live/play/2265727942
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 13 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 13 (6)
+https://geil.to/live/play/3104809373
+#EXTINF:-1 tvg-name="A3 (6)" tvg-logo="" group-title="Italy",A3 (6)
+https://geil.to/live/play/445158856
+#EXTINF:-1 tvg-name="ENTELLA TV (6)" tvg-logo="" group-title="Italy",ENTELLA TV (6)
+https://geil.to/live/play/1371658771
 #EXTINF:-1 tvg-name="RAI GULP (6)" tvg-logo="" group-title="Italy",RAI GULP (6)
 https://geil.to/live/play/1901652742
-#EXTINF:-1 tvg-name="FM ITALIA TV (6)" tvg-logo="" group-title="Italy",FM ITALIA TV (6)
-https://geil.to/live/play/32417864
+#EXTINF:-1 tvg-name="RAI STORIA (6)" tvg-logo="" group-title="Italy",RAI STORIA (6)
+https://geil.to/live/play/78838793
+#EXTINF:-1 tvg-name="REAL TIME (6)" tvg-logo="" group-title="Italy",REAL TIME (6)
+https://geil.to/live/play/1574975196
+#EXTINF:-1 tvg-name="ALICE (7)" tvg-logo="" group-title="Italy",ALICE (7)
+https://geil.to/live/play/3312954721
+#EXTINF:-1 tvg-name="ITALIA 3 (7)" tvg-logo="" group-title="Italy",ITALIA 3 (7)
+https://geil.to/live/play/1200985239
+#EXTINF:-1 tvg-name="IUNIOR TV (7)" tvg-logo="" group-title="Italy",IUNIOR TV (7)
+https://geil.to/live/play/4096393677
+#EXTINF:-1 tvg-name="STEREO 5 TV (6)" tvg-logo="" group-title="Italy",STEREO 5 TV (6)
+https://geil.to/live/play/88205050
+#EXTINF:-1 tvg-name="FANO TV (7)" tvg-logo="" group-title="Italy",FANO TV (7)
+https://geil.to/live/play/1798700028
+#EXTINF:-1 tvg-name="PESCA E CACCIA (7)" tvg-logo="" group-title="Italy",PESCA E CACCIA (7)
+https://geil.to/live/play/3124512993
+#EXTINF:-1 tvg-name="LA 5 (7)" tvg-logo="" group-title="Italy",LA 5 (7)
+https://geil.to/live/play/1425667375
+#EXTINF:-1 tvg-name="IRIS (6)" tvg-logo="" group-title="Italy",IRIS (6)
+https://geil.to/live/play/576490047
+#EXTINF:-1 tvg-name="UMBRIA TV (6)" tvg-logo="" group-title="Italy",UMBRIA TV (6)
+https://geil.to/live/play/1597386407
+#EXTINF:-1 tvg-name="BELLA RADIO TV (6)" tvg-logo="" group-title="Italy",BELLA RADIO TV (6)
+https://geil.to/live/play/1585005860
+#EXTINF:-1 tvg-name="QVC ITALIA (6)" tvg-logo="" group-title="Italy",QVC ITALIA (6)
+https://geil.to/live/play/1232565681
+#EXTINF:-1 tvg-name="SKY PRIMAFILA 1 (6)" tvg-logo="" group-title="Italy",SKY PRIMAFILA 1 (6)
+https://geil.to/live/play/1944682394
+#EXTINF:-1 tvg-name="DISCOVERY K2 (7)" tvg-logo="" group-title="Italy",DISCOVERY K2 (7)
+https://geil.to/live/play/3037871903
+#EXTINF:-1 tvg-name="SENATO TV (6)" tvg-logo="" group-title="Italy",SENATO TV (6)
+https://geil.to/live/play/2002360508
+#EXTINF:-1 tvg-name="ELIVE TV BRESCIA (6)" tvg-logo="" group-title="Italy",ELIVE TV BRESCIA (6)
+https://geil.to/live/play/1521821490
+#EXTINF:-1 tvg-name="LA 7 D (6)" tvg-logo="" group-title="Italy",LA 7 D (6)
+https://geil.to/live/play/881846038
+#EXTINF:-1 tvg-name="LA C ONAIR (6)" tvg-logo="" group-title="Italy",LA C ONAIR (6)
+https://geil.to/live/play/1533131501
+#EXTINF:-1 tvg-name="TELEMIA (6)" tvg-logo="" group-title="Italy",TELEMIA (6)
+https://geil.to/live/play/3243762931
+#EXTINF:-1 tvg-name="ARABI TV (6)" tvg-logo="" group-title="Italy",ARABI TV (6)
+https://geil.to/live/play/2543257598
+#EXTINF:-1 tvg-name="LA 7 CINEMA (7)" tvg-logo="" group-title="Italy",LA 7 CINEMA (7)
+https://geil.to/live/play/1128388142
+#EXTINF:-1 tvg-name="RTC TELECALABRIA (6)" tvg-logo="" group-title="Italy",RTC TELECALABRIA (6)
+https://geil.to/live/play/639406775
+#EXTINF:-1 tvg-name="RAI SCUOLA (6)" tvg-logo="" group-title="Italy",RAI SCUOLA (6)
+https://geil.to/live/play/2007798511
+#EXTINF:-1 tvg-name="GIALLO (7)" tvg-logo="" group-title="Italy",GIALLO (7)
+https://geil.to/live/play/4060499455
+#EXTINF:-1 tvg-name="TELE MANTOVA (7)" tvg-logo="" group-title="Italy",TELE MANTOVA (7)
+https://geil.to/live/play/4123851852
+#EXTINF:-1 tvg-name="AURORA ARTE (6)" tvg-logo="" group-title="Italy",AURORA ARTE (6)
+https://geil.to/live/play/3267376899
 #EXTINF:-1 tvg-name="FRISBEE (6)" tvg-logo="" group-title="Italy",FRISBEE (6)
 https://geil.to/live/play/1995860185
 #EXTINF:-1 tvg-name="ÈTV MARCHE (6)" tvg-logo="" group-title="Italy",ÈTV MARCHE (6)
 https://geil.to/live/play/3069499316
-#EXTINF:-1 tvg-name="FANO TV (7)" tvg-logo="" group-title="Italy",FANO TV (7)
-https://geil.to/live/play/1798700028
-#EXTINF:-1 tvg-name="BELLLA & MONELLA TV (6)" tvg-logo="" group-title="Italy",BELLLA & MONELLA TV (6)
-https://geil.to/live/play/161144675
-#EXTINF:-1 tvg-name="ONDA NOVARA TV (6)" tvg-logo="" group-title="Italy",ONDA NOVARA TV (6)
-https://geil.to/live/play/3134124967
-#EXTINF:-1 tvg-name="CANALE 2 (6)" tvg-logo="" group-title="Italy",CANALE 2 (6)
-https://geil.to/live/play/3914444703
-#EXTINF:-1 tvg-name="LA 7 D (6)" tvg-logo="" group-title="Italy",LA 7 D (6)
-https://geil.to/live/play/881846038
-#EXTINF:-1 tvg-name="LA 7 CINEMA (7)" tvg-logo="" group-title="Italy",LA 7 CINEMA (7)
-https://geil.to/live/play/1128388142
-#EXTINF:-1 tvg-name="MOTOR TREND (7)" tvg-logo="" group-title="Italy",MOTOR TREND (7)
-https://geil.to/live/play/3445330307
-#EXTINF:-1 tvg-name="INTER TV (6)" tvg-logo="" group-title="Italy",INTER TV (6)
-https://geil.to/live/play/2973773076
-#EXTINF:-1 tvg-name="SUPER TV BRESCIA (7)" tvg-logo="" group-title="Italy",SUPER TV BRESCIA (7)
-https://geil.to/live/play/58542785
-#EXTINF:-1 tvg-name="BABY TV (7)" tvg-logo="" group-title="Italy",BABY TV (7)
-https://geil.to/live/play/2265727942
-#EXTINF:-1 tvg-name="TELE CHIARA (7)" tvg-logo="" group-title="Italy",TELE CHIARA (7)
-https://geil.to/live/play/2521825076
-#EXTINF:-1 tvg-name="TELEMIA (6)" tvg-logo="" group-title="Italy",TELEMIA (6)
-https://geil.to/live/play/3243762931
-#EXTINF:-1 tvg-name="ÈTV RETE 7 (6)" tvg-logo="" group-title="Italy",ÈTV RETE 7 (6)
-https://geil.to/live/play/4290207480
-#EXTINF:-1 tvg-name="TV QUI (6)" tvg-logo="" group-title="Italy",TV QUI (6)
-https://geil.to/live/play/2202937518
-#EXTINF:-1 tvg-name="CANALE 21 EXTRA (7)" tvg-logo="" group-title="Italy",CANALE 21 EXTRA (7)
-https://geil.to/live/play/2454558136
-#EXTINF:-1 tvg-name="SAN MARINO RTV (6)" tvg-logo="" group-title="Italy",SAN MARINO RTV (6)
-https://geil.to/live/play/968665235
-#EXTINF:-1 tvg-name="QVC ITALIA (6)" tvg-logo="" group-title="Italy",QVC ITALIA (6)
-https://geil.to/live/play/1232565681
-#EXTINF:-1 tvg-name="STEREO 5 TV (6)" tvg-logo="" group-title="Italy",STEREO 5 TV (6)
-https://geil.to/live/play/88205050
-#EXTINF:-1 tvg-name="RTL 102.5 (6)" tvg-logo="" group-title="Italy",RTL 102.5 (6)
-https://geil.to/live/play/3168132911
-#EXTINF:-1 tvg-name="MARIA+VISION (6)" tvg-logo="" group-title="Italy",MARIA+VISION (6)
-https://geil.to/live/play/448530931
-#EXTINF:-1 tvg-name="GLOBUS TELEVISION (6)" tvg-logo="" group-title="Italy",GLOBUS TELEVISION (6)
-https://geil.to/live/play/2116902817
+#EXTINF:-1 tvg-name="TELEMISTRETTA (6)" tvg-logo="" group-title="Italy",TELEMISTRETTA (6)
+https://geil.to/live/play/1438440507
+#EXTINF:-1 tvg-name="MEDIASET 1 (7)" tvg-logo="" group-title="Italy",MEDIASET 1 (7)
+https://geil.to/live/play/633342961
+#EXTINF:-1 tvg-name="M2O (6)" tvg-logo="" group-title="Italy",M2O (6)
+https://geil.to/live/play/215827632
+#EXTINF:-1 tvg-name="GRANDE FRATELLO (6)" tvg-logo="" group-title="Italy",GRANDE FRATELLO (6)
+https://geil.to/live/play/1300189057
 #EXTINF:-1 tvg-name="PESCA (6)" tvg-logo="" group-title="Italy",PESCA (6)
 https://geil.to/live/play/714472867
-#EXTINF:-1 tvg-name="RADIO MONTE CARLO (7)" tvg-logo="" group-title="Italy",RADIO MONTE CARLO (7)
-https://geil.to/live/play/3650422887
-#EXTINF:-1 tvg-name="CANALE 21 LAZIO (6)" tvg-logo="" group-title="Italy",CANALE 21 LAZIO (6)
-https://geil.to/live/play/4028475481
-#EXTINF:-1 tvg-name="PESCA E CACCIA (7)" tvg-logo="" group-title="Italy",PESCA E CACCIA (7)
-https://geil.to/live/play/3124512993
-#EXTINF:-1 tvg-name="BBC SERIES (6)" tvg-logo="" group-title="Italy",BBC SERIES (6)
-https://geil.to/live/play/1640233647
-#EXTINF:-1 tvg-name="UMBRIA TV (6)" tvg-logo="" group-title="Italy",UMBRIA TV (6)
-https://geil.to/live/play/1597386407
-#EXTINF:-1 tvg-name="BOING PLUS (6)" tvg-logo="" group-title="Italy",BOING PLUS (6)
-https://geil.to/live/play/3841982646
-#EXTINF:-1 tvg-name="CREMONA 1 (6)" tvg-logo="" group-title="Italy",CREMONA 1 (6)
-https://geil.to/live/play/4137427510
-#EXTINF:-1 tvg-name="AVENGERS GRIMM CHANNEL (6)" tvg-logo="" group-title="Italy",AVENGERS GRIMM CHANNEL (6)
-https://geil.to/live/play/1506307932
-#EXTINF:-1 tvg-name="EQU TV (6)" tvg-logo="" group-title="Italy",EQU TV (6)
-https://geil.to/live/play/2818586668
-#EXTINF:-1 tvg-name="KISS KISS NAPOLI (6)" tvg-logo="" group-title="Italy",KISS KISS NAPOLI (6)
-https://geil.to/live/play/3027903278
-#EXTINF:-1 tvg-name="REGGIO TV (6)" tvg-logo="" group-title="Italy",REGGIO TV (6)
-https://geil.to/live/play/2165549789
-#EXTINF:-1 tvg-name="CAFE TV 24 (7)" tvg-logo="" group-title="Italy",CAFE TV 24 (7)
-https://geil.to/live/play/4268413992
-#EXTINF:-1 tvg-name="TELEARENA (6)" tvg-logo="" group-title="Italy",TELEARENA (6)
-https://geil.to/live/play/4081561014
-#EXTINF:-1 tvg-name="EXTRA TV (6)" tvg-logo="" group-title="Italy",EXTRA TV (6)
-https://geil.to/live/play/3365697389
-#EXTINF:-1 tvg-name="SUPER TV ARISTANIS (6)" tvg-logo="" group-title="Italy",SUPER TV ARISTANIS (6)
-https://geil.to/live/play/11653719
-#EXTINF:-1 tvg-name="RADIO BIRIKINA TV (7)" tvg-logo="" group-title="Italy",RADIO BIRIKINA TV (7)
-https://geil.to/live/play/3197904019
-#EXTINF:-1 tvg-name="BELLA RADIO TV (6)" tvg-logo="" group-title="Italy",BELLA RADIO TV (6)
-https://geil.to/live/play/1585005860
-#EXTINF:-1 tvg-name="RTP (RETE TELEVISIVA) (6)" tvg-logo="" group-title="Italy",RTP (RETE TELEVISIVA) (6)
-https://geil.to/live/play/4136045815
-#EXTINF:-1 tvg-name="RTC TELECALABRIA (6)" tvg-logo="" group-title="Italy",RTC TELECALABRIA (6)
-https://geil.to/live/play/639406775
-#EXTINF:-1 tvg-name="LA TR3 (6)" tvg-logo="" group-title="Italy",LA TR3 (6)
-https://geil.to/live/play/2210996603
-#EXTINF:-1 tvg-name="LA C ONAIR (6)" tvg-logo="" group-title="Italy",LA C ONAIR (6)
-https://geil.to/live/play/1533131501
 #EXTINF:-1 tvg-name="CANALE 2 ALTAMURA (7)" tvg-logo="" group-title="Italy",CANALE 2 ALTAMURA (7)
 https://geil.to/live/play/1251695137
 #EXTINF:-1 tvg-name="CANALE 88 MADEINBO (7)" tvg-logo="" group-title="Italy",CANALE 88 MADEINBO (7)
 https://geil.to/live/play/888430169
-#EXTINF:-1 tvg-name="BLOOMBERG TV EMEA LIVE EVENT (7)" tvg-logo="" group-title="Italy",BLOOMBERG TV EMEA LIVE EVENT (7)
-https://geil.to/live/play/2530106969
+#EXTINF:-1 tvg-name="MARIA+VISION (6)" tvg-logo="" group-title="Italy",MARIA+VISION (6)
+https://geil.to/live/play/448530931
+#EXTINF:-1 tvg-name="RETEBIELLA TV (6)" tvg-logo="" group-title="Italy",RETEBIELLA TV (6)
+https://geil.to/live/play/109447913
+#EXTINF:-1 tvg-name="TELEARENA (6)" tvg-logo="" group-title="Italy",TELEARENA (6)
+https://geil.to/live/play/4081561014
+#EXTINF:-1 tvg-name="TELEROMAGNA (6)" tvg-logo="" group-title="Italy",TELEROMAGNA (6)
+https://geil.to/live/play/2794392244
+#EXTINF:-1 tvg-name="KISS KISS (6)" tvg-logo="" group-title="Italy",KISS KISS (6)
+https://geil.to/live/play/950030926
+#EXTINF:-1 tvg-name="ÈTV RETE 7 (6)" tvg-logo="" group-title="Italy",ÈTV RETE 7 (6)
+https://geil.to/live/play/4290207480
+#EXTINF:-1 tvg-name="INTER TV (6)" tvg-logo="" group-title="Italy",INTER TV (6)
+https://geil.to/live/play/2973773076
+#EXTINF:-1 tvg-name="TELE LIGURIA SUD (6)" tvg-logo="" group-title="Italy",TELE LIGURIA SUD (6)
+https://geil.to/live/play/874797181
+#EXTINF:-1 tvg-name="RTP (RETE TELEVISIVA) (6)" tvg-logo="" group-title="Italy",RTP (RETE TELEVISIVA) (6)
+https://geil.to/live/play/4136045815
+#EXTINF:-1 tvg-name="SAN MARINO RTV (6)" tvg-logo="" group-title="Italy",SAN MARINO RTV (6)
+https://geil.to/live/play/968665235
+#EXTINF:-1 tvg-name="DISCOVERY GIALLO (7)" tvg-logo="" group-title="Italy",DISCOVERY GIALLO (7)
+https://geil.to/live/play/4257908524
+#EXTINF:-1 tvg-name="LA TR3 (6)" tvg-logo="" group-title="Italy",LA TR3 (6)
+https://geil.to/live/play/2210996603
 #EXTINF:-1 tvg-name="TELEBARI (6)" tvg-logo="" group-title="Italy",TELEBARI (6)
 https://geil.to/live/play/1362891370
-#EXTINF:-1 tvg-name="CG TV (6)" tvg-logo="" group-title="Italy",CG TV (6)
-https://geil.to/live/play/3966646125
-#EXTINF:-1 tvg-name="VIDEO NOVARA (6)" tvg-logo="" group-title="Italy",VIDEO NOVARA (6)
-https://geil.to/live/play/2791781421
-#EXTINF:-1 tvg-name="TELERAMA (6)" tvg-logo="" group-title="Italy",TELERAMA (6)
-https://geil.to/live/play/4017608910
-#EXTINF:-1 tvg-name="RADIO STUDIO DELTA TV (7)" tvg-logo="" group-title="Italy",RADIO STUDIO DELTA TV (7)
-https://geil.to/live/play/3921927915
-#EXTINF:-1 tvg-name="TELEMOLISE (6)" tvg-logo="" group-title="Italy",TELEMOLISE (6)
-https://geil.to/live/play/780186974
-#EXTINF:-1 tvg-name="TELEPACE 2 (6)" tvg-logo="" group-title="Italy",TELEPACE 2 (6)
-https://geil.to/live/play/3973472252
-#EXTINF:-1 tvg-name="RADIO 51 (7)" tvg-logo="" group-title="Italy",RADIO 51 (7)
-https://geil.to/live/play/2339747193
-#EXTINF:-1 tvg-name="RADIO IBIZA TV (7)" tvg-logo="" group-title="Italy",RADIO IBIZA TV (7)
-https://geil.to/live/play/3663515423
+#EXTINF:-1 tvg-name="MEDIASET ITALIA (6)" tvg-logo="" group-title="Italy",MEDIASET ITALIA (6)
+https://geil.to/live/play/1989562337
+#EXTINF:-1 tvg-name="FASHIONTV (6)" tvg-logo="" group-title="Italy",FASHIONTV (6)
+https://geil.to/live/play/3255207570
+#EXTINF:-1 tvg-name="RETE 8 (6)" tvg-logo="" group-title="Italy",RETE 8 (6)
+https://geil.to/live/play/1070290151
 #EXTINF:-1 tvg-name="RADIO 105 (7)" tvg-logo="" group-title="Italy",RADIO 105 (7)
 https://geil.to/live/play/679401461
 #EXTINF:-1 tvg-name="RADIO ITALIA TREND TV (7)" tvg-logo="" group-title="Italy",RADIO ITALIA TREND TV (7)
 https://geil.to/live/play/1569413917
-#EXTINF:-1 tvg-name="TRG MEDIA (6)" tvg-logo="" group-title="Italy",TRG MEDIA (6)
-https://geil.to/live/play/3020951967
-#EXTINF:-1 tvg-name="TELEROMAGNA (6)" tvg-logo="" group-title="Italy",TELEROMAGNA (6)
-https://geil.to/live/play/2794392244
+#EXTINF:-1 tvg-name="EURO INDIE MUSIC CHART TV (6)" tvg-logo="" group-title="Italy",EURO INDIE MUSIC CHART TV (6)
+https://geil.to/live/play/3569731325
+#EXTINF:-1 tvg-name="AVENGERS GRIMM CHANNEL (6)" tvg-logo="" group-title="Italy",AVENGERS GRIMM CHANNEL (6)
+https://geil.to/live/play/1506307932
+#EXTINF:-1 tvg-name="TELETRICOLORE (6)" tvg-logo="" group-title="Italy",TELETRICOLORE (6)
+https://geil.to/live/play/2521763009
 #EXTINF:-1 tvg-name="RTM (6)" tvg-logo="" group-title="Italy",RTM (6)
 https://geil.to/live/play/958797744
-#EXTINF:-1 tvg-name="TELEPACE 4 (6)" tvg-logo="" group-title="Italy",TELEPACE 4 (6)
-https://geil.to/live/play/1670818396
-#EXTINF:-1 tvg-name="FAILARMY (7)" tvg-logo="" group-title="Italy",FAILARMY (7)
-https://geil.to/live/play/458018069
-#EXTINF:-1 tvg-name="TELE LIGURIA SUD (6)" tvg-logo="" group-title="Italy",TELE LIGURIA SUD (6)
-https://geil.to/live/play/874797181
-#EXTINF:-1 tvg-name="DEAKIDS (6)" tvg-logo="" group-title="Italy",DEAKIDS (6)
-https://geil.to/live/play/3650430578
+#EXTINF:-1 tvg-name="ONDA NOVARA TV (6)" tvg-logo="" group-title="Italy",ONDA NOVARA TV (6)
+https://geil.to/live/play/3134124967
+#EXTINF:-1 tvg-name="KISS KISS NAPOLI (6)" tvg-logo="" group-title="Italy",KISS KISS NAPOLI (6)
+https://geil.to/live/play/3027903278
 #EXTINF:-1 tvg-name="TELENORD (6)" tvg-logo="" group-title="Italy",TELENORD (6)
 https://geil.to/live/play/2923215049
-#EXTINF:-1 tvg-name="ARABI TV (6)" tvg-logo="" group-title="Italy",ARABI TV (6)
-https://geil.to/live/play/2543257598
-#EXTINF:-1 tvg-name="TELECOLOR (6)" tvg-logo="" group-title="Italy",TELECOLOR (6)
-https://geil.to/live/play/1133239022
-#EXTINF:-1 tvg-name="ARTE NETWORK (6)" tvg-logo="" group-title="Italy",ARTE NETWORK (6)
-https://geil.to/live/play/430570853
 #EXTINF:-1 tvg-name="SUPER! (7)" tvg-logo="" group-title="Italy",SUPER! (7)
 https://geil.to/live/play/2900362153
+#EXTINF:-1 tvg-name="TV QUI (6)" tvg-logo="" group-title="Italy",TV QUI (6)
+https://geil.to/live/play/2202937518
+#EXTINF:-1 tvg-name="CANALE 122 (6)" tvg-logo="" group-title="Italy",CANALE 122 (6)
+https://geil.to/live/play/466718273
 #EXTINF:-1 tvg-name="TG COM 24 (7)" tvg-logo="" group-title="Italy",TG COM 24 (7)
 https://geil.to/live/play/1785098768
-#EXTINF:-1 tvg-name="MEDIASET ITALIA (6)" tvg-logo="" group-title="Italy",MEDIASET ITALIA (6)
-https://geil.to/live/play/1989562337
-#EXTINF:-1 tvg-name="GRANDE FRATELLO (6)" tvg-logo="" group-title="Italy",GRANDE FRATELLO (6)
-https://geil.to/live/play/1300189057
-#EXTINF:-1 tvg-name="SENATO TV (6)" tvg-logo="" group-title="Italy",SENATO TV (6)
-https://geil.to/live/play/2002360508
-#EXTINF:-1 tvg-name="YU-GI-OH! ITALY (6)" tvg-logo="" group-title="Italy",YU-GI-OH! ITALY (6)
-https://geil.to/live/play/2849811027
-#EXTINF:-1 tvg-name="PADRE PIO TV (6)" tvg-logo="" group-title="Italy",PADRE PIO TV (6)
-https://geil.to/live/play/435016866
-#EXTINF:-1 tvg-name="ICARO TV (6)" tvg-logo="" group-title="Italy",ICARO TV (6)
-https://geil.to/live/play/2488017405
-#EXTINF:-1 tvg-name="RETE 8 (6)" tvg-logo="" group-title="Italy",RETE 8 (6)
-https://geil.to/live/play/1070290151
-#EXTINF:-1 tvg-name="CLASSICA (6)" tvg-logo="" group-title="Italy",CLASSICA (6)
-https://geil.to/live/play/64060922
-#EXTINF:-1 tvg-name="ESPERIA TV 18 (7)" tvg-logo="" group-title="Italy",ESPERIA TV 18 (7)
-https://geil.to/live/play/1812508372
-#EXTINF:-1 tvg-name="TV 2000 (6)" tvg-logo="" group-title="Italy",TV 2000 (6)
-https://geil.to/live/play/1949044924
-#EXTINF:-1 tvg-name="RETEBIELLA TV (6)" tvg-logo="" group-title="Italy",RETEBIELLA TV (6)
-https://geil.to/live/play/109447913
-#EXTINF:-1 tvg-name="ESPERIA TV (6)" tvg-logo="" group-title="Italy",ESPERIA TV (6)
-https://geil.to/live/play/3525104604
-#EXTINF:-1 tvg-name="ESPANSIONE TV (6)" tvg-logo="" group-title="Italy",ESPANSIONE TV (6)
-https://geil.to/live/play/539484419
-#EXTINF:-1 tvg-name="NAUTICAL (7)" tvg-logo="" group-title="Italy",NAUTICAL (7)
-https://geil.to/live/play/4198788770
-#EXTINF:-1 tvg-name="ORLER TV (6)" tvg-logo="" group-title="Italy",ORLER TV (6)
-https://geil.to/live/play/3471319012
-#EXTINF:-1 tvg-name="TELE FRIULI (7)" tvg-logo="" group-title="Italy",TELE FRIULI (7)
-https://geil.to/live/play/3551882344
-#EXTINF:-1 tvg-name="RTTR (6)" tvg-logo="" group-title="Italy",RTTR (6)
-https://geil.to/live/play/3799362189
-#EXTINF:-1 tvg-name="TG NORBA 24 (7)" tvg-logo="" group-title="Italy",TG NORBA 24 (7)
-https://geil.to/live/play/3413557893
-#EXTINF:-1 tvg-name="KISS KISS ITALIA (6)" tvg-logo="" group-title="Italy",KISS KISS ITALIA (6)
-https://geil.to/live/play/1370869299
-#EXTINF:-1 tvg-name="CG GRANDI FILM (6)" tvg-logo="" group-title="Italy",CG GRANDI FILM (6)
-https://geil.to/live/play/1754858967
-#EXTINF:-1 tvg-name="TVA VICENZA (7)" tvg-logo="" group-title="Italy",TVA VICENZA (7)
-https://geil.to/live/play/3038112906
-#EXTINF:-1 tvg-name="LOVE FM TV (6)" tvg-logo="" group-title="Italy",LOVE FM TV (6)
-https://geil.to/live/play/3344963942
-#EXTINF:-1 tvg-name="CANALE DIECI (6)" tvg-logo="" group-title="Italy",CANALE DIECI (6)
-https://geil.to/live/play/1431729360
-#EXTINF:-1 tvg-name="M2O (6)" tvg-logo="" group-title="Italy",M2O (6)
-https://geil.to/live/play/215827632
 #EXTINF:-1 tvg-name="RMC 101 (6)" tvg-logo="" group-title="Italy",RMC 101 (6)
 https://geil.to/live/play/2209352147
-#EXTINF:-1 tvg-name="RADIO CAPITAL (7)" tvg-logo="" group-title="Italy",RADIO CAPITAL (7)
-https://geil.to/live/play/421441745
-#EXTINF:-1 tvg-name="TELETUTTO (6)" tvg-logo="" group-title="Italy",TELETUTTO (6)
-https://geil.to/live/play/3271666551
-#EXTINF:-1 tvg-name="RDS SOCIAL TV (6)" tvg-logo="" group-title="Italy",RDS SOCIAL TV (6)
-https://geil.to/live/play/3656080408
-#EXTINF:-1 tvg-name="PEER TV ALTO ADIGE (6)" tvg-logo="" group-title="Italy",PEER TV ALTO ADIGE (6)
-https://geil.to/live/play/1789522005
-#EXTINF:-1 tvg-name="MEDIASET IRIS (7)" tvg-logo="" group-title="Italy",MEDIASET IRIS (7)
-https://geil.to/live/play/23919988
-#EXTINF:-1 tvg-name="TELEMANTOVA (6)" tvg-logo="" group-title="Italy",TELEMANTOVA (6)
-https://geil.to/live/play/1425327889
-#EXTINF:-1 tvg-name="BIANCONERA JUVENTUS TV (7)" tvg-logo="" group-title="Italy",BIANCONERA JUVENTUS TV (7)
-https://geil.to/live/play/829225574
-#EXTINF:-1 tvg-name="TELESPAZIO TV (6)" tvg-logo="" group-title="Italy",TELESPAZIO TV (6)
-https://geil.to/live/play/386765643
-#EXTINF:-1 tvg-name="RADIO FRECCIA (7)" tvg-logo="" group-title="Italy",RADIO FRECCIA (7)
-https://geil.to/live/play/1711134994
-#EXTINF:-1 tvg-name="EBS+ (6)" tvg-logo="" group-title="Italy",EBS+ (6)
-https://geil.to/live/play/2042792269
-#EXTINF:-1 tvg-name="CASA ITALIA 53 (6)" tvg-logo="" group-title="Italy",CASA ITALIA 53 (6)
-https://geil.to/live/play/3041825455
-#EXTINF:-1 tvg-name="UNIRE SAT (7)" tvg-logo="" group-title="Italy",UNIRE SAT (7)
-https://geil.to/live/play/3731369487
-#EXTINF:-1 tvg-name="BLAZE (6)" tvg-logo="" group-title="Italy",BLAZE (6)
-https://geil.to/live/play/2532635659
-#EXTINF:-1 tvg-name="ITALIA 2 NEWS (6)" tvg-logo="" group-title="Italy",ITALIA 2 NEWS (6)
-https://geil.to/live/play/3924446857
-#EXTINF:-1 tvg-name="LA C TV (6)" tvg-logo="" group-title="Italy",LA C TV (6)
-https://geil.to/live/play/660106690
-#EXTINF:-1 tvg-name="QUARTA RETE (7)" tvg-logo="" group-title="Italy",QUARTA RETE (7)
-https://geil.to/live/play/2804189085
-#EXTINF:-1 tvg-name="MEDIASET ITALIA 2 (7)" tvg-logo="" group-title="Italy",MEDIASET ITALIA 2 (7)
-https://geil.to/live/play/3538009430
-#EXTINF:-1 tvg-name="QVC (7)" tvg-logo="" group-title="Italy",QVC (7)
-https://geil.to/live/play/2952884641
-#EXTINF:-1 tvg-name="M2O TV (7)" tvg-logo="" group-title="Italy",M2O TV (7)
-https://geil.to/live/play/1278984600
-#EXTINF:-1 tvg-name="RADIO 101 (7)" tvg-logo="" group-title="Italy",RADIO 101 (7)
-https://geil.to/live/play/3724439861
-#EXTINF:-1 tvg-name="RETE SOLE (6)" tvg-logo="" group-title="Italy",RETE SOLE (6)
-https://geil.to/live/play/3692927513
+#EXTINF:-1 tvg-name="RADIO IBIZA TV (7)" tvg-logo="" group-title="Italy",RADIO IBIZA TV (7)
+https://geil.to/live/play/3663515423
+#EXTINF:-1 tvg-name="CLASSICA (6)" tvg-logo="" group-title="Italy",CLASSICA (6)
+https://geil.to/live/play/64060922
+#EXTINF:-1 tvg-name="RADIONORBA TV (6)" tvg-logo="" group-title="Italy",RADIONORBA TV (6)
+https://geil.to/live/play/2627662768
 #EXTINF:-1 tvg-name="TELEBELLUNO (6)" tvg-logo="" group-title="Italy",TELEBELLUNO (6)
 https://geil.to/live/play/3696520354
-#EXTINF:-1 tvg-name="LE CRONACHE TV (7)" tvg-logo="" group-title="Italy",LE CRONACHE TV (7)
-https://geil.to/live/play/273293889
-#EXTINF:-1 tvg-name="TV MODA (7)" tvg-logo="" group-title="Italy",TV MODA (7)
-https://geil.to/live/play/582038569
+#EXTINF:-1 tvg-name="DISCOVERY SCIENCE (7)" tvg-logo="" group-title="Italy",DISCOVERY SCIENCE (7)
+https://geil.to/live/play/3088028964
+#EXTINF:-1 tvg-name="DAZN 4 (6)" tvg-logo="" group-title="Italy",DAZN 4 (6)
+https://geil.to/live/play/2599051149
+#EXTINF:-1 tvg-name="CANALE 21 LAZIO (6)" tvg-logo="" group-title="Italy",CANALE 21 LAZIO (6)
+https://geil.to/live/play/4028475481
+#EXTINF:-1 tvg-name="TELE CHIARA (7)" tvg-logo="" group-title="Italy",TELE CHIARA (7)
+https://geil.to/live/play/2521825076
+#EXTINF:-1 tvg-name="ORLER TV (6)" tvg-logo="" group-title="Italy",ORLER TV (6)
+https://geil.to/live/play/3471319012
+#EXTINF:-1 tvg-name="SPORTITALIA PLUS (6)" tvg-logo="" group-title="Italy",SPORTITALIA PLUS (6)
+https://geil.to/live/play/3342849313
+#EXTINF:-1 tvg-name="TVA VICENZA (7)" tvg-logo="" group-title="Italy",TVA VICENZA (7)
+https://geil.to/live/play/3038112906
+#EXTINF:-1 tvg-name="MEDIASET IRIS (7)" tvg-logo="" group-title="Italy",MEDIASET IRIS (7)
+https://geil.to/live/play/23919988
+#EXTINF:-1 tvg-name="TELETUTTO (6)" tvg-logo="" group-title="Italy",TELETUTTO (6)
+https://geil.to/live/play/3271666551
+#EXTINF:-1 tvg-name="CANALE DIECI (6)" tvg-logo="" group-title="Italy",CANALE DIECI (6)
+https://geil.to/live/play/1431729360
+#EXTINF:-1 tvg-name="TELECOLOR (6)" tvg-logo="" group-title="Italy",TELECOLOR (6)
+https://geil.to/live/play/1133239022
+#EXTINF:-1 tvg-name="RETE ORO (7)" tvg-logo="" group-title="Italy",RETE ORO (7)
+https://geil.to/live/play/3708836688
+#EXTINF:-1 tvg-name="KISS KISS ITALIA (6)" tvg-logo="" group-title="Italy",KISS KISS ITALIA (6)
+https://geil.to/live/play/1370869299
+#EXTINF:-1 tvg-name="MEDIASET ITALIA 2 (7)" tvg-logo="" group-title="Italy",MEDIASET ITALIA 2 (7)
+https://geil.to/live/play/3538009430
+#EXTINF:-1 tvg-name="UNIRE SAT (7)" tvg-logo="" group-title="Italy",UNIRE SAT (7)
+https://geil.to/live/play/3731369487
+#EXTINF:-1 tvg-name="QUARTA RETE (7)" tvg-logo="" group-title="Italy",QUARTA RETE (7)
+https://geil.to/live/play/2804189085
+#EXTINF:-1 tvg-name="FM ITALIA (7)" tvg-logo="" group-title="Italy",FM ITALIA (7)
+https://geil.to/live/play/651388134
+#EXTINF:-1 tvg-name="QVC (7)" tvg-logo="" group-title="Italy",QVC (7)
+https://geil.to/live/play/2952884641
+#EXTINF:-1 tvg-name="FM ITALIA TV (6)" tvg-logo="" group-title="Italy",FM ITALIA TV (6)
+https://geil.to/live/play/32417864
+#EXTINF:-1 tvg-name="RADIO 51 (7)" tvg-logo="" group-title="Italy",RADIO 51 (7)
+https://geil.to/live/play/2339747193
+#EXTINF:-1 tvg-name="BBC SERIES (6)" tvg-logo="" group-title="Italy",BBC SERIES (6)
+https://geil.to/live/play/1640233647
+#EXTINF:-1 tvg-name="BOING PLUS (6)" tvg-logo="" group-title="Italy",BOING PLUS (6)
+https://geil.to/live/play/3841982646
+#EXTINF:-1 tvg-name="ESPERIA TV 18 (7)" tvg-logo="" group-title="Italy",ESPERIA TV 18 (7)
+https://geil.to/live/play/1812508372
+#EXTINF:-1 tvg-name="GLOBUS TELEVISION (6)" tvg-logo="" group-title="Italy",GLOBUS TELEVISION (6)
+https://geil.to/live/play/2116902817
+#EXTINF:-1 tvg-name="TELEBOARIO (6)" tvg-logo="" group-title="Italy",TELEBOARIO (6)
+https://geil.to/live/play/3383364202
+#EXTINF:-1 tvg-name="LAZIO TV 13 (6)" tvg-logo="" group-title="Italy",LAZIO TV 13 (6)
+https://geil.to/live/play/566527512
+#EXTINF:-1 tvg-name="FAILARMY (7)" tvg-logo="" group-title="Italy",FAILARMY (7)
+https://geil.to/live/play/458018069
+#EXTINF:-1 tvg-name="REGGIO TV (6)" tvg-logo="" group-title="Italy",REGGIO TV (6)
+https://geil.to/live/play/2165549789
+#EXTINF:-1 tvg-name="LAC NEWS 24 (7)" tvg-logo="" group-title="Italy",LAC NEWS 24 (7)
+https://geil.to/live/play/372287300
+#EXTINF:-1 tvg-name="TELE VISA (7)" tvg-logo="" group-title="Italy",TELE VISA (7)
+https://geil.to/live/play/2670870857
+#EXTINF:-1 tvg-name="ESPANSIONE TV (6)" tvg-logo="" group-title="Italy",ESPANSIONE TV (6)
+https://geil.to/live/play/539484419
+#EXTINF:-1 tvg-name="SUPER TV ARISTANIS (6)" tvg-logo="" group-title="Italy",SUPER TV ARISTANIS (6)
+https://geil.to/live/play/11653719
+#EXTINF:-1 tvg-name="CG GRANDI FILM (6)" tvg-logo="" group-title="Italy",CG GRANDI FILM (6)
+https://geil.to/live/play/1754858967
+#EXTINF:-1 tvg-name="ESPERIA TV (6)" tvg-logo="" group-title="Italy",ESPERIA TV (6)
+https://geil.to/live/play/3525104604
+#EXTINF:-1 tvg-name="CAFE TV 24 (7)" tvg-logo="" group-title="Italy",CAFE TV 24 (7)
+https://geil.to/live/play/4268413992
+#EXTINF:-1 tvg-name="SUPERSIX LOMBARDIA (6)" tvg-logo="" group-title="Italy",SUPERSIX LOMBARDIA (6)
+https://geil.to/live/play/849124464
+#EXTINF:-1 tvg-name="BLOOMBERG TV EMEA LIVE EVENT (7)" tvg-logo="" group-title="Italy",BLOOMBERG TV EMEA LIVE EVENT (7)
+https://geil.to/live/play/2530106969
+#EXTINF:-1 tvg-name="CG TV (6)" tvg-logo="" group-title="Italy",CG TV (6)
+https://geil.to/live/play/3966646125
+#EXTINF:-1 tvg-name="RADIO STUDIO DELTA TV (7)" tvg-logo="" group-title="Italy",RADIO STUDIO DELTA TV (7)
+https://geil.to/live/play/3921927915
+#EXTINF:-1 tvg-name="DEAKIDS (6)" tvg-logo="" group-title="Italy",DEAKIDS (6)
+https://geil.to/live/play/3650430578
+#EXTINF:-1 tvg-name="YU-GI-OH! ITALY (6)" tvg-logo="" group-title="Italy",YU-GI-OH! ITALY (6)
+https://geil.to/live/play/2849811027
+#EXTINF:-1 tvg-name="TRG MEDIA (6)" tvg-logo="" group-title="Italy",TRG MEDIA (6)
+https://geil.to/live/play/3020951967
+#EXTINF:-1 tvg-name="TELESPAZIO TV (6)" tvg-logo="" group-title="Italy",TELESPAZIO TV (6)
+https://geil.to/live/play/386765643
+#EXTINF:-1 tvg-name="EQU TV (6)" tvg-logo="" group-title="Italy",EQU TV (6)
+https://geil.to/live/play/2818586668
+#EXTINF:-1 tvg-name="CANALE 2 (6)" tvg-logo="" group-title="Italy",CANALE 2 (6)
+https://geil.to/live/play/3914444703
+#EXTINF:-1 tvg-name="TELE FRIULI (7)" tvg-logo="" group-title="Italy",TELE FRIULI (7)
+https://geil.to/live/play/3551882344
+#EXTINF:-1 tvg-name="RADIO BIRIKINA TV (7)" tvg-logo="" group-title="Italy",RADIO BIRIKINA TV (7)
+https://geil.to/live/play/3197904019
+#EXTINF:-1 tvg-name="RADIO NUMBER ONE (7)" tvg-logo="" group-title="Italy",RADIO NUMBER ONE (7)
+https://geil.to/live/play/2094391406
+#EXTINF:-1 tvg-name="SUPER TV BRESCIA (6)" tvg-logo="" group-title="Italy",SUPER TV BRESCIA (6)
+https://geil.to/live/play/2061826034
+#EXTINF:-1 tvg-name="PADRE PIO TV (6)" tvg-logo="" group-title="Italy",PADRE PIO TV (6)
+https://geil.to/live/play/435016866
+#EXTINF:-1 tvg-name="RTV SAN MARINO (7)" tvg-logo="" group-title="Italy",RTV SAN MARINO (7)
+https://geil.to/live/play/2343767125
+#EXTINF:-1 tvg-name="EXTRA TV (6)" tvg-logo="" group-title="Italy",EXTRA TV (6)
+https://geil.to/live/play/3365697389
+#EXTINF:-1 tvg-name="LOVE FM TV (6)" tvg-logo="" group-title="Italy",LOVE FM TV (6)
+https://geil.to/live/play/3344963942
+#EXTINF:-1 tvg-name="TVRS (6)" tvg-logo="" group-title="Italy",TVRS (6)
+https://geil.to/live/play/1488746638
+#EXTINF:-1 tvg-name="TELERAMA (6)" tvg-logo="" group-title="Italy",TELERAMA (6)
+https://geil.to/live/play/4017608910
+#EXTINF:-1 tvg-name="TG NORBA 24 (7)" tvg-logo="" group-title="Italy",TG NORBA 24 (7)
+https://geil.to/live/play/3413557893
+#EXTINF:-1 tvg-name="MS MOTOR (7)" tvg-logo="" group-title="Italy",MS MOTOR (7)
+https://geil.to/live/play/3935279354
+#EXTINF:-1 tvg-name="TELEARTE (6)" tvg-logo="" group-title="Italy",TELEARTE (6)
+https://geil.to/live/play/2586615238
+#EXTINF:-1 tvg-name="TELEPACE 2 (6)" tvg-logo="" group-title="Italy",TELEPACE 2 (6)
+https://geil.to/live/play/3973472252
+#EXTINF:-1 tvg-name="UNINETTUNO UNIVERSITY TV (6)" tvg-logo="" group-title="Italy",UNINETTUNO UNIVERSITY TV (6)
+https://geil.to/live/play/376550441
+#EXTINF:-1 tvg-name="M2O TV (7)" tvg-logo="" group-title="Italy",M2O TV (7)
+https://geil.to/live/play/1278984600
+#EXTINF:-1 tvg-name="EURONEWS (6)" tvg-logo="" group-title="Italy",EURONEWS (6)
+https://geil.to/live/play/490955579
+#EXTINF:-1 tvg-name="TELEPACE 3 (6)" tvg-logo="" group-title="Italy",TELEPACE 3 (6)
+https://geil.to/live/play/3518395980
+#EXTINF:-1 tvg-name="GRANDUCATO (6)" tvg-logo="" group-title="Italy",GRANDUCATO (6)
+https://geil.to/live/play/942153014
+#EXTINF:-1 tvg-name="MAVTV EUROPE (7)" tvg-logo="" group-title="Italy",MAVTV EUROPE (7)
+https://geil.to/live/play/185073504
+#EXTINF:-1 tvg-name="TELEPACE 4 (6)" tvg-logo="" group-title="Italy",TELEPACE 4 (6)
+https://geil.to/live/play/1670818396
+#EXTINF:-1 tvg-name="LA TR3 MARSALA (7)" tvg-logo="" group-title="Italy",LA TR3 MARSALA (7)
+https://geil.to/live/play/3227373886
+#EXTINF:-1 tvg-name="CREMONA 1 (6)" tvg-logo="" group-title="Italy",CREMONA 1 (6)
+https://geil.to/live/play/4137427510
+#EXTINF:-1 tvg-name="NAUTICAL (7)" tvg-logo="" group-title="Italy",NAUTICAL (7)
+https://geil.to/live/play/4198788770
+#EXTINF:-1 tvg-name="RTTR (6)" tvg-logo="" group-title="Italy",RTTR (6)
+https://geil.to/live/play/3799362189

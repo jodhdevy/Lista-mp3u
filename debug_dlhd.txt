@@ -1,68 +1,10 @@
-ORA SCANSIONE (IT): 2026-12-14 09:09
+ORA SCANSIONE (IT): 2026-12-14 09:33
 MIRROR USATO: https://thedaddy.li
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 53 (con titolo: 53, di cui extra da 24/7: 0, solo canale: 0)
-  - [ID 170] 12:30 ⚽ Italy - Serie C : Juventus II 🇮🇹 vs Folgore Caratese 🇮🇹 (Sky Sport 257 IT - ID 170)
-  - [ID 170] 15:00 ⚽ English Premier League : Sunderland 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Nottingham Forest 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 257 IT - ID 170)
-  - [ID 870] 12:30 ⚽ Italy - Serie C : Juventus II 🇮🇹 vs Folgore Caratese 🇮🇹 (Sky Sport Calcio IT - ID 870)
-  - [ID 870] 14:30 ⚽ Italy - Serie C : Novara 🇮🇹 vs Union Brescia 🇮🇹 (Sky Sport Calcio IT - ID 870)
-  - [ID 151] 12:30 ⚽ Italy - Serie C : Athletic Carpi 🇮🇹 vs Trento 🇮🇹 (Sky Sport 258 IT - ID 151)
-  - [ID 462] 12:30 ⚽ Italy - Serie C : Athletic Carpi 🇮🇹 vs Trento 🇮🇹 (Sky Sport Arena IT - ID 462)
-  - [ID 462] 15:00 ⚽ English Premier League : Brighton &amp; Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Everton 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Arena IT - ID 462)
-  - [ID 877] 12:30 ⚽ Italy Serie A : Lazio 🇮🇹 vs Roma 🇮🇹 (ZONA DAZN Italy - ID 877)
-  - [ID 877] 15:00 ⚽ Serie A : Internazionale 🇮🇹 vs Torino 🇮🇹 (ZONA DAZN Italy - ID 877)
-  - [ID 59] 12:30 ⚽ Italy Serie A : Lazio 🇮🇹 vs Roma 🇮🇹 (DAZN IT - ID 59)
-  - [ID 3047] 12:30 ⚽ Italy Serie A : Lazio 🇮🇹 vs Roma 🇮🇹 (DAZN IT - ID 3047)
-  - [ID 3047] 15:00 ⚽ Serie A : Internazionale 🇮🇹 vs Torino 🇮🇹 (DAZN IT - ID 3047)
-  - [ID 872] 14:30 ⚽ Italy - Serie C : Potenza Calcio 🇮🇹 vs Giugliano 🇮🇹 (Sky Sport 252 IT - ID 872)
-  - [ID 874] 14:30 ⚽ Italy - Serie C : Gubbio 🇮🇹 vs Sambenedettese 🇮🇹 (Sky Sport 254 IT - ID 874)
-  - [ID 174] 14:30 ⚽ Italy - Serie C : Pergolettese 🇮🇹 vs Desenzano Calvina 🇮🇹 (Sky Sport 255 IT - ID 174)
-  - [ID 871] 14:30 ⚽ Italy - Serie C : Novara 🇮🇹 vs Union Brescia 🇮🇹 (Sky Sport 251 IT - ID 871)
-  - [ID 873] 14:30 ⚽ Italy - Serie C : Cittadella 🇮🇹 vs Alcione 🇮🇹 (Sky Sport 253 IT - ID 873)
-  - [ID 172] 14:30 ⚽ Italy - Serie C : Union ArzignanoChiampo 🇮🇹 vs Dolomiti Bellunesi 🇮🇹 (Sky Sport 256 IT - ID 172)
-  - [ID 461] 15:00 ⚽ English Premier League : Arsenal 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs AFC Bournemouth 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461)
-  - [ID 1213] 15:00 ⚽ Serie A : Internazionale 🇮🇹 vs Torino 🇮🇹 (Event SD Stream - ID 1213)
-  - [ID 105] 15:00 ⚽ Serie A : Internazionale 🇮🇹 vs Torino 🇮🇹 (DAZN IT - ID 105)
-  - [ID 4107] 15:00 ⚽ Serie A : Internazionale 🇮🇹 vs Torino 🇮🇹 (Backup Stream - ID 4107)
-  - [ID 5011] 15:00 ⚽ Serie A : Internazionale 🇮🇹 vs Torino 🇮🇹 (Backup Stream - ID 5011)
-  - [ID 108] 15:00 ⚽ Italy Serie B : Virtus Entella 🇮🇹 vs Arezzo 🇮🇹 (DAZN Italia - ID 108)
-  - [ID 1222] 15:00 ⚽ Italy Serie B : Virtus Entella 🇮🇹 vs Arezzo 🇮🇹 (Event SD Stream - ID 1222)
-  - [ID 109] 15:00 ⚽ Italy Serie B : Cremonese 🇮🇹 vs Carrarese 🇮🇹 (DAZN Italia - ID 109)
-  - [ID 1223] 15:00 ⚽ Italy Serie B : Cremonese 🇮🇹 vs Carrarese 🇮🇹 (Event SD Stream - ID 1223)
-  - [ID 1221] 15:00 ⚽ Italy Serie B : Südtirol 🇮🇹 vs Verona 🇮🇹 (Event SD Stream - ID 1221)
-  - [ID 110] 15:00 ⚽ Italy Serie B : Südtirol 🇮🇹 vs Verona 🇮🇹 (DAZN Italia - ID 110)
-  - [ID 1245] 17:00 ⚽ FIFA U17 WC Final : Spain U17 🇪🇸 vs Italy U17 🇮🇹 (Event SD Stream - ID 1245)
-  - [ID 882] 17:00 ⚽ FIFA U17 WC Final : Spain U17 🇪🇸 vs Italy U17 🇮🇹 (RAI Sport 1 IT - ID 882)
-  - [ID 882] 10:00 🏃 European Cross Country Championships Belgrade - 1st place 🇷🇸 (Rai Sport 1 IT - ID 882)
-  - [ID 882] 16:30 🏃 European Cross Country Championships Belgrade - 2nd place 🇷🇸 (Rai Sport 1 IT - ID 882)
-  - [ID 882] 07:30 🥌 Freestyle. Breckenridge World Cup: Slopestyle 🇺🇸 (Rai Sport 1 IT - ID 882)
-  - [ID 851] 17:00 ⚽ FIFA U17 WC Final : Spain U17 🇪🇸 vs Italy U17 🇮🇹 (RAI 2 IT - ID 851)
-  - [ID 576] 17:00 🎾 2026 Next Gen ATP Finals (Sky Sport Tennis Italy - ID 576)
-  - [ID 878] 09:45 ⛷️ Val d'Isere | Men's Slalom World Cup | Run 1 🇫🇷 (EuroSport 1 Italy - ID 878)
-  - [ID 878] 11:30 🥇 World Cup | Training Le Grand Bornand | Women's Mass Start 🇫🇷 (EuroSport 1 Italy - ID 878)
-  - [ID 878] 14:00 🥇 World Cup | Training Le Grand Bornand | Men's Mass Start 🇫🇷 (EuroSport 1 Italy - ID 878)
-  - [ID 878] 09:05 🎿 HS141 Team | Mixed World Cup | Val di Fiemme 🇮🇹 (EuroSport 1 Italy - ID 878)
-  - [ID 878] 15:15 🎿 Titisee Neustadt | Men's HS 142 🇩🇪 (EuroSport 1 Italy - ID 878)
-  - [ID 878] 09:00 🥌 IBSF World Cup Innsbruck | Two-Woman Bobsleigh 🇦🇹 (EuroSport 1 Italy - ID 878)
-  - [ID 878] 14:00 🥌 IBU World Cup Le Grand Bornand | Men's Mass Start 🇫🇷 (EuroSport 1 Italy - ID 878)
-  - [ID 878] 15:15 🥌 Titisee-Neustadt HS142 | Men's HS 142 🇩🇪 (EuroSport 1 Italy - ID 878)
+EVENTI LIVE ITALIANI: 1 (con titolo: 1, di cui extra da 24/7: 0, solo canale: 0)
   - [ID 878] 14:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878)
-  - [ID 879] 12:45 ⛷️ Val d'Isere | Men's Slalom World Cup | Run 2 🇫🇷 (EuroSport 2 Italy - ID 879)
-  - [ID 879] 11:00 🎿 World Cup Davos | Men's Mass Start Heat 🇨🇭 (EuroSport 2 Italy - ID 879)
-  - [ID 879] 13:45 🎿 World Cup Davos | Women's Mass Start Heat 🇨🇭 (EuroSport 2 Italy - ID 879)
-  - [ID 879] 15:00 🚴 UCI Cyclo-Cross World Cup Glasgow 🏴󠁧󠁢󠁳󠁣󠁴󠁿 (EuroSport 2 Italy - ID 879)
-  - [ID 879] 07:45 🥌 Luge World Cup (EuroSport 2 Italy - ID 879)
-  - [ID 879] 11:00 🥌 Cross-Country World Cup Davos | Men's Mass Start Heat 🇨🇭 (EuroSport 2 Italy - ID 879)
-  - [ID 154] 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮 (RSI La 2 IT - ID 154)
-  - [ID 1242] 16:15 🏉 Challenge Cup : Usap Perpignan 🇫🇷 vs Zebre 🇮🇹 (Event SD Stream - ID 1242)
-CANALI 24/7 RILEVATI: 899 (Lista Italia: 50)
+CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
   * [ID 857] 20 Mediaset Italy ID: 857
-  * [ID 59] DAZN IT [LIVE: 12:30 ⚽ Italy Serie A : Lazio 🇮🇹 vs Roma 🇮🇹] [TEMP]
-  * [ID 105] DAZN IT [LIVE: 15:00 ⚽ Serie A : Internazionale 🇮🇹 vs Torino 🇮🇹] [TEMP]
-  * [ID 3047] DAZN IT [LIVE: 12:30 ⚽ Italy Serie A : Lazio 🇮🇹 vs Roma 🇮🇹 / 15:00 ⚽ Serie A : Internazionale 🇮🇹 vs Torino 🇮🇹] [TEMP]
-  * [ID 108] DAZN Italia [LIVE: 15:00 ⚽ Italy Serie B : Virtus Entella 🇮🇹 vs Arezzo 🇮🇹] [TEMP]
-  * [ID 109] DAZN Italia [LIVE: 15:00 ⚽ Italy Serie B : Cremonese 🇮🇹 vs Carrarese 🇮🇹] [TEMP]
-  * [ID 110] DAZN Italia [LIVE: 15:00 ⚽ Italy Serie B : Südtirol 🇮🇹 vs Verona 🇮🇹] [TEMP]
   * [ID 877] DAZN ZONA Italy ID: 877
   * [ID 878] EuroSport 1 Italy ID: 878
   * [ID 879] EuroSport 2 Italy ID: 879
@@ -75,7 +17,6 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 50)
   * [ID 853] Rai 4 Italy ID: 853
   * [ID 858] Rai Premium Italy ID: 858
   * [ID 882] Rai Sport Italy ID: 882
-  * [ID 154] RSI La 2 IT [LIVE: 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮] [TEMP]
   * [ID 362] Sky Atlantic ID: 362
   * [ID 871] Sky Calcio 1 (251) Italy ID: 871
   * [ID 872] Sky Calcio 2 (252) Italy ID: 872
@@ -92,10 +33,6 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 50)
   * [ID 860] Sky Cinema Uno Italy ID: 860
   * [ID 880] Sky Serie Italy ID: 880
   * [ID 869] Sky Sport 24 Italy ID: 869
-  * [ID 174] Sky Sport 255 IT [LIVE: 14:30 ⚽ Italy - Serie C : Pergolettese 🇮🇹 vs Desenzano Calvina 🇮🇹] [TEMP]
-  * [ID 172] Sky Sport 256 IT [LIVE: 14:30 ⚽ Italy - Serie C : Union ArzignanoChiampo 🇮🇹 vs Dolomiti Bellunesi 🇮🇹] [TEMP]
-  * [ID 170] Sky Sport 257 IT [LIVE: 12:30 ⚽ Italy - Serie C : Juventus II 🇮🇹 vs Folgore Caratese 🇮🇹 / 15:00 ⚽ English Premier League : Sunderland 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Nottingham Forest 🏴󠁧󠁢󠁥󠁮󠁧󠁿] [TEMP]
-  * [ID 151] Sky Sport 258 IT [LIVE: 12:30 ⚽ Italy - Serie C : Athletic Carpi 🇮🇹 vs Trento 🇮🇹] [TEMP]
   * [ID 462] Sky Sport Arena Italy ID: 462
   * [ID 875] Sky Sport Basket Italy ID: 875
   * [ID 870] Sky Sport Calcio Italy ID: 870
