@@ -4,11 +4,6 @@ import traceback
 from urllib.parse import urljoin, urlparse, parse_qs, urlencode, urlunparse
 from playwright.sync_api import sync_playwright
 
-# Lascia vuoto ("") per scrivere i link .m3u8 diretti con #EXTVLCOPT (consigliato).
-# Oppure inserisci l'URL del tuo EasyProxy (es. "https://tuo-easyproxy.hf.space")
-# per far passare solo il manifest/segmenti con i giusti header Referer/User-Agent.
-EASYPROXY_URL = ""
-
 MIRROR_INDEX_URL = "https://ntvx.link"
 DEFAULT_DOMAINS = [
     "https://ntvs.cx",
@@ -32,7 +27,8 @@ ITALIAN_DOMESTIC_CHANNELS = (
     "canale 5", "italia 1", "italia 2", "rete 4", "la7", "la 7", "tv8", "nove",
     "mediaset", "iris", "boing", "cartoonito", "focus", "real time", "dmax",
     "giallo", "top crime", "cielo", "tgcom24", "twentyseven", "20 mediaset",
-    "cine34", "la5", "sportitalia", "supertennis", "sky sport", "dazn",
+    "cine34", "la5", "sportitalia", "supertennis", "sky sport", "sky cinema",
+    "sky calcio", "sky serie", "sky uno", "zona dazn", "dazn it",
 )
 
 # Eventi e squadre italiane
@@ -89,7 +85,11 @@ FOREIGN_BROADCASTER_SUBSTRINGS = (
     "prima sport", "ziggo", "max sport", "telemundo", "supersport", "sport tv",
     "polsat", "eleven sport", "cytavision", "magentasport", "tv2 sport",
     "tv4", "srf", "das erste", "tvp", "ct sport", "rtvs", "m+ ", "espn",
-    "dazn1 de", "dazn2 de", "dazn 1 de", "dazn 2 de",
+    "dazn1 de", "dazn2 de", "dazn 1 de", "dazn 2 de", "dazn laliga",
+    "sky sports premier", "sky sports main", "sky sports cricket",
+    "sky sports+", "sky sports plus", "sky sports news", "sky sports f1",
+    "sky sports football", "sky sports arena", "sky sports action",
+    "sky sport bundesliga", "sky sport austria", "sky sport top event",
     "event sd stream", "backup stream", "stream sd", "stream hd",
 )
 
@@ -109,6 +109,16 @@ BADGE_NOISE = {
     "football", "basketball", "american football", "cricket", "tennis",
 }
 
+BLOCKED_STREAM_HOSTS = (
+    "jwpltx.com",
+    "google-analytics.com",
+    "googletagmanager.com",
+    "doubleclick.net",
+    "googlesyndication.com",
+    "histats.com",
+    "mc.yandex.ru",
+)
+
 
 def clean_str(val: str) -> str:
     return re.sub(r"\s+", " ", str(val or "")).replace('"', "").replace(",", " ").strip()
@@ -121,23 +131,42 @@ def normalize_vs_spacing(text: str) -> str:
 
 
 def is_valid_stream_url(url: str) -> bool:
-    low = url.lower()
-    if ".m3u8" not in low:
+    """Verifica che il percorso URL termini realmente in .m3u8 e non sia un tracker."""
+    try:
+        parsed = urlparse(url)
+    except Exception:
         return False
-    if any(bad in low for bad in ("blank.m3u8", "empty.m3u8", "dummy.m3u8", "doubleclick", "googlesyndication")):
+
+    if parsed.scheme not in ("http", "https"):
         return False
-    return url.startswith("http")
+
+    host = (parsed.netloc or "").lower()
+    if any(bad_host in host for bad_host in BLOCKED_STREAM_HOSTS):
+        return False
+
+    path_low = (parsed.path or "").lower()
+    if not path_low.endswith(".m3u8"):
+        return False
+
+    if any(bad in path_low for bad in ("blank.m3u8", "empty.m3u8", "dummy.m3u8")):
+        return False
+
+    return True
 
 
-def format_playable_url(m3u8_url: str, referer: str, user_agent: str) -> str:
-    if not EASYPROXY_URL.strip():
-        return m3u8_url
-    params = {"d": m3u8_url}
+def build_direct_url(m3u8_url: str, referer: str, origin: str, user_agent: str) -> str:
+    """Costruisce l'URL diretto con header HTTP in coda (formato |Referer=...&Origin=...&User-Agent=...)."""
+    header_parts = []
     if referer:
-        params["h_referer"] = referer
+        header_parts.append(f"Referer={referer}")
+    if origin:
+        header_parts.append(f"Origin={origin}")
     if user_agent:
-        params["h_user-agent"] = user_agent
-    return f"{EASYPROXY_URL.rstrip('/')}/proxy/hls/manifest.m3u8?{urlencode(params)}"
+        header_parts.append(f"User-Agent={user_agent}")
+
+    if not header_parts:
+        return m3u8_url
+    return f"{m3u8_url}|{'&'.join(header_parts)}"
 
 
 def check_domain_alive(page, base_url: str) -> bool:
@@ -145,7 +174,7 @@ def check_domain_alive(page, base_url: str) -> bool:
         resp = page.goto(f"{base_url}/channels", wait_until="domcontentloaded", timeout=15000)
         if not resp or resp.status >= 400:
             return False
-        page.wait_for_timeout(1500)
+        page.wait_for_timeout(1200)
         return page.locator("a[href*='/channel/'], a[href*='/matches']").count() > 0
     except Exception:
         return False
@@ -157,7 +186,7 @@ def fetch_online_mirrors_from_index(page) -> list:
         resp = page.goto(MIRROR_INDEX_URL, wait_until="domcontentloaded", timeout=15000)
         if not resp or resp.status >= 400:
             return discovered
-        page.wait_for_timeout(1200)
+        page.wait_for_timeout(1000)
         raw_domains = page.evaluate("""() => {
             const out = [];
             const text = document.body ? document.body.innerText : '';
@@ -218,10 +247,15 @@ def is_italian_channel(name: str, context_text: str = "") -> bool:
     full_low = f"{name} {context_text}".lower()
     tokens = set(re.split(r"[\s\-_\[\]\(\)|:,/]+", name_low))
 
-    if tokens & FOREIGN_MARKERS and not ({"italy", "italia", "italian", "it", "ita"} & tokens):
-        return False
+    has_explicit_it = "🇮🇹" in full_low or bool({"italy", "italia", "italian", "it", "ita"} & tokens)
 
-    if "🇮🇹" in full_low or ({"italy", "italia", "italian", "it", "ita"} & tokens):
+    if not has_explicit_it:
+        if tokens & FOREIGN_MARKERS:
+            return False
+        if any(sub in name_low for sub in FOREIGN_BROADCASTER_SUBSTRINGS):
+            return False
+
+    if has_explicit_it:
         return True
 
     return any(brand in name_low for brand in ITALIAN_DOMESTIC_CHANNELS)
@@ -284,7 +318,7 @@ def trigger_player_click(page):
     try:
         play_btn = page.locator("button[aria-label*='play' i], .vjs-big-play-button, .jw-icon-display, svg").first
         if play_btn.count() > 0:
-            play_btn.click(timeout=600, force=True)
+            play_btn.click(timeout=500, force=True)
     except Exception:
         pass
 
@@ -295,7 +329,7 @@ def trigger_player_click(page):
         if not f_url or f_url == "about:blank" or any(x in f_url for x in ("discord", "google", "doubleclick")):
             continue
         try:
-            frame.locator("body").click(timeout=600, force=True)
+            frame.locator("body").click(timeout=500, force=True)
         except Exception:
             pass
 
@@ -303,7 +337,7 @@ def trigger_player_click(page):
 def extract_stream_from_page(page, target_url: str, captured_bucket: list, already_loaded: bool = False) -> dict | None:
     """
     Apre (o legge se già aperta) la pagina target_url, avvia il player e restituisce
-    {'m3u8': ..., 'referer': ..., 'user_agent': ...} non appena intercetta il .m3u8.
+    {'m3u8': ..., 'referer': ..., 'origin': ..., 'user_agent': ...} appena intercetta il .m3u8.
     """
     if already_loaded and captured_bucket:
         return captured_bucket[0]
@@ -311,22 +345,22 @@ def extract_stream_from_page(page, target_url: str, captured_bucket: list, alrea
     if not already_loaded or page.url != target_url:
         captured_bucket.clear()
         try:
-            page.goto(target_url, wait_until="domcontentloaded", timeout=22000)
+            page.goto(target_url, wait_until="domcontentloaded", timeout=20000)
         except Exception:
             return None
 
-    deadline = time.time() + 2.5
+    deadline = time.time() + 1.8
     while time.time() < deadline:
         if captured_bucket:
             return captured_bucket[0]
-        page.wait_for_timeout(200)
+        page.wait_for_timeout(150)
 
     trigger_player_click(page)
-    deadline = time.time() + 3.5
+    deadline = time.time() + 2.2
     while time.time() < deadline:
         if captured_bucket:
             return captured_bucket[0]
-        page.wait_for_timeout(250)
+        page.wait_for_timeout(150)
 
     return captured_bucket[0] if captured_bucket else None
 
@@ -398,13 +432,13 @@ def collect_247_channel_list(page, base_url: str, errors: list) -> list:
                 })
 
     if not page.url.startswith(channels_url):
-        page.goto(channels_url, wait_until="domcontentloaded", timeout=40000)
-        page.wait_for_timeout(2500)
+        page.goto(channels_url, wait_until="domcontentloaded", timeout=35000)
+        page.wait_for_timeout(2000)
 
-    for _ in range(5):
+    for _ in range(4):
         collect_dom()
         page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-        page.wait_for_timeout(800)
+        page.wait_for_timeout(600)
 
     search_box = page.locator(
         "input[type='search'], input[placeholder*='search' i], input[placeholder*='cerca' i], input[type='text']"
@@ -414,7 +448,7 @@ def collect_247_channel_list(page, base_url: str, errors: list) -> list:
             try:
                 search_box.fill("")
                 search_box.fill(query)
-                page.wait_for_timeout(1500)
+                page.wait_for_timeout(1100)
                 collect_dom()
             except Exception as e:
                 errors.append(f"Ricerca 24/7 '{query}': {e}")
@@ -518,15 +552,15 @@ def scrape_and_extract_live(page, base_url: str, captured_bucket: list, debug_lo
         collected_by_url = {}
 
         try:
-            page.goto(server_url, wait_until="domcontentloaded", timeout=35000)
-            page.wait_for_timeout(2500)
+            page.goto(server_url, wait_until="domcontentloaded", timeout=30000)
+            page.wait_for_timeout(2000)
 
-            for _ in range(5):
+            for _ in range(4):
                 for item in extract_event_links_from_dom(page):
                     ev = parse_match_card(item)
                     collected_by_url[ev["url"]] = ev
                 page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                page.wait_for_timeout(600)
+                page.wait_for_timeout(500)
 
             search_box = page.locator(
                 "input[placeholder*='search' i], input[type='search'], input[type='text']"
@@ -536,7 +570,7 @@ def scrape_and_extract_live(page, base_url: str, captured_bucket: list, debug_lo
                     try:
                         search_box.fill("")
                         search_box.fill(q)
-                        page.wait_for_timeout(900)
+                        page.wait_for_timeout(800)
                         for item in extract_event_links_from_dom(page):
                             ev = parse_match_card(item)
                             collected_by_url[ev["url"]] = ev
@@ -560,8 +594,8 @@ def scrape_and_extract_live(page, base_url: str, captured_bucket: list, debug_lo
             for ev in events_to_visit:
                 try:
                     captured_bucket.clear()
-                    page.goto(ev["url"], wait_until="domcontentloaded", timeout=22000)
-                    page.wait_for_timeout(1000)
+                    page.goto(ev["url"], wait_until="domcontentloaded", timeout=20000)
+                    page.wait_for_timeout(800)
 
                     select_loc = page.locator("select").first
                     target_sources = []
@@ -596,11 +630,12 @@ def scrape_and_extract_live(page, base_url: str, captured_bucket: list, debug_lo
                                 "name": display_name,
                                 "m3u8": stream_info["m3u8"],
                                 "referer": stream_info["referer"],
+                                "origin": stream_info["origin"],
                                 "user_agent": stream_info["user_agent"],
                             })
-                            debug_logs.append(f"  [OK] {display_name} -> .m3u8 estratto")
+                            debug_logs.append(f"  [OK] {display_name} -> {stream_info['m3u8']}")
                         else:
-                            debug_logs.append(f"  [--] {ev['title']} [{server_upper} - {src_label}] -> nessun .m3u8 (evento non ancora attivo)")
+                            debug_logs.append(f"  [--] {ev['title']} [{server_upper} - {src_label}] -> nessun .m3u8")
 
                 except Exception as ev_err:
                     errors.append(f"Errore evento '{ev['title']}' su {server_upper}: {ev_err}")
@@ -636,7 +671,6 @@ def main():
 
             context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
 
-            # Crea PRIMA la scheda principale, poi chiude eventuali popup aggiuntivi
             page = context.new_page()
 
             def close_popup(popup):
@@ -659,16 +693,24 @@ def main():
                 u = req.url
                 if is_valid_stream_url(u):
                     headers = req.headers
-                    ref = headers.get("referer") or headers.get("origin") or ""
+                    ref = headers.get("referer") or ""
+                    orig = headers.get("origin") or ""
                     if not ref:
                         try:
-                            ref = req.frame.url
+                            f_url = req.frame.url
+                            if f_url.startswith("http"):
+                                p_f = urlparse(f_url)
+                                ref = f"{p_f.scheme}://{p_f.netloc}/"
                         except Exception:
-                            ref = page.url
+                            ref = ""
+                    if not orig and ref.startswith("http"):
+                        p_ref = urlparse(ref)
+                        orig = f"{p_ref.scheme}://{p_ref.netloc}"
                     ua = headers.get("user-agent") or DEFAULT_UA
                     captured_bucket.append({
                         "m3u8": u,
                         "referer": ref,
+                        "origin": orig,
                         "user_agent": ua,
                     })
 
@@ -676,7 +718,7 @@ def main():
 
             active_base_url = resolve_working_base_url(page, debug_logs)
 
-            # 1. Estrae la lista dei canali 24/7 italiani e poi risolve il loro .m3u8
+            # 1. Estrae la lista dei canali 24/7 italiani e risolve il loro .m3u8
             channels_list = collect_247_channel_list(page, active_base_url, errors)
             debug_logs.append(f"\n[24/7 PHOENIX] Canali italiani trovati: {len(channels_list)}")
 
@@ -688,9 +730,10 @@ def main():
                         "logo": ch["logo"],
                         "m3u8": stream_info["m3u8"],
                         "referer": stream_info["referer"],
+                        "origin": stream_info["origin"],
                         "user_agent": stream_info["user_agent"],
                     })
-                    debug_logs.append(f"  [OK] 24/7 {ch['name']} -> .m3u8 estratto")
+                    debug_logs.append(f"  [OK] 24/7 {ch['name']} -> {stream_info['m3u8']}")
                 else:
                     debug_logs.append(f"  [--] 24/7 {ch['name']} -> nessun .m3u8 intercettato")
 
@@ -702,30 +745,29 @@ def main():
     except Exception:
         errors.append(traceback.format_exc())
 
+    # Generazione playlist M3U con URL diretti + header
     lines = ["#EXTM3U"]
 
     for ev in extracted_live:
-        play_url = format_playable_url(ev["m3u8"], ev["referer"], ev["user_agent"])
+        direct_url = build_direct_url(ev["m3u8"], ev["referer"], ev["origin"], ev["user_agent"])
         lines.append(f'#EXTINF:-1 tvg-name="{ev["name"]}" group-title="NTVS Live",{ev["name"]}')
-        if not EASYPROXY_URL.strip():
-            if ev["referer"]:
-                lines.append(f'#EXTVLCOPT:http-referrer={ev["referer"]}')
-            if ev["user_agent"]:
-                lines.append(f'#EXTVLCOPT:http-user-agent={ev["user_agent"]}')
-        lines.append(play_url)
+        if ev["referer"]:
+            lines.append(f'#EXTVLCOPT:http-referrer={ev["referer"]}')
+        if ev["user_agent"]:
+            lines.append(f'#EXTVLCOPT:http-user-agent={ev["user_agent"]}')
+        lines.append(direct_url)
 
     for ch in extracted_247:
         display = ch["name"] if ch["name"].upper().startswith("[IT]") else f"[IT] {ch['name']}"
-        play_url = format_playable_url(ch["m3u8"], ch["referer"], ch["user_agent"])
+        direct_url = build_direct_url(ch["m3u8"], ch["referer"], ch["origin"], ch["user_agent"])
         lines.append(
             f'#EXTINF:-1 tvg-name="{display}" tvg-logo="{ch["logo"]}" group-title="Italia",{display}'
         )
-        if not EASYPROXY_URL.strip():
-            if ch["referer"]:
-                lines.append(f'#EXTVLCOPT:http-referrer={ch["referer"]}')
-            if ch["user_agent"]:
-                lines.append(f'#EXTVLCOPT:http-user-agent={ch["user_agent"]}')
-        lines.append(play_url)
+        if ch["referer"]:
+            lines.append(f'#EXTVLCOPT:http-referrer={ch["referer"]}')
+        if ch["user_agent"]:
+            lines.append(f'#EXTVLCOPT:http-user-agent={ch["user_agent"]}')
+        lines.append(direct_url)
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
