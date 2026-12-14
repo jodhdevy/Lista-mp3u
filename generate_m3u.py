@@ -1,6 +1,7 @@
 import json
 import re
 import traceback
+from urllib.parse import unquote
 from playwright.sync_api import sync_playwright
 
 TARGET_URL = "https://geil.to/#/channels"
@@ -14,17 +15,29 @@ def clean_attr(value) -> str:
     return str(value).replace('"', "").replace("\n", " ").replace("\r", "").strip()
 
 
+def is_italian_channels_endpoint(url: str) -> bool:
+    decoded = unquote(url).lower()
+    if "channels.json" not in decoded:
+        return False
+    return "filter[group]=italy" in decoded or "group=italy" in decoded
+
+
+def is_italian_group(group_value) -> bool:
+    if not group_value:
+        return True
+    g = str(group_value).strip().lower()
+    return g in ("italy", "italia", "it", "ita") or "italy" in g or "italia" in g
+
+
 def extract_streams_from_item(obj: dict) -> list:
     """Estrae uno o più URL di streaming da un oggetto canale (singolo o lista di sorgenti)."""
     urls = []
 
-    # 1. Campi singoli
     for key in ("url", "stream", "stream_url", "link", "m3u8", "hls", "src", "source", "play_url", "file"):
         val = obj.get(key)
         if isinstance(val, str) and val.startswith("http"):
             urls.append(val.strip())
 
-    # 2. Liste di sorgenti/stream (es. streams: [...], sources: [...], links: [...])
     for key in ("streams", "sources", "links", "urls", "servers", "episodes", "channels_list"):
         val = obj.get(key)
         if isinstance(val, list):
@@ -42,11 +55,24 @@ def extract_streams_from_item(obj: dict) -> list:
 
 
 def extract_from_json_obj(obj, results):
-    """Scansiona ricorsivamente qualsiasi JSON cercando canali e relativi flussi."""
+    """Scansiona ricorsivamente il JSON filtrato estraendo solo i canali italiani."""
     if isinstance(obj, list):
         for item in obj:
             extract_from_json_obj(item, results)
     elif isinstance(obj, dict):
+        raw_country = (
+            obj.get("country")
+            or obj.get("code")
+            or obj.get("country_code")
+            or obj.get("group")
+            or obj.get("group_title")
+            or obj.get("category")
+            or obj.get("language")
+        )
+
+        if raw_country and not is_italian_group(raw_country):
+            return
+
         name = (
             obj.get("name")
             or obj.get("title")
@@ -55,18 +81,9 @@ def extract_from_json_obj(obj, results):
             or obj.get("tvg_name")
             or obj.get("label")
         )
-        country = (
-            obj.get("country")
-            or obj.get("code")
-            or obj.get("country_code")
-            or obj.get("group")
-            or obj.get("group_title")
-            or obj.get("category")
-            or obj.get("language")
-            or "Italy"
-        )
         logo = (
             obj.get("logo")
+            or obj.get("poster")
             or obj.get("image")
             or obj.get("icon")
             or obj.get("tvg_logo")
@@ -80,32 +97,13 @@ def extract_from_json_obj(obj, results):
                 results.append({
                     "name": display_name,
                     "url": s_url,
-                    "group": str(country).strip(),
+                    "group": "Italy",
                     "logo": logo.strip() if isinstance(logo, str) else "",
                 })
 
         for val in obj.values():
             if isinstance(val, (dict, list)):
                 extract_from_json_obj(val, results)
-
-
-def parse_raw_m3u(text: str, results):
-    lines = [line.strip() for line in text.splitlines() if line.strip()]
-    current_meta = None
-    for line in lines:
-        if line.startswith("#EXTINF"):
-            current_meta = line
-        elif line.startswith("http") and current_meta:
-            name = current_meta.split(",")[-1].strip() if "," in current_meta else "Canale"
-            logo_match = re.search(r'tvg-logo="([^"]*)"', current_meta)
-            group_match = re.search(r'group-title="([^"]*)"', current_meta)
-            results.append({
-                "name": name,
-                "url": line,
-                "group": group_match.group(1) if group_match else "Italy",
-                "logo": logo_match.group(1) if logo_match else "",
-            })
-            current_meta = None
 
 
 def main():
@@ -142,14 +140,12 @@ def main():
                     return
                 network_log.append(f"[{response.status}] {url}")
                 try:
-                    if response.request.resource_type in ("fetch", "xhr") or "api" in url.lower() or ".json" in url.lower() or ".m3u" in url.lower():
+                    # Accetta SOLO la risposta JSON già filtrata per Italy, ignorando il catalogo globale iniziale
+                    if is_italian_channels_endpoint(url):
                         raw_text = response.text()
-                        if "#EXTM3U" in raw_text:
-                            parse_raw_m3u(raw_text, captured_channels)
-                        else:
-                            data = json.loads(raw_text)
-                            json_samples.append(f"URL: {url}\nDATA: {json.dumps(data)[:1000]}\n")
-                            extract_from_json_obj(data, captured_channels)
+                        data = json.loads(raw_text)
+                        json_samples.append(f"URL: {url}\nDATA: {json.dumps(data)[:1000]}\n")
+                        extract_from_json_obj(data, captured_channels)
                 except Exception:
                     pass
 
@@ -157,9 +153,10 @@ def main():
 
             try:
                 page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=45000)
-                page.wait_for_timeout(5000)
+                page.wait_for_timeout(4000)
 
-                # Prova a selezionare "Italy" dal menu a tendina se non è già attivo
+                # Seleziona "Italy" dal menu <select> dei paesi (il secondo dropdown in alto a destra)
+                italy_selected = False
                 try:
                     selects = page.locator("select")
                     for i in range(selects.count()):
@@ -167,29 +164,31 @@ def main():
                         options_text = sel.inner_text()
                         if "Italy" in options_text:
                             sel.select_option(label="Italy")
+                            italy_selected = True
                             page.wait_for_timeout(3000)
                             break
-                    else:
-                        # Se è un dropdown custom (non <select>), prova a cliccarlo e scegliere Italy
-                        country_btn = page.locator("button, [role='combobox'], div").filter(
-                            has_text=re.compile(r"^(All|Germany|United States|UK|Country|Countries)$", re.I)
-                        ).first
-                        if country_btn.count() > 0:
-                            country_btn.click(timeout=2000)
-                            page.wait_for_timeout(1000)
-                            italy_opt = page.get_by_text("Italy", exact=True).first
-                            if italy_opt.count() > 0:
-                                italy_opt.click(timeout=2000)
-                                page.wait_for_timeout(3000)
                 except Exception as e:
-                    errors_log.append(f"Nota selezione dropdown Italy: {e}")
+                    errors_log.append(f"Errore selezione <select> Italy: {e}")
 
-                # Se non ci sono ancora URL diretti nel JSON, clicca il primo canale visibile per intercettare la chiamata del player
+                if not italy_selected:
+                    errors_log.append("Dropdown <select> con opzione 'Italy' non trovato.")
+
+                # Scorre la lista per caricare eventuali altre pagine di canali italiani
+                for _ in range(4):
+                    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                    page.wait_for_timeout(900)
+
+                # Fallback diretto sull'endpoint filtrato se la UI non ha ancora scatenato la richiesta
                 if not captured_channels:
-                    first_ch = page.get_by_text(re.compile(r"SKY|DAZN|RAI|CANALE", re.I)).first
-                    if first_ch.count() > 0:
-                        first_ch.click(timeout=3000)
-                        page.wait_for_timeout(4000)
+                    raw_it_json = page.evaluate(
+                        """async () => {
+                            const r = await fetch('/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy');
+                            return await r.text();
+                        }"""
+                    )
+                    if raw_it_json:
+                        data = json.loads(raw_it_json)
+                        extract_from_json_obj(data, captured_channels)
 
             except Exception as e:
                 errors_log.append(f"Errore navigazione: {e}")
@@ -219,9 +218,8 @@ def main():
     lines = ["#EXTM3U"]
     for ch in unique_channels:
         clean_name = clean_attr(ch["name"]).replace(",", " ")
-        group = clean_attr(ch["group"]) or "Italy"
         logo = clean_attr(ch["logo"])
-        lines.append(f'#EXTINF:-1 tvg-name="{clean_name}" tvg-logo="{logo}" group-title="{group}",{clean_name}')
+        lines.append(f'#EXTINF:-1 tvg-name="{clean_name}" tvg-logo="{logo}" group-title="Italy",{clean_name}')
         lines.append(ch["url"])
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
@@ -229,16 +227,5 @@ def main():
 
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
         f.write(f"TITOLO PAGINA: {page_title}\n")
-        f.write(f"CANALI TOTALI ESTRATTI: {len(unique_channels)}\n")
-        f.write(f"ANTEPRIMA TESTO PAGINA: {body_preview}\n\n")
-        if errors_log:
-            f.write("--- ERRORI RILEVATI ---\n")
-            f.write("\n".join(errors_log) + "\n\n")
-        f.write("--- RICHIESTE INTERCETTATE ---\n")
-        f.write("\n".join(network_log[:50]) + "\n\n")
-        f.write("--- CAMPIONI JSON ---\n")
-        f.write("\n".join(json_samples[:8]) + "\n")
-
-
-if __name__ == "__main__":
-    main()
+        f.write(f"CANALI ITALIANI ESTRATTI: {len(unique_channels)}\n")
+        f.write(f"ANTEPRIMA TESTO PAGINA: {body_preview}\
