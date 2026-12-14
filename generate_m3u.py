@@ -12,7 +12,7 @@ DEBUG_FILE = "debug.txt"
 def clean_attr(value) -> str:
     if not value:
         return ""
-    return str(value).replace('"', "").replace("\n", " ").replace("\r", "").strip()
+    return re.sub(r"\s+", " ", str(value)).replace('"', "").strip()
 
 
 def is_italian_channels_endpoint(url: str) -> bool:
@@ -30,7 +30,6 @@ def is_italian_group(group_value) -> bool:
 
 
 def extract_streams_from_item(obj: dict) -> list:
-    """Estrae uno o più URL di streaming da un oggetto canale (singolo o lista di sorgenti)."""
     urls = []
 
     for key in ("url", "stream", "stream_url", "link", "m3u8", "hls", "src", "source", "play_url", "file"):
@@ -55,7 +54,6 @@ def extract_streams_from_item(obj: dict) -> list:
 
 
 def extract_from_json_obj(obj, results):
-    """Scansiona ricorsivamente il JSON filtrato estraendo solo i canali italiani."""
     if isinstance(obj, list):
         for item in obj:
             extract_from_json_obj(item, results)
@@ -140,11 +138,10 @@ def main():
                     return
                 network_log.append(f"[{response.status}] {url}")
                 try:
-                    # Accetta SOLO la risposta JSON già filtrata per Italy, ignorando il catalogo globale iniziale
                     if is_italian_channels_endpoint(url):
                         raw_text = response.text()
                         data = json.loads(raw_text)
-                        json_samples.append(f"URL: {url}\nDATA: {json.dumps(data)[:1000]}\n")
+                        json_samples.append(f"URL: {url} | DATA: {json.dumps(data)[:1000]}")
                         extract_from_json_obj(data, captured_channels)
                 except Exception:
                     pass
@@ -155,7 +152,6 @@ def main():
                 page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=45000)
                 page.wait_for_timeout(4000)
 
-                # Seleziona "Italy" dal menu <select> dei paesi (il secondo dropdown in alto a destra)
                 italy_selected = False
                 try:
                     selects = page.locator("select")
@@ -168,64 +164,4 @@ def main():
                             page.wait_for_timeout(3000)
                             break
                 except Exception as e:
-                    errors_log.append(f"Errore selezione <select> Italy: {e}")
-
-                if not italy_selected:
-                    errors_log.append("Dropdown <select> con opzione 'Italy' non trovato.")
-
-                # Scorre la lista per caricare eventuali altre pagine di canali italiani
-                for _ in range(4):
-                    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                    page.wait_for_timeout(900)
-
-                # Fallback diretto sull'endpoint filtrato se la UI non ha ancora scatenato la richiesta
-                if not captured_channels:
-                    raw_it_json = page.evaluate(
-                        """async () => {
-                            const r = await fetch('/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy');
-                            return await r.text();
-                        }"""
-                    )
-                    if raw_it_json:
-                        data = json.loads(raw_it_json)
-                        extract_from_json_obj(data, captured_channels)
-
-            except Exception as e:
-                errors_log.append(f"Errore navigazione: {e}")
-
-            try:
-                page_title = page.title()
-            except Exception as e:
-                errors_log.append(f"Errore page.title(): {e}")
-
-            try:
-                body_preview = page.inner_text("body")[:1000].replace("\n", " | ")
-            except Exception as e:
-                errors_log.append(f"Errore inner_text: {e}")
-
-            browser.close()
-    except Exception:
-        errors_log.append(traceback.format_exc())
-
-    unique_channels = []
-    seen = set()
-    for ch in captured_channels:
-        key = (ch["name"].lower(), ch["url"])
-        if key not in seen:
-            seen.add(key)
-            unique_channels.append(ch)
-
-    lines = ["#EXTM3U"]
-    for ch in unique_channels:
-        clean_name = clean_attr(ch["name"]).replace(",", " ")
-        logo = clean_attr(ch["logo"])
-        lines.append(f'#EXTINF:-1 tvg-name="{clean_name}" tvg-logo="{logo}" group-title="Italy",{clean_name}')
-        lines.append(ch["url"])
-
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
-
-    with open(DEBUG_FILE, "w", encoding="utf-8") as f:
-        f.write(f"TITOLO PAGINA: {page_title}\n")
-        f.write(f"CANALI ITALIANI ESTRATTI: {len(unique_channels)}\n")
-        f.write(f"ANTEPRIMA TESTO PAGINA: {body_preview}\
+                    errors_log.
