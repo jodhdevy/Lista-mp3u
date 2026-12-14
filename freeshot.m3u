@@ -1,0 +1,25 @@
+#EXTM3U
+#EXTINF:-1 tvg-name="[IT] Bike Channel" tvg-logo="https://freeshot.live/upload/source/BikeChannel-logo.png" group-title="Freeshot Italia",[IT] Bike Channel
+https://freeshot.live/live-tv/bike-channel/784
+#EXTINF:-1 tvg-name="[IT] EUROSPORT 1 IT" tvg-logo="https://freeshot.live/upload/source/Eurosport_1_logo.png" group-title="Freeshot Italia",[IT] EUROSPORT 1 IT
+https://freeshot.live/live-tv/eurosport-1-it/763
+#EXTINF:-1 tvg-name="[IT] EUROSPORT 2 IT" tvg-logo="https://freeshot.live/upload/source/Eurosport_2_logo.png" group-title="Freeshot Italia",[IT] EUROSPORT 2 IT
+https://freeshot.live/live-tv/eurosport-2-it/764
+#EXTINF:-1 tvg-name="[IT] Inter TV" tvg-logo="https://freeshot.live/upload/source/InterTV-logo.png" group-title="Freeshot Italia",[IT] Inter TV
+https://freeshot.live/live-tv/inter-tv/775
+#EXTINF:-1 tvg-name="[IT] ITALIA 2 TV" tvg-logo="https://freeshot.live/upload/source/ITALIA-2-TV-logo.png" group-title="Freeshot Italia",[IT] ITALIA 2 TV
+https://freeshot.live/live-tv/italia-2-tv/785
+#EXTINF:-1 tvg-name="[IT] La7" tvg-logo="https://freeshot.live/upload/source/la7-logo.png" group-title="Freeshot Italia",[IT] La7
+https://freeshot.live/live-tv/la7/642
+#EXTINF:-1 tvg-name="[IT] LA7d" tvg-logo="https://freeshot.live/upload/source/LA7d-logo.png" group-title="Freeshot Italia",[IT] LA7d
+https://freeshot.live/live-tv/la7d/643
+#EXTINF:-1 tvg-name="[IT] Milan TV" tvg-logo="https://freeshot.live/upload/source/Milan-TV-logo.png" group-title="Freeshot Italia",[IT] Milan TV
+https://freeshot.live/live-tv/milan-tv/721
+#EXTINF:-1 tvg-name="[IT] Sky Sport Legend IT" tvg-logo="https://freeshot.live/upload/source/Sky-Sport-Legend-logo.png" group-title="Freeshot Italia",[IT] Sky Sport Legend IT
+https://freeshot.live/live-tv/sky-sport-legend-it/742
+#EXTINF:-1 tvg-name="[IT] Sky Sport Max IT" tvg-logo="https://freeshot.live/upload/source/Sky-Sport-Max-logo.png" group-title="Freeshot Italia",[IT] Sky Sport Max IT
+https://freeshot.live/live-tv/sky-sport-max-it/715
+#EXTINF:-1 tvg-name="[IT] Sky Sport Mix IT" tvg-logo="https://freeshot.live/upload/source/Sky-Sport-Mix-logo.png" group-title="Freeshot Italia",[IT] Sky Sport Mix IT
+https://freeshot.live/live-tv/sky-sport-mix-it/700
+#EXTINF:-1 tvg-name="[IT] SoloCalcio" tvg-logo="https://freeshot.live/upload/source/Sportitalia-logo.png" group-title="Freeshot Italia",[IT] SoloCalcio
+https://freeshot.live/live-tv/solocalcio/630
