@@ -1,7 +1,13 @@
 import re
+import time
 import traceback
 from urllib.parse import urljoin, urlparse, parse_qs, urlencode, urlunparse
 from playwright.sync_api import sync_playwright
+
+# Lascia vuoto ("") per scrivere i link .m3u8 diretti con #EXTVLCOPT (consigliato).
+# Oppure inserisci l'URL del tuo EasyProxy (es. "https://tuo-easyproxy.hf.space")
+# per far passare solo il manifest/segmenti con i giusti header Referer/User-Agent.
+EASYPROXY_URL = ""
 
 MIRROR_INDEX_URL = "https://ntvx.link"
 DEFAULT_DOMAINS = [
@@ -13,6 +19,11 @@ DEFAULT_DOMAINS = [
 
 OUTPUT_FILE = "ntvs.m3u"
 DEBUG_FILE = "debug_ntvs.txt"
+
+DEFAULT_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    " (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 
 # Canali 24/7 italiani su Phoenix
 ITALIAN_DOMESTIC_CHANNELS = (
@@ -47,7 +58,6 @@ ITALIAN_EVENT_KEYWORDS = (
     "sinner", "musetti", "paolini", "berrettini", "internazionali",
 )
 
-# Competizioni internazionali da controllare su Phoenix per eventuali canali Eurosport/Rai IT
 INTERNATIONAL_IT_BROADCAST_EVENTS = (
     "champions league", "europa league", "conference league", "nations league",
     "world cup", "davis cup", "six nations", "sei nazioni",
@@ -110,20 +120,38 @@ def normalize_vs_spacing(text: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+def is_valid_stream_url(url: str) -> bool:
+    low = url.lower()
+    if ".m3u8" not in low:
+        return False
+    if any(bad in low for bad in ("blank.m3u8", "empty.m3u8", "dummy.m3u8", "doubleclick", "googlesyndication")):
+        return False
+    return url.startswith("http")
+
+
+def format_playable_url(m3u8_url: str, referer: str, user_agent: str) -> str:
+    if not EASYPROXY_URL.strip():
+        return m3u8_url
+    params = {"d": m3u8_url}
+    if referer:
+        params["h_referer"] = referer
+    if user_agent:
+        params["h_user-agent"] = user_agent
+    return f"{EASYPROXY_URL.rstrip('/')}/proxy/hls/manifest.m3u8?{urlencode(params)}"
+
+
 def check_domain_alive(page, base_url: str) -> bool:
     try:
         resp = page.goto(f"{base_url}/channels", wait_until="domcontentloaded", timeout=15000)
         if not resp or resp.status >= 400:
             return False
         page.wait_for_timeout(1500)
-        has_links = page.locator("a[href*='/channel/'], a[href*='/matches']").count() > 0
-        return has_links
+        return page.locator("a[href*='/channel/'], a[href*='/matches']").count() > 0
     except Exception:
         return False
 
 
 def fetch_online_mirrors_from_index(page) -> list:
-    """Legge da ntvx.link eventuali nuovi domini contrassegnati come Online."""
     discovered = []
     try:
         resp = page.goto(MIRROR_INDEX_URL, wait_until="domcontentloaded", timeout=15000)
@@ -243,26 +271,66 @@ def classify_source(source_label: str, event_is_italian: bool, server_name: str)
     return event_is_italian
 
 
-def build_source_url(base_event_url: str, source_idx: int, current_page_url: str = "") -> str:
-    target = current_page_url if current_page_url and current_page_url != base_event_url else base_event_url
-    parsed = urlparse(target)
+def build_source_url(base_event_url: str, source_idx: int) -> str:
+    parsed = urlparse(base_event_url)
     qs = parse_qs(parsed.query)
     qs["source"] = [str(source_idx)]
     new_query = urlencode(qs, doseq=True)
     return urlunparse(parsed._replace(query=new_query, fragment=""))
 
 
-def get_active_player_iframe(page) -> str:
-    return page.evaluate("""() => {
-        const iframes = Array.from(document.querySelectorAll('iframe[src]'));
-        for (const f of iframes) {
-            const src = (f.src || '').trim();
-            if (!src || src === 'about:blank') continue;
-            if (/discord|google|doubleclick|googlesyndication|adservice|analytics/i.test(src)) continue;
-            if (src.startsWith('http')) return src;
-        }
-        return '';
-    }""")
+def trigger_player_click(page):
+    """Tenta di avviare il player sia nella pagina principale sia negli iframe interni."""
+    try:
+        # Click sul pulsante Play principale se visibile
+        play_btn = page.locator("button[aria-label*='play' i], .vjs-big-play-button, .jw-icon-display, svg").first
+        if play_btn.count() > 0:
+            play_btn.click(timeout=600, force=True)
+    except Exception:
+        pass
+
+    # Click al centro degli iframe player (esclusi banner/discord)
+    for frame in page.frames:
+        if frame == page.main_frame:
+            continue
+        f_url = (frame.url or "").lower()
+        if not f_url or f_url == "about:blank" or any(x in f_url for x in ("discord", "google", "doubleclick")):
+            continue
+        try:
+            frame.locator("body").click(timeout=600, force=True)
+        except Exception:
+            pass
+
+
+def extract_stream_from_page(page, target_url: str, captured_bucket: list, already_loaded: bool = False) -> dict | None:
+    """
+    Apre (o legge se già aperta) la pagina target_url, avvia il player e restituisce
+    {'m3u8': ..., 'referer': ..., 'user_agent': ...} non appena intercetta il .m3u8.
+    """
+    captured_bucket.clear()
+
+    if not already_loaded or page.url != target_url:
+        try:
+            page.goto(target_url, wait_until="domcontentloaded", timeout=22000)
+        except Exception:
+            return None
+
+    # Attesa iniziale (molti player su Phoenix partono in automatico entro 2 secondi)
+    deadline = time.time() + 2.5
+    while time.time() < deadline:
+        if captured_bucket:
+            return captured_bucket[0]
+        page.wait_for_timeout(200)
+
+    # Se non è ancora partito, clicca sul player / iframe e attendi altri 3.5 secondi
+    trigger_player_click(page)
+    deadline = time.time() + 3.5
+    while time.time() < deadline:
+        if captured_bucket:
+            return captured_bucket[0]
+        page.wait_for_timeout(250)
+
+    return captured_bucket[0] if captured_bucket else None
 
 
 def extract_json_channels(obj, base_url: str, results: list):
@@ -277,11 +345,12 @@ def extract_json_channels(obj, base_url: str, results: list):
         logo = str(obj.get("logo") or obj.get("image") or obj.get("icon") or "")
 
         if isinstance(name, str) and name.strip() and ("/channel/" in raw_url or ch_id):
-            final_url = normalize_channel_url(base_url, raw_url, str(ch_id or ""))
-            if final_url and "/channel/" in final_url:
+            m = re.search(r"/channel/[^/]+/(\d+)", raw_url)
+            resolved_id = str(ch_id) if (ch_id and str(ch_id).isdigit()) else (m.group(1) if m else "")
+            if resolved_id:
                 results.append({
                     "name": clean_str(name),
-                    "url": final_url,
+                    "url": f"{base_url}/channel/phoenix/{resolved_id}",
                     "context": clean_str(country),
                     "logo": clean_str(logo),
                 })
@@ -291,11 +360,11 @@ def extract_json_channels(obj, base_url: str, results: list):
                 extract_json_channels(v, base_url, results)
 
 
-def scrape_247_channels(page, base_url: str, errors: list) -> list:
+def collect_247_channel_list(page, base_url: str, errors: list) -> list:
     raw_channels = []
     channels_url = f"{base_url}/channels"
 
-    def on_response(resp):
+    def on_json_response(resp):
         u = resp.url
         try:
             ct = resp.headers.get("content-type", "").lower()
@@ -304,7 +373,7 @@ def scrape_247_channels(page, base_url: str, errors: list) -> list:
         except Exception:
             pass
 
-    page.on("response", on_response)
+    page.on("response", on_json_response)
 
     def collect_dom():
         items = page.evaluate("""() => {
@@ -352,7 +421,7 @@ def scrape_247_channels(page, base_url: str, errors: list) -> list:
             except Exception as e:
                 errors.append(f"Ricerca 24/7 '{query}': {e}")
 
-    page.remove_listener("response", on_response)
+    page.remove_listener("response", on_json_response)
 
     unique = []
     seen = set()
@@ -436,30 +505,30 @@ def parse_match_card(m: dict) -> dict:
     }
 
 
-def scrape_live_servers(page, base_url: str, debug_logs: list, errors: list) -> list:
+def scrape_and_extract_live(page, base_url: str, captured_bucket: list, debug_logs: list, errors: list) -> list:
     live_servers = [
         ("raptor", f"{base_url}/matches/raptor"),
         ("phoenix", f"{base_url}/matches/phoenix"),
         ("falcon", f"{base_url}/matches/falcon"),
         ("titan", f"{base_url}/matches/titan"),
     ]
-    live_entries = []
-    seen_entry_urls = set()
+    extracted_live = []
+    seen_m3u8 = set()
 
     for server_name, server_url in live_servers:
         server_upper = server_name.upper()
         collected_by_url = {}
 
         try:
-            page.goto(server_url, wait_until="domcontentloaded", timeout=40000)
-            page.wait_for_timeout(3000)
+            page.goto(server_url, wait_until="domcontentloaded", timeout=35000)
+            page.wait_for_timeout(2500)
 
-            for _ in range(6):
+            for _ in range(5):
                 for item in extract_event_links_from_dom(page):
                     ev = parse_match_card(item)
                     collected_by_url[ev["url"]] = ev
                 page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                page.wait_for_timeout(700)
+                page.wait_for_timeout(600)
 
             search_box = page.locator(
                 "input[placeholder*='search' i], input[type='search'], input[type='text']"
@@ -469,7 +538,7 @@ def scrape_live_servers(page, base_url: str, debug_logs: list, errors: list) -> 
                     try:
                         search_box.fill("")
                         search_box.fill(q)
-                        page.wait_for_timeout(1000)
+                        page.wait_for_timeout(900)
                         for item in extract_event_links_from_dom(page):
                             ev = parse_match_card(item)
                             collected_by_url[ev["url"]] = ev
@@ -477,13 +546,10 @@ def scrape_live_servers(page, base_url: str, debug_logs: list, errors: list) -> 
                         pass
                 try:
                     search_box.fill("")
-                    page.wait_for_timeout(500)
                 except Exception:
                     pass
 
             all_events = list(collected_by_url.values())
-            debug_logs.append(f"[{server_upper}] Eventi totali raccolti: {len(all_events)}")
-
             events_to_visit = []
             for ev in all_events:
                 ev_it = is_italian_event(ev["title"], ev["meta"])
@@ -491,80 +557,70 @@ def scrape_live_servers(page, base_url: str, debug_logs: list, errors: list) -> 
                     ev["is_italian"] = ev_it
                     events_to_visit.append(ev)
 
-            debug_logs.append(f"[{server_upper}] Eventi italiani/rilevanti da aprire: {len(events_to_visit)}")
+            debug_logs.append(f"[{server_upper}] Eventi raccolti: {len(all_events)} | Rilevanti IT: {len(events_to_visit)}")
 
             for ev in events_to_visit:
                 try:
-                    page.goto(ev["url"], wait_until="domcontentloaded", timeout=25000)
-                    page.wait_for_timeout(1200)
+                    # Resetta il bucket prima di aprire l'evento
+                    captured_bucket.clear()
+                    page.goto(ev["url"], wait_until="domcontentloaded", timeout=22000)
+                    page.wait_for_timeout(1000)
 
                     select_loc = page.locator("select").first
-                    sources_found = []
+                    target_sources = []
 
                     if select_loc.count() > 0:
                         options = select_loc.locator("option").evaluate_all(
-                            "opts => opts.map((o, idx) => ({ idx, value: o.value || '', text: (o.innerText || '').trim() }))"
+                            "opts => opts.map((o, idx) => ({ idx, text: (o.innerText || '').trim() }))"
                         )
-                        opt_names = [o["text"] for o in options]
-                        resolved_details = []
-
                         for opt in options:
                             label = clean_str(opt["text"]) or f"Source {opt['idx'] + 1}"
-                            if not classify_source(label, ev["is_italian"], server_name):
-                                continue
-
-                            try:
-                                select_loc.select_option(index=opt["idx"])
-                                page.wait_for_url(f"**source={opt['idx']}**", timeout=1200)
-                            except Exception:
-                                pass
-
-                            final_stream_url = build_source_url(ev["url"], opt["idx"], page.url)
-                            sources_found.append((label, final_stream_url))
-                            resolved_details.append(f"{label} -> {final_stream_url}")
-
-                        debug_logs.append(
-                            f"  -> {ev['title']} ({server_upper}): opzioni={opt_names} | salvate={len(sources_found)}"
-                        )
-                        for det in resolved_details:
-                            debug_logs.append(f"       * {det}")
+                            if classify_source(label, ev["is_italian"], server_name):
+                                target_sources.append((opt["idx"], label))
                     else:
-                        if ev["is_italian"] and get_active_player_iframe(page):
-                            sources_found.append(("Source 1", ev["url"]))
-                            debug_logs.append(
-                                f"  -> {ev['title']} ({server_upper}): player diretto attivo salvato"
-                            )
-                        else:
-                            debug_logs.append(
-                                f"  -> {ev['title']} ({server_upper}): nessuno stream attivo (evento futuro)"
-                            )
+                        if ev["is_italian"]:
+                            target_sources.append((0, "Source 1"))
+
+                    if not target_sources:
+                        continue
 
                     prefix_time = f"{ev['time']} - " if ev["time"] else ""
-                    for src_label, src_url in sources_found:
-                        if src_url in seen_entry_urls:
-                            continue
-                        seen_entry_urls.add(src_url)
+                    for idx, src_label in target_sources:
+                        src_page_url = build_source_url(ev["url"], idx)
+                        # Se idx == 0, la pagina iniziale ha già caricato la Source 1
+                        already_on_page = (idx == 0)
+                        stream_info = extract_stream_from_page(
+                            page, src_page_url, captured_bucket, already_loaded=already_on_page
+                        )
 
-                        display_name = f"{prefix_time}{ev['title']} [{server_upper} - {src_label}]"
-                        live_entries.append({
-                            "name": display_name,
-                            "url": src_url,
-                        })
+                        if stream_info and stream_info["m3u8"] not in seen_m3u8:
+                            seen_m3u8.add(stream_info["m3u8"])
+                            display_name = f"{prefix_time}{ev['title']} [{server_upper} - {src_label}]"
+                            extracted_live.append({
+                                "name": display_name,
+                                "m3u8": stream_info["m3u8"],
+                                "referer": stream_info["referer"],
+                                "user_agent": stream_info["user_agent"],
+                            })
+                            debug_logs.append(f"  [OK] {display_name} -> .m3u8 estratto")
+                        else:
+                            debug_logs.append(f"  [--] {ev['title']} [{server_upper} - {src_label}] -> nessun .m3u8 (evento non ancora attivo)")
 
                 except Exception as ev_err:
                     errors.append(f"Errore evento '{ev['title']}' su {server_upper}: {ev_err}")
 
         except Exception as srv_err:
-            errors.append(f"Errore server {server_upper} ({server_url}): {srv_err}")
+            errors.append(f"Errore server {server_upper}: {srv_err}")
 
-    return live_entries
+    return extracted_live
 
 
 def main():
-    channels_247 = []
-    live_events = []
+    extracted_247 = []
+    extracted_live = []
     debug_logs = []
     errors = []
+    captured_bucket = []
 
     try:
         with sync_playwright() as p:
@@ -574,55 +630,111 @@ def main():
                     "--no-sandbox",
                     "--disable-dev-shm-usage",
                     "--disable-blink-features=AutomationControlled",
+                    "--autoplay-policy=no-user-gesture-required",
                 ],
             )
             context = browser.new_context(
-                user_agent=(
-                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-                    " (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-                ),
+                user_agent=DEFAULT_UA,
                 viewport={"width": 1280, "height": 900},
             )
+
+            # Nasconde navigator.webdriver ai player embed
+            context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
+
+            # Chiude automaticamente eventuali tab popup pubblicitari aperti al click sul player
+            context.on("page", lambda popup: popup.close())
+
             page = context.new_page()
 
+            # Blocca solo immagini e font (lascia passare media, xhr, fetch e script per intercettare .m3u8)
             page.route(
                 "**/*",
                 lambda route: route.abort()
-                if route.request.resource_type in ("image", "media", "font")
+                if route.request.resource_type in ("image", "font")
                 else route.continue_(),
             )
 
+            # Listener di rete globale: cattura tutte le richieste .m3u8 anche dagli iframe annidati
+            def on_request(req):
+                u = req.url
+                if is_valid_stream_url(u):
+                    headers = req.headers
+                    ref = headers.get("referer") or headers.get("origin") or ""
+                    if not ref:
+                        try:
+                            ref = req.frame.url
+                        except Exception:
+                            ref = page.url
+                    ua = headers.get("user-agent") or DEFAULT_UA
+                    captured_bucket.append({
+                        "m3u8": u,
+                        "referer": ref,
+                        "user_agent": ua,
+                    })
+
+            page.on("request", on_request)
+
             active_base_url = resolve_working_base_url(page, debug_logs)
-            channels_247 = scrape_247_channels(page, active_base_url, errors)
-            live_events = scrape_live_servers(page, active_base_url, debug_logs, errors)
+
+            # 1. Estrae la lista dei canali 24/7 italiani e poi risolve il loro .m3u8
+            channels_list = collect_247_channel_list(page, active_base_url, errors)
+            debug_logs.append(f"\n[24/7 PHOENIX] Canali italiani trovati: {len(channels_list)}")
+
+            for ch in channels_list:
+                stream_info = extract_stream_from_page(page, ch["url"], captured_bucket, already_loaded=False)
+                if stream_info:
+                    extracted_247.append({
+                        "name": ch["name"],
+                        "logo": ch["logo"],
+                        "m3u8": stream_info["m3u8"],
+                        "referer": stream_info["referer"],
+                        "user_agent": stream_info["user_agent"],
+                    })
+                    debug_logs.append(f"  [OK] 24/7 {ch['name']} -> .m3u8 estratto")
+                else:
+                    debug_logs.append(f"  [--] 24/7 {ch['name']} -> nessun .m3u8 intercettato")
+
+            # 2. Estrae i link .m3u8 dagli eventi live sui 4 server
+            debug_logs.append("\n[LIVE 4 SERVER] Scansione eventi:")
+            extracted_live = scrape_and_extract_live(page, active_base_url, captured_bucket, debug_logs, errors)
 
             browser.close()
     except Exception:
         errors.append(traceback.format_exc())
 
+    # Generazione playlist M3U
     lines = ["#EXTM3U"]
 
-    for ev in live_events:
-        lines.append(
-            f'#EXTINF:-1 tvg-name="{ev["name"]}" group-title="NTVS Live",{ev["name"]}'
-        )
-        lines.append(ev["url"])
+    for ev in extracted_live:
+        play_url = format_playable_url(ev["m3u8"], ev["referer"], ev["user_agent"])
+        lines.append(f'#EXTINF:-1 tvg-name="{ev["name"]}" group-title="NTVS Live",{ev["name"]}')
+        if not EASYPROXY_URL.strip():
+            if ev["referer"]:
+                lines.append(f'#EXTVLCOPT:http-referrer={ev["referer"]}')
+            if ev["user_agent"]:
+                lines.append(f'#EXTVLCOPT:http-user-agent={ev["user_agent"]}')
+        lines.append(play_url)
 
-    for ch in channels_247:
+    for ch in extracted_247:
         display = ch["name"] if ch["name"].upper().startswith("[IT]") else f"[IT] {ch['name']}"
+        play_url = format_playable_url(ch["m3u8"], ch["referer"], ch["user_agent"])
         lines.append(
-            f'#EXTINF:-1 tvg-name="{display}" tvg-logo="{ch["logo"]}"'
-            f' group-title="Italia",{display}'
+            f'#EXTINF:-1 tvg-name="{display}" tvg-logo="{ch["logo"]}" group-title="Italia",{display}'
         )
-        lines.append(ch["url"])
+        if not EASYPROXY_URL.strip():
+            if ch["referer"]:
+                lines.append(f'#EXTVLCOPT:http-referrer={ch["referer"]}')
+            if ch["user_agent"]:
+                lines.append(f'#EXTVLCOPT:http-user-agent={ch["user_agent"]}')
+        lines.append(play_url)
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
-        f.write(f"CANALI 24/7 ITALIANI (PHOENIX): {len(channels_247)}\n")
-        f.write(f"LINK LIVE ITALIANI (4 SERVER): {len(live_events)}\n\n")
-        f.write("--- DETTAGLIO SERVER & SORGENTI ---\n")
+        f.write(f"CANALI 24/7 ESTRATTI (.m3u8): {len(extracted_247)}\n")
+        f.write(f"EVENTI LIVE ESTRATTI (.m3u8): {len(extracted_live)}\n\n")
+        f.write("--- LOG ESTRAZIONE ---\n")
         f.write("\n".join(debug_logs) + "\n\n")
         if errors:
             f.write("--- ERRORI ---\n")
