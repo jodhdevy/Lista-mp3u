@@ -282,14 +282,12 @@ def build_source_url(base_event_url: str, source_idx: int) -> str:
 def trigger_player_click(page):
     """Tenta di avviare il player sia nella pagina principale sia negli iframe interni."""
     try:
-        # Click sul pulsante Play principale se visibile
         play_btn = page.locator("button[aria-label*='play' i], .vjs-big-play-button, .jw-icon-display, svg").first
         if play_btn.count() > 0:
             play_btn.click(timeout=600, force=True)
     except Exception:
         pass
 
-    # Click al centro degli iframe player (esclusi banner/discord)
     for frame in page.frames:
         if frame == page.main_frame:
             continue
@@ -307,22 +305,22 @@ def extract_stream_from_page(page, target_url: str, captured_bucket: list, alrea
     Apre (o legge se già aperta) la pagina target_url, avvia il player e restituisce
     {'m3u8': ..., 'referer': ..., 'user_agent': ...} non appena intercetta il .m3u8.
     """
-    captured_bucket.clear()
+    if already_loaded and captured_bucket:
+        return captured_bucket[0]
 
     if not already_loaded or page.url != target_url:
+        captured_bucket.clear()
         try:
             page.goto(target_url, wait_until="domcontentloaded", timeout=22000)
         except Exception:
             return None
 
-    # Attesa iniziale (molti player su Phoenix partono in automatico entro 2 secondi)
     deadline = time.time() + 2.5
     while time.time() < deadline:
         if captured_bucket:
             return captured_bucket[0]
         page.wait_for_timeout(200)
 
-    # Se non è ancora partito, clicca sul player / iframe e attendi altri 3.5 secondi
     trigger_player_click(page)
     deadline = time.time() + 3.5
     while time.time() < deadline:
@@ -561,7 +559,6 @@ def scrape_and_extract_live(page, base_url: str, captured_bucket: list, debug_lo
 
             for ev in events_to_visit:
                 try:
-                    # Resetta il bucket prima di aprire l'evento
                     captured_bucket.clear()
                     page.goto(ev["url"], wait_until="domcontentloaded", timeout=22000)
                     page.wait_for_timeout(1000)
@@ -587,7 +584,6 @@ def scrape_and_extract_live(page, base_url: str, captured_bucket: list, debug_lo
                     prefix_time = f"{ev['time']} - " if ev["time"] else ""
                     for idx, src_label in target_sources:
                         src_page_url = build_source_url(ev["url"], idx)
-                        # Se idx == 0, la pagina iniziale ha già caricato la Source 1
                         already_on_page = (idx == 0)
                         stream_info = extract_stream_from_page(
                             page, src_page_url, captured_bucket, already_loaded=already_on_page
@@ -638,15 +634,20 @@ def main():
                 viewport={"width": 1280, "height": 900},
             )
 
-            # Nasconde navigator.webdriver ai player embed
             context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
 
-            # Chiude automaticamente eventuali tab popup pubblicitari aperti al click sul player
-            context.on("page", lambda popup: popup.close())
-
+            # Crea PRIMA la scheda principale, poi chiude eventuali popup aggiuntivi
             page = context.new_page()
 
-            # Blocca solo immagini e font (lascia passare media, xhr, fetch e script per intercettare .m3u8)
+            def close_popup(popup):
+                if popup != page:
+                    try:
+                        popup.close()
+                    except Exception:
+                        pass
+
+            context.on("page", close_popup)
+
             page.route(
                 "**/*",
                 lambda route: route.abort()
@@ -654,7 +655,6 @@ def main():
                 else route.continue_(),
             )
 
-            # Listener di rete globale: cattura tutte le richieste .m3u8 anche dagli iframe annidati
             def on_request(req):
                 u = req.url
                 if is_valid_stream_url(u):
@@ -702,7 +702,6 @@ def main():
     except Exception:
         errors.append(traceback.format_exc())
 
-    # Generazione playlist M3U
     lines = ["#EXTM3U"]
 
     for ev in extracted_live:
