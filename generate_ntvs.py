@@ -334,35 +334,49 @@ def trigger_player_click(page):
             pass
 
 
-def extract_stream_from_page(page, target_url: str, captured_bucket: list, already_loaded: bool = False) -> dict | None:
+def extract_stream_from_page(page, target_url: str, capture_state: dict, already_loaded: bool = False) -> dict | None:
     """
-    Apre (o legge se già aperta) la pagina target_url, avvia il player e restituisce
-    {'m3u8': ..., 'referer': ..., 'origin': ..., 'user_agent': ...} appena intercetta il .m3u8.
+    Apre (o legge se già aperta) la pagina target_url isolando la cattura di rete
+    per evitare che richieste tardive della pagina precedente contaminino quella attuale.
     """
-    if already_loaded and captured_bucket:
-        return captured_bucket[0]
+    bucket = capture_state["bucket"]
 
-    if not already_loaded or page.url != target_url:
-        captured_bucket.clear()
+    if already_loaded:
+        if bucket:
+            res = bucket[0]
+            capture_state["active"] = False
+            return res
+        capture_state["active"] = True
+    else:
+        capture_state["active"] = False
+        bucket.clear()
         try:
-            page.goto(target_url, wait_until="domcontentloaded", timeout=20000)
+            page.goto(target_url, wait_until="domcontentloaded", timeout=22000)
         except Exception:
             return None
+        # Svuota e riattiva solo dopo il commit della nuova pagina
+        bucket.clear()
+        capture_state["active"] = True
 
-    deadline = time.time() + 1.8
+    deadline = time.time() + 2.5
     while time.time() < deadline:
-        if captured_bucket:
-            return captured_bucket[0]
+        if bucket:
+            res = bucket[0]
+            capture_state["active"] = False
+            return res
         page.wait_for_timeout(150)
 
     trigger_player_click(page)
-    deadline = time.time() + 2.2
+    deadline = time.time() + 3.0
     while time.time() < deadline:
-        if captured_bucket:
-            return captured_bucket[0]
+        if bucket:
+            res = bucket[0]
+            capture_state["active"] = False
+            return res
         page.wait_for_timeout(150)
 
-    return captured_bucket[0] if captured_bucket else None
+    capture_state["active"] = False
+    return bucket[0] if bucket else None
 
 
 def extract_json_channels(obj, base_url: str, results: list):
@@ -537,7 +551,7 @@ def parse_match_card(m: dict) -> dict:
     }
 
 
-def scrape_and_extract_live(page, base_url: str, captured_bucket: list, debug_logs: list, errors: list) -> list:
+def scrape_and_extract_live(page, base_url: str, capture_state: dict, debug_logs: list, errors: list) -> list:
     live_servers = [
         ("raptor", f"{base_url}/matches/raptor"),
         ("phoenix", f"{base_url}/matches/phoenix"),
@@ -552,6 +566,7 @@ def scrape_and_extract_live(page, base_url: str, captured_bucket: list, debug_lo
         collected_by_url = {}
 
         try:
+            capture_state["active"] = False
             page.goto(server_url, wait_until="domcontentloaded", timeout=30000)
             page.wait_for_timeout(2000)
 
@@ -593,8 +608,11 @@ def scrape_and_extract_live(page, base_url: str, captured_bucket: list, debug_lo
 
             for ev in events_to_visit:
                 try:
-                    captured_bucket.clear()
-                    page.goto(ev["url"], wait_until="domcontentloaded", timeout=20000)
+                    capture_state["active"] = False
+                    capture_state["bucket"].clear()
+                    page.goto(ev["url"], wait_until="domcontentloaded", timeout=22000)
+                    capture_state["bucket"].clear()
+                    capture_state["active"] = True
                     page.wait_for_timeout(800)
 
                     select_loc = page.locator("select").first
@@ -613,6 +631,7 @@ def scrape_and_extract_live(page, base_url: str, captured_bucket: list, debug_lo
                             target_sources.append((0, "Source 1"))
 
                     if not target_sources:
+                        capture_state["active"] = False
                         continue
 
                     prefix_time = f"{ev['time']} - " if ev["time"] else ""
@@ -620,7 +639,7 @@ def scrape_and_extract_live(page, base_url: str, captured_bucket: list, debug_lo
                         src_page_url = build_source_url(ev["url"], idx)
                         already_on_page = (idx == 0)
                         stream_info = extract_stream_from_page(
-                            page, src_page_url, captured_bucket, already_loaded=already_on_page
+                            page, src_page_url, capture_state, already_loaded=already_on_page
                         )
 
                         if stream_info and stream_info["m3u8"] not in seen_m3u8:
@@ -638,9 +657,11 @@ def scrape_and_extract_live(page, base_url: str, captured_bucket: list, debug_lo
                             debug_logs.append(f"  [--] {ev['title']} [{server_upper} - {src_label}] -> nessun .m3u8")
 
                 except Exception as ev_err:
+                    capture_state["active"] = False
                     errors.append(f"Errore evento '{ev['title']}' su {server_upper}: {ev_err}")
 
         except Exception as srv_err:
+            capture_state["active"] = False
             errors.append(f"Errore server {server_upper}: {srv_err}")
 
     return extracted_live
@@ -651,7 +672,7 @@ def main():
     extracted_live = []
     debug_logs = []
     errors = []
-    captured_bucket = []
+    capture_state = {"active": False, "bucket": []}
 
     try:
         with sync_playwright() as p:
@@ -690,6 +711,8 @@ def main():
             )
 
             def on_request(req):
+                if not capture_state["active"]:
+                    return
                 u = req.url
                 if is_valid_stream_url(u):
                     headers = req.headers
@@ -707,7 +730,7 @@ def main():
                         p_ref = urlparse(ref)
                         orig = f"{p_ref.scheme}://{p_ref.netloc}"
                     ua = headers.get("user-agent") or DEFAULT_UA
-                    captured_bucket.append({
+                    capture_state["bucket"].append({
                         "m3u8": u,
                         "referer": ref,
                         "origin": orig,
@@ -723,7 +746,7 @@ def main():
             debug_logs.append(f"\n[24/7 PHOENIX] Canali italiani trovati: {len(channels_list)}")
 
             for ch in channels_list:
-                stream_info = extract_stream_from_page(page, ch["url"], captured_bucket, already_loaded=False)
+                stream_info = extract_stream_from_page(page, ch["url"], capture_state, already_loaded=False)
                 if stream_info:
                     extracted_247.append({
                         "name": ch["name"],
@@ -739,7 +762,7 @@ def main():
 
             # 2. Estrae i link .m3u8 dagli eventi live sui 4 server
             debug_logs.append("\n[LIVE 4 SERVER] Scansione eventi:")
-            extracted_live = scrape_and_extract_live(page, active_base_url, captured_bucket, debug_logs, errors)
+            extracted_live = scrape_and_extract_live(page, active_base_url, capture_state, debug_logs, errors)
 
             browser.close()
     except Exception:
