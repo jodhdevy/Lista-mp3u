@@ -1,20 +1,23 @@
 TITOLO PAGINA: GEIL.TO
-CANALI TOTALI ESTRATTI: 453
-ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Impostazioni | S | SKY SPORT CALCIO (7) | Italy | ANTEPRIMA LIVE | Preferiti | Live TV | Trending | A-Z | Country: tutti | Albania | Arabia | Balkans | Bulgaria | Croatia | France | France Sport | Germany | Italy | Netherlands | Poland | Portugal | Romania | Russia | Spain | Turkey | United Kingdom | 1 | S | SKY SPORT CALCIO (7) | 08:00 – 09:45 | TSG 1899 Hoffenheim - FC Bayern Monaco | ancora 43 min | 2 | S | SKY CINEMA ACTION (6) | 07:31 – 09:05 | The Transporter | ancora 3 min | 3 | S | SKY SPORT 24 [LIVE DURING EVENTS ONLY] (7) | 08:30 – 09:30 | Ep.17 Goleador: L'ora dei gol 2025 ┊ 17 | ancora 28 min | 4 | S | SKY CINEMA UNO (6) | 08:05 – 09:40 | Se son rose | ancora 38 min | 5 | S | SKY SPORT UNO (6) | 09:00 – 09:30 | Ep.8 | ancora 28 min | 6 | S | SKY CINEMA COMEDY (6) | 08:25 – 09:50 | I delitti del BarLume - La carta più alta | ancora 48 min | 7 | S | SKY ATLANTIC (7) | 08:40 – 09:30 | The Blacklist | ancora 28 min | 8 | S | SKY UNO (7) | 08:30 – 09:55 | MasterChef Italia | ancora 53 min | 9 | S | SKY SPORT MOTO GP (6) | 08:30 – 09:30 | GP Aragona: Gara | ancora 28 min | 10 | S | SKY SPORT ARENA (7)
+CANALI TOTALI ESTRATTI: 480
+ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Impostazioni | S | SKY SPORT CALCIO (7) | Italy | ANTEPRIMA LIVE | Preferiti | Live TV | Trending | A-Z | Country: tutti | Albania | Arabia | Balkans | Bulgaria | Croatia | France | France Sport | Germany | Italy | Netherlands | Poland | Portugal | Romania | Russia | Spain | Turkey | United Kingdom | 1 | S | SKY SPORT CALCIO (7) | 09:45 – 11:30 | Arsenal - Bournemouth | ancora 1 h 44 min | 2 | S | SKY CINEMA UNO (6) | 09:40 – 11:30 | The Plane | ancora 1 h 44 min | 3 | S | SKY CINEMA ACTION (6) | 09:05 – 10:37 | Sniper II | ancora 51 min | 4 | S | SKY CINEMA COMEDY (6) | 08:25 – 09:50 | I delitti del BarLume - La carta più alta | ancora 4 min | 5 | S | SKY SPORT 24 [LIVE DURING EVENTS ONLY] (7) | Nessuna informazione sul programma | 6 | D | DAZN 1 (6) | 08:35 – 10:30 | Bundesliga 26/27 | ancora 44 min | 7 | S | SKY CINEMA SUSPENSE (7) | 08:50 – 10:50 | Giochi di potere | ancora 1 h 4 min | 8 | S | SKY UNO (6) | 08:30 – 09:55 | MasterChef Italia | ancora 9 min | 9 | S | SKY SPORT ARENA (7) | 08:35 – 10:30 | Inghilterra - All Blacks | ancora 44 min | 10 | S | SKY CINEMA DUE (6) | 08:25 – 10:10 | Alla Festa De
 
 --- RICHIESTE INTERCETTATE ---
 [200] https://geil.to/
 [200] https://geil.to/vuma/b26f9c83ccc09ea8/app.js
 [200] https://geil.to/vuma/b26f9c83ccc09ea8/mhub-boot.js
 [200] https://geil.to/mhub-addon.json?region=IT&language=it
-[200] https://geil.to/live/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/vod/mhub-addon.json?region=IT&language=it
+[200] https://geil.to/live/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/subtitle/mhub-addon.json?region=IT&language=it
 [204] https://geil.to/visit
 [200] https://www.mhub.mx/tmdb/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/subtitle/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/vod/mhub-addon.json?region=IT&language=it
 [200] https://www.mhub.mx/tmdb/mhub-addon.json?region=IT&language=it
+[200] https://geil.to/live/mhub-addon.json?region=IT&language=it
+[200] https://geil.to/subtitle/mhub-addon.json?region=IT&language=it
+[200] https://geil.to/vod/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/live/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending
 [200] https://geil.to/live/resolve?region=IT&language=it&url=https%3A%2F%2Fgeil.to%2Flive%2Fplay%2F449990998
@@ -25,11 +28,11 @@ ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Im
 URL: https://geil.to/mhub-addon.json?region=IT&language=it
 DATA: {"id": "geil-addons", "name": "GEIL.TO", "specVersion": 2, "description": "Movies, series, live TV and subtitles from GEIL.TO.", "icon": "https://geil.to/icon.png", "addons": [{"url": "./vod", "name": "GEIL.TO Movies & Series", "description": "Streaming sources, with metadata from The Movie Database.", "icon": "https://geil.to/icon.png", "enabled": true}, {"url": "./live", "name": "GEIL.TO Live TV", "description": "Live TV channels.", "icon": "https://geil.to/icon.png", "enabled": true}, {"url": "./subtitle", "name": "GEIL.TO Subtitles", "description": "Subtitles for movies and series.", "icon": "https://geil.to/icon.png", "enabled": true}]}
 
-URL: https://geil.to/live/mhub-addon.json?region=IT&language=it
-DATA: {"id": "geil-live", "name": "GEIL.TO Live TV", "specVersion": 2, "version": "1.0.0", "description": "Live TV channels.", "icon": "https://geil.to/icon.png", "resources": ["catalog", "item", "resolve"], "types": ["live"], "catalogs": [{"id": "channels", "name": "Live TV", "type": "live", "options": {"shape": "landscape", "displayName": true}, "features": {"search": true, "sort": [{"id": "trending", "name": "Trending"}, {"id": "name", "name": "A-Z"}]}}], "dashboard": [{"name": "Trending TV channels", "catalog": "channels", "sort": "trending"}], "urlPatterns": ["*/live/play/*"], "adult": false, "identity": "optional", "cache": {"catalog": 300, "item": 300}}
-
 URL: https://geil.to/vod/mhub-addon.json?region=IT&language=it
 DATA: {"id": "geil-vod", "name": "GEIL.TO Movies & Series", "specVersion": 2, "version": "1.0.0", "description": "Streaming sources for movies and series.", "icon": "https://geil.to/icon.png", "resources": ["source", "resolve"], "types": ["video", "series"], "idPrefixes": ["imdb", "tmdb"], "urlPatterns": ["*//dood.yt/*", "*//dood.to/*", "*//dood.la/*", "*//dood.li/*", "*//dood.pm/*", "*//dood.re/*", "*//dood.so/*", "*//dood.watch/*", "*//dood.wf/*", "*//dood.work/*", "*//doods.pro/*", "*//doodstream.com/*", "*//dooodster.com/*", "*//ds2video.com/*", "*//doply.net/*", "*//vide0.net/*", "*//d000d.com/*", "*//vidply.com/*", "*//myvidplay.com/*", "*//playmogo.com/*", "*//myplyvid.com/*", "*//filemoon.to/*", "*//filemoon.sx/*", "*//mixdrop*.*/*", "*//mdy48tn97.com/*", "*//md3b0j6hj.com/*", "*//m1xdrop.net/*", "*//miixdrop.net/*", "*//supervideo.cc/*", "*//supervideo.tv/*", "*//veev.to/*", "*//poophq.com/*", "*//doods.to/*", "*//vidsonic.net/*", "*//voe.sx/*"], "requires": [{"url": "https://www.mh
+
+URL: https://geil.to/live/mhub-addon.json?region=IT&language=it
+DATA: {"id": "geil-live", "name": "GEIL.TO Live TV", "specVersion": 2, "version": "1.0.0", "description": "Live TV channels.", "icon": "https://geil.to/icon.png", "resources": ["catalog", "item", "resolve"], "types": ["live"], "catalogs": [{"id": "channels", "name": "Live TV", "type": "live", "options": {"shape": "landscape", "displayName": true}, "features": {"search": true, "sort": [{"id": "trending", "name": "Trending"}, {"id": "name", "name": "A-Z"}]}}], "dashboard": [{"name": "Trending TV channels", "catalog": "channels", "sort": "trending"}], "urlPatterns": ["*/live/play/*"], "adult": false, "identity": "optional", "cache": {"catalog": 300, "item": 300}}
 
 URL: https://geil.to/subtitle/mhub-addon.json?region=IT&language=it
 DATA: {"id": "geil-subtitle", "name": "GEIL.TO Subtitles", "specVersion": 2, "version": "1.0.0", "description": "Subtitles for movies and series.", "icon": "https://geil.to/icon.png", "resources": ["subtitle"], "types": ["video", "series"], "idPrefixes": ["imdb", "tmdb"], "adult": false, "identity": "none", "cache": {"subtitle": 86400}}

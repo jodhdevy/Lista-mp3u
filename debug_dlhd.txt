@@ -1,10 +1,13 @@
-ORA SCANSIONE (IT): 2026-12-14 10:14
+ORA SCANSIONE (IT): 2026-12-14 10:55
 MIRROR USATO: https://thedaddy.li
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 1 (con titolo: 1, di cui extra da 24/7: 0, solo canale: 0)
+EVENTI LIVE ITALIANI: 3 (con titolo: 3, di cui extra da 24/7: 0, solo canale: 0)
+  - [ID 877] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (ZONA DAZN Italy - ID 877)
+  - [ID 59] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (DAZN IT - ID 59)
   - [ID 878] 14:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878)
-CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
+CANALI 24/7 RILEVATI: 899 (Lista Italia: 40)
   * [ID 857] 20 Mediaset Italy ID: 857
+  * [ID 59] DAZN IT [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹] [TEMP]
   * [ID 877] DAZN ZONA Italy ID: 877
   * [ID 878] EuroSport 1 Italy ID: 878
   * [ID 879] EuroSport 2 Italy ID: 879

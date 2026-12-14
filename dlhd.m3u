@@ -1,6 +1,10 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="dlhd-live-878" tvg-name="[IT] 14:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) [V1]" group-title="Eventi Live IT",[IT] 14:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) [V1]
 https://thedaddy.li/stream/stream-878.php
+#EXTINF:-1 tvg-id="dlhd-live-59" tvg-name="[IT] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (DAZN IT - ID 59) [V1]" group-title="Eventi Live IT",[IT] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (DAZN IT - ID 59) [V1]
+https://thedaddy.li/stream/stream-59.php
+#EXTINF:-1 tvg-id="dlhd-live-877" tvg-name="[IT] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (ZONA DAZN Italy - ID 877) [V1]" group-title="Eventi Live IT",[IT] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (ZONA DAZN Italy - ID 877) [V1]
+https://thedaddy.li/stream/stream-877.php
 #EXTINF:-1 tvg-id="dlhd-857-v1" tvg-name="[IT] 20 Mediaset Italy ID: 857 (ID 857) - V1" group-title="Italia",[IT] 20 Mediaset Italy ID: 857 (ID 857) - V1
 https://thedaddy.li/stream/stream-857.php
 #EXTINF:-1 tvg-id="dlhd-857-v2" tvg-name="[IT] 20 Mediaset Italy ID: 857 (ID 857) - V2" group-title="Italia",[IT] 20 Mediaset Italy ID: 857 (ID 857) - V2
@@ -9,6 +13,14 @@ https://thedaddy.li/cast/stream-857.php
 https://thedaddy.li/watch/stream-857.php
 #EXTINF:-1 tvg-id="dlhd-857-v4" tvg-name="[IT] 20 Mediaset Italy ID: 857 (ID 857) - V4" group-title="Italia",[IT] 20 Mediaset Italy ID: 857 (ID 857) - V4
 https://thedaddy.li/plus/stream-857.php
+#EXTINF:-1 tvg-id="dlhd-59-v1" tvg-name="[IT] DAZN IT (ID 59) - V1 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]" group-title="Italia",[IT] DAZN IT (ID 59) - V1 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]
+https://thedaddy.li/stream/stream-59.php
+#EXTINF:-1 tvg-id="dlhd-59-v2" tvg-name="[IT] DAZN IT (ID 59) - V2 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]" group-title="Italia",[IT] DAZN IT (ID 59) - V2 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]
+https://thedaddy.li/cast/stream-59.php
+#EXTINF:-1 tvg-id="dlhd-59-v3" tvg-name="[IT] DAZN IT (ID 59) - V3 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]" group-title="Italia",[IT] DAZN IT (ID 59) - V3 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]
+https://thedaddy.li/watch/stream-59.php
+#EXTINF:-1 tvg-id="dlhd-59-v4" tvg-name="[IT] DAZN IT (ID 59) - V4 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]" group-title="Italia",[IT] DAZN IT (ID 59) - V4 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]
+https://thedaddy.li/plus/stream-59.php
 #EXTINF:-1 tvg-id="dlhd-877-v1" tvg-name="[IT] DAZN ZONA Italy ID: 877 (ID 877) - V1" group-title="Italia",[IT] DAZN ZONA Italy ID: 877 (ID 877) - V1
 https://thedaddy.li/stream/stream-877.php
 #EXTINF:-1 tvg-id="dlhd-877-v2" tvg-name="[IT] DAZN ZONA Italy ID: 877 (ID 877) - V2" group-title="Italia",[IT] DAZN ZONA Italy ID: 877 (ID 877) - V2

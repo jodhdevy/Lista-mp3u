@@ -1,110 +1,104 @@
-CANALI 24/7 ESTRATTI (.m3u8): 44
-EVENTI LIVE ESTRATTI (.m3u8): 10
+CANALI 24/7 ESTRATTI (.m3u8): 16
+EVENTI LIVE ESTRATTI (.m3u8): 7
 
 --- LOG ESTRAZIONE ---
 DOMINIO ATTIVO: https://ntvs.cx (principale)
 
-[24/7 PHOENIX] Canali italiani trovati: 44
-  [OK] 24/7 20 Mediaset Italy -> .m3u8 estratto
-  [OK] 24/7 DAZN LaLiga -> .m3u8 estratto
-  [OK] 24/7 DAZN ZONA Italy -> .m3u8 estratto
-  [OK] 24/7 EuroSport 1 Italy -> .m3u8 estratto
-  [OK] 24/7 EuroSport 2 Italy -> .m3u8 estratto
-  [OK] 24/7 Italia 1 Italy -> .m3u8 estratto
-  [OK] 24/7 La7 Italy -> .m3u8 estratto
-  [OK] 24/7 LA7d HD+ Italy -> .m3u8 estratto
-  [OK] 24/7 Rai 1 Italy -> .m3u8 estratto
-  [OK] 24/7 Rai 2 Italy -> .m3u8 estratto
-  [OK] 24/7 Rai 3 Italy -> .m3u8 estratto
-  [OK] 24/7 Rai 4 Italy -> .m3u8 estratto
-  [OK] 24/7 Rai Premium Italy -> .m3u8 estratto
-  [OK] 24/7 Rai Sport Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Calcio 1 (251) Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Calcio 2 (252) Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Calcio 3 (253) Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Calcio 4 (254) Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Cinema Action Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Cinema Collection Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Cinema Comedy Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Cinema Drama Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Cinema Family Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Cinema Romance Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Cinema Suspense Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Cinema Uno +24 Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Cinema Uno Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Serie Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Sport 24 Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Sport Arena Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Sport Basket Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Sport Bundesliga 1 HD -> .m3u8 estratto
-  [OK] 24/7 Sky Sport Calcio Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Sport F1 Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Sport MAX Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Sport MotoGP Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Sport Tennis Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Sport UNO Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Sports Cricket -> .m3u8 estratto
-  [OK] 24/7 Sky Sports Golf Italy -> .m3u8 estratto
-  [OK] 24/7 Sky Sports Main Event -> .m3u8 estratto
-  [OK] 24/7 Sky sports Premier League -> .m3u8 estratto
-  [OK] 24/7 Sky Sports+ Plus -> .m3u8 estratto
-  [OK] 24/7 Sky UNO Italy -> .m3u8 estratto
+[24/7 PHOENIX] Canali italiani trovati: 38
+  [--] 24/7 20 Mediaset Italy -> nessun .m3u8 intercettato
+  [--] 24/7 DAZN ZONA Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 EuroSport 1 Italy -> https://edge.wedd48c.top/premium878/index.m3u8?_=1797241582385
+  [--] 24/7 EuroSport 2 Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 Italia 1 Italy -> https://edge.wedd48c.top/premium854/index.m3u8?_=1797241593996
+  [--] 24/7 La7 Italy -> nessun .m3u8 intercettato
+  [--] 24/7 LA7d HD+ Italy -> nessun .m3u8 intercettato
+  [--] 24/7 Rai 1 Italy -> nessun .m3u8 intercettato
+  [--] 24/7 Rai 2 Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 Rai 3 Italy -> https://edge.wedd48c.top/premium851/index.m3u8?_=1797241616617
+  [--] 24/7 Rai 4 Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 Rai Premium Italy -> https://edge.wedd48c.top/premium853/index.m3u8?_=1797241623273
+  [--] 24/7 Rai Sport Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 Sky Calcio 1 (251) Italy -> https://edge.wedd48c.top/premium882/index.m3u8?_=1797241629882
+  [OK] 24/7 Sky Calcio 2 (252) Italy -> https://edge.wedd48c.top/premium872/index.m3u8?_=1797241636324
+  [OK] 24/7 Sky Calcio 3 (253) Italy -> https://edge.wedd48c.top/premium873/index.m3u8?_=1797241641932
+  [--] 24/7 Sky Calcio 4 (254) Italy -> nessun .m3u8 intercettato
+  [--] 24/7 Sky Cinema Action Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 Sky Cinema Collection Italy -> https://edge.wedd48c.top/premium861/index.m3u8?_=1797241653562
+  [--] 24/7 Sky Cinema Comedy Italy -> nessun .m3u8 intercettato
+  [--] 24/7 Sky Cinema Drama Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 Sky Cinema Family Italy -> https://edge.wedd48c.top/premium867/index.m3u8?_=1797241665717
+  [--] 24/7 Sky Cinema Romance Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 Sky Cinema Suspense Italy -> https://edge.wedd48c.top/premium864/index.m3u8?_=1797241672511
+  [--] 24/7 Sky Cinema Uno +24 Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 Sky Cinema Uno Italy -> https://edge.wedd48c.top/premium863/index.m3u8?_=1797241679161
+  [--] 24/7 Sky Serie Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 Sky Sport 24 Italy -> https://edge.wedd48c.top/premium869/index.m3u8?_=1797241696367
+  [--] 24/7 Sky Sport Arena Italy -> nessun .m3u8 intercettato
+  [--] 24/7 Sky Sport Basket Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 Sky Sport Calcio Italy -> https://edge.wedd48c.top/premium875/index.m3u8?_=1797241708454
+  [--] 24/7 Sky Sport F1 Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 Sky Sport MAX Italy -> https://edge.wedd48c.top/premium577/index.m3u8?_=1797241716261
+  [--] 24/7 Sky Sport MotoGP Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 Sky Sport Tennis Italy -> https://edge.wedd48c.top/premium575/index.m3u8?_=1797241723423
+  [--] 24/7 Sky Sport UNO Italy -> nessun .m3u8 intercettato
+  [--] 24/7 Sky Sports Golf Italy -> nessun .m3u8 intercettato
+  [OK] 24/7 Sky UNO Italy -> https://edge.wedd48c.top/premium881/index.m3u8?_=1797241740970
 
 [LIVE 4 SERVER] Scansione eventi:
 [RAPTOR] Eventi raccolti: 73 | Rilevanti IT: 13
-  [--] Atalanta vs. Genoa [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Atalanta vs. Genoa [RAPTOR - Source 2 (ATALANTAVSGENOA-1)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Juventus vs. Monza [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Juventus vs. Monza [RAPTOR - Source 2 (JUVENTUSVSMONZA-1)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Atalanta vs. Mjällby AIF [RAPTOR - Source 2 (ATALANTAVSMJLLBYAIF-1)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Frosinone vs. Lazio [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Frosinone vs. Lazio [RAPTOR - Source 2 (FROSINONEVSLAZIO-1)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Lecce vs. Inter Milan [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Lecce vs. Inter Milan [RAPTOR - Source 2 (LECCEVSINTERMILAN-1)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Sassuolo vs. Parma [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Sassuolo vs. Parma [RAPTOR - Source 2 (SASSUOLOVSPARMA-1)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] AC Milan vs. Como [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] AC Milan vs. Como [RAPTOR - Source 2 (ACMILANVSCOMO-1)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] AS Roma vs. Juventus [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] AS Roma vs. Juventus [RAPTOR - Source 2 (ASROMAVSJUVENTUS-1)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Fiorentina vs. Bologna [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Fiorentina vs. Bologna [RAPTOR - Source 2 (FIORENTINAVSBOLOGNA-1)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Torino vs. Cagliari [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Torino vs. Cagliari [RAPTOR - Source 2 (TORINOVSCAGLIARI-1)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Venezia vs. Monza [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Venezia vs. Monza [RAPTOR - Source 2 (VENEZIAVSMONZA-1)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Genoa vs. Udinese [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Genoa vs. Udinese [RAPTOR - Source 2 (GENOAVSUDINESE-1)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Atalanta vs. Napoli [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)] -> nessun .m3u8 (evento non ancora attivo)
+  [--] Atalanta vs. Genoa [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8
+  [--] Atalanta vs. Genoa [RAPTOR - Source 2 (ATALANTAVSGENOA-1)] -> nessun .m3u8
+  [--] Juventus vs. Monza [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8
+  [--] Juventus vs. Monza [RAPTOR - Source 2 (JUVENTUSVSMONZA-1)] -> nessun .m3u8
+  [--] Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)] -> nessun .m3u8
+  [--] Atalanta vs. Mjällby AIF [RAPTOR - Source 2 (ATALANTAVSMJLLBYAIF-1)] -> nessun .m3u8
+  [--] Frosinone vs. Lazio [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8
+  [--] Frosinone vs. Lazio [RAPTOR - Source 2 (FROSINONEVSLAZIO-1)] -> nessun .m3u8
+  [--] Lecce vs. Inter Milan [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8
+  [--] Lecce vs. Inter Milan [RAPTOR - Source 2 (LECCEVSINTERMILAN-1)] -> nessun .m3u8
+  [--] Sassuolo vs. Parma [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8
+  [--] Sassuolo vs. Parma [RAPTOR - Source 2 (SASSUOLOVSPARMA-1)] -> nessun .m3u8
+  [--] AC Milan vs. Como [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8
+  [--] AC Milan vs. Como [RAPTOR - Source 2 (ACMILANVSCOMO-1)] -> nessun .m3u8
+  [--] AS Roma vs. Juventus [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8
+  [--] AS Roma vs. Juventus [RAPTOR - Source 2 (ASROMAVSJUVENTUS-1)] -> nessun .m3u8
+  [--] Fiorentina vs. Bologna [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8
+  [--] Fiorentina vs. Bologna [RAPTOR - Source 2 (FIORENTINAVSBOLOGNA-1)] -> nessun .m3u8
+  [--] Torino vs. Cagliari [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8
+  [--] Torino vs. Cagliari [RAPTOR - Source 2 (TORINOVSCAGLIARI-1)] -> nessun .m3u8
+  [--] Venezia vs. Monza [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8
+  [--] Venezia vs. Monza [RAPTOR - Source 2 (VENEZIAVSMONZA-1)] -> nessun .m3u8
+  [--] Genoa vs. Udinese [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8
+  [--] Genoa vs. Udinese [RAPTOR - Source 2 (GENOAVSUDINESE-1)] -> nessun .m3u8
+  [--] Atalanta vs. Napoli [RAPTOR - Source 1 (SERIEA)] -> nessun .m3u8
+  [--] Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)] -> nessun .m3u8
 [PHOENIX] Eventi raccolti: 104 | Rilevanti IT: 7
-  [OK] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 3 (ZONA DAZN Italy)] -> .m3u8 estratto
-  [OK] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 4 (DAZN IT)] -> .m3u8 estratto
-  [OK] 19:30 - Italy - Serie C : Barletta vs. Sorrento [PHOENIX - Source 1 (Sky Sport 253 Italia)] -> .m3u8 estratto
-  [OK] 19:45 - Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 1 (Sky Sport 252 Italia)] -> .m3u8 estratto
-  [OK] 19:45 - Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 2 (RAI Sport 1 IT)] -> .m3u8 estratto
-  [OK] 19:45 - Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 3 (Sky Sport Max IT)] -> .m3u8 estratto
-  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 2 (Sky Sport 251 IT)] -> .m3u8 estratto
-  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 3 (Sky Sport Uno IT)] -> .m3u8 estratto
-  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 4 (Sky Sport Calcio IT)] -> .m3u8 estratto
-  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 5 (DAZN IT)] -> .m3u8 estratto
-[FALCON] Eventi raccolti: 50 | Rilevanti IT: 5
+  [OK] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 3 (ZONA DAZN Italy)] -> https://edge.wedd48c.top/premium877/index.m3u8?_=1797241942990
+  [--] Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 4 (DAZN IT)] -> nessun .m3u8
+  [OK] 19:30 - Italy - Serie C : Barletta vs. Sorrento [PHOENIX - Source 1 (Sky Sport 253 Italia)] -> https://edge.wedd48c.top/premium59/index.m3u8?_=1797241948703
+  [OK] 19:45 - Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 1 (Sky Sport 252 Italia)] -> https://edge.wedd48c.top/premium7/index.m3u8?_=1797241957116
+  [--] Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 2 (RAI Sport 1 IT)] -> nessun .m3u8
+  [OK] 19:45 - Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 3 (Sky Sport Max IT)] -> https://edge.wedd48c.top/premium882/index.m3u8?_=1797241962888
+  [--] Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 2 (Sky Sport 251 IT)] -> nessun .m3u8
+  [--] Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 3 (Sky Sport Uno IT)] -> nessun .m3u8
+  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 4 (Sky Sport Calcio IT)] -> https://edge.wedd48c.top/premium870/index.m3u8?_=1797241989038
+  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 5 (DAZN IT)] -> https://edge.wedd48c.top/premium69/index.m3u8?_=1797241994736
+[FALCON] Eventi raccolti: 61 | Rilevanti IT: 7
 [TITAN] Eventi raccolti: 78 | Rilevanti IT: 19
-  [--] BC Balkan Botevgrad vs. BC Roma SPQR [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Napoli BasketvsŚląsk Wrocław [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Inter Milan vs. Lazio [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Tofaş SK vs. Napoli Basket [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Napoli Basket vs. BC Neptūnas [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Trento vs. Napoli Basket [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Napoli Basket vs. Niners Chemnitz [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Reyer Venezia Mestre vs. Maxima Roma [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] AS Monaco Basket vs. BC Roma SPQR [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Maxima Roma vs. BC Šiauliai [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] KK Bosna Royal vs. BC Roma SPQR [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] London Lions vs. Maxima Roma [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] BC Roma SPQR vs. PAOK BC [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Ulm vs. BC Roma SPQR [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
-  [--] Maxima Roma vs. Skyliners Frankfurt [TITAN - Source 1] -> nessun .m3u8 (evento non ancora attivo)
+  [--] BC Balkan Botevgrad vs. BC Roma SPQR [TITAN - Source 1] -> nessun .m3u8
+  [--] Napoli BasketvsŚląsk Wrocław [TITAN - Source 1] -> nessun .m3u8
+  [--] Inter Milan vs. Lazio [TITAN - Source 1] -> nessun .m3u8
+  [--] Tofaş SK vs. Napoli Basket [TITAN - Source 1] -> nessun .m3u8
+  [--] Napoli Basket vs. BC Neptūnas [TITAN - Source 1] -> nessun .m3u8
+  [--] Trento vs. Napoli Basket [TITAN - Source 1] -> nessun .m3u8
+  [--] Napoli Basket vs. Niners Chemnitz [TITAN - Source 1] -> nessun .m3u8
+  [--] Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1] -> nessun .m3u8
+  [OK] 19:00 - Reyer Venezia Mestre vs. Maxima Roma [TITAN - Source 1] -> https://cdnlivetv.tv/secure/api/v1/6b1248d52d4a99e073ea38f2/playlist.m3u8?token=NmIxMjQ4ZDUyZDRhOTllMDczZWEzOGYyOjE3OTcyNTY0OTU5MzI6Y2RubGl2ZXR2LnR2Ojg0YWMyZjliMjAyNTE3NzguN2Y4Nzg2MDJkYWMxYWJkNzRiYzFjMmQxZmZhODZlZjRlNTUxOTM0MGY0MTFhYmUwZTgzMTFkZjQzODQxZTczOA
+  [--] AS Monaco Basket vs. BC Roma SPQR [TITAN - Source 1] -> nessun .m3u8
+  [--] Maxima Roma vs. BC Šiauliai [TITAN - Source 1] -> nessun .m3u8
+  [--] KK Bosna Royal vs. BC Roma SPQR [TITAN - Source 1] -> nessun .m3u8
+  [--] London Lions vs. Maxima Roma [TITAN - Source 1] -> nessun .m3u8
+  [--] BC Roma SPQR vs. PAOK BC [TITAN - Source 1] -> nessun .m3u8
+  [--] Ulm vs. BC Roma SPQR [TITAN - Source 1] -> nessun .m3u8
+  [--] Maxima Roma vs. Skyliners Frankfurt [TITAN - Source 1] -> nessun .m3u8
 
