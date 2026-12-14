@@ -1,7 +1,7 @@
-ORA SCANSIONE (IT): 2026-12-14 07:44
+ORA SCANSIONE (IT): 2026-12-14 08:04
 MIRROR USATO: https://thedaddy.li
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 46 (con titolo: 46, di cui extra da 24/7: 0, solo canale: 0)
+EVENTI LIVE ITALIANI: 47 (con titolo: 47, di cui extra da 24/7: 0, solo canale: 0)
   - [ID 170] 12:30 ⚽ Italy - Serie C : Juventus II 🇮🇹 vs Folgore Caratese 🇮🇹 (Sky Sport 257 IT - ID 170)
   - [ID 170] 15:00 ⚽ English Premier League : Sunderland 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Nottingham Forest 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 257 IT - ID 170)
   - [ID 870] 12:30 ⚽ Italy - Serie C : Juventus II 🇮🇹 vs Folgore Caratese 🇮🇹 (Sky Sport Calcio IT - ID 870)
@@ -48,7 +48,8 @@ EVENTI LIVE ITALIANI: 46 (con titolo: 46, di cui extra da 24/7: 0, solo canale: 
   - [ID 879] 15:00 🚴 UCI Cyclo-Cross World Cup Glasgow 🏴󠁧󠁢󠁳󠁣󠁴󠁿 (EuroSport 2 Italy - ID 879)
   - [ID 879] 07:45 🥌 Luge World Cup (EuroSport 2 Italy - ID 879)
   - [ID 879] 11:00 🥌 Cross-Country World Cup Davos | Men's Mass Start Heat 🇨🇭 (EuroSport 2 Italy - ID 879)
-CANALI 24/7 RILEVATI: 899 (Lista Italia: 49)
+  - [ID 154] 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮 (RSI La 2 IT - ID 154)
+CANALI 24/7 RILEVATI: 899 (Lista Italia: 50)
   * [ID 857] 20 Mediaset Italy ID: 857
   * [ID 59] DAZN IT [LIVE: 12:30 ⚽ Italy Serie A : Lazio 🇮🇹 vs Roma 🇮🇹] [TEMP]
   * [ID 105] DAZN IT [LIVE: 15:00 ⚽ Serie A : Internazionale 🇮🇹 vs Torino 🇮🇹] [TEMP]
@@ -68,6 +69,7 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 49)
   * [ID 853] Rai 4 Italy ID: 853
   * [ID 858] Rai Premium Italy ID: 858
   * [ID 882] Rai Sport Italy ID: 882
+  * [ID 154] RSI La 2 IT [LIVE: 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮] [TEMP]
   * [ID 362] Sky Atlantic ID: 362
   * [ID 871] Sky Calcio 1 (251) Italy ID: 871
   * [ID 872] Sky Calcio 2 (252) Italy ID: 872

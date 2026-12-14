@@ -1,16 +1,78 @@
 CANALI 24/7 ITALIANI (PHOENIX): 44
-LINK LIVE ITALIANI (4 SERVER): 3
+LINK LIVE ITALIANI (4 SERVER): 93
 
 --- DETTAGLIO SERVER & SORGENTI ---
-[PHOENIX] Eventi totali trovati in pagina: 302
-[PHOENIX] Eventi italiani filtrati: 0
-[RAPTOR] Eventi totali trovati in pagina: 63
-[RAPTOR] Eventi italiani filtrati: 0
-[FALCON] Eventi totali trovati in pagina: 57
-[FALCON] Eventi italiani filtrati: 1
-  -> Empoli FCvsVenezia (FALCON): 1 sorgenti -> ['Source 1 (Stream SD [en])']
-[TITAN] Eventi totali trovati in pagina: 67
-[TITAN] Eventi italiani filtrati: 2
-  -> BC Balkan BotevgradvsBC Roma SPQR (TITAN): nessun <select>, link diretto
-  -> Napoli BasketvsŚląsk Wrocław (TITAN): nessun <select>, link diretto
+[RAPTOR] Eventi totali raccolti (lista + ricerca): 77
+[RAPTOR] Esempi link rilevati: ['MULTI vs. 4 AT ONCE -> https://ntvs.cx/multi-stream', 'Discord -> https://discord.com/invite/uY3ud5gcpW', 'Stay safe -> https://ntvs.cx/safety', 'Contact Us -> https://ntvs.cx/contact', 'NFL Network vs. American Football -> https://ntvs.cx/watch/raptor/ppv-18172', 'Fox Footy vs. Australian Football -> https://ntvs.cx/watch/raptor/ppv-27406', 'Willow vs. Cricket -> https://ntvs.cx/watch/raptor/ppv-27493', 'Fox Cricket vs. Cricket -> https://ntvs.cx/watch/raptor/ppv-27496']
+[RAPTOR] Pagine evento da ispezionare: 77
+  -> AtalantavsGenoa (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (ATALANTAVSGENOA-1)'] | salvate=1
+  -> JuventusvsMonza (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (JUVENTUSVSMONZA-1)'] | salvate=1
+  -> FrosinonevsLazio (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (FROSINONEVSLAZIO-1)'] | salvate=1
+  -> LeccevsInter Milan (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (LECCEVSINTERMILAN-1)'] | salvate=2
+  -> SassuolovsParma (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (SASSUOLOVSPARMA-1)'] | salvate=1
+  -> AC MilanvsComo (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (ACMILANVSCOMO-1)'] | salvate=1
+  -> AS RomavsJuventus (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (ASROMAVSJUVENTUS-1)'] | salvate=1
+  -> FiorentinavsBologna (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (FIORENTINAVSBOLOGNA-1)'] | salvate=1
+  -> TorinovsCagliari (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (TORINOVSCAGLIARI-1)'] | salvate=1
+  -> VeneziavsMonza (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (VENEZIAVSMONZA-1)'] | salvate=1
+  -> GenoavsUdinese (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (GENOAVSUDINESE-1)'] | salvate=1
+  -> AtalantavsNapoli (RAPTOR): opzioni=['Source 1 (SERIEA)', 'Source 2 (ATALANTAVSNAPOLI-1)'] | salvate=1
+  -> Inter D'EscaldesvsAGF (RAPTOR): opzioni=['Source 1 (CONFERENCELEAGUE)', 'Source 2 (INTERDESCALDESVSAGF-1)'] | salvate=2
+[PHOENIX] Eventi totali raccolti (lista + ricerca): 343
+[PHOENIX] Pagine evento da ispezionare: 47
+  -> Val d'Isere | Men's Slalom World Cup | Run 1 vs. 9 (PHOENIX): opzioni=['Source 1 (TNT Sports 1 UK)', 'Source 2 (EuroSport 1 Poland)', 'Source 3 (EuroSport 1 Spain)', 'Source 4 (EuroSport 1 France)', 'Source 5 (Eurosport 1 SE)', 'Source 6 (EuroSport 1 Italy)', 'Source 7 (EuroSport 1 Greece)', 'Source 8 (EuroSport 1 PT)', 'Source 9 (EuroSport 1 CZ)'] | salvate=1
+  -> Val d'Isere | Men's Slalom World Cup | Run 2 vs. 9 (PHOENIX): opzioni=['Source 1 (TNT Sports 1 UK)', 'Source 2 (EuroSport 2 Poland)', 'Source 3 (EuroSport 2 Spain)', 'Source 4 (EuroSport 2 France)', 'Source 5 (Eurosport 2 SE)', 'Source 6 (EuroSport 2 Italy)', 'Source 7 (EuroSport 2 Greece)', 'Source 8 (EuroSport 2 PT)', 'Source 9 (EuroSport 2 CZ)'] | salvate=1
+  -> World Cup | Training Le Grand Bornand | Women's Mass Start vs. 13 (PHOENIX): opzioni=['Source 1 (TNT Sports 4 UK)', 'Source 2 (RTVS Sport SK)', 'Source 3 (ČT Sport CZ)', 'Source 4 (Das Erste)', 'Source 5 (TVP Sport Poland)', 'Source 6 (EuroSport 1 Poland)', 'Source 7 (EuroSport 1 Spain)', 'Source 8 (EuroSport 1 France)', 'Source 9 (Eurosport 1 SE)', 'Source 10 (EuroSport 1 Italy)', 'Source 11 (EuroSport 1 Greece)', 'Source 12 (EuroSport 1 PT)', 'Source 13 (EuroSport 1 CZ)'] | salvate=1
+  -> World Cup | Training Le Grand Bornand | Men's Mass Start vs. 8 (PHOENIX): opzioni=['Source 1 (EuroSport 1 Poland)', 'Source 2 (EuroSport 1 Spain)', 'Source 3 (EuroSport 1 France)', 'Source 4 (Eurosport 1 SE)', 'Source 5 (EuroSport 1 Italy)', 'Source 6 (EuroSport 1 Greece)', 'Source 7 (EuroSport 1 PT)', 'Source 8 (EuroSport 1 CZ)'] | salvate=1
+  -> World Cup Davos | Men's Mass Start Heat vs. 9 (PHOENIX): opzioni=['Source 1 (SRF zwei)', 'Source 2 (EuroSport 2 Poland)', 'Source 3 (EuroSport 2 Spain)', 'Source 4 (EuroSport 2 France)', 'Source 5 (Eurosport 2 SE)', 'Source 6 (EuroSport 2 Italy)', 'Source 7 (EuroSport 2 Greece)', 'Source 8 (EuroSport 2 PT)', 'Source 9 (EuroSport 2 CZ)'] | salvate=1
+  -> World Cup Davos | Women's Mass Start Heat vs. 9 (PHOENIX): opzioni=['Source 1 (SRF zwei)', 'Source 2 (EuroSport 2 Poland)', 'Source 3 (EuroSport 2 Spain)', 'Source 4 (EuroSport 2 France)', 'Source 5 (Eurosport 2 SE)', 'Source 6 (EuroSport 2 Italy)', 'Source 7 (EuroSport 2 Greece)', 'Source 8 (EuroSport 2 PT)', 'Source 9 (EuroSport 2 CZ)'] | salvate=1
+  -> UCI Cyclo-Cross World Cup Glasgow vs. 11 (PHOENIX): opzioni=['Source 1 (TNT Sports 3 UK)', 'Source 2 (RTVS Sport SK)', 'Source 3 (DSports+ Argentina)', 'Source 4 (EuroSport 2 Poland)', 'Source 5 (EuroSport 2 Spain)', 'Source 6 (EuroSport 2 France)', 'Source 7 (Eurosport 2 SE)', 'Source 8 (EuroSport 2 Italy)', 'Source 9 (EuroSport 2 Greece)', 'Source 10 (EuroSport 2 PT)', 'Source 11 (EuroSport 2 CZ)'] | salvate=1
+  -> HS141 Team | Mixed World Cup | Val di Fiemme vs. 8 (PHOENIX): opzioni=['Source 1 (EuroSport 1 Poland)', 'Source 2 (EuroSport 1 Spain)', 'Source 3 (EuroSport 1 France)', 'Source 4 (Eurosport 1 SE)', 'Source 5 (EuroSport 1 Italy)', 'Source 6 (EuroSport 1 Greece)', 'Source 7 (EuroSport 1 PT)', 'Source 8 (EuroSport 1 CZ)'] | salvate=1
+  -> Freestyle. Breckenridge World Cup: Slopestyle vs. Winter Sports (PHOENIX): opzioni=['Source 1 (Rai Sport 1 IT)'] | salvate=1
+  -> Luge World Cup vs. Winter Sports (PHOENIX): opzioni=['Source 1 (EuroSport 2 Poland)', 'Source 2 (EuroSport 2 Spain)', 'Source 3 (EuroSport 2 France)', 'Source 4 (Eurosport 2 SE)', 'Source 5 (EuroSport 2 Italy)', 'Source 6 (EuroSport 2 Greece)', 'Source 7 (EuroSport 2 PT)', 'Source 8 (EuroSport 2 CZ)'] | salvate=1
+  -> IBSF World Cup Innsbruck | Two-Woman Bobsleigh vs. Winter Sports (PHOENIX): opzioni=['Source 1 (TNT Sports 4 UK)', 'Source 2 (ČT Sport CZ)', 'Source 3 (EuroSport 1 Poland)', 'Source 4 (EuroSport 1 Spain)', 'Source 5 (EuroSport 1 France)', 'Source 6 (Eurosport 1 SE)', 'Source 7 (EuroSport 1 Italy)', 'Source 8 (EuroSport 1 Greece)', 'Source 9 (EuroSport 1 PT)', 'Source 10 (EuroSport 1 CZ)'] | salvate=1
+  -> Cross-Country World Cup Davos | Men's Mass Start Heat vs. Winter Sports (PHOENIX): opzioni=['Source 1 (TNT Sports 4 UK)', 'Source 2 (EuroSport 2 Poland)', 'Source 3 (EuroSport 2 Spain)', 'Source 4 (EuroSport 2 France)', 'Source 5 (Eurosport 2 SE)', 'Source 6 (EuroSport 2 Italy)', 'Source 7 (EuroSport 2 Greece)', 'Source 8 (EuroSport 2 PT)', 'Source 9 (EuroSport 2 CZ)'] | salvate=1
+  -> IBU World Cup Le Grand Bornand | Men's Mass Start vs. Winter Sports (PHOENIX): opzioni=['Source 1 (EuroSport 1 Poland)', 'Source 2 (EuroSport 1 Spain)', 'Source 3 (EuroSport 1 France)', 'Source 4 (Eurosport 1 SE)', 'Source 5 (EuroSport 1 Italy)', 'Source 6 (EuroSport 1 Greece)', 'Source 7 (EuroSport 1 PT)', 'Source 8 (EuroSport 1 CZ)'] | salvate=1
+  -> Italy - Serie C : Juventus IIvsFolgore Caratese (PHOENIX): opzioni=['Source 1 (Sky Sport 257 IT)', 'Source 2 (Sky Sport Calcio IT)'] | salvate=2
+  -> Italy - Serie C : Athletic CarpivsTrento (PHOENIX): opzioni=['Source 1 (Sky Sport 258 IT)', 'Source 2 (Sky Sport Arena IT)'] | salvate=2
+  -> Italy Serie A : LaziovsRoma (PHOENIX): opzioni=['Source 1 (Paramount+)', 'Source 2 (TNT Sports 3 UK)', 'Source 3 (ZONA DAZN Italy)', 'Source 4 (DAZN IT)', 'Source 5 (Astro Football)', 'Source 6 (DAZN1 DE)', 'Source 7 (Arena 1 Premium Serbia)', 'Source 8 (Sport 1 CZ)', 'Source 9 (Cytavision Sports 4 Cyprus)', 'Source 10 (Match! Football 1 Russia)', 'Source 11 (Eleven Sport 1 Poland)', 'Source 12 (Sport TV2 Portugal)', 'Source 13 (Arena Sport 1 Croatia)', 'Source 14 (ESPN Argentina)', 'Source 15 (TV4 Fotball)', 'Source 16 (MagentaSport 1 Greece)', 'Source 17 (TV2 Sport X Denmark)', 'Source 18 (Ziggo Sport NL)', 'Source 19 (Ziggo Sport 2 NL)', 'Source 20 (MAX Sport 3 Bulgaria)', 'Source 21 (Telemundo)', 'Source 22 (ESPN Brazil)', 'Source 23 (ESPN Mexico)', 'Source 24 (Digi Sport 1 Romania)', 'Source 25 (Prima Sport 1 Romania)', 'Source 26 (SuperSport Football)', 'Source 27 (Sport 4 Israel)', 'Source 28 (DAZN IT)'] | salvate=13
+  -> Italy - Serie C : Potenza CalciovsGiugliano (PHOENIX): opzioni=['Source 1 (Sky Sport 252 IT)'] | salvate=1
+  -> Italy - Serie C : GubbiovsSambenedettese (PHOENIX): opzioni=['Source 1 (Sky Sport 254 IT)'] | salvate=1
+  -> Italy - Serie C : PergolettesevsDesenzano Calvina (PHOENIX): opzioni=['Source 1 (Sky Sport 255 IT)'] | salvate=1
+  -> Italy - Serie C : NovaravsUnion Brescia (PHOENIX): opzioni=['Source 1 (Sky Sport 251 IT)', 'Source 2 (Sky Sport Calcio IT)'] | salvate=2
+  -> Italy - Serie C : CittadellavsAlcione (PHOENIX): opzioni=['Source 1 (Sky Sport 253 IT)'] | salvate=1
+  -> Italy - Serie C : Union ArzignanoChiampovsDolomiti Bellunesi (PHOENIX): opzioni=['Source 1 (Sky Sport 256 IT)'] | salvate=1
+  -> Serie A : InternazionalevsTorino (PHOENIX): opzioni=['Source 1 (Paramount+)', 'Source 2 (Event SD Stream)', 'Source 3 (CBS Sports Network)', 'Source 4 (ZONA DAZN Italy)', 'Source 5 (DAZN IT)', 'Source 6 (Astro Football)', 'Source 7 (Arena 2 Premium Serbia)', 'Source 8 (Match! Football 1 Russia)', 'Source 9 (MagentaSport 1 Greece)', 'Source 10 (Sport 1 CZ)', 'Source 11 (Cytavision Sports 4 Cyprus)', 'Source 12 (Eleven Sport 1 Poland)', 'Source 13 (Ziggo Sport 2 NL)', 'Source 14 (Sport TV3 Portugal)', 'Source 15 (ESPN2 Argentina)', 'Source 16 (ESPN Mexico)', 'Source 17 (Polsat Sport Premium 2 Poland)', 'Source 18 (Arena Sport 2 Croatia)', 'Source 19 (TV4 Fotball)', 'Source 20 (MAX Sport 3 Bulgaria)', 'Source 21 (Telemundo)', 'Source 22 (Digi Sport 2 Romania)', 'Source 23 (Prima Sport 2 Romania)', 'Source 24 (SuperSport Football)', 'Source 25 (Sport 4 Israel)', 'Source 26 (DAZN IT)', 'Source 27 (Backup Stream)', 'Source 28 (Backup Stream)'] | salvate=17
+  -> Italy Serie B : Simulcast vs. All Soccer Events (PHOENIX): opzioni=['Source 1 (Zona Serie B)'] | salvate=1
+  -> Italy Serie B : Virtus EntellavsArezzo (PHOENIX): opzioni=['Source 1 (DAZN Italia)', 'Source 2 (Event SD Stream)'] | salvate=2
+  -> Italy Serie B : CremonesevsCarrarese (PHOENIX): opzioni=['Source 1 (DAZN Italia)', 'Source 2 (Event SD Stream)'] | salvate=2
+  -> Italy Serie B : SüdtirolvsVerona (PHOENIX): opzioni=['Source 1 (Fox Soccer Plus)', 'Source 2 (Event SD Stream)', 'Source 3 (DAZN Italia)', 'Source 4 (5 Live Israel)'] | salvate=4
+  -> Italy Serie B : AvellinovsEmpoli (PHOENIX): opzioni=['Source 1 (DAZN Italia)', 'Source 2 (Event SD Stream)'] | salvate=2
+  -> Italy - Serie C : RavennavsGrosseto (PHOENIX): opzioni=['Source 1 (Sky Sport 254 IT)'] | salvate=1
+  -> Italy - Serie C : ReggianavsPescara (PHOENIX): opzioni=['Source 1 (Sky Sport 255 IT)'] | salvate=1
+  -> Italy - Serie C : SpeziavsNuova Monterosi (PHOENIX): opzioni=['Source 1 (Sky Sport 253 IT)'] | salvate=1
+  -> Italy - Serie C : Vis PesarovsVado (PHOENIX): opzioni=['Source 1 (Sky Sport 256 IT)'] | salvate=1
+  -> Italy - Serie C : Bari 1908vsMonopoli (PHOENIX): opzioni=['Source 1 (Sky Sport 251 IT)', 'Source 2 (Sky Sport Uno IT)'] | salvate=2
+  -> Italy - Serie A : JuventusvsMonza (PHOENIX): opzioni=['Source 1 (Paramount+)', 'Source 2 (Sky Sport 251 IT)', 'Source 3 (Sky Sport Uno IT)', 'Source 4 (Sky Sport Calcio IT)', 'Source 5 (DAZN IT)', 'Source 6 (DAZN1 DE)', 'Source 7 (Astro Football)', 'Source 8 (Arena 2 Premium Serbia)', 'Source 9 (Match! Football 1 Russia)', 'Source 10 (Sport TV2 Portugal)', 'Source 11 (Polsat Sport 2 Poland)', 'Source 12 (TV4 Fotball)', 'Source 13 (Cytavision Sports 4 Cyprus)', 'Source 14 (Arena Sport 2 Croatia)', 'Source 15 (Eleven Sports 1 Poland)', 'Source 16 (ESPN2 Argentina)', 'Source 17 (Ziggo Sport 2 NL)', 'Source 18 (MagentaSport 1 Greece)', 'Source 19 (TV2 Sport X Denmark)', 'Source 20 (Sport 1 CZ)', 'Source 21 (Digi Sport 2 Romania)', 'Source 22 (Prima Sport 2 Romania)', 'Source 23 (SuperSport Football)'] | salvate=11
+  -> Italy Serie A : NapolivsMilan (PHOENIX): opzioni=['Source 1 (Paramount+)', 'Source 2 (Event SD Stream)', 'Source 3 (TNT Sports 2 UK)', 'Source 4 (ZONA DAZN Italy)', 'Source 5 (DAZN IT)', 'Source 6 (DAZN2 DE)', 'Source 7 (Astro Football)', 'Source 8 (TV4 Fotball)', 'Source 9 (Arena 3 Premium Serbia)', 'Source 10 (Match TV Russia)', 'Source 11 (Match! Football 1 Russia)', 'Source 12 (Sport TV4 Portugal)', 'Source 13 (Eleven Sports 1 Poland)', 'Source 14 (MagentaSport 1 Greece)', 'Source 15 (Sport 1 CZ)', 'Source 16 (Cytavision Sports 4 Cyprus)', 'Source 17 (Arena Sport 1 Croatia)', 'Source 18 (Ziggo Sport 2 NL)', 'Source 19 (ESPN Argentina)', 'Source 20 (ESPN2 Mexico)', 'Source 21 (MAX Sport 3 Bulgaria)', 'Source 22 (TV2 Sport X Denmark)', 'Source 23 (SuperSport Football)', 'Source 24 (ESPN Brazil)', 'Source 25 (Digi Sport 3 Romania)', 'Source 26 (Prima Sport 3 Romania)', 'Source 27 (Backup Stream)'] | salvate=13
+  -> ABA League : Inter BratislavavsSiroki Brijeg (PHOENIX): opzioni=['Source 1 (Arena Sport 9 Serbia)', 'Source 2 (Arena Sport 5 Croatia)'] | salvate=0
+  -> Italy - Serie A : AtalantavsGenoa (PHOENIX): opzioni=['Source 1 (Paramount+)', 'Source 2 (NBC UNIVERSO)', 'Source 3 (ZONA DAZN Italy)', 'Source 4 (DAZN IT)', 'Source 5 (DAZN1 DE)', 'Source 6 (Arena 2 Premium Serbia)', 'Source 7 (Astro Football)', 'Source 8 (TV4 Sportkanalen)', 'Source 9 (Sport TV2 Portugal)', 'Source 10 (Match! Tv Russia)', 'Source 11 (Match! Football 1 Russia)', 'Source 12 (Eleven Sports 1 Poland)', 'Source 13 (Sport 1 CZ)', 'Source 14 (Cytavision Sports 4 Cyprus)', 'Source 15 (Arena Sport 1 Croatia)', 'Source 16 (Ziggo Sport NL)', 'Source 17 (ESPN2 Mexico)', 'Source 18 (MagentaSport 2 Greece)', 'Source 19 (MAX Sport 3 Bulgaria)', 'Source 20 (ESPN2 Argentina)', 'Source 21 (Digi Sport 2 Romania)', 'Source 22 (Prima Sport 2 Romania)', 'Source 23 (SuperSport Football)', 'Source 24 (Sport 3 Israel)'] | salvate=13
+[FALCON] Eventi totali raccolti (lista + ricerca): 49
+[FALCON] Pagine evento da ispezionare: 2
+  -> Milano FCvsHellas Verona (FALCON): opzioni=['Source 1 (Stream SD [en])'] | salvate=1
+  -> Italy (Francesca)vsSpain (Antonio) (FALCON): opzioni=['Source 1 (Stream SD [en])'] | salvate=1
+[TITAN] Eventi totali raccolti (lista + ricerca): 89
+[TITAN] Pagine evento da ispezionare: 12
+  -> BC Balkan BotevgradvsBC Roma SPQR (TITAN): nessun <select>, link diretto salvato
+  -> Napoli BasketvsŚląsk Wrocław (TITAN): nessun <select>, link diretto salvato
+  -> Inter MilanvsLazio (TITAN): nessun <select>, link diretto salvato
+  -> Napoli BasketvsBC Neptūnas (TITAN): nessun <select>, link diretto salvato
+  -> Napoli BasketvsNiners Chemnitz (TITAN): nessun <select>, link diretto salvato
+  -> BC Roma SPQRvsBasquet Manresa (TITAN): opzioni=['Source 1 (M+ Baloncesto 3 HD ES)', 'Source 2 (M+ Baloncesto 2 HD ES)', 'Source 3 (M+ Baloncesto HD SE)'] | salvate=1
+  -> Reyer Venezia MestrevsMaxima Roma (TITAN): nessun <select>, link diretto salvato
+  -> AS Monaco BasketvsBC Roma SPQR (TITAN): nessun <select>, link diretto salvato
+  -> KK Bosna RoyalvsBC Roma SPQR (TITAN): nessun <select>, link diretto salvato
+  -> London LionsvsMaxima Roma (TITAN): nessun <select>, link diretto salvato
+  -> BC Roma SPQRvsPAOK BC (TITAN): nessun <select>, link diretto salvato
+  -> UlmvsBC Roma SPQR (TITAN): nessun <select>, link diretto salvato
 

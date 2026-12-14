@@ -91,6 +91,8 @@ https://thedaddy.li/stream/stream-879.php
 https://thedaddy.li/stream/stream-878.php
 #EXTINF:-1 tvg-id="dlhd-live-878" tvg-name="[IT] 15:15 🥌 Titisee-Neustadt HS142 | Men's HS 142 🇩🇪 (EuroSport 1 Italy - ID 878) [V1]" group-title="Eventi Live IT",[IT] 15:15 🥌 Titisee-Neustadt HS142 | Men's HS 142 🇩🇪 (EuroSport 1 Italy - ID 878) [V1]
 https://thedaddy.li/stream/stream-878.php
+#EXTINF:-1 tvg-id="dlhd-live-154" tvg-name="[IT] 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮 (RSI La 2 IT - ID 154) [V1]" group-title="Eventi Live IT",[IT] 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮 (RSI La 2 IT - ID 154) [V1]
+https://thedaddy.li/stream/stream-154.php
 #EXTINF:-1 tvg-id="dlhd-857-v1" tvg-name="[IT] 20 Mediaset Italy ID: 857 (ID 857) - V1" group-title="Italia",[IT] 20 Mediaset Italy ID: 857 (ID 857) - V1
 https://thedaddy.li/stream/stream-857.php
 #EXTINF:-1 tvg-id="dlhd-857-v2" tvg-name="[IT] 20 Mediaset Italy ID: 857 (ID 857) - V2" group-title="Italia",[IT] 20 Mediaset Italy ID: 857 (ID 857) - V2
@@ -243,6 +245,14 @@ https://thedaddy.li/cast/stream-882.php
 https://thedaddy.li/watch/stream-882.php
 #EXTINF:-1 tvg-id="dlhd-882-v4" tvg-name="[IT] Rai Sport Italy ID: 882 (ID 882) - V4" group-title="Italia",[IT] Rai Sport Italy ID: 882 (ID 882) - V4
 https://thedaddy.li/plus/stream-882.php
+#EXTINF:-1 tvg-id="dlhd-154-v1" tvg-name="[IT] RSI La 2 IT (ID 154) - V1 [LIVE: 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮]" group-title="Italia",[IT] RSI La 2 IT (ID 154) - V1 [LIVE: 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮]
+https://thedaddy.li/stream/stream-154.php
+#EXTINF:-1 tvg-id="dlhd-154-v2" tvg-name="[IT] RSI La 2 IT (ID 154) - V2 [LIVE: 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮]" group-title="Italia",[IT] RSI La 2 IT (ID 154) - V2 [LIVE: 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮]
+https://thedaddy.li/cast/stream-154.php
+#EXTINF:-1 tvg-id="dlhd-154-v3" tvg-name="[IT] RSI La 2 IT (ID 154) - V3 [LIVE: 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮]" group-title="Italia",[IT] RSI La 2 IT (ID 154) - V3 [LIVE: 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮]
+https://thedaddy.li/watch/stream-154.php
+#EXTINF:-1 tvg-id="dlhd-154-v4" tvg-name="[IT] RSI La 2 IT (ID 154) - V4 [LIVE: 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮]" group-title="Italia",[IT] RSI La 2 IT (ID 154) - V4 [LIVE: 15:45 🏒 Swiss Ice Hockey Games : Switzerland 🇨🇭 vs Finland 🇫🇮]
+https://thedaddy.li/plus/stream-154.php
 #EXTINF:-1 tvg-id="dlhd-362-v1" tvg-name="[IT] Sky Atlantic ID: 362 (ID 362) - V1" group-title="Italia",[IT] Sky Atlantic ID: 362 (ID 362) - V1
 https://thedaddy.li/stream/stream-362.php
 #EXTINF:-1 tvg-id="dlhd-362-v2" tvg-name="[IT] Sky Atlantic ID: 362 (ID 362) - V2" group-title="Italia",[IT] Sky Atlantic ID: 362 (ID 362) - V2
