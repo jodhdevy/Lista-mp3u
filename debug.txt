@@ -1,6 +1,6 @@
 TITOLO PAGINA: GEIL.TO
-CANALI TOTALI ESTRATTI: 484
-ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Impostazioni | D | DAZN 1 (6) | Italy | ANTEPRIMA LIVE | Preferiti | Live TV | Trending | A-Z | Country: tutti | Albania | Arabia | Balkans | Bulgaria | Croatia | France | France Sport | Germany | Italy | Netherlands | Poland | Portugal | Romania | Russia | Spain | Turkey | United Kingdom | 1 | D | DAZN 1 (6) | 21:25 – 22:20 | All In - Bundesliga Highlights Show 26/27 | ancora 11 min | 2 | S | SKY SPORT CALCIO (6) | 21:45 – 23:00 | Sky Calcio Club | ancora 51 min | 3 | S | SKY SPORT 24 (6) | 22:00 – 22:45 | Anteprima Sky Calcio Club Anteprima Sky Calcio Club 2024 ┊ 12 | ancora 36 min | 4 | S | SKY SPORT ARENA (6) | 21:25 – 23:10 | Arsenal - Bournemouth | ancora 1 h 1 min | 5 | S | SKY CINEMA ACTION (6) | 21:09 – 22:57 | Resident Evil: Welcome to Raccoon City | ancora 48 min | 6 | S | SKY UNO (6) | 20:15 – 22:50 | GialappaShow | ancora 41 min | 7 | S | SKY CINEMA UNO (6) | 20:15 – 23:25 | Titanic | ancora 1 h 16 min | 8 | S | SKY SPORT UNO (7) | 22:05 – 00:00 | Miami Heat - New York Knicks | ancora 1 h 51 min | 9 | S | SKY SPORT (6) | 21:30 – 23:15 | Como - Bologna | ancora 1 h 6 min | 10 | S | SKY SPORT FOO
+CANALI TOTALI ESTRATTI: 497
+ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Impostazioni | S | SKY CINEMA ACTION (6) | Italy | ANTEPRIMA LIVE | Preferiti | Live TV | Trending | A-Z | Country: tutti | Albania | Arabia | Balkans | Bulgaria | Croatia | France | France Sport | Germany | Italy | Netherlands | Poland | Portugal | Romania | Russia | Spain | Turkey | United Kingdom | 1 | S | SKY CINEMA ACTION (6) | 05:35 – 07:31 | Ambush - Kein Entkommen! | ancora 1 h 27 min | 2 | F | FOCUS (7) | 06:00 – 06:39 | Focus Natura | ancora 35 min | 3 | D | DAZN 1 (6) | 23:15 – 07:00 | Sendepause | ancora 56 min | 4 | S | SKY CINEMA SUSPENSE (6) | 04:40 – 06:45 | Training Day | ancora 41 min | 5 | C | CANALE 5 (7) | 06:00 – 06:15 | Prima Pagina Tg5 | ancora 11 min | 6 | L | LA 7 (7) | 06:00 – 06:40 | Omnibus News | ancora 36 min | 7 | S | SKY CINEMA COLLECTION (7) | 05:20 – 06:45 | Natale a prima vista | ancora 41 min | 8 | S | SKY CINEMA COMEDY (6) | 05:35 – 07:00 | I Delitti Del Barlume - La Danza Dello Squalo | ancora 56 min | 9 | S | SKY CINEMA ROMANCE (6) | 04:15 – 06:35 | Masquerade - Ladri d'amore | ancora 31 min | 10 | S | SKY CINEMA UNO (6) | 03:45 – 06:05 | Ocean's Twelve | ancora 1 min | 11 | S | 
 
 --- RICHIESTE INTERCETTATE ---
 [200] https://geil.to/
@@ -16,10 +16,17 @@ ANTEPRIMA TESTO PAGINA: GEIL.TO | Home | Libreria | Canali | Social | Cerca | Im
 [200] https://geil.to/vod/mhub-addon.json?region=IT&language=it
 [200] https://www.mhub.mx/tmdb/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/live/mhub-addon.json?region=IT&language=it
+[200] https://geil.to/subtitle/mhub-addon.json?region=IT&language=it
+[200] https://geil.to/live/mhub-addon.json?region=IT&language=it
+[200] https://geil.to/vod/mhub-addon.json?region=IT&language=it
 [200] https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending
-[200] https://geil.to/live/resolve?region=IT&language=it&url=https%3A%2F%2Fgeil.to%2Flive%2Fplay%2F1376440573
+[200] https://geil.to/live/resolve?region=IT&language=it&url=https%3A%2F%2Fgeil.to%2Flive%2Fplay%2F3812796171
 [200] https://geil.to/vuma/b26f9c83ccc09ea8/hls.mjs
+[200] https://ysahwcw3awufuoc.fu8oefd4v2dvlmaarur6crfp.com/sunshine/PG2XgEdLyk8A4JZXLfHRTUg4V624VkN38smE2OV6Wdd3gP_rCh3O--C8x839fGqrSoqfxEK2uQFqiZF7hgj9pvYk5MYzMIuMmQBTX8XTlkMNFhl2BfmFkTEw92PHKZCY9DhU76Tp_vlZS2rFHcIR752V79NACd3S3HLEcoho2disnvPMHqmUBz6LTZc_wMqr0LyzrPZViZRw7sSJWMxTb9BywLP1-btyJyVJB4DjLRudsDh-zXbfQhGqLViXXVO1/hls/index.m3u8
+[200] https://ysahwcw3awufuoc.fu8oefd4v2dvlmaarur6crfp.com/sunshine/PG2XgEdLyk8A4JZXLfHRTUg4V624VkN38smE2OV6Wdd3gP_rCh3O--C8x839fGqrSoqfxEK2uQFqiZF7hgj9pvYk5MYzMIuMmQBTX8XTlkMNFhl2BfmFkTEw92PHKZCY9DhU76Tp_vlZS2rFHcIR752V79NACd3S3HLEcoho2disnvPMHqmUBz6LTZc_wMqr0LyzrPZViZRw7sSJWMxTb9BywLP1-btyJyVJB4DjLRudsDh-zXbfQhGqLViXXVO1/hls/6b1f85f6_1797228041.ts
 [200] https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
+[200] https://ysahwcw3awufuoc.fu8oefd4v2dvlmaarur6crfp.com/sunshine/PG2XgEdLyk8A4JZXLfHRTUg4V624VkN38smE2OV6Wdd3gP_rCh3O--C8x839fGqrSoqfxEK2uQFqiZF7hgj9pvYk5MYzMIuMmQBTX8XTlkMNFhl2BfmFkTEw92PHKZCY9DhU76Tp_vlZS2rFHcIR752V79NACd3S3HLEcoho2disnvPMHqmUBz6LTZc_wMqr0LyzrPZViZRw7sSJWMxTb9BywLP1-btyJyVJB4DjLRudsDh-zXbfQhGqLViXXVO1/hls/6b1f85f6_1797228042.ts
+[200] https://ysahwcw3awufuoc.fu8oefd4v2dvlmaarur6crfp.com/sunshine/PG2XgEdLyk8A4JZXLfHRTUg4V624VkN38smE2OV6Wdd3gP_rCh3O--C8x839fGqrSoqfxEK2uQFqiZF7hgj9pvYk5MYzMIuMmQBTX8XTlkMNFhl2BfmFkTEw92PHKZCY9DhU76Tp_vlZS2rFHcIR752V79NACd3S3HLEcoho2disnvPMHqmUBz6LTZc_wMqr0LyzrPZViZRw7sSJWMxTb9BywLP1-btyJyVJB4DjLRudsDh-zXbfQhGqLViXXVO1/hls/6b1f85f6_1797228043.ts
 
 --- CAMPIONI JSON ---
 URL: https://geil.to/mhub-addon.json?region=IT&language=it

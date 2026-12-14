@@ -1,153 +1,65 @@
 #EXTM3U
-#EXTINF:-1 tvg-name="══════ EVENTI DI OGGI (13/12/2026) ══════" group-title="Eventi di oggi",══════ EVENTI DI OGGI (13/12/2026) ══════
+#EXTINF:-1 tvg-name="══════ EVENTI DI OGGI (14/12/2026) ══════" group-title="Eventi di oggi",══════ EVENTI DI OGGI (14/12/2026) ══════
 http://127.0.0.1/intestazione_eventi.m3u8
-#EXTINF:-1 tvg-name="[IT] Lazio x Roma - 13/12/2026 11:30 (HD7)" group-title="Eventi di oggi",[IT] Lazio x Roma - 13/12/2026 11:30 (HD7)
+#EXTINF:-1 tvg-name="[IT] Atalanta x Genoa - 14/12/2026 17:30 (HD7)" group-title="Eventi di oggi",[IT] Atalanta x Genoa - 14/12/2026 17:30 (HD7)
 https://sportsonliinne.click/channels/hd/hd7.php
-#EXTINF:-1 tvg-name="[IT] Internazionale x Torino - 13/12/2026 14:00 (HD7)" group-title="Eventi di oggi",[IT] Internazionale x Torino - 13/12/2026 14:00 (HD7)
-https://sportsonliinne.click/channels/hd/hd7.php
-#EXTINF:-1 tvg-name="[IT] Napoli x Milan - 13/12/2026 19:45 (HD7)" group-title="Eventi di oggi",[IT] Napoli x Milan - 13/12/2026 19:45 (HD7)
-https://sportsonliinne.click/channels/hd/hd7.php
-#EXTINF:-1 tvg-name="[GR/IT] Atromitos x Olympiakos Piraeus - 13/12/2026 15:00 (HD8)" group-title="Eventi di oggi",[GR/IT] Atromitos x Olympiakos Piraeus - 13/12/2026 15:00 (HD8)
-https://sportsonliinne.click/channels/hd/hd8.php
-#EXTINF:-1 tvg-name="[GR/IT] Parma x Fiorentina - 13/12/2026 17:00 (HD8)" group-title="Eventi di oggi",[GR/IT] Parma x Fiorentina - 13/12/2026 17:00 (HD8)
-https://sportsonliinne.click/channels/hd/hd8.php
-#EXTINF:-1 tvg-name="[GR/IT] Santa Fe x Atlético Bucaramanga - 13/12/2026 23:30 (HD8)" group-title="Eventi di oggi",[GR/IT] Santa Fe x Atlético Bucaramanga - 13/12/2026 23:30 (HD8)
-https://sportsonliinne.click/channels/hd/hd8.php
-#EXTINF:-1 tvg-name="[EN] NFL: Bills @ Packers - 13/12/2026 01:20 (HD1)" group-title="Eventi di oggi",[EN] NFL: Bills @ Packers - 13/12/2026 01:20 (HD1)
-https://sportsonliinne.click/channels/hd/hd1.php
-#EXTINF:-1 tvg-name="[PT] NFL: Bills @ Packers - 13/12/2026 01:20 (ELEVEN1)" group-title="Eventi di oggi",[PT] NFL: Bills @ Packers - 13/12/2026 01:20 (ELEVEN1)
-https://sportsonliinne.click/channels/pt/eleven1.php
-#EXTINF:-1 tvg-name="[EN/GR/ES] Guadalajara x Cruz Azul - 13/12/2026 02:07 (HD11)" group-title="Eventi di oggi",[EN/GR/ES] Guadalajara x Cruz Azul - 13/12/2026 02:07 (HD11)
-https://sportsonliinne.click/channels/hd/hd11.php
-#EXTINF:-1 tvg-name="[PT] Golf: DP World Tour - Afrasia Bank Mauritius Open - D4 - 13/12/2026 08:30 (SPORTTV3)" group-title="Eventi di oggi",[PT] Golf: DP World Tour - Afrasia Bank Mauritius Open - D4 - 13/12/2026 08:30 (SPORTTV3)
-https://sportsonliinne.click/channels/pt/sporttv3.php
-#EXTINF:-1 tvg-name="[PT] Farense x Amarante - 13/12/2026 11:00 (SPORTTV1)" group-title="Eventi di oggi",[PT] Farense x Amarante - 13/12/2026 11:00 (SPORTTV1)
-https://sportsonliinne.click/channels/pt/sporttv1.php
-#EXTINF:-1 tvg-name="[NL] PSV x Telstar - 13/12/2026 11:15 (HD9)" group-title="Eventi di oggi",[NL] PSV x Telstar - 13/12/2026 11:15 (HD9)
-https://sportsonliinne.click/channels/hd/hd9.php
-#EXTINF:-1 tvg-name="[PT] PSV x Telstar - 13/12/2026 11:15 (ELEVEN1)" group-title="Eventi di oggi",[PT] PSV x Telstar - 13/12/2026 11:15 (ELEVEN1)
-https://sportsonliinne.click/channels/pt/eleven1.php
-#EXTINF:-1 tvg-name="[BR] Lazio x Roma - 13/12/2026 11:30 (BR2)" group-title="Eventi di oggi",[BR] Lazio x Roma - 13/12/2026 11:30 (BR2)
-https://sportsonliinne.click/channels/bra/br2.php
-#EXTINF:-1 tvg-name="[DE] Lazio x Roma - 13/12/2026 11:30 (HD3)" group-title="Eventi di oggi",[DE] Lazio x Roma - 13/12/2026 11:30 (HD3)
-https://sportsonliinne.click/channels/hd/hd3.php
-#EXTINF:-1 tvg-name="[PT] Lazio x Roma - 13/12/2026 11:30 (SPORTTV2)" group-title="Eventi di oggi",[PT] Lazio x Roma - 13/12/2026 11:30 (SPORTTV2)
-https://sportsonliinne.click/channels/pt/sporttv2.php
-#EXTINF:-1 tvg-name="[EN] Crystal Palace W x Manchester City W - 13/12/2026 12:00 (HD1)" group-title="Eventi di oggi",[EN] Crystal Palace W x Manchester City W - 13/12/2026 12:00 (HD1)
-https://sportsonliinne.click/channels/hd/hd1.php
-#EXTINF:-1 tvg-name="[ES] Atlético Madrid x Valencia - 13/12/2026 13:00 (HD6)" group-title="Eventi di oggi",[ES] Atlético Madrid x Valencia - 13/12/2026 13:00 (HD6)
-https://sportsonliinne.click/channels/hd/hd6.php
-#EXTINF:-1 tvg-name="[PT] Atlético Madrid x Valencia - 13/12/2026 13:00 (ELEVEN3)" group-title="Eventi di oggi",[PT] Atlético Madrid x Valencia - 13/12/2026 13:00 (ELEVEN3)
-https://sportsonliinne.click/channels/pt/eleven3.php
-#EXTINF:-1 tvg-name="[PT] Rugby: Delta x Lusitanos - 13/12/2026 13:00 (SPORTTV4)" group-title="Eventi di oggi",[PT] Rugby: Delta x Lusitanos - 13/12/2026 13:00 (SPORTTV4)
-https://sportsonliinne.click/channels/pt/sporttv4.php
-#EXTINF:-1 tvg-name="[NL] Willem II x ADO Den Haag - 13/12/2026 13:30 (HD9)" group-title="Eventi di oggi",[NL] Willem II x ADO Den Haag - 13/12/2026 13:30 (HD9)
-https://sportsonliinne.click/channels/hd/hd9.php
-#EXTINF:-1 tvg-name="[BR] Arsenal x AFC Bournemouth - 13/12/2026 14:00 (BR4)" group-title="Eventi di oggi",[BR] Arsenal x AFC Bournemouth - 13/12/2026 14:00 (BR4)
-https://sportsonliinne.click/channels/bra/br4.php
-#EXTINF:-1 tvg-name="[BR] Sunderland x Nottingham Forest - 13/12/2026 14:00 (BR6)" group-title="Eventi di oggi",[BR] Sunderland x Nottingham Forest - 13/12/2026 14:00 (BR6)
+#EXTINF:-1 tvg-name="[BR] NBA: Orlando Magic @ Philadelphia 76ers - 14/12/2026 00:00 (BR6)" group-title="Eventi di oggi",[BR] NBA: Orlando Magic @ Philadelphia 76ers - 14/12/2026 00:00 (BR6)
 https://sportsonliinne.click/channels/bra/br6.php
-#EXTINF:-1 tvg-name="[BR] Brighton & Hove Albion x Everton - 13/12/2026 14:00 (BR2)" group-title="Eventi di oggi",[BR] Brighton & Hove Albion x Everton - 13/12/2026 14:00 (BR2)
-https://sportsonliinne.click/channels/bra/br2.php
-#EXTINF:-1 tvg-name="[EN] Arsenal x AFC Bournemouth - 13/12/2026 14:00 (HD1)" group-title="Eventi di oggi",[EN] Arsenal x AFC Bournemouth - 13/12/2026 14:00 (HD1)
+#EXTINF:-1 tvg-name="[EN] NBA: Orlando Magic @ Philadelphia 76ers - 14/12/2026 00:00 (HD1)" group-title="Eventi di oggi",[EN] NBA: Orlando Magic @ Philadelphia 76ers - 14/12/2026 00:00 (HD1)
 https://sportsonliinne.click/channels/hd/hd1.php
-#EXTINF:-1 tvg-name="[EN] Sunderland x Nottingham Forest - 13/12/2026 14:00 (HD10)" group-title="Eventi di oggi",[EN] Sunderland x Nottingham Forest - 13/12/2026 14:00 (HD10)
-https://sportsonliinne.click/channels/hd/hd10.php
-#EXTINF:-1 tvg-name="[EN] Lorient x Lille - 13/12/2026 14:00 (HD4)" group-title="Eventi di oggi",[EN] Lorient x Lille - 13/12/2026 14:00 (HD4)
-https://sportsonliinne.click/channels/hd/hd4.php
-#EXTINF:-1 tvg-name="[EN/GR/ES] Brighton & Hove Albion x Everton - 13/12/2026 14:00 (HD11)" group-title="Eventi di oggi",[EN/GR/ES] Brighton & Hove Albion x Everton - 13/12/2026 14:00 (HD11)
-https://sportsonliinne.click/channels/hd/hd11.php
-#EXTINF:-1 tvg-name="[PT] Arsenal x AFC Bournemouth - 13/12/2026 14:00 (ELEVEN1)" group-title="Eventi di oggi",[PT] Arsenal x AFC Bournemouth - 13/12/2026 14:00 (ELEVEN1)
-https://sportsonliinne.click/channels/pt/eleven1.php
-#EXTINF:-1 tvg-name="[PT] Brighton & Hove Albion x Everton - 13/12/2026 14:00 (ELEVEN2)" group-title="Eventi di oggi",[PT] Brighton & Hove Albion x Everton - 13/12/2026 14:00 (ELEVEN2)
-https://sportsonliinne.click/channels/pt/eleven2.php
-#EXTINF:-1 tvg-name="[PT] Internazionale x Torino - 13/12/2026 14:00 (SPORTTV3)" group-title="Eventi di oggi",[PT] Internazionale x Torino - 13/12/2026 14:00 (SPORTTV3)
-https://sportsonliinne.click/channels/pt/sporttv3.php
-#EXTINF:-1 tvg-name="[PT] Lorient x Lille - 13/12/2026 14:00 (SPORTTV5)" group-title="Eventi di oggi",[PT] Lorient x Lille - 13/12/2026 14:00 (SPORTTV5)
-https://sportsonliinne.click/channels/pt/sporttv5.php
-#EXTINF:-1 tvg-name="[DE] Mainz 05 x Freiburg - 13/12/2026 14:30 (HD3)" group-title="Eventi di oggi",[DE] Mainz 05 x Freiburg - 13/12/2026 14:30 (HD3)
-https://sportsonliinne.click/channels/hd/hd3.php
-#EXTINF:-1 tvg-name="[EN] Hibernian x Rangers - 13/12/2026 15:00 (HD2)" group-title="Eventi di oggi",[EN] Hibernian x Rangers - 13/12/2026 15:00 (HD2)
-https://sportsonliinne.click/channels/hd/hd2.php
-#EXTINF:-1 tvg-name="[PT] Hibernian x Rangers - 13/12/2026 15:00 (SPORTTV2)" group-title="Eventi di oggi",[PT] Hibernian x Rangers - 13/12/2026 15:00 (SPORTTV2)
-https://sportsonliinne.click/channels/pt/sporttv2.php
-#EXTINF:-1 tvg-name="[ES] Deportivo La Coruña x Athletic Club - 13/12/2026 15:15 (HD6)" group-title="Eventi di oggi",[ES] Deportivo La Coruña x Athletic Club - 13/12/2026 15:15 (HD6)
-https://sportsonliinne.click/channels/hd/hd6.php
-#EXTINF:-1 tvg-name="[PT] Deportivo La Coruña x Athletic Club - 13/12/2026 15:15 (ELEVEN3)" group-title="Eventi di oggi",[PT] Deportivo La Coruña x Athletic Club - 13/12/2026 15:15 (ELEVEN3)
-https://sportsonliinne.click/channels/pt/eleven3.php
-#EXTINF:-1 tvg-name="[PT] Rugby: UBB x DHL Stormers - 13/12/2026 15:15 (SPORTTV4)" group-title="Eventi di oggi",[PT] Rugby: UBB x DHL Stormers - 13/12/2026 15:15 (SPORTTV4)
-https://sportsonliinne.click/channels/pt/sporttv4.php
-#EXTINF:-1 tvg-name="[PT] Casa Pia x Nacional - 13/12/2026 15:30 (SPORTTV1)" group-title="Eventi di oggi",[PT] Casa Pia x Nacional - 13/12/2026 15:30 (SPORTTV1)
-https://sportsonliinne.click/channels/pt/sporttv1.php
-#EXTINF:-1 tvg-name="[NL] AZ x NEC - 13/12/2026 15:45 (HD9)" group-title="Eventi di oggi",[NL] AZ x NEC - 13/12/2026 15:45 (HD9)
-https://sportsonliinne.click/channels/hd/hd9.php
-#EXTINF:-1 tvg-name="[BR] Fenerbahçe x Trabzonspor - 13/12/2026 16:00 (BR6)" group-title="Eventi di oggi",[BR] Fenerbahçe x Trabzonspor - 13/12/2026 16:00 (BR6)
-https://sportsonliinne.click/channels/bra/br6.php
-#EXTINF:-1 tvg-name="[EN] Fenerbahçe x Trabzonspor - 13/12/2026 16:00 (HD4)" group-title="Eventi di oggi",[EN] Fenerbahçe x Trabzonspor - 13/12/2026 16:00 (HD4)
-https://sportsonliinne.click/channels/hd/hd4.php
-#EXTINF:-1 tvg-name="[PT] Tennis: Next Gen ATP Finals 2026 - Final - 13/12/2026 16:00 (SPORTTV5)" group-title="Eventi di oggi",[PT] Tennis: Next Gen ATP Finals 2026 - Final - 13/12/2026 16:00 (SPORTTV5)
-https://sportsonliinne.click/channels/pt/sporttv5.php
-#EXTINF:-1 tvg-name="[PT] Rennes x Monaco - 13/12/2026 16:15 (SPORTTV3)" group-title="Eventi di oggi",[PT] Rennes x Monaco - 13/12/2026 16:15 (SPORTTV3)
-https://sportsonliinne.click/channels/pt/sporttv3.php
-#EXTINF:-1 tvg-name="[BR] Coventry City x Aston Villa - 13/12/2026 16:30 (BR2)" group-title="Eventi di oggi",[BR] Coventry City x Aston Villa - 13/12/2026 16:30 (BR2)
-https://sportsonliinne.click/channels/bra/br2.php
-#EXTINF:-1 tvg-name="[DE] Hoffenheim x Bayern München - 13/12/2026 16:30 (HD3)" group-title="Eventi di oggi",[DE] Hoffenheim x Bayern München - 13/12/2026 16:30 (HD3)
-https://sportsonliinne.click/channels/hd/hd3.php
-#EXTINF:-1 tvg-name="[EN] Coventry City x Aston Villa - 13/12/2026 16:30 (HD1)" group-title="Eventi di oggi",[EN] Coventry City x Aston Villa - 13/12/2026 16:30 (HD1)
-https://sportsonliinne.click/channels/hd/hd1.php
-#EXTINF:-1 tvg-name="[PT] Hoffenheim x Bayern München - 13/12/2026 16:30 (ELEVEN2)" group-title="Eventi di oggi",[PT] Hoffenheim x Bayern München - 13/12/2026 16:30 (ELEVEN2)
-https://sportsonliinne.click/channels/pt/eleven2.php
-#EXTINF:-1 tvg-name="[PT] Coventry City x Aston Villa - 13/12/2026 16:30 (ELEVEN1)" group-title="Eventi di oggi",[PT] Coventry City x Aston Villa - 13/12/2026 16:30 (ELEVEN1)
-https://sportsonliinne.click/channels/pt/eleven1.php
-#EXTINF:-1 tvg-name="[EN] Real Sociedad x Getafe - 13/12/2026 17:30 (HD2)" group-title="Eventi di oggi",[EN] Real Sociedad x Getafe - 13/12/2026 17:30 (HD2)
-https://sportsonliinne.click/channels/hd/hd2.php
-#EXTINF:-1 tvg-name="[EN/GR/ES] PAOK x Panathinaikos - 13/12/2026 17:30 (HD11)" group-title="Eventi di oggi",[EN/GR/ES] PAOK x Panathinaikos - 13/12/2026 17:30 (HD11)
-https://sportsonliinne.click/channels/hd/hd11.php
-#EXTINF:-1 tvg-name="[ES] Real Sociedad x Getafe - 13/12/2026 17:30 (HD6)" group-title="Eventi di oggi",[ES] Real Sociedad x Getafe - 13/12/2026 17:30 (HD6)
-https://sportsonliinne.click/channels/hd/hd6.php
-#EXTINF:-1 tvg-name="[PT] Real Sociedad x Getafe - 13/12/2026 17:30 (ELEVEN3)" group-title="Eventi di oggi",[PT] Real Sociedad x Getafe - 13/12/2026 17:30 (ELEVEN3)
-https://sportsonliinne.click/channels/pt/eleven3.php
-#EXTINF:-1 tvg-name="[PT] Rugby: Racing 92 x Gloucester Rugby - 13/12/2026 17:30 (SPORTTV4)" group-title="Eventi di oggi",[PT] Rugby: Racing 92 x Gloucester Rugby - 13/12/2026 17:30 (SPORTTV4)
-https://sportsonliinne.click/channels/pt/sporttv4.php
-#EXTINF:-1 tvg-name="[PT] Vitória Guimarães x Alverca - 13/12/2026 18:00 (SPORTTV2)" group-title="Eventi di oggi",[PT] Vitória Guimarães x Alverca - 13/12/2026 18:00 (SPORTTV2)
-https://sportsonliinne.click/channels/pt/sporttv2.php
-#EXTINF:-1 tvg-name="[DE] Werder Bremen x Bayer Leverkusen - 13/12/2026 18:30 (HD3)" group-title="Eventi di oggi",[DE] Werder Bremen x Bayer Leverkusen - 13/12/2026 18:30 (HD3)
-https://sportsonliinne.click/channels/hd/hd3.php
-#EXTINF:-1 tvg-name="[BR] Crystal Palace x Manchester United - 13/12/2026 19:00 (BR3)" group-title="Eventi di oggi",[BR] Crystal Palace x Manchester United - 13/12/2026 19:00 (BR3)
-https://sportsonliinne.click/channels/bra/br3.php
-#EXTINF:-1 tvg-name="[EN] Crystal Palace x Manchester United - 13/12/2026 19:00 (HD10)" group-title="Eventi di oggi",[EN] Crystal Palace x Manchester United - 13/12/2026 19:00 (HD10)
-https://sportsonliinne.click/channels/hd/hd10.php
-#EXTINF:-1 tvg-name="[EN] Darts: World Darts Championship - 13/12/2026 19:00 (HD1)" group-title="Eventi di oggi",[EN] Darts: World Darts Championship - 13/12/2026 19:00 (HD1)
-https://sportsonliinne.click/channels/hd/hd1.php
-#EXTINF:-1 tvg-name="[NL] Ajax x Cambuur - 13/12/2026 19:00 (HD9)" group-title="Eventi di oggi",[NL] Ajax x Cambuur - 13/12/2026 19:00 (HD9)
-https://sportsonliinne.click/channels/hd/hd9.php
-#EXTINF:-1 tvg-name="[PT] Crystal Palace x Manchester United - 13/12/2026 19:00 (ELEVEN1)" group-title="Eventi di oggi",[PT] Crystal Palace x Manchester United - 13/12/2026 19:00 (ELEVEN1)
-https://sportsonliinne.click/channels/pt/eleven1.php
-#EXTINF:-1 tvg-name="[PT] Futsal: Benfica x Braga - 13/12/2026 19:30 (SPORTTV3)" group-title="Eventi di oggi",[PT] Futsal: Benfica x Braga - 13/12/2026 19:30 (SPORTTV3)
-https://sportsonliinne.click/channels/pt/sporttv3.php
-#EXTINF:-1 tvg-name="[PT] Hockey: Sporting x Porto - 13/12/2026 19:30 (ELEVEN3)" group-title="Eventi di oggi",[PT] Hockey: Sporting x Porto - 13/12/2026 19:30 (ELEVEN3)
-https://sportsonliinne.click/channels/pt/eleven3.php
-#EXTINF:-1 tvg-name="[BR] Napoli x Milan - 13/12/2026 19:45 (BR2)" group-title="Eventi di oggi",[BR] Napoli x Milan - 13/12/2026 19:45 (BR2)
-https://sportsonliinne.click/channels/bra/br2.php
-#EXTINF:-1 tvg-name="[EN] Napoli x Milan - 13/12/2026 19:45 (HD5)" group-title="Eventi di oggi",[EN] Napoli x Milan - 13/12/2026 19:45 (HD5)
+#EXTINF:-1 tvg-name="[EN] NBA: Orlando Magic @ Philadelphia 76ers - 14/12/2026 00:00 (HD5)" group-title="Eventi di oggi",[EN] NBA: Orlando Magic @ Philadelphia 76ers - 14/12/2026 00:00 (HD5)
 https://sportsonliinne.click/channels/hd/hd5.php
-#EXTINF:-1 tvg-name="[EN] Olympique Lyonnais x Olympique Marseille - 13/12/2026 19:45 (HD4)" group-title="Eventi di oggi",[EN] Olympique Lyonnais x Olympique Marseille - 13/12/2026 19:45 (HD4)
-https://sportsonliinne.click/channels/hd/hd4.php
-#EXTINF:-1 tvg-name="[PT] Napoli x Milan - 13/12/2026 19:45 (SPORTTV4)" group-title="Eventi di oggi",[PT] Napoli x Milan - 13/12/2026 19:45 (SPORTTV4)
-https://sportsonliinne.click/channels/pt/sporttv4.php
-#EXTINF:-1 tvg-name="[BR] Real Madrid x Osasuna - 13/12/2026 20:00 (BR4)" group-title="Eventi di oggi",[BR] Real Madrid x Osasuna - 13/12/2026 20:00 (BR4)
-https://sportsonliinne.click/channels/bra/br4.php
-#EXTINF:-1 tvg-name="[EN] Real Madrid x Osasuna - 13/12/2026 20:00 (HD2)" group-title="Eventi di oggi",[EN] Real Madrid x Osasuna - 13/12/2026 20:00 (HD2)
-https://sportsonliinne.click/channels/hd/hd2.php
-#EXTINF:-1 tvg-name="[ES] Real Madrid x Osasuna - 13/12/2026 20:00 (HD6)" group-title="Eventi di oggi",[ES] Real Madrid x Osasuna - 13/12/2026 20:00 (HD6)
-https://sportsonliinne.click/channels/hd/hd6.php
-#EXTINF:-1 tvg-name="[PT] Real Madrid x Osasuna - 13/12/2026 20:00 (ELEVEN2)" group-title="Eventi di oggi",[PT] Real Madrid x Osasuna - 13/12/2026 20:00 (ELEVEN2)
-https://sportsonliinne.click/channels/pt/eleven2.php
-#EXTINF:-1 tvg-name="[PT] Porto x Estrela - 13/12/2026 20:30 (SPORTTV1)" group-title="Eventi di oggi",[PT] Porto x Estrela - 13/12/2026 20:30 (SPORTTV1)
+#EXTINF:-1 tvg-name="[PT] NBA: Washington Wizards @ Boston Celtics - 14/12/2026 00:30 (SPORTTV1)" group-title="Eventi di oggi",[PT] NBA: Washington Wizards @ Boston Celtics - 14/12/2026 00:30 (SPORTTV1)
 https://sportsonliinne.click/channels/pt/sporttv1.php
-#EXTINF:-1 tvg-name="[PT] NBA: Toronto Raptors @ Oklahoma City Thunder - 13/12/2026 20:30 (SPORTTV2)" group-title="Eventi di oggi",[PT] NBA: Toronto Raptors @ Oklahoma City Thunder - 13/12/2026 20:30 (SPORTTV2)
-https://sportsonliinne.click/channels/pt/sporttv2.php
-#EXTINF:-1 tvg-name="[EN] NFL: Rams @ 49ers - 13/12/2026 23:00 (HD1)" group-title="Eventi di oggi",[EN] NFL: Rams @ 49ers - 13/12/2026 23:00 (HD1)
+#EXTINF:-1 tvg-name="[EN] NFL: Steelers @ Jaguars - 14/12/2026 01:00 (HD1)" group-title="Eventi di oggi",[EN] NFL: Steelers @ Jaguars - 14/12/2026 01:00 (HD1)
 https://sportsonliinne.click/channels/hd/hd1.php
-#EXTINF:-1 tvg-name="[PT] NBA: Houston Rockets @ Chicago Bulls - 13/12/2026 23:00 (SPORTTV2)" group-title="Eventi di oggi",[PT] NBA: Houston Rockets @ Chicago Bulls - 13/12/2026 23:00 (SPORTTV2)
+#EXTINF:-1 tvg-name="[EN] NBA: New Orleans Pelicans @ Los Angeles Lakers - 14/12/2026 03:00 (HD2)" group-title="Eventi di oggi",[EN] NBA: New Orleans Pelicans @ Los Angeles Lakers - 14/12/2026 03:00 (HD2)
+https://sportsonliinne.click/channels/hd/hd2.php
+#EXTINF:-1 tvg-name="[EN] Gaziantep FK x Beşiktaş - 14/12/2026 17:00 (HD5)" group-title="Eventi di oggi",[EN] Gaziantep FK x Beşiktaş - 14/12/2026 17:00 (HD5)
+https://sportsonliinne.click/channels/hd/hd5.php
+#EXTINF:-1 tvg-name="[ES] Kifisia x OFI - 14/12/2026 17:00 (HD9)" group-title="Eventi di oggi",[ES] Kifisia x OFI - 14/12/2026 17:00 (HD9)
+https://sportsonliinne.click/channels/hd/hd9.php
+#EXTINF:-1 tvg-name="[PT] Gaziantep FK x Beşiktaş - 14/12/2026 17:00 (SPORTTV1)" group-title="Eventi di oggi",[PT] Gaziantep FK x Beşiktaş - 14/12/2026 17:00 (SPORTTV1)
+https://sportsonliinne.click/channels/pt/sporttv1.php
+#EXTINF:-1 tvg-name="[PT] Atalanta x Genoa - 14/12/2026 17:30 (SPORTTV2)" group-title="Eventi di oggi",[PT] Atalanta x Genoa - 14/12/2026 17:30 (SPORTTV2)
 https://sportsonliinne.click/channels/pt/sporttv2.php
+#EXTINF:-1 tvg-name="[ES] Piast Gliwice x Zagłębie Lubin - 14/12/2026 18:00 (HD10)" group-title="Eventi di oggi",[ES] Piast Gliwice x Zagłębie Lubin - 14/12/2026 18:00 (HD10)
+https://sportsonliinne.click/channels/hd/hd10.php
+#EXTINF:-1 tvg-name="[PT] Benfica B x Vizela - 14/12/2026 18:00 (BTV)" group-title="Eventi di oggi",[PT] Benfica B x Vizela - 14/12/2026 18:00 (BTV)
+https://sportsonliinne.click/channels/pt/btv.php
+#EXTINF:-1 tvg-name="[PT] Felgueiras 1932 x Torreense - 14/12/2026 18:45 (SPORTTV3)" group-title="Eventi di oggi",[PT] Felgueiras 1932 x Torreense - 14/12/2026 18:45 (SPORTTV3)
+https://sportsonliinne.click/channels/pt/sporttv3.php
+#EXTINF:-1 tvg-name="[PT] NHL: Buffalo Sabres @ Ottawa Senators - 14/12/2026 19:00 (SPORTTV4)" group-title="Eventi di oggi",[PT] NHL: Buffalo Sabres @ Ottawa Senators - 14/12/2026 19:00 (SPORTTV4)
+https://sportsonliinne.click/channels/pt/sporttv4.php
+#EXTINF:-1 tvg-name="[ES] Eldense x FC Andorra - 14/12/2026 19:30 (HD11)" group-title="Eventi di oggi",[ES] Eldense x FC Andorra - 14/12/2026 19:30 (HD11)
+https://sportsonliinne.click/channels/hd/hd11.php
+#EXTINF:-1 tvg-name="[PT] Eldense x FC Andorra - 14/12/2026 19:30 (ELEVEN3)" group-title="Eventi di oggi",[PT] Eldense x FC Andorra - 14/12/2026 19:30 (ELEVEN3)
+https://sportsonliinne.click/channels/pt/eleven3.php
+#EXTINF:-1 tvg-name="[BR] Juventus x Monza - 14/12/2026 19:45 (BR4)" group-title="Eventi di oggi",[BR] Juventus x Monza - 14/12/2026 19:45 (BR4)
+https://sportsonliinne.click/channels/bra/br4.php
+#EXTINF:-1 tvg-name="[EN] Sochaux x Montpellier - 14/12/2026 19:45 (HD4)" group-title="Eventi di oggi",[EN] Sochaux x Montpellier - 14/12/2026 19:45 (HD4)
+https://sportsonliinne.click/channels/hd/hd4.php
+#EXTINF:-1 tvg-name="[ES] Juventus x Monza - 14/12/2026 19:45 (HD8)" group-title="Eventi di oggi",[ES] Juventus x Monza - 14/12/2026 19:45 (HD8)
+https://sportsonliinne.click/channels/hd/hd8.php
+#EXTINF:-1 tvg-name="[PT] Juventus x Monza - 14/12/2026 19:45 (SPORTTV2)" group-title="Eventi di oggi",[PT] Juventus x Monza - 14/12/2026 19:45 (SPORTTV2)
+https://sportsonliinne.click/channels/pt/sporttv2.php
+#EXTINF:-1 tvg-name="[BR] Hull City x Tottenham Hotspur - 14/12/2026 20:00 (BR2)" group-title="Eventi di oggi",[BR] Hull City x Tottenham Hotspur - 14/12/2026 20:00 (BR2)
+https://sportsonliinne.click/channels/bra/br2.php
+#EXTINF:-1 tvg-name="[EN] Hull City x Tottenham Hotspur - 14/12/2026 20:00 (HD1)" group-title="Eventi di oggi",[EN] Hull City x Tottenham Hotspur - 14/12/2026 20:00 (HD1)
+https://sportsonliinne.click/channels/hd/hd1.php
+#EXTINF:-1 tvg-name="[EN] Espanyol x Celta de Vigo - 14/12/2026 20:00 (HD2)" group-title="Eventi di oggi",[EN] Espanyol x Celta de Vigo - 14/12/2026 20:00 (HD2)
+https://sportsonliinne.click/channels/hd/hd2.php
+#EXTINF:-1 tvg-name="[ES] Espanyol x Celta de Vigo - 14/12/2026 20:00 (HD6)" group-title="Eventi di oggi",[ES] Espanyol x Celta de Vigo - 14/12/2026 20:00 (HD6)
+https://sportsonliinne.click/channels/hd/hd6.php
+#EXTINF:-1 tvg-name="[PT] Hull City x Tottenham Hotspur - 14/12/2026 20:00 (ELEVEN1)" group-title="Eventi di oggi",[PT] Hull City x Tottenham Hotspur - 14/12/2026 20:00 (ELEVEN1)
+https://sportsonliinne.click/channels/pt/eleven1.php
+#EXTINF:-1 tvg-name="[PT] Espanyol x Celta de Vigo - 14/12/2026 20:00 (ELEVEN2)" group-title="Eventi di oggi",[PT] Espanyol x Celta de Vigo - 14/12/2026 20:00 (ELEVEN2)
+https://sportsonliinne.click/channels/pt/eleven2.php
+#EXTINF:-1 tvg-name="[BR] Benfica x Sporting Braga - 14/12/2026 20:15 (BR6)" group-title="Eventi di oggi",[BR] Benfica x Sporting Braga - 14/12/2026 20:15 (BR6)
+https://sportsonliinne.click/channels/bra/br6.php
+#EXTINF:-1 tvg-name="[EN] Benfica x Sporting Braga - 14/12/2026 20:15 (HD5)" group-title="Eventi di oggi",[EN] Benfica x Sporting Braga - 14/12/2026 20:15 (HD5)
+https://sportsonliinne.click/channels/hd/hd5.php
+#EXTINF:-1 tvg-name="[PT] Benfica x Sporting Braga - 14/12/2026 20:15 (BTV)" group-title="Eventi di oggi",[PT] Benfica x Sporting Braga - 14/12/2026 20:15 (BTV)
+https://sportsonliinne.click/channels/pt/btv.php
+#EXTINF:-1 tvg-name="[PT] Chaves x Porto B - 14/12/2026 20:45 (SPORTTV1)" group-title="Eventi di oggi",[PT] Chaves x Porto B - 14/12/2026 20:45 (SPORTTV1)
+https://sportsonliinne.click/channels/pt/sporttv1.php
