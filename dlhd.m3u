@@ -7,6 +7,8 @@ https://thedaddy.li/stream/stream-59.php
 https://thedaddy.li/stream/stream-877.php
 #EXTINF:-1 tvg-id="dlhd-live-878" tvg-name="[IT] 20:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) [V1]" group-title="Eventi Live IT",[IT] 20:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) [V1]
 https://thedaddy.li/stream/stream-878.php
+#EXTINF:-1 tvg-id="dlhd-live-6" tvg-name="[IT] 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹 (Sky Sport 253 Italia - ID 6) [V1]" group-title="Eventi Live IT",[IT] 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹 (Sky Sport 253 Italia - ID 6) [V1]
+https://thedaddy.li/stream/stream-6.php
 #EXTINF:-1 tvg-id="dlhd-857-v1" tvg-name="[IT] 20 Mediaset Italy ID: 857 (ID 857) - V1" group-title="Italia",[IT] 20 Mediaset Italy ID: 857 (ID 857) - V1
 https://thedaddy.li/stream/stream-857.php
 #EXTINF:-1 tvg-id="dlhd-857-v2" tvg-name="[IT] 20 Mediaset Italy ID: 857 (ID 857) - V2" group-title="Italia",[IT] 20 Mediaset Italy ID: 857 (ID 857) - V2
@@ -247,6 +249,14 @@ https://thedaddy.li/cast/stream-869.php
 https://thedaddy.li/watch/stream-869.php
 #EXTINF:-1 tvg-id="dlhd-869-v4" tvg-name="[IT] Sky Sport 24 Italy ID: 869 (ID 869) - V4" group-title="Italia",[IT] Sky Sport 24 Italy ID: 869 (ID 869) - V4
 https://thedaddy.li/plus/stream-869.php
+#EXTINF:-1 tvg-id="dlhd-6-v1" tvg-name="[IT] Sky Sport 253 Italia (ID 6) - V1 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]" group-title="Italia",[IT] Sky Sport 253 Italia (ID 6) - V1 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]
+https://thedaddy.li/stream/stream-6.php
+#EXTINF:-1 tvg-id="dlhd-6-v2" tvg-name="[IT] Sky Sport 253 Italia (ID 6) - V2 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]" group-title="Italia",[IT] Sky Sport 253 Italia (ID 6) - V2 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]
+https://thedaddy.li/cast/stream-6.php
+#EXTINF:-1 tvg-id="dlhd-6-v3" tvg-name="[IT] Sky Sport 253 Italia (ID 6) - V3 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]" group-title="Italia",[IT] Sky Sport 253 Italia (ID 6) - V3 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]
+https://thedaddy.li/watch/stream-6.php
+#EXTINF:-1 tvg-id="dlhd-6-v4" tvg-name="[IT] Sky Sport 253 Italia (ID 6) - V4 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]" group-title="Italia",[IT] Sky Sport 253 Italia (ID 6) - V4 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]
+https://thedaddy.li/plus/stream-6.php
 #EXTINF:-1 tvg-id="dlhd-462-v1" tvg-name="[IT] Sky Sport Arena Italy ID: 462 (ID 462) - V1" group-title="Italia",[IT] Sky Sport Arena Italy ID: 462 (ID 462) - V1
 https://thedaddy.li/stream/stream-462.php
 #EXTINF:-1 tvg-id="dlhd-462-v2" tvg-name="[IT] Sky Sport Arena Italy ID: 462 (ID 462) - V2" group-title="Italia",[IT] Sky Sport Arena Italy ID: 462 (ID 462) - V2
