@@ -3,12 +3,16 @@ import csv
 import datetime
 import difflib
 import glob
+import gzip
 import io
 import re
+import xml.etree.ElementTree as ET
 import zipfile
 import requests
 
 TARGET_FILES = {"dlhd.m3u", "italia.m3u"}
+EPG_URL = "https://www.open-epg.com/files/italy.xml.gz"
+
 HDR_DEFAULT = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -19,46 +23,268 @@ HDR_WIKI = {
     "User-Agent": "ListaM3U-LogoBot/1.0 (https://github.com/jodhdevy/Lista-mp3u)"
 }
 
-DLHD_ID_MAP = {
-    "850": ["rai1"],
-    "851": ["rai2"],
-    "852": ["rai3"],
-    "853": ["rai4"],
-    "854": ["italia1"],
-    "855": ["la7"],
-    "856": ["la7d"],
-    "857": ["20", "20mediaset", "mediaset20"],
-    "858": ["raipremium"],
-    "859": ["skycinemacollection", "skycinemauno"],
-    "860": ["skycinemauno"],
-    "861": ["skycinemaaction", "skycinemauno"],
-    "862": ["skycinemacomedy", "skycinemauno"],
-    "863": ["skycinemauno24", "skycinemauno"],
-    "864": ["skycinemaromance", "skycinemauno"],
-    "865": ["skycinemafamily", "skycinemauno"],
-    "867": ["skycinemadrama", "skycinemauno"],
-    "868": ["skycinemasuspense", "skycinemauno"],
-    "869": ["skysport24", "skysportuno"],
-    "870": ["skysportcalcio", "skysportuno"],
-    "871": ["skysportcalcio", "skycalcio1", "skysport251"],
-    "872": ["skysportcalcio", "skycalcio2", "skysport252"],
-    "873": ["skysportcalcio", "skycalcio3", "skysport253"],
-    "874": ["skysportcalcio", "skycalcio4", "skysport254"],
-    "875": ["skysportbasket", "skysportnba", "skysportuno"],
-    "877": ["zonadazn", "dazn1", "dazn"],
-    "878": ["eurosport1"],
-    "879": ["eurosport2"],
-    "880": ["skyserie", "skyuno"],
-    "881": ["skyuno"],
-    "882": ["raisport", "raisportpiuhd"],
-    "362": ["skyatlantic", "skyuno"],
-    "460": ["skysportmax", "skysportuno"],
-    "461": ["skysportuno"],
-    "462": ["skysportarena", "skysportuno"],
-    "574": ["skysportgolf", "skysportsgolf", "skysportuno"],
-    "575": ["skysportmotogp", "skysportuno"],
-    "576": ["skysporttennis", "skysportuno"],
-    "577": ["skysportf1", "skysportuno"],
+# Mappatura ID DLHD -> (chiave_logo, tvg_id_open_epg)
+DLHD_MAP = {
+    "850": (["rai1"], "Rai1.it"),
+    "851": (["rai2"], "Rai2.it"),
+    "852": (["rai3"], "Rai3.it"),
+    "853": (["rai4"], "Rai4.it"),
+    "854": (["italia1"], "Italia1.it"),
+    "855": (["la7"], "La7.it"),
+    "856": (["la7d"], "La7D.it"),
+    "857": (["20", "20mediaset", "mediaset20"], "20Mediaset.it"),
+    "858": (["raipremium"], "RaiPremium.it"),
+    "859": (["skycinemacollection", "skycinemauno"], "SkyCinemaCollection.it"),
+    "860": (["skycinemauno"], "SkyCinemaUno.it"),
+    "861": (["skycinemaaction", "skycinemauno"], "SkyCinemaAction.it"),
+    "862": (["skycinemacomedy", "skycinemauno"], "SkyCinemaComedy.it"),
+    "863": (["skycinemauno24", "skycinemauno"], "SkyCinemaUnoPlus24.it"),
+    "864": (["skycinemaromance", "skycinemauno"], "SkyCinemaRomance.it"),
+    "865": (["skycinemafamily", "skycinemauno"], "SkyCinemaFamily.it"),
+    "867": (["skycinemadrama", "skycinemauno"], "SkyCinemaDrama.it"),
+    "868": (["skycinemasuspense", "skycinemauno"], "SkyCinemaSuspense.it"),
+    "869": (["skysport24", "skysportuno"], "SkySport24.it"),
+    "870": (["skysportcalcio", "skysportuno"], "SkySportCalcio.it"),
+    "871": (["skysportcalcio", "skycalcio1", "skysport251"], "SkySport251.it"),
+    "872": (["skysportcalcio", "skycalcio2", "skysport252"], "SkySport252.it"),
+    "873": (["skysportcalcio", "skycalcio3", "skysport253"], "SkySport253.it"),
+    "874": (["skysportcalcio", "skycalcio4", "skysport254"], "SkySport254.it"),
+    "875": (["skysportbasket", "skysportnba", "skysportuno"], "SkySportNBA.it"),
+    "877": (["zonadazn", "dazn1", "dazn"], "ZonaDazn.it"),
+    "878": (["eurosport1"], "Eurosport.it"),
+    "879": (["eurosport2"], "Eurosport2.it"),
+    "880": (["skyserie", "skyuno"], "SkySerie.it"),
+    "881": (["skyuno"], "SkyUno.it"),
+    "882": (["raisport", "raisportpiuhd"], "RaiSport.it"),
+    "362": (["skyatlantic", "skyuno"], "SkyAtlantic.it"),
+    "460": (["skysportmax", "skysportuno"], "SkySportMax.it"),
+    "461": (["skysportuno"], "SkySportUno.it"),
+    "462": (["skysportarena", "skysportuno"], "SkySportArena.it"),
+    "574": (["skysportgolf", "skysportsgolf", "skysportuno"], "SkySportGolf.it"),
+    "575": (["skysportmotogp", "skysportuno"], "SkySportMotoGP.it"),
+    "576": (["skysporttennis", "skysportuno"], "SkySportTennis.it"),
+    "577": (["skysportf1", "skysportuno"], "SkySportF1.it"),
+}
+
+# Mappatura chiave normalizzata -> tvg-id esatto di Open-EPG (italy.xml.gz)
+EPG_ID_MAP = {
+    "20mediaset": "20Mediaset.it",
+    "mediaset20": "20Mediaset.it",
+    "canale20": "Canale20.it",
+    "27twentyseven": "27Twentyseven.it",
+    "twentyseven": "TwentySeven.it",
+    "acisporttv": "ACISportTv.it",
+    "aljazeera": "Aljazeera.it",
+    "aljazeerainternational": "AlJazeeraInternational.it",
+    "aljazeeraintl": "AlJazeeraIntl.it",
+    "almatv": "AlmaTV.it",
+    "alice": "AlmaTV.it",
+    "automoto": "Automoto.it",
+    "bloomberg": "Bloomberg.it",
+    "bloombergtv": "Bloomberg.it",
+    "bloombergtvemeaevent": "Bloomberg.it",
+    "boing": "Boing.it",
+    "boingplus": "BoingPlus.it",
+    "boomerang": "Boomerang.it",
+    "boomerang1": "BoomerangPlus1.it",
+    "cacciaepesca": "CACCIAEPesca.it",
+    "caccia": "CACCIAEPesca.it",
+    "pesca": "PescaECaccia.it",
+    "pescaecaccia": "PescaECaccia.it",
+    "canale5": "Canale5.it",
+    "cartoonito": "Cartoonito.it",
+    "cartoonnetwork": "CartoonNetwork.it",
+    "cicrimeinvestigation": "CICrimeInvestigation.it",
+    "crimeinv": "CICrimeInvestigation.it",
+    "cielo": "Cielo.it",
+    "cine34": "Cine34.it",
+    "cine34mediaset": "Cine34.it",
+    "classcnbc": "ClassCNBC.it",
+    "classica": "Classica.it",
+    "clubtv": "ClubTV.it",
+    "cnbc": "CNBC.it",
+    "cnnintl": "CNNIntl.it",
+    "comedycentral": "ComedyCentral.it",
+    "dazn1": "DAZN1.it",
+    "dazn2": "DAZN2.it",
+    "zonadazn": "ZonaDazn.it",
+    "daznzona": "ZonaDazn.it",
+    "deajunior": "DeAJunior.it",
+    "deakids": "DeAKids.it",
+    "deejaytv": "DeejayTV.it",
+    "discoverychannel": "DiscoveryChannel.it",
+    "discoveryturbo": "DiscoveryTurbo.it",
+    "dmax": "Dmax.it",
+    "discoverydmax": "Dmax.it",
+    "donnatv": "DonnaTv.it",
+    "equtv": "EQUtv.it",
+    "uniresat": "UnireSat.it",
+    "eurosport": "Eurosport.it",
+    "eurosport1": "Eurosport.it",
+    "eurosport2": "Eurosport2.it",
+    "eurosport4timvision": "Eurosport.it",
+    "eurosport6timvision": "Eurosport2.it",
+    "focus": "Focus.it",
+    "discoveryfocus": "Focus.it",
+    "foodnetwork": "FoodNetwork.it",
+    "foxbusiness": "FoxBusiness.it",
+    "foxnews": "FoxNews.it",
+    "france24": "France24.it",
+    "frisbee": "Frisbee.it",
+    "gamberorosso": "GamberoRosso.it",
+    "giallo": "Giallo.it",
+    "discoverygiallo": "Giallo.it",
+    "hgtv": "Hgtv.it",
+    "history": "History.it",
+    "horsetv": "HorseTV.it",
+    "intertv": "InterTV.it",
+    "iris": "Iris.it",
+    "mediasetiris": "Iris.it",
+    "italia1": "Italia1.it",
+    "italiauno": "ItaliaUno.it",
+    "italia2": "MediasetItalia2.it",
+    "mediasetitalia2": "MediasetItalia2.it",
+    "italiana": "Italiana.it",
+    "k2": "K2.it",
+    "discoveryk2": "K2.it",
+    "kbsworld": "KbsWorld.it",
+    "la5": "La5.it",
+    "la7": "La7.it",
+    "la7cinema": "LA7Cinema.it",
+    "la7d": "La7D.it",
+    "marcopolotravel": "MarcopoloTravel.it",
+    "mediasetextra": "MediasetExtra.it",
+    "tgcom24": "MediasetTgcom24.it",
+    "mediasettgcom24": "MediasetTgcom24.it",
+    "milantv": "MilanTV.it",
+    "motortrend": "MotorTrend.it",
+    "discoverymotortrend": "MotorTrend.it",
+    "mtv": "MTV.it",
+    "museum": "Museum.it",
+    "nhkworld": "NhkWorld.it",
+    "nickelodeon": "Nickelodeon.it",
+    "nickjr": "NickJr.it",
+    "nickjunior": "NickJunior.it",
+    "nove": "Nove.it",
+    "discoverynove": "Nove.it",
+    "qvc": "QVC.it",
+    "r101": "R101.it",
+    "r101tv": "R101tv.it",
+    "radio105": "Radio105.it",
+    "radiofreccia": "RADIOFRECCIA.it",
+    "radioitaliatrendtv": "RadioItaliaTrendTv.it",
+    "radioitaliatv": "RadioItaliaTV.it",
+    "radiomontecarlo": "RadioMonteCarlo.it",
+    "radionorbatv": "RadionorbaTV.it",
+    "rai1": "Rai1.it",
+    "rai2": "Rai2.it",
+    "rai3": "Rai3.it",
+    "rai4": "Rai4.it",
+    "rai5": "Rai5.it",
+    "raigulp": "RaiGulp.it",
+    "raimovie": "RaiMovie.it",
+    "rainews": "RaiNews.it",
+    "rainews24": "RaiNews24.it",
+    "raipremium": "RaiPremium.it",
+    "rairadio2": "RaiRadio2.it",
+    "raiscuola": "RaiScuola.it",
+    "raisport": "RaiSport.it",
+    "raisport1": "RaiSport1.it",
+    "raisportplus": "RaiSportPlus.it",
+    "raistoria": "RaiStoria.it",
+    "raiyoyo": "RaiYoyo.it",
+    "rdssocialtv": "RdsSocialTv.it",
+    "realtime": "RealTime.it",
+    "rete4": "Rete4.it",
+    "rmc": "Rmc.it",
+    "rsila1": "RSILA1.it",
+    "rsila2": "RSILA2.it",
+    "rtl1025": "RTL1025.it",
+    "sanmarinortv": "SanMarinoRTV.it",
+    "sanmarinortvsport": "SanMarinoRTVSport.it",
+    "smtvsanmarino": "SMtvSanMarino.it",
+    "sisolocalcio": "SiSoloCalcio.it",
+    "solocalcio": "Solocalcio.it",
+    "sportsolocalcio": "Solocalcio.it",
+    "sportitalia": "Sportitalia.it",
+    "sportitaliaplus": "Sportitalia.it",
+    "skyadventure": "SkyAdventure.it",
+    "skyarte": "SkyArte.it",
+    "skyatlantic": "SkyAtlantic.it",
+    "skycinemaaction": "SkyCinemaAction.it",
+    "skycinemacollection": "SkyCinemaCollection.it",
+    "skycinemacomedy": "SkyCinemaComedy.it",
+    "skycinemacult": "SkyCinemaCult.it",
+    "skycinemadrama": "SkyCinemaDrama.it",
+    "skycinemadue": "SkyCinemaDue.it",
+    "skycinemafamily": "SkyCinemaFamily.it",
+    "skycinemaromance": "SkyCinemaRomance.it",
+    "skycinemasuspense": "SkyCinemaSuspense.it",
+    "skycinemauno": "SkyCinemaUno.it",
+    "skycinemauno24": "SkyCinemaUnoPlus24.it",
+    "skycinemastories": "SkyCollection.it",
+    "skycollection": "SkyCollection.it",
+    "skyclassica": "SkyClassica.it",
+    "skycrime": "SkyCrime.it",
+    "skydocumentaries": "SkyDocumentaries.it",
+    "skyinvestigation": "SkyInvestigation.it",
+    "skynature": "SkyNature.it",
+    "skynews": "SkyNews.it",
+    "skyserie": "SkySerie.it",
+    "skysport": "SkySport.it",
+    "skysport24": "SkySport24.it",
+    "skysport251": "SkySport251.it",
+    "skycalcio1": "SkySport251.it",
+    "skysport252": "SkySport252.it",
+    "skycalcio2": "SkySport252.it",
+    "skysport253": "SkySport253.it",
+    "skycalcio3": "SkySport253.it",
+    "skysport254": "SkySport254.it",
+    "skycalcio4": "SkySport254.it",
+    "skysport255": "SkySport255.it",
+    "skysport256": "SkySport256.it",
+    "skysport257": "SkySport257.it",
+    "skysport258": "SkySport258.it",
+    "skysport259": "SkySport259.it",
+    "skysport260": "SkySport260.it",
+    "skysport261": "SkySport261.it",
+    "skysportarena": "SkySportArena.it",
+    "skysportsarena": "SkySportArena.it",
+    "skysportcalcio": "SkySportCalcio.it",
+    "skysportcalcioit": "SkySportCalcio.it",
+    "skysportseriea": "SkySportCalcio.it",
+    "skysportfootball": "SkySportCalcio.it",
+    "skysportf1": "SkySportF1.it",
+    "skysportgolf": "SkySportGolf.it",
+    "skysportsgolf": "SkySportGolf.it",
+    "skysportlegend": "SkySportLegend.it",
+    "skysportmax": "SkySportMax.it",
+    "skysportmix": "SkySportMix.it",
+    "skysportmotogp": "SkySportMotoGP.it",
+    "skysportnba": "SkySportNBA.it",
+    "skysportbasket": "SkySportNBA.it",
+    "skysporttennis": "SkySportTennis.it",
+    "skysportuno": "SkySportUno.it",
+    "skysportunoit": "SkySportUno.it",
+    "skytg24": "SkyTG24.it",
+    "skyuno": "SkyUno.it",
+    "skyunoplus": "SkyUnoPlus.it",
+    "super": "Super.it",
+    "supertennis": "SuperTennis.it",
+    "skysupertennis": "SuperTennis.it",
+    "telecampione": "Telecampione.it",
+    "topcalcio24": "TopCalcio24.it",
+    "topcrime": "TopCrime.it",
+    "travelxp": "Travelxp.it",
+    "trm": "Trm.it",
+    "trmh24": "TRMH24.it",
+    "trtworld": "Trtworld.it",
+    "tv2000": "TV2000.it",
+    "tv8": "Tv8.it",
+    "value24tv": "VALUE24TV.it",
+    "virginradio": "VirginRadio.it",
+    "warnertv": "WarnerTV.it",
+    "wedobigstories": "WedoBigStories.it",
 }
 
 ALIASES = {
@@ -219,6 +445,7 @@ def norm(s: str) -> str:
 
 def main():
     db = {}
+    epg_lookup = {k: v for k, v in EPG_ID_MAP.items()}
 
     def add_db(k: str, url: str, prio: int):
         if not k or not url.startswith("http"):
@@ -227,7 +454,35 @@ def main():
         if not any(u == url for _, u in lst):
             lst.append((prio, url))
 
-    # 1. Scarica archivio ZIP tv-logos (branch master con fallback su main)
+    # 1. Scarica ed estrai Open-EPG Italy (tvg-id + eventuali loghi <icon>)
+    epg_channels_count = 0
+    epg_logos_count = 0
+    try:
+        epg_resp = requests.get(EPG_URL, headers=HDR_DEFAULT, timeout=30)
+        epg_resp.raise_for_status()
+        xml_bytes = gzip.decompress(epg_resp.content)
+        root = ET.fromstring(xml_bytes)
+        for ch in root.findall("channel"):
+            cid = (ch.attrib.get("id") or "").strip()
+            if not cid:
+                continue
+            epg_channels_count += 1
+            base_id = re.sub(r"\.it$", "", cid, flags=re.I)
+            epg_lookup.setdefault(norm(base_id), cid)
+            for dn in ch.findall("display-name"):
+                if dn.text:
+                    dn_clean = re.sub(r"\.it$", "", dn.text.strip(), flags=re.I)
+                    epg_lookup.setdefault(norm(dn_clean), cid)
+            icon_el = ch.find("icon")
+            if icon_el is not None:
+                icon_src = (icon_el.attrib.get("src") or "").strip()
+                if icon_src.startswith("http"):
+                    add_db(norm(base_id), icon_src, 1)
+                    epg_logos_count += 1
+    except Exception as e:
+        print("Avviso Open-EPG:", e)
+
+    # 2. Scarica archivio ZIP tv-logos (branch master con fallback su main)
     tv_logos_count = 0
     for branch in ("master", "main"):
         try:
@@ -261,7 +516,7 @@ def main():
         except Exception as e:
             print(f"Avviso tv-logos ZIP ({branch}):", e)
 
-    # 2. Scarica database iptv-org
+    # 3. Scarica database iptv-org
     try:
         ch_txt = requests.get(
             "https://raw.githubusercontent.com/iptv-org/database/master/data/channels.csv",
@@ -293,7 +548,27 @@ def main():
         db[k].sort(key=lambda x: x[0])
 
     keys = list(db.keys())
-    print(f"Database loghi caricato: {len(keys)} voci (tv-logos PNG: {tv_logos_count})")
+    epg_keys = list(epg_lookup.keys())
+    print(
+        f"Database caricato: {len(keys)} voci loghi (tv-logos: {tv_logos_count}, Open-EPG loghi: {epg_logos_count}) "
+        f"| EPG Open-EPG: {epg_channels_count} canali"
+    )
+
+    def resolve_epg_id(title: str, stream_url: str = "") -> str:
+        for src in (title, stream_url):
+            m_id = re.search(r"(?:id\s*[:=-]?\s*|stream[-_/])(\d{2,4})\b", src, flags=re.I)
+            if m_id and m_id.group(1) in DLHD_MAP:
+                return DLHD_MAP[m_id.group(1)][1]
+        k = norm(title)
+        if not k:
+            return ""
+        if k in epg_lookup:
+            return epg_lookup[k]
+        for alias in ALIASES.get(k, []):
+            if alias in epg_lookup:
+                return epg_lookup[alias]
+        m = difflib.get_close_matches(k, epg_keys, n=1, cutoff=0.90)
+        return epg_lookup[m[0]] if m else ""
 
     def get_candidate_urls(title: str, stream_url: str = "", existing_logo: str = "") -> list:
         urls = []
@@ -314,8 +589,8 @@ def main():
 
         for src in (title, stream_url):
             m_id = re.search(r"(?:id\s*[:=-]?\s*|stream[-_/])(\d{2,4})\b", src, flags=re.I)
-            if m_id and m_id.group(1) in DLHD_ID_MAP:
-                for ck in DLHD_ID_MAP[m_id.group(1)]:
+            if m_id and m_id.group(1) in DLHD_MAP:
+                for ck in DLHD_MAP[m_id.group(1)][0]:
                     push_key(ck)
 
         k = norm(title)
@@ -395,49 +670,66 @@ def main():
         entry_resolved[(fn, idx)] = chosen
 
     debug_lines = [
-        f"AGGIORNAMENTO LOGHI (SOLO {', '.join(sorted(TARGET_FILES))}): {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')} UTC",
-        f"VOCI DATABASE LOGHI: {len(keys)} (tv-logos PNG: {tv_logos_count}) | URL VERIFICATI: {len(url_alive)} (validi: {sum(1 for v in url_alive.values() if v)}, rotti: {sum(1 for v in url_alive.values() if not v)})",
+        f"AGGIORNAMENTO LOGHI + EPG (SOLO {', '.join(sorted(TARGET_FILES))}): {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')} UTC",
+        f"EPG OPEN-EPG: {epg_channels_count} canali | DATABASE LOGHI: {len(keys)} voci (tv-logos: {tv_logos_count}, Open-EPG: {epg_logos_count})",
+        f"URL VERIFICATI: {len(url_alive)} (validi: {sum(1 for v in url_alive.values() if v)}, rotti: {sum(1 for v in url_alive.values() if not v)})",
         "",
         "=== RIEPILOGO PER FILE ===",
     ]
     missing_details = []
-    merged = ["#EXTM3U"]
+    merged = [f'#EXTM3U url-tvg="{EPG_URL}"']
 
     for fn, lines in files_data.items():
         if fn.lower() in TARGET_FILES:
-            updated, added, total_ch, with_logo = [], 0, 0, 0
+            updated, added, total_ch, with_logo, with_epg = [], 0, 0, 0, 0
             for idx, line in enumerate(lines):
+                if idx == 0 and line.strip().startswith("#EXTM3U"):
+                    updated.append(f'#EXTM3U url-tvg="{EPG_URL}"')
+                    continue
                 if line.startswith("#EXTINF:") and "," in line:
                     total_ch += 1
                     meta, title = line.rsplit(",", 1)
                     next_url = lines[idx + 1].strip() if idx + 1 < len(lines) else ""
                     chosen = entry_resolved.get((fn, idx), "")
+                    epg_id = resolve_epg_id(title, next_url)
                     m_lg = re.search(r'tvg-logo="(https?://[^"]+)"', meta)
                     old_lg = m_lg.group(1) if m_lg else ""
+
+                    if epg_id:
+                        with_epg += 1
+                        if 'tvg-id="' in meta:
+                            meta = re.sub(r'tvg-id="[^"]*"', f'tvg-id="{epg_id}"', meta)
+                        else:
+                            meta = re.sub(r"^(#EXTINF:[^\s]+)", rf'\1 tvg-id="{epg_id}"', meta, count=1)
 
                     if chosen:
                         if 'tvg-logo="' in meta:
                             meta = re.sub(r'tvg-logo="[^"]*"', f'tvg-logo="{chosen}"', meta)
                         else:
                             meta = f'{meta} tvg-logo="{chosen}"'
-                        line = f"{meta},{title}"
                         if chosen != old_lg:
                             added += 1
                     elif old_lg:
                         meta = re.sub(r'\s*tvg-logo="[^"]*"', "", meta)
-                        line = f"{meta},{title}"
+
+                    line = f"{meta},{title}"
 
                     if re.search(r'tvg-logo="https?://[^"]+"', line):
                         with_logo += 1
                     else:
-                        missing_details.append(f"[{fn}] {title} | key='{norm(title)}' | {next_url}")
+                        missing_details.append(
+                            f"[{fn}] {title} | key='{norm(title)}' | epg='{epg_id or 'NESSUNO'}' | {next_url}"
+                        )
                 updated.append(line)
                 s = line.strip()
                 if s and not s.startswith("#EXTM3U"):
                     merged.append(s)
             with open(fn, "w", encoding="utf-8") as f:
                 f.write(chr(10).join(updated) + chr(10))
-            summary = f"{fn}: {with_logo}/{total_ch} canali con logo (+{added} aggiornati, {total_ch - with_logo} mancanti)"
+            summary = (
+                f"{fn}: loghi {with_logo}/{total_ch} (+{added} aggiornati, {total_ch - with_logo} mancanti) "
+                f"| EPG tvg-id {with_epg}/{total_ch}"
+            )
             print(summary)
             debug_lines.append(summary)
         else:
