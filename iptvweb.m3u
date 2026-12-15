@@ -37,11 +37,11 @@ https://56b50ada2d659.streamlock.net/RN1TV/livestream/playlist.m3u8
 https://5ce9406b73c33.streamlock.net/RSD/ngrp:livestream_all/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] Radio Taormina Sicilia" tvg-logo="https://i.imgur.com/SrhtocV.png" group-title="Unknown",[IT] Radio Taormina Sicilia
 https://stream2.xdevel.com/video1s3-7/stream/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="[IT] Rai 1" group-title="Unknown",[IT] Rai 1
+#EXTINF:-1 tvg-id="" tvg-name="[IT] Rai 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Rai_1_-_Logo_2016.svg/960px-Rai_1_-_Logo_2016.svg.png" group-title="Unknown",[IT] Rai 1
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rai_uno/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="[IT] Rai 2" group-title="Unknown",[IT] Rai 2
+#EXTINF:-1 tvg-id="" tvg-name="[IT] Rai 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Rai_2_-_Logo_2016.svg/960px-Rai_2_-_Logo_2016.svg.png" group-title="Unknown",[IT] Rai 2
 https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/rai_due/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="[IT] Rai 3" group-title="Unknown",[IT] Rai 3
+#EXTINF:-1 tvg-id="" tvg-name="[IT] Rai 3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Rai_3_-_Logo_2016.svg/960px-Rai_3_-_Logo_2016.svg.png" group-title="Unknown",[IT] Rai 3
 https://tgrfriulibis-live.akamaized.net/hls/live/2025579/tgrfriulibis/tgrfriulibis/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] Rai 4" tvg-logo="https://i.imgur.com/sEY21rg.png" group-title="Unknown",[IT] Rai 4
 https://i.imgur.com/sEY21rg.png&quot;],&quot;src&quot;:[1,[[0,&quot;https://mediapolisevent.rai.it/relinker/relinkerServlet.htm?cont=746966&quot;],[0,&quot;http://team-tv.co:81/rai4/index.m3u8&quot;]]],&quot;data-astro-cid-7l64zp7b&quot;:[0,true]}
@@ -65,7 +65,7 @@ https://stream.rdstv.radio/out/v1/ec85f72b87f04555aa41d616d5be41dc/index.m3u8
 https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/REALTIME/CMAF/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] ReggioTV" tvg-logo="https://i.imgur.com/cEwJkRV.png" group-title="Unknown",[IT] ReggioTV
 https://cdn10.streamshow.it/cloud-reggiotv/reggiotv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="[IT] Rete 4" group-title="Unknown",[IT] Rete 4
+#EXTINF:-1 tvg-id="" tvg-name="[IT] Rete 4" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Rete_4_-_Logo_2018.svg/500px-Rete_4_-_Logo_2018.svg.png" group-title="Unknown",[IT] Rete 4
 https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/rete_4/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] Rete 55" tvg-logo="https://i.imgur.com/UtS9YLc.png" group-title="Unknown",[IT] Rete 55
 https://live1.giocabet.tv/stream/6/index.m3u8
@@ -75,11 +75,11 @@ https://sb.top-ix.org/retebiella/streaming/playlist.m3u8
 https://5926fc9c7c5b2.streamlock.net/9094/9094/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] Retemia" tvg-logo="https://i.imgur.com/IbzQpfn.png" group-title="Unknown",[IT] Retemia
 https://5db313b643fd8.streamlock.net/Retemia/Retemia/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="[IT] Reteveneta" group-title="Unknown",[IT] Reteveneta
+#EXTINF:-1 tvg-id="" tvg-name="[IT] Reteveneta" tvg-logo="https://upload.wikimedia.org/wikipedia/it/d/df/Logo_Rete_Veneta.png" group-title="Unknown",[IT] Reteveneta
 https://59d7d6f47d7fc.streamlock.net/reteveneta/reteveneta/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] RTC Telecalabria" tvg-logo="https://i.imgur.com/NnFopuS.png" group-title="Unknown",[IT] RTC Telecalabria
 https://w1.mediastreaming.it/calabriachannel/livestream/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="[IT] RTP" tvg-logo="https://i.imgur.com/cECNvvr.png" group-title="Unknown",[IT] RTP
+#EXTINF:-1 tvg-id="" tvg-name="[IT] RTP" tvg-logo="https://upload.wikimedia.org/wikipedia/it/thumb/8/86/Logo_Radio_Televisione_Peloritana.svg/512px-Logo_Radio_Televisione_Peloritana.svg.png" group-title="Unknown",[IT] RTP
 https://flash2.xdevel.com/rtptv/rtptv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] RTTR Trento" tvg-logo="https://i.imgur.com/6DyzN8M.png" group-title="Unknown",[IT] RTTR Trento
 https://5f204aff97bee.streamlock.net/RTTRlive/livestream/playlist.m3u8
@@ -111,9 +111,9 @@ https://5757bf2aa08e42248fb9b9d620f5d900.msvdn.net/live/S11646715/pE3ax0lT0rBd/p
 http://live.sloode.com:1935/telegranda_live/C2AD-0664-DC75-4744/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] Teleliberta" tvg-logo="https://i.imgur.com/424KS6J.png" group-title="Unknown",[IT] Teleliberta
 https://api.new.livestream.com/accounts/17114188/events/4902226/live.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="[IT] TeleMia" group-title="Unknown",[IT] TeleMia
+#EXTINF:-1 tvg-id="" tvg-name="[IT] TeleMia" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/a/a6/Telemia.png" group-title="Unknown",[IT] TeleMia
 https://playerssl.telemia.tv/fileadmin/hls/TelemiaHD/telemia85_mediachunks.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="[IT] TeleMia Extra" group-title="Unknown",[IT] TeleMia Extra
+#EXTINF:-1 tvg-id="" tvg-name="[IT] TeleMia Extra" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/a/a6/Telemia.png" group-title="Unknown",[IT] TeleMia Extra
 https://playerssl.telemia.tv/fileadmin/hls/TelemiaExtra/telemiaextra_mediachunks.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] TeleMistretta" tvg-logo="https://i.imgur.com/BLhvyEi.png" group-title="Unknown",[IT] TeleMistretta
 https://live.mariatvcdn.com/telemistretta/8fbcd205ada81b295ee6c211c3a80dde.sdp/playlist.m3u8
@@ -149,9 +149,9 @@ https://stream1.aswifi.it/radioyes/live/index.m3u8
 http://streaming.senecadot.com/live/flv:tv7.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] TV7 Triveneta" tvg-logo="https://i.imgur.com/ndFoo4V.png" group-title="Unknown",[IT] TV7 Triveneta
 https://www.gruppotv7.com:8090/hls/ireporter.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="[IT] TV8" tvg-logo="https://i.imgur.com/nM9iIYX.png" group-title="Unknown",[IT] TV8
+#EXTINF:-1 tvg-id="" tvg-name="[IT] TV8" tvg-logo="https://upload.wikimedia.org/wikipedia/it/thumb/6/6d/TV8_Logo_2016.svg/500px-TV8_Logo_2016.svg.png" group-title="Unknown",[IT] TV8
 http://102.129.186.182:81/tv8/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="[IT] TVA Vicenza" group-title="Unknown",[IT] TVA Vicenza
+#EXTINF:-1 tvg-id="" tvg-name="[IT] TVA Vicenza" tvg-logo="https://upload.wikimedia.org/wikipedia/it/thumb/0/0f/TVA_Vicenza_-_Logo_2018.svg/512px-TVA_Vicenza_-_Logo_2018.svg.png" group-title="Unknown",[IT] TVA Vicenza
 http://fms.tvavicenza.it:1935/live/diretta_1/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] TVL" tvg-logo="https://i.imgur.com/2wkSHNI.png" group-title="Unknown",[IT] TVL
 https://live.mariatvcdn.com/mariatvcdn/70564e1c6884c007c76f0c128d679eed.sdp/playlist.m3u8
