@@ -1,24 +1,13 @@
-ORA SCANSIONE (IT): 2026-12-14 15:57
+ORA SCANSIONE (IT): 2026-12-15 01:24
 MIRROR USATO: https://thedaddy.li
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 13 (con titolo: 13, di cui extra da 24/7: 0, solo canale: 0)
-  - [ID 877] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (ZONA DAZN Italy - ID 877)
-  - [ID 59] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (DAZN IT - ID 59)
-  - [ID 6] 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹 (Sky Sport 253 Italia - ID 6)
-  - [ID 7] 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹 (Sky Sport 252 Italia - ID 7)
-  - [ID 882] 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹 (RAI Sport 1 IT - ID 882)
-  - [ID 460] 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹 (Sky Sport Max IT - ID 460)
-  - [ID 871] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Sky Sport 251 IT - ID 871)
-  - [ID 461] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Sky Sport Uno IT - ID 461)
-  - [ID 870] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Sky Sport Calcio IT - ID 870)
-  - [ID 69] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (DAZN IT - ID 69)
-  - [ID 462] 21:00 ⚽ England - Premier League : Hull City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Tottenham Hotspur 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Arena IT - ID 462)
-  - [ID 878] 14:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878)
-  - [ID 878] 20:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878)
-CANALI 24/7 RILEVATI: 899 (Lista Italia: 43)
+EVENTI LIVE ITALIANI: 4 (con titolo: 4, di cui extra da 24/7: 0, solo canale: 0)
+  - [ID 461] 01:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Orlando Magic 🇺🇸 (Sky Sport Uno IT - ID 461)
+  - [ID 461] 02:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Uno IT - ID 461)
+  - [ID 875] 01:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Orlando Magic 🇺🇸 (Sky Sport Basket IT - ID 875)
+  - [ID 875] 02:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Basket IT - ID 875)
+CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
   * [ID 857] 20 Mediaset Italy ID: 857
-  * [ID 59] DAZN IT [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹] [TEMP]
-  * [ID 69] DAZN IT [LIVE: 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹] [TEMP]
   * [ID 877] DAZN ZONA Italy ID: 877
   * [ID 878] EuroSport 1 Italy ID: 878
   * [ID 879] EuroSport 2 Italy ID: 879
@@ -47,8 +36,6 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 43)
   * [ID 860] Sky Cinema Uno Italy ID: 860
   * [ID 880] Sky Serie Italy ID: 880
   * [ID 869] Sky Sport 24 Italy ID: 869
-  * [ID 7] Sky Sport 252 Italia [LIVE: 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹] [TEMP]
-  * [ID 6] Sky Sport 253 Italia [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹] [TEMP]
   * [ID 462] Sky Sport Arena Italy ID: 462
   * [ID 875] Sky Sport Basket Italy ID: 875
   * [ID 870] Sky Sport Calcio Italy ID: 870
