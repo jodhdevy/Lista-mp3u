@@ -26,10 +26,6 @@ DEBUG_FILE = "debug_dlhd.txt"
 ROME_TZ = ZoneInfo("Europe/Rome")
 UK_TZ = ZoneInfo("Europe/London")
 
-# Finestra temporale per gli eventi live: da 3 ore prima di adesso fino a 8 ore in avanti
-LIVE_HOURS_BEFORE = 3.0
-LIVE_HOURS_AFTER = 8.0
-
 ITALIAN_DOMESTIC = (
     "rai 1", "rai 2", "rai 3", "rai 4", "rai 5", "rai1", "rai2", "rai3",
     "rai sport", "rai news", "rai movie", "rai premium", "rai gulp", "rai yoyo",
@@ -104,7 +100,7 @@ MONTH_MAP = {
 
 def strip_raw_id(val: str) -> str:
     """Pulisce il testo grezzo dal sito rimuovendo vecchi suffissi ID: xxx e prefissi sporchi."""
-    txt = re.sub(r"\(?\bID\s*:?\\s*\d+\)?", "", str(val or ""), flags=re.I)
+    txt = re.sub(r"\(?\bID\s*:?\s*\d+\)?", "", str(val or ""), flags=re.I)
     txt = re.sub(r"^(?:LIVE\s*[•|\-:]?\s*|[▼▶►▾▸>v]\s+)+", "", txt, flags=re.I)
     txt = re.sub(r"\s*[▼▶►▾▸>v]$", "", txt)
     return re.sub(r"\s+", " ", txt).replace('"', "").replace(",", " ").strip()
@@ -158,6 +154,21 @@ def parse_schedule_date(date_header: str):
                 return datetime(year, mon, day).date()
             except ValueError:
                 return None
+
+    m_mdy = re.search(
+        r"\b([A-Za-z]{3,9})\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d{2})\b",
+        date_header,
+        re.I,
+    )
+    if m_mdy:
+        mon = MONTH_MAP.get(m_mdy.group(1).lower())
+        day = int(m_mdy.group(2))
+        year = int(m_mdy.group(3))
+        if mon:
+            try:
+                return datetime(year, mon, day).date()
+            except ValueError:
+                return None
     return None
 
 
@@ -178,11 +189,10 @@ def parse_event_datetime(time_str: str, date_header: str, now_rome: datetime):
         dt_local = datetime(parsed_date.year, parsed_date.month, parsed_date.day, hour, minute, tzinfo=tz)
         return dt_local.astimezone(ROME_TZ)
 
+    # Senza data esplicita (es. palinsesto del giorno nella home), associa l'orario alla giornata odierna
     now_in_tz = now_rome.astimezone(tz)
-    base = now_in_tz.replace(hour=hour, minute=minute, second=0, microsecond=0)
-    candidates = [base - timedelta(days=1), base, base + timedelta(days=1)]
-    best = min(candidates, key=lambda c: abs((c - now_in_tz).total_seconds()))
-    return best.astimezone(ROME_TZ)
+    dt_local = now_in_tz.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    return dt_local.astimezone(ROME_TZ)
 
 
 def format_rome_time(dt_rome: datetime, fallback_time: str) -> str:
@@ -192,12 +202,21 @@ def format_rome_time(dt_rome: datetime, fallback_time: str) -> str:
     return m.group(1) if m else ""
 
 
-def is_in_live_window(time_str: str, date_header: str, now_rome: datetime) -> bool:
+def is_today_event(time_str: str, date_header: str, now_rome: datetime) -> bool:
+    """Restituisce True se l'evento appartiene alla programmazione di tutta la giornata odierna."""
     dt_rome = parse_event_datetime(time_str, date_header, now_rome)
     if dt_rome is None:
         return True
-    diff_hours = (dt_rome - now_rome).total_seconds() / 3600.0
-    return -LIVE_HOURS_BEFORE <= diff_hours <= LIVE_HOURS_AFTER
+    today_rome = now_rome.date()
+    if dt_rome.date() == today_rome:
+        return True
+    # Include eventuali eventi della serata odierna che sforano dopo mezzanotte (00:00 - 02:59 ora italiana)
+    if dt_rome.date() == (today_rome + timedelta(days=1)) and dt_rome.hour < 3:
+        return True
+    # Se lo script gira tra 00:00 e 02:59, mantiene anche i match iniziati nella tarda serata precedente
+    if now_rome.hour < 3 and dt_rome.date() == (today_rome - timedelta(days=1)) and dt_rome.hour >= 21:
+        return True
+    return False
 
 
 def is_italian_channel(name: str) -> bool:
@@ -559,7 +578,7 @@ def main():
         if norm_k:
             italian_247_by_norm_name.setdefault(norm_k, []).append((ch_id_247, name_247))
 
-    # Filtra gli eventi live italiani nella finestra [-3h, +8h] rispetto ad adesso (Europe/Rome)
+    # Filtra gli eventi live italiani di tutta la giornata odierna (Europe/Rome)
     italian_live_with_event = []
     italian_live_without_event = []
     italian_live_channels = {}
@@ -606,7 +625,7 @@ def main():
             if not (is_it_ch or is_it_ev):
                 continue
 
-            if ev_name and not is_in_live_window(t_str or ev_name, d_str, now_rome):
+            if ev_name and not is_today_event(t_str or ev_name, d_str, now_rome):
                 continue
 
             dt_rome = parse_event_datetime(t_str or ev_name, d_str, now_rome)
@@ -635,7 +654,7 @@ def main():
             ch_name = strip_raw_id(info["channel"])
             ev_name = strip_raw_id(info["event"])
 
-            if ev_name and not is_in_live_window(ev_name, "", now_rome):
+            if ev_name and not is_today_event(ev_name, "", now_rome):
                 continue
 
             if info.get("is_named_channel", True):
@@ -720,7 +739,7 @@ def main():
         f.write("\n".join(lines) + "\n")
 
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
-        f.write(f"ORA SCANSIONE (IT): {now_rome.strftime('%Y-%m-%d %H:%M')}\n")
+        f.write(f"ORA SCANSIONE (IT): {now_rome.strftime('%Y-%m-%d %H:%M')} (Filtro: tutta la giornata)\n")
         f.write(f"MIRROR USATO: {used_mirror}\n")
         f.write(f"CANALI LIVE RILEVATI: {len(live_events_raw)}\n")
         f.write(
