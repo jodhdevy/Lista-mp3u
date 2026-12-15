@@ -49,10 +49,10 @@ jobs:
             python "$script" || echo "ERRORE in $script"
           done
 
-      - name: Aggiungi loghi e unisci Lista.m3u
+      - name: Aggiungi loghi, debug_loghi.txt e unisci Lista.m3u
         run: |
           python - << 'EOF'
-          import csv, difflib, glob, io, re, requests
+          import csv, datetime, difflib, glob, io, re, requests
 
           DLHD_ID_MAP = {
               "850": ["rai1"],
@@ -75,10 +75,10 @@ jobs:
               "868": ["skycinemasuspense", "skycinemauno"],
               "869": ["skysport24", "skysportuno"],
               "870": ["skysportcalcio", "skysportuno"],
-              "871": ["skycalcio1", "skysport251", "skysportcalcio"],
-              "872": ["skycalcio2", "skysport252", "skysportcalcio"],
-              "873": ["skycalcio3", "skysport253", "skysportcalcio"],
-              "874": ["skycalcio4", "skysport254", "skysportcalcio"],
+              "871": ["skysportcalcio", "skycalcio1", "skysport251"],
+              "872": ["skysportcalcio", "skycalcio2", "skysport252"],
+              "873": ["skysportcalcio", "skycalcio3", "skysport253"],
+              "874": ["skysportcalcio", "skycalcio4", "skysport254"],
               "875": ["skysportbasket", "skysportnba", "skysportuno"],
               "877": ["zonadazn", "dazn1", "dazn"],
               "878": ["eurosport1"],
@@ -122,10 +122,10 @@ jobs:
               "skysportmax": ["skysportmax", "skysportuno"],
               "skysport24": ["skysport24", "skysportuno"],
               "skycinemauno24": ["skycinemauno24", "skycinemauno"],
-              "skycalcio1": ["skycalcio1", "skysportcalcio"],
-              "skycalcio2": ["skycalcio2", "skysportcalcio"],
-              "skycalcio3": ["skycalcio3", "skysportcalcio"],
-              "skycalcio4": ["skycalcio4", "skysportcalcio"],
+              "skycalcio1": ["skysportcalcio", "skycalcio1"],
+              "skycalcio2": ["skysportcalcio", "skycalcio2"],
+              "skycalcio3": ["skysportcalcio", "skycalcio3"],
+              "skycalcio4": ["skysportcalcio", "skycalcio4"],
               "solocalcio": ["sportitaliasolocalcio", "sportitalia"],
               "supertennis": ["supertennis"], "milantv": ["milantv"], "intertv": ["intertv"],
               "bikechannel": ["bikechannel"], "euronews": ["euronews"],
@@ -145,8 +145,10 @@ jobs:
               s = re.sub(r"\bid\s*[:=-]?\s*\d+\b", "", s, flags=re.I)
               s = re.sub(r"^24/7\s+", "", s, flags=re.I)
               s = re.sub(r"\[.*?\]|\(.*?\)", " ", s.lower())
+              s = re.sub(r"\s*-\s*v\d+\s*$", "", s)
               s = re.sub(r"^(it|ita|italy|uk|us|usa|es|de|fr)\s*[:|-]\s*", "", s)
-              s = re.sub(r"\b(hd\+|hd|fhd|uhd|4k|sd|hq|1080p|720p|ita|italy|italia|backup|live|vip|ch)\b", " ", s)
+              s = re.sub(r"\b(hd\+|hd|fhd|uhd|4k|sd|hq|1080p|720p|ita|italy|backup|live|vip|ch)\b", " ", s)
+              s = re.sub(r"\bitalia\b(?!\s*\d)", " ", s)
               return re.sub(r"[^a-z0-9]", "", s)
 
           db, hdr = {}, {"User-Agent": "Mozilla/5.0"}
@@ -188,7 +190,7 @@ jobs:
                   if c in db:
                       return db[c]
               for c in cands:
-                  m = difflib.get_close_matches(c, keys, n=1, cutoff=0.84)
+                  m = difflib.get_close_matches(c, keys, n=1, cutoff=0.88)
                   if m:
                       return db[m[0]]
               return ""
@@ -208,7 +210,15 @@ jobs:
                   cands = [k] + cands
               return lookup_candidates(cands)
 
+          debug_lines = [
+              f"AGGIORNAMENTO LOGHI: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')} UTC",
+              f"VOCI DATABASE LOGHI: {len(keys)} (italia1={'OK' if 'italia1' in db else 'ASSENTE'})",
+              "",
+              "=== RIEPILOGO PER FILE ==="
+          ]
+          missing_details = []
           merged = ["#EXTM3U"]
+
           for fn in sorted(glob.glob("*.m3u")):
               if fn.lower() == "lista.m3u":
                   continue
@@ -231,13 +241,23 @@ jobs:
                               added += 1
                       if re.search(r'tvg-logo="https?://[^"]+"', line):
                           with_logo += 1
+                      else:
+                          missing_details.append(f"[{fn}] {title} | key='{norm(title)}' | {next_url}")
                   updated.append(line)
                   s = line.strip()
                   if s and not s.startswith("#EXTM3U"):
                       merged.append(s)
               with open(fn, "w", encoding="utf-8") as f:
                   f.write(chr(10).join(updated) + chr(10))
-              print(f"{fn}: {with_logo}/{total_ch} canali con logo (+{added} aggiunti)")
+              summary = f"{fn}: {with_logo}/{total_ch} canali con logo (+{added} aggiunti, {total_ch - with_logo} mancanti)"
+              print(summary)
+              debug_lines.append(summary)
+
+          debug_lines.append("")
+          debug_lines.append(f"=== CANALI ANCORA SENZA LOGO ({len(missing_details)}) ===")
+          debug_lines.extend(missing_details if missing_details else ["Nessun canale senza logo!"])
+          with open("debug_loghi.txt", "w", encoding="utf-8") as f:
+              f.write(chr(10).join(debug_lines) + chr(10))
 
           with open("Lista.m3u", "w", encoding="utf-8") as f:
               f.write(chr(10).join(merged) + chr(10))
