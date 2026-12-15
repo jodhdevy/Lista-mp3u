@@ -1,7 +1,7 @@
-CANALI ITALIANI UNICI ESTRATTI: 442
-TOTALE GREZZO LETTO: 442 | DOPPIONI RIMOSSI: 0
+CANALI ITALIANI UNICI ESTRATTI: 427
+TOTALE GREZZO LETTO: 427 | DOPPIONI RIMOSSI: 0
 --- ENDPOINT ---
 [200] (+300 nuovi, 0 doppioni, totale=300, nextCursor=300) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
-[200] (+142 nuovi, 0 doppioni, totale=442, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
+[200] (+127 nuovi, 0 doppioni, totale=427, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
 --- DOPPIONI RIMOSSI (primi 50) ---
 Nessun doppione trovato

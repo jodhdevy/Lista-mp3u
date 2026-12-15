@@ -1,5 +1,5 @@
 CANALI 24/7 TROVATI: 38
-EVENTI LIVE TROVATI: 44
+EVENTI LIVE TROVATI: 43
 
 --- LOG ESTRAZIONE ---
 DOMINIO ATTIVO: https://ntvs.cx (principale)
@@ -45,11 +45,11 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 24/7 Sky UNO Italy -> https://ntvs.cx/channel/phoenix/881
 
 [LIVE 4 SERVER] Scansione eventi:
-[PHOENIX] Eventi raccolti: 151 | Rilevanti IT: 14
-  [OK] 20:00 - Coppa Italia : Bologna vs. Palermo [PHOENIX - Source 2 (Italia 1 Italy)] -> https://ntvs.cx/watch/phoenix/dlhd-127b21d485dcfb9da2fcfcf8cdff66fd?source=1
-[RAPTOR] Eventi raccolti: 81 | Rilevanti IT: 12
-  [OK] 20:00 - Bologna vs. Palermo [RAPTOR - Source 1 (COPPAITALIA)] -> https://ntvs.cx/watch/raptor/ppv-33891?source=0
-  [OK] 20:00 - Bologna vs. Palermo [RAPTOR - Source 2 (BOLOGNAVSPALERMO-1)] -> https://ntvs.cx/watch/raptor/ppv-33891?source=1
+[PHOENIX] Eventi raccolti: 154 | Rilevanti IT: 14
+  [OK] 20:00 - Coppa Italia : Bologna vs. Palermo [PHOENIX - Source 3 (Italia 1 Italy)] -> https://ntvs.cx/watch/phoenix/dlhd-127b21d485dcfb9da2fcfcf8cdff66fd?source=2
+[RAPTOR] Eventi raccolti: 86 | Rilevanti IT: 12
+  [OK] Bologna vs. Palermo [RAPTOR - Source 1 (COPPAITALIA)] -> https://ntvs.cx/watch/raptor/ppv-33891?source=0
+  [OK] Bologna vs. Palermo [RAPTOR - Source 2 (BOLOGNAVSPALERMO-1)] -> https://ntvs.cx/watch/raptor/ppv-33891?source=1
   [OK] 20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)] -> https://ntvs.cx/watch/raptor/ppv-33815?source=0
   [OK] 20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 2 (ATALANTAVSMJLLBYAIF-1)] -> https://ntvs.cx/watch/raptor/ppv-33815?source=1
   [OK] 17:30 - Frosinone vs. Lazio [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33802?source=0
@@ -72,19 +72,18 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 17:00 - Genoa vs. Udinese [RAPTOR - Source 2 (GENOAVSUDINESE-1)] -> https://ntvs.cx/watch/raptor/ppv-33810?source=1
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=0
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=1
-[FALCON] Eventi raccolti: 73 | Rilevanti IT: 5
-[TITAN] Eventi raccolti: 91 | Rilevanti IT: 20
+[FALCON] Eventi raccolti: 88 | Rilevanti IT: 7
+[TITAN] Eventi raccolti: 108 | Rilevanti IT: 23
+  [OK] Bologna vs. Palermo [TITAN - Source 8 (MBC Action)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:bologna-palermo?source=7
   [OK] Parma vs. Igokea [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:parma-igokea
-  [OK] 17:00 - BC Balkan Botevgrad vs. BC Roma SPQR [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588536
-  [OK] 19:30 - Perugia Volley vs. Sada Cruzeiro [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:perugiavolley-sadacruzeiro
+  [OK] Reggiana vs. Unicaja Malaga [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:reggiana-unicajamalaga
   [OK] 20:00 - Inter Milan vs. Lazio [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2612849
-  [OK] 19:00 - Napoli BasketvsŚląsk Wrocław [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588535
+  [OK] 16:30 - Türk Telekom BK vs. Reyer Venezia Mestre [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588522
   [OK] 17:00 - Tofaş SK vs. Napoli Basket [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588542
   [OK] 19:00 - Napoli Basket vs. BC Neptūnas [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588568
   [OK] 19:00 - Trento vs. Napoli Basket [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588585
   [OK] 19:00 - Napoli Basket vs. Niners Chemnitz [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2611690
   [OK] 19:30 - Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588527
-  [OK] 20:00 - BC Roma SPQR vs. Basquet Manresa [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588551
   [OK] 19:00 - Reyer Venezia Mestre vs. Maxima Roma [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588539
   [OK] 16:00 - AS Monaco Basket vs. BC Roma SPQR [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588562
   [OK] 19:30 - Maxima Roma vs. BC Šiauliai [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588569

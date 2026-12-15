@@ -1,9 +1,9 @@
 #EXTM3U
-#EXTINF:-1 tvg-name="20:00 - Coppa Italia : Bologna vs. Palermo [PHOENIX - Source 2 (Italia 1 Italy)]" group-title="NTVS Live",20:00 - Coppa Italia : Bologna vs. Palermo [PHOENIX - Source 2 (Italia 1 Italy)]
-https://ntvs.cx/watch/phoenix/dlhd-127b21d485dcfb9da2fcfcf8cdff66fd?source=1
-#EXTINF:-1 tvg-name="20:00 - Bologna vs. Palermo [RAPTOR - Source 1 (COPPAITALIA)]" group-title="NTVS Live",20:00 - Bologna vs. Palermo [RAPTOR - Source 1 (COPPAITALIA)]
+#EXTINF:-1 tvg-name="20:00 - Coppa Italia : Bologna vs. Palermo [PHOENIX - Source 3 (Italia 1 Italy)]" group-title="NTVS Live",20:00 - Coppa Italia : Bologna vs. Palermo [PHOENIX - Source 3 (Italia 1 Italy)]
+https://ntvs.cx/watch/phoenix/dlhd-127b21d485dcfb9da2fcfcf8cdff66fd?source=2
+#EXTINF:-1 tvg-name="Bologna vs. Palermo [RAPTOR - Source 1 (COPPAITALIA)]" group-title="NTVS Live",Bologna vs. Palermo [RAPTOR - Source 1 (COPPAITALIA)]
 https://ntvs.cx/watch/raptor/ppv-33891?source=0
-#EXTINF:-1 tvg-name="20:00 - Bologna vs. Palermo [RAPTOR - Source 2 (BOLOGNAVSPALERMO-1)]" group-title="NTVS Live",20:00 - Bologna vs. Palermo [RAPTOR - Source 2 (BOLOGNAVSPALERMO-1)]
+#EXTINF:-1 tvg-name="Bologna vs. Palermo [RAPTOR - Source 2 (BOLOGNAVSPALERMO-1)]" group-title="NTVS Live",Bologna vs. Palermo [RAPTOR - Source 2 (BOLOGNAVSPALERMO-1)]
 https://ntvs.cx/watch/raptor/ppv-33891?source=1
 #EXTINF:-1 tvg-name="20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)]" group-title="NTVS Live",20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)]
 https://ntvs.cx/watch/raptor/ppv-33815?source=0
@@ -49,16 +49,16 @@ https://ntvs.cx/watch/raptor/ppv-33810?source=1
 https://ntvs.cx/watch/raptor/ppv-33811?source=0
 #EXTINF:-1 tvg-name="19:45 - Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)]" group-title="NTVS Live",19:45 - Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)]
 https://ntvs.cx/watch/raptor/ppv-33811?source=1
+#EXTINF:-1 tvg-name="Bologna vs. Palermo [TITAN - Source 8 (MBC Action)]" group-title="NTVS Live",Bologna vs. Palermo [TITAN - Source 8 (MBC Action)]
+https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:bologna-palermo?source=7
 #EXTINF:-1 tvg-name="Parma vs. Igokea [TITAN - Source 1]" group-title="NTVS Live",Parma vs. Igokea [TITAN - Source 1]
 https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:parma-igokea
-#EXTINF:-1 tvg-name="17:00 - BC Balkan Botevgrad vs. BC Roma SPQR [TITAN - Source 1]" group-title="NTVS Live",17:00 - BC Balkan Botevgrad vs. BC Roma SPQR [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588536
-#EXTINF:-1 tvg-name="19:30 - Perugia Volley vs. Sada Cruzeiro [TITAN - Source 1]" group-title="NTVS Live",19:30 - Perugia Volley vs. Sada Cruzeiro [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:perugiavolley-sadacruzeiro
+#EXTINF:-1 tvg-name="Reggiana vs. Unicaja Malaga [TITAN - Source 1]" group-title="NTVS Live",Reggiana vs. Unicaja Malaga [TITAN - Source 1]
+https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:reggiana-unicajamalaga
 #EXTINF:-1 tvg-name="20:00 - Inter Milan vs. Lazio [TITAN - Source 1]" group-title="NTVS Live",20:00 - Inter Milan vs. Lazio [TITAN - Source 1]
 https://ntvs.cx/watch/titan/titan-2612849
-#EXTINF:-1 tvg-name="19:00 - Napoli BasketvsŚląsk Wrocław [TITAN - Source 1]" group-title="NTVS Live",19:00 - Napoli BasketvsŚląsk Wrocław [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588535
+#EXTINF:-1 tvg-name="16:30 - Türk Telekom BK vs. Reyer Venezia Mestre [TITAN - Source 1]" group-title="NTVS Live",16:30 - Türk Telekom BK vs. Reyer Venezia Mestre [TITAN - Source 1]
+https://ntvs.cx/watch/titan/titan-2588522
 #EXTINF:-1 tvg-name="17:00 - Tofaş SK vs. Napoli Basket [TITAN - Source 1]" group-title="NTVS Live",17:00 - Tofaş SK vs. Napoli Basket [TITAN - Source 1]
 https://ntvs.cx/watch/titan/titan-2588542
 #EXTINF:-1 tvg-name="19:00 - Napoli Basket vs. BC Neptūnas [TITAN - Source 1]" group-title="NTVS Live",19:00 - Napoli Basket vs. BC Neptūnas [TITAN - Source 1]
@@ -69,8 +69,6 @@ https://ntvs.cx/watch/titan/titan-2588585
 https://ntvs.cx/watch/titan/titan-2611690
 #EXTINF:-1 tvg-name="19:30 - Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1]" group-title="NTVS Live",19:30 - Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1]
 https://ntvs.cx/watch/titan/titan-2588527
-#EXTINF:-1 tvg-name="20:00 - BC Roma SPQR vs. Basquet Manresa [TITAN - Source 1]" group-title="NTVS Live",20:00 - BC Roma SPQR vs. Basquet Manresa [TITAN - Source 1]
-https://ntvs.cx/watch/titan/titan-2588551
 #EXTINF:-1 tvg-name="19:00 - Reyer Venezia Mestre vs. Maxima Roma [TITAN - Source 1]" group-title="NTVS Live",19:00 - Reyer Venezia Mestre vs. Maxima Roma [TITAN - Source 1]
 https://ntvs.cx/watch/titan/titan-2588539
 #EXTINF:-1 tvg-name="16:00 - AS Monaco Basket vs. BC Roma SPQR [TITAN - Source 1]" group-title="NTVS Live",16:00 - AS Monaco Basket vs. BC Roma SPQR [TITAN - Source 1]
