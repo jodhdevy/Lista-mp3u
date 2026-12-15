@@ -49,10 +49,14 @@ jobs:
             python "$script" || echo "ERRORE in $script"
           done
 
-      - name: Aggiungi loghi, debug_loghi.txt e unisci Lista.m3u
+      - name: Aggiungi e verifica loghi, debug_loghi.txt e unisci Lista.m3u
         run: |
           python - << 'EOF'
+          from concurrent.futures import ThreadPoolExecutor
           import csv, datetime, difflib, glob, io, re, requests
+
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          HDR = {"User-Agent": UA}
 
           DLHD_ID_MAP = {
               "850": ["rai1"],
@@ -122,6 +126,7 @@ jobs:
               "skysportmax": ["skysportmax", "skysportuno"],
               "skysport24": ["skysport24", "skysportuno"],
               "skycinemauno24": ["skycinemauno24", "skycinemauno"],
+              "skycinemastories": ["skycinemastories", "skycinemauno"],
               "skycalcio1": ["skysportcalcio", "skycalcio1"],
               "skycalcio2": ["skysportcalcio", "skycalcio2"],
               "skycalcio3": ["skysportcalcio", "skycalcio3"],
@@ -151,94 +156,181 @@ jobs:
               s = re.sub(r"\bitalia\b(?!\s*\d)", " ", s)
               return re.sub(r"[^a-z0-9]", "", s)
 
-          db, hdr = {}, {"User-Agent": "Mozilla/5.0"}
+          # db[key] = lista di (priorita, url) dove priorita minore = fonte piu affidabile
+          db = {}
+          def add_db(k: str, url: str, prio: int):
+              if not k or not url.startswith("http"):
+                  return
+              lst = db.setdefault(k, [])
+              if not any(u == url for _, u in lst):
+                  lst.append((prio, url))
+
           try:
-              ch_txt = requests.get("https://raw.githubusercontent.com/iptv-org/database/master/data/channels.csv", headers=hdr, timeout=20).text
-              lg_txt = requests.get("https://raw.githubusercontent.com/iptv-org/database/master/data/logos.csv", headers=hdr, timeout=20).text
+              tree = requests.get(
+                  "https://api.github.com/repos/tv-logos/tv-logos/git/trees/main?recursive=1",
+                  headers=HDR, timeout=20
+              ).json().get("tree", [])
+              for it in tree:
+                  p = it.get("path", "")
+                  if p.startswith("countries/") and p.endswith(".png"):
+                      stem = re.sub(r"(-it|-italy|-uk|-us|-hd|-fhd)?\.png$", "", p.rsplit("/", 1)[-1], flags=re.I)
+                      prio = 0 if p.startswith("countries/italy/") else 1
+                      add_db(norm(stem), f"https://raw.githubusercontent.com/tv-logos/tv-logos/main/{p}", prio)
+          except Exception as e:
+              print("Avviso tv-logos:", e)
+
+          try:
+              ch_txt = requests.get("https://raw.githubusercontent.com/iptv-org/database/master/data/channels.csv", headers=HDR, timeout=20).text
+              lg_txt = requests.get("https://raw.githubusercontent.com/iptv-org/database/master/data/logos.csv", headers=HDR, timeout=20).text
               names_map = {}
               for r in csv.DictReader(io.StringIO(ch_txt)):
                   ns = [r.get("name", "")] + (r.get("alt_names") or "").split(";")
                   names_map[r["id"]] = (r.get("country") == "IT", [x for x in ns if x.strip()])
               for r in csv.DictReader(io.StringIO(lg_txt)):
-                  cid, u = r.get("channel", ""), r.get("url", "")
+                  cid, u = r.get("channel", ""), r.get("url", "").strip()
                   if cid in names_map and u.startswith("http"):
                       is_it, ns = names_map[cid]
+                      is_wiki = "wikimedia.org" in u.lower() or "wikipedia.org" in u.lower()
+                      prio = (4 if is_it else 5) if is_wiki else (2 if is_it else 3)
                       for x in ns:
-                          k = norm(x)
-                          if k and (is_it or k not in db):
-                              db[k] = u
+                          add_db(norm(x), u, prio)
           except Exception as e:
               print("Avviso iptv-org:", e)
 
-          try:
-              tree = requests.get("https://api.github.com/repos/tv-logos/tv-logos/git/trees/main?recursive=1", headers=hdr, timeout=20).json().get("tree", [])
-              for it in tree:
-                  p = it.get("path", "")
-                  if p.startswith("countries/") and p.endswith(".png"):
-                      stem = re.sub(r"(-it|-italy|-uk|-us|-hd|-fhd)?\.png$", "", p.rsplit("/", 1)[-1], flags=re.I)
-                      k = norm(stem)
-                      if k and (p.startswith("countries/italy/") or k not in db):
-                          db[k] = f"https://raw.githubusercontent.com/tv-logos/tv-logos/main/{p}"
-          except Exception as e:
-              print("Avviso tv-logos:", e)
+          for k in db:
+              db[k].sort(key=lambda x: x[0])
 
           keys = list(db.keys())
           print(f"Database loghi caricato: {len(keys)} voci")
 
-          def lookup_candidates(cands: list) -> str:
-              for c in cands:
-                  if c in db:
-                      return db[c]
-              for c in cands:
-                  m = difflib.get_close_matches(c, keys, n=1, cutoff=0.88)
-                  if m:
-                      return db[m[0]]
-              return ""
+          def get_candidate_urls(title: str, stream_url: str = "", existing_logo: str = "") -> list:
+              urls = []
+              def push_key(cand_key: str):
+                  if cand_key in db:
+                      for _, u in db[cand_key]:
+                          if u not in urls:
+                              urls.append(u)
+                  else:
+                      for m in difflib.get_close_matches(cand_key, keys, n=2, cutoff=0.88):
+                          for _, u in db[m]:
+                              if u not in urls:
+                                  urls.append(u)
 
-          def find_logo(title: str, stream_url: str = "") -> str:
+              if existing_logo and "wikimedia.org" not in existing_logo.lower():
+                  urls.append(existing_logo)
+
               for src in (title, stream_url):
                   m_id = re.search(r"(?:id\s*[:=-]?\s*|stream[-_/])(\d{2,4})\b", src, flags=re.I)
                   if m_id and m_id.group(1) in DLHD_ID_MAP:
-                      logo = lookup_candidates(DLHD_ID_MAP[m_id.group(1)])
-                      if logo:
-                          return logo
+                      for ck in DLHD_ID_MAP[m_id.group(1)]:
+                          push_key(ck)
+
               k = norm(title)
-              if not k:
-                  return ""
-              cands = ALIASES.get(k, [k])
-              if k not in cands:
-                  cands = [k] + cands
-              return lookup_candidates(cands)
+              if k:
+                  cands = ALIASES.get(k, [k])
+                  if k not in cands:
+                      cands = [k] + cands
+                  for ck in cands:
+                      push_key(ck)
+
+              if existing_logo and existing_logo not in urls:
+                  urls.append(existing_logo)
+              return urls
+
+          url_alive = {}
+          def check_url(u: str) -> tuple:
+              r = None
+              try:
+                  r = requests.get(u, headers=HDR, timeout=6, stream=True, allow_redirects=True)
+                  ctype = r.headers.get("Content-Type", "").lower()
+                  ok = (200 <= r.status_code < 400) and ("text/html" not in ctype)
+                  return (u, ok)
+              except Exception:
+                  return (u, False)
+              finally:
+                  if r is not None:
+                      try:
+                          r.close()
+                      except Exception:
+                          pass
+
+          files_data = {}
+          all_entries = []
+          for fn in sorted(glob.glob("*.m3u")):
+              if fn.lower() == "lista.m3u":
+                  continue
+              with open(fn, encoding="utf-8", errors="ignore") as f:
+                  lines = f.read().splitlines()
+              files_data[fn] = lines
+              for idx, line in enumerate(lines):
+                  if line.startswith("#EXTINF:") and "," in line:
+                      meta, title = line.rsplit(",", 1)
+                      next_url = lines[idx + 1].strip() if idx + 1 < len(lines) else ""
+                      m_lg = re.search(r'tvg-logo="(https?://[^"]+)"', meta)
+                      existing = m_lg.group(1) if m_lg else ""
+                      cands = get_candidate_urls(title, next_url, existing)
+                      all_entries.append((fn, idx, existing, cands))
+
+          # Verifica HTTP parallela (max 3 round di fallback per evitare qualsiasi 404)
+          for _round in range(3):
+              to_check = set()
+              for _, _, _, cands in all_entries:
+                  for u in cands:
+                      if u not in url_alive:
+                          to_check.add(u)
+                          break
+                      if url_alive[u]:
+                          break
+              if not to_check:
+                  break
+              with ThreadPoolExecutor(max_workers=25) as ex:
+                  for u, ok in ex.map(check_url, to_check):
+                      url_alive[u] = ok
+
+          broken_replaced = []
+          entry_resolved = {}
+          for fn, idx, existing, cands in all_entries:
+              chosen = ""
+              for u in cands:
+                  if url_alive.get(u):
+                      chosen = u
+                      break
+              if existing and not url_alive.get(existing):
+                  broken_replaced.append(f"[{fn}] ROSSO: {existing} -> NUOVO: {chosen or 'NESSUNO'}")
+              entry_resolved[(fn, idx)] = chosen
 
           debug_lines = [
               f"AGGIORNAMENTO LOGHI: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')} UTC",
-              f"VOCI DATABASE LOGHI: {len(keys)} (italia1={'OK' if 'italia1' in db else 'ASSENTE'})",
+              f"VOCI DATABASE LOGHI: {len(keys)} | URL VERIFICATI: {len(url_alive)} (validi: {sum(1 for v in url_alive.values() if v)}, rotti: {sum(1 for v in url_alive.values() if not v)})",
               "",
               "=== RIEPILOGO PER FILE ==="
           ]
           missing_details = []
           merged = ["#EXTM3U"]
 
-          for fn in sorted(glob.glob("*.m3u")):
-              if fn.lower() == "lista.m3u":
-                  continue
-              with open(fn, encoding="utf-8", errors="ignore") as f:
-                  lines = f.read().splitlines()
+          for fn, lines in files_data.items():
               updated, added, total_ch, with_logo = [], 0, 0, 0
               for idx, line in enumerate(lines):
                   if line.startswith("#EXTINF:") and "," in line:
                       total_ch += 1
                       meta, title = line.rsplit(",", 1)
                       next_url = lines[idx + 1].strip() if idx + 1 < len(lines) else ""
-                      if not re.search(r'tvg-logo="https?://[^"]+"', meta):
-                          logo = find_logo(title, next_url)
-                          if logo:
-                              if 'tvg-logo="' in meta:
-                                  meta = re.sub(r'tvg-logo="[^"]*"', f'tvg-logo="{logo}"', meta)
-                              else:
-                                  meta = f'{meta} tvg-logo="{logo}"'
-                              line = f"{meta},{title}"
+                      chosen = entry_resolved.get((fn, idx), "")
+                      m_lg = re.search(r'tvg-logo="(https?://[^"]+)"', meta)
+                      old_lg = m_lg.group(1) if m_lg else ""
+
+                      if chosen:
+                          if 'tvg-logo="' in meta:
+                              meta = re.sub(r'tvg-logo="[^"]*"', f'tvg-logo="{chosen}"', meta)
+                          else:
+                              meta = f'{meta} tvg-logo="{chosen}"'
+                          line = f"{meta},{title}"
+                          if chosen != old_lg:
                               added += 1
+                      elif old_lg:
+                          meta = re.sub(r'\s*tvg-logo="[^"]*"', '', meta)
+                          line = f"{meta},{title}"
+
                       if re.search(r'tvg-logo="https?://[^"]+"', line):
                           with_logo += 1
                       else:
@@ -249,13 +341,17 @@ jobs:
                       merged.append(s)
               with open(fn, "w", encoding="utf-8") as f:
                   f.write(chr(10).join(updated) + chr(10))
-              summary = f"{fn}: {with_logo}/{total_ch} canali con logo (+{added} aggiunti, {total_ch - with_logo} mancanti)"
+              summary = f"{fn}: {with_logo}/{total_ch} canali con logo (+{added} aggiornati, {total_ch - with_logo} mancanti)"
               print(summary)
               debug_lines.append(summary)
 
           debug_lines.append("")
+          debug_lines.append(f"=== LINK ROTTI RIMOSSI/SOSTITUITI ({len(broken_replaced)}) ===")
+          debug_lines.extend(broken_replaced if broken_replaced else ["Nessun link rotto trovato!"])
+          debug_lines.append("")
           debug_lines.append(f"=== CANALI ANCORA SENZA LOGO ({len(missing_details)}) ===")
           debug_lines.extend(missing_details if missing_details else ["Nessun canale senza logo!"])
+
           with open("debug_loghi.txt", "w", encoding="utf-8") as f:
               f.write(chr(10).join(debug_lines) + chr(10))
 
