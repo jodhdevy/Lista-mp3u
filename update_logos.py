@@ -9,11 +9,14 @@ import zipfile
 import requests
 
 TARGET_FILES = {"dlhd.m3u", "italia.m3u"}
-HDR = {
+HDR_DEFAULT = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     )
+}
+HDR_WIKI = {
+    "User-Agent": "ListaM3U-LogoBot/1.0 (https://github.com/jodhdevy/Lista-mp3u)"
 }
 
 DLHD_ID_MAP = {
@@ -138,15 +141,16 @@ ALIASES = {
     "skysportmax": ["skysportmax", "skysportuno"],
     "skysport24": ["skysport24", "skysportuno"],
     "skytg24": ["skytg24"],
+    "skycinemadue": ["skycinemadue", "skycinema2", "skycinemauno"],
     "skycinemauno24": ["skycinemauno24", "skycinemauno"],
     "skycinemastories": ["skycinemastories", "skycinemauno"],
     "skyinvestigation": ["skyinvestigation", "skycrime", "skyuno"],
     "skyprimafilapremiere01": ["skyprimafila1", "skyprimafila"],
     "skyprimafilapremiere02": ["skyprimafila2", "skyprimafila"],
-    "skycalcio1": ["skysportcalcio", "skycalcio1"],
-    "skycalcio2": ["skysportcalcio", "skycalcio2"],
-    "skycalcio3": ["skysportcalcio", "skycalcio3"],
-    "skycalcio4": ["skysportcalcio", "skycalcio4"],
+    "skycalcio1": ["skysportcalcio", "skycalcio1", "skysport251"],
+    "skycalcio2": ["skysportcalcio", "skycalcio2", "skysport252"],
+    "skycalcio3": ["skysportcalcio", "skycalcio3", "skysport253"],
+    "skycalcio4": ["skysportcalcio", "skycalcio4", "skysport254"],
     "sportsolocalcio": ["sportitaliasolocalcio", "sportitalia"],
     "solocalcio": ["sportitaliasolocalcio", "sportitalia"],
     "sportitaliaplus": ["sportitalia"],
@@ -159,15 +163,30 @@ ALIASES = {
     "euronews": ["euronews"],
     "rtl1025": ["rtl1025", "rtl1025tv"],
     "m2o": ["m2otv", "m2o"],
-    "7gold": ["7gold"],
+    "7gold": ["7gold", "settegold"],
     "padrepiotv": ["padrepiotv"],
     "reteveneta": ["reteveneta"],
-    "tvavicenza": ["tvavicenza"],
+    "tvavicenza": ["tvavicenza", "tva"],
     "telemia": ["telemia"],
     "canaletelechiara": ["telechiara"],
     "uniresat": ["uniresat", "equitv"],
     "telepacetrento": ["telepace", "telepacetrento"],
-    "belllamonellatv": ["bellamonellatv", "radiobelllaemonella"],
+    "belllamonellatv": ["belllamonellatv", "bellamonellatv", "radiobelllaemonella", "radiobellaemonella"],
+    "bellaradiotv": ["bellaradiotv", "radiobella"],
+    "natgeo": ["nationalgeographic", "natgeo"],
+    "crimeinv": ["crimeinvestigation", "skycrime", "crimeinv"],
+    "bbctopgear": ["bbctopgear", "topgear"],
+    "bbcseries": ["bbcseries", "bbcfirst", "bbcbrit"],
+    "alice": ["alice", "almatv"],
+    "caccia": ["caccia", "cacciaepesca", "skycaccia"],
+    "pesca": ["pesca", "cacciaepesca", "skypesca"],
+    "bloombergtvemeaevent": ["bloombergtv", "bloomberg", "bloombergtveurope"],
+    "supersixlombardia": ["supersixlombardia", "supersix"],
+    "vcoazzurratv": ["vcoazzurratv", "vcoazzurra"],
+    "tvmoda": ["tvmoda", "classmoda"],
+    "msmotor": ["msmotor", "msmotortv"],
+    "uninettuno": ["uninettuno", "uninettunouniversitytv"],
+    "rmc101": ["rmc101", "rmctv", "radio101"],
 }
 
 
@@ -193,7 +212,7 @@ def norm(s: str) -> str:
     s = re.sub(r"\[.*?\]|\(.*?\)", " ", s.lower())
     s = re.sub(r"\s*-\s*v\d+\s*$", "", s)
     s = re.sub(r"^(it|ita|italy|uk|us|usa|es|de|fr)\s*[:|-]\s*", "", s)
-    s = re.sub(r"\b(hd\+|hd|fhd|uhd|4k|sd|hq|1080p|720p|ita|italy|backup|live|vip|ch)\b", " ", s)
+    s = re.sub(r"\b(hd\+|hd|fhd|uhd|4k|sd|hq|1080p|720p|it|ita|italy|backup|live|vip|ch)\b", " ", s)
     s = re.sub(r"\bitalia\b(?!\s*\d)", " ", s)
     return re.sub(r"[^a-z0-9]", "", s)
 
@@ -208,41 +227,50 @@ def main():
         if not any(u == url for _, u in lst):
             lst.append((prio, url))
 
-    # 1. Scarica archivio ZIP tv-logos
+    # 1. Scarica archivio ZIP tv-logos (branch master con fallback su main)
     tv_logos_count = 0
-    try:
-        z_resp = requests.get(
-            "https://codeload.github.com/tv-logos/tv-logos/zip/refs/heads/main",
-            headers=HDR,
-            timeout=30,
-        )
-        z_resp.raise_for_status()
-        with zipfile.ZipFile(io.BytesIO(z_resp.content)) as zf:
-            for name in zf.namelist():
-                if name.startswith("tv-logos-main/countries/") and name.endswith(".png"):
-                    rel = name[len("tv-logos-main/"):]
-                    stem = re.sub(
-                        r"(-it|-italy|-uk|-us|-ch|-es|-de|-fr|-hd|-fhd)?\.png$",
-                        "",
-                        rel.rsplit("/", 1)[-1],
-                        flags=re.I,
-                    )
-                    prio = 0 if rel.startswith("countries/italy/") else 1
-                    add_db(norm(stem), f"https://raw.githubusercontent.com/tv-logos/tv-logos/main/{rel}", prio)
-                    tv_logos_count += 1
-    except Exception as e:
-        print("Avviso tv-logos ZIP:", e)
+    for branch in ("master", "main"):
+        try:
+            z_resp = requests.get(
+                f"https://codeload.github.com/tv-logos/tv-logos/zip/refs/heads/{branch}",
+                headers=HDR_DEFAULT,
+                timeout=30,
+            )
+            if z_resp.status_code != 200:
+                continue
+            prefix = f"tv-logos-{branch}/"
+            with zipfile.ZipFile(io.BytesIO(z_resp.content)) as zf:
+                for name in zf.namelist():
+                    if name.startswith(prefix + "countries/") and name.endswith(".png"):
+                        rel = name[len(prefix):]
+                        stem = re.sub(
+                            r"(-it|-italy|-uk|-us|-ch|-es|-de|-fr|-hd|-fhd)?\.png$",
+                            "",
+                            rel.rsplit("/", 1)[-1],
+                            flags=re.I,
+                        )
+                        prio = 0 if rel.startswith("countries/italy/") else 1
+                        add_db(
+                            norm(stem),
+                            f"https://raw.githubusercontent.com/tv-logos/tv-logos/{branch}/{rel}",
+                            prio,
+                        )
+                        tv_logos_count += 1
+            if tv_logos_count > 0:
+                break
+        except Exception as e:
+            print(f"Avviso tv-logos ZIP ({branch}):", e)
 
     # 2. Scarica database iptv-org
     try:
         ch_txt = requests.get(
             "https://raw.githubusercontent.com/iptv-org/database/master/data/channels.csv",
-            headers=HDR,
+            headers=HDR_DEFAULT,
             timeout=20,
         ).text
         lg_txt = requests.get(
             "https://raw.githubusercontent.com/iptv-org/database/master/data/logos.csv",
-            headers=HDR,
+            headers=HDR_DEFAULT,
             timeout=20,
         ).text
         names_map = {}
@@ -306,8 +334,9 @@ def main():
 
     def check_url(u: str) -> tuple:
         r = None
+        hdr = HDR_WIKI if is_wiki(u) else HDR_DEFAULT
         try:
-            r = requests.get(u, headers=HDR, timeout=7, stream=True, allow_redirects=True)
+            r = requests.get(u, headers=hdr, timeout=7, stream=True, allow_redirects=True)
             ctype = r.headers.get("Content-Type", "").lower()
             ok = (200 <= r.status_code < 400) and ("image/" in ctype or "octet-stream" in ctype)
             return (u, ok)
@@ -349,7 +378,7 @@ def main():
                     break
         if not to_check:
             break
-        with ThreadPoolExecutor(max_workers=20) as ex:
+        with ThreadPoolExecutor(max_workers=12) as ex:
             for u, ok in ex.map(check_url, to_check):
                 url_alive[u] = ok
 
