@@ -1,0 +1,120 @@
+AGGIORNAMENTO LOGHI: 2026-12-15 01:05:41 UTC
+VOCI DATABASE LOGHI: 34397 (italia1=OK)
+
+=== RIEPILOGO PER FILE ===
+dlhd.m3u: 160/160 canali con logo (+160 aggiunti, 0 mancanti)
+freeshot.m3u: 12/12 canali con logo (+0 aggiunti, 0 mancanti)
+iptvweb.m3u: 84/84 canali con logo (+0 aggiunti, 0 mancanti)
+italia.m3u: 249/300 canali con logo (+249 aggiunti, 51 mancanti)
+ntvs.m3u: 49/89 canali con logo (+49 aggiunti, 40 mancanti)
+pluto.m3u: 131/131 canali con logo (+0 aggiunti, 0 mancanti)
+sport.m3u: 8/24 canali con logo (+8 aggiunti, 16 mancanti)
+
+=== CANALI ANCORA SENZA LOGO (107) ===
+[italia.m3u] SKY CINEMA STORIES (6) | key='skycinemastories' | https://geil.to/live/play/2451443049
+[italia.m3u] RTL 102.5 (6) | key='rtl1025' | https://geil.to/live/play/3168132911
+[italia.m3u] DISCOVERY DMAX (7) | key='discoverydmax' | https://geil.to/live/play/3710269273
+[italia.m3u] SPORT ITALIA SOLO CALCIO [LIVE DURING EVENTS ONLY] (7) | key='sportsolocalcio' | https://geil.to/live/play/830949486
+[italia.m3u] ALICE (6) | key='alice' | https://geil.to/live/play/3092239866
+[italia.m3u] SKY PRIMAFILA PREMIERE 02 (7) | key='skyprimafilapremiere02' | https://geil.to/live/play/991484828
+[italia.m3u] 70-80.IT (6) | key='7080it' | https://geil.to/live/play/3701871205
+[italia.m3u] EUROSPORT 6 TIMVISION (6) | key='eurosport6timvision' | https://geil.to/live/play/3421031748
+[italia.m3u] BBC TOP GEAR ITALY (6) | key='bbctopgear' | https://geil.to/live/play/2330946937
+[italia.m3u] CANALE 21 LAZIO (6) | key='canale21lazio' | https://geil.to/live/play/4028475481
+[italia.m3u] CANALE TELECHIARA (7) | key='canaletelechiara' | https://geil.to/live/play/3065008757
+[italia.m3u] DISCOVERY NOVE (7) | key='discoverynove' | https://geil.to/live/play/1574591400
+[italia.m3u] DISCOVERY FOCUS (7) | key='discoveryfocus' | https://geil.to/live/play/2113273064
+[italia.m3u] CACCIA (6) | key='caccia' | https://geil.to/live/play/1692155417
+[italia.m3u] CINE 34 MEDIASET (7) | key='cine34mediaset' | https://geil.to/live/play/1768670187
+[italia.m3u] EUROSPORT 4 TIMVISION (6) | key='eurosport4timvision' | https://geil.to/live/play/1668185301
+[italia.m3u] CREMONA 1 (6) | key='cremona1' | https://geil.to/live/play/4137427510
+[italia.m3u] ARANCIA TV (6) | key='aranciatv' | https://geil.to/live/play/1792428355
+[italia.m3u] DISCOVERY MOTOR TREND (7) | key='discoverymotortrend' | https://geil.to/live/play/97773955
+[italia.m3u] DISCOVERY GIALLO (7) | key='discoverygiallo' | https://geil.to/live/play/4257908524
+[italia.m3u] TV QUI (MODENA) (7) | key='tvqui' | https://geil.to/live/play/3845119578
+[italia.m3u] SUPERSIX LOMBARDIA (6) | key='supersixlombardia' | https://geil.to/live/play/849124464
+[italia.m3u] SUPER TV BRESCIA (6) | key='supertvbrescia' | https://geil.to/live/play/2061826034
+[italia.m3u] BELLA RADIO TV (6) | key='bellaradiotv' | https://geil.to/live/play/1585005860
+[italia.m3u] ARTE NETWORK (6) | key='artenetwork' | https://geil.to/live/play/430570853
+[italia.m3u] MEDIASET IRIS (7) | key='mediasetiris' | https://geil.to/live/play/23919988
+[italia.m3u] BBC SERIES (6) | key='bbcseries' | https://geil.to/live/play/1640233647
+[italia.m3u] GLOBUS TELEVISION (6) | key='globustelevision' | https://geil.to/live/play/2116902817
+[italia.m3u] BELLLA & MONELLA TV (6) | key='belllamonellatv' | https://geil.to/live/play/161144675
+[italia.m3u] CRIME + INV (7) | key='crimeinv' | https://geil.to/live/play/1968339149
+[italia.m3u] QUARTA RETE (7) | key='quartarete' | https://geil.to/live/play/2804189085
+[italia.m3u] MEDIASET ITALIA 2 (7) | key='mediasetitalia2' | https://geil.to/live/play/3538009430
+[italia.m3u] PESCA (6) | key='pesca' | https://geil.to/live/play/714472867
+[italia.m3u] DISNEY+ FILM (6) | key='disneyfilm' | https://geil.to/live/play/1264775727
+[italia.m3u] BLOOMBERG TV EMEA LIVE EVENT (7) | key='bloombergtvemeaevent' | https://geil.to/live/play/2530106969
+[italia.m3u] MS MOTOR (7) | key='msmotor' | https://geil.to/live/play/3935279354
+[italia.m3u] CANALE 88 MADEINBO (7) | key='canale88madeinbo' | https://geil.to/live/play/888430169
+[italia.m3u] NAUTICAL (7) | key='nautical' | https://geil.to/live/play/4198788770
+[italia.m3u] ITALIA 3 (7) | key='italia3' | https://geil.to/live/play/1200985239
+[italia.m3u] TV MODA (7) | key='tvmoda' | https://geil.to/live/play/582038569
+[italia.m3u] RTTR (6) | key='rttr' | https://geil.to/live/play/3799362189
+[italia.m3u] RETE SOLE (6) | key='retesole' | https://geil.to/live/play/3692927513
+[italia.m3u] M2O (6) | key='m2o' | https://geil.to/live/play/215827632
+[italia.m3u] LOVE FM TV (6) | key='lovefmtv' | https://geil.to/live/play/3344963942
+[italia.m3u] ITALIA 2 NEWS (6) | key='italia2news' | https://geil.to/live/play/3924446857
+[italia.m3u] LAZIO TV 13 (6) | key='laziotv13' | https://geil.to/live/play/566527512
+[italia.m3u] RAKUTEN TV CRIME SERIES ITALY (6) | key='rakutentvcrimeseries' | https://geil.to/live/play/2528607377
+[italia.m3u] SUPER TV ARISTANIS (6) | key='supertvaristanis' | https://geil.to/live/play/11653719
+[italia.m3u] SPORTITALIA PLUS (6) | key='sportitaliaplus' | https://geil.to/live/play/3342849313
+[italia.m3u] RMC 101 (6) | key='rmc101' | https://geil.to/live/play/2209352147
+[italia.m3u] TELESPAZIO TV (6) | key='telespaziotv' | https://geil.to/live/play/386765643
+[ntvs.m3u] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 5 (DAZN IT)] | key='daznit' | https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=4
+[ntvs.m3u] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 26 (DAZN IT)] | key='daznit' | https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=25
+[ntvs.m3u] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 6 (DAZN IT)] | key='daznit' | https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=5
+[ntvs.m3u] 20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)] | key='conferenceleague' | https://ntvs.cx/watch/raptor/ppv-33815?source=0
+[ntvs.m3u] 20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 2 (ATALANTAVSMJLLBYAIF-1)] | key='atalantavsmjllbyaif1' | https://ntvs.cx/watch/raptor/ppv-33815?source=1
+[ntvs.m3u] 17:30 - Frosinone vs. Lazio [RAPTOR - Source 1 (SERIEA)] | key='seriea' | https://ntvs.cx/watch/raptor/ppv-33802?source=0
+[ntvs.m3u] 17:30 - Frosinone vs. Lazio [RAPTOR - Source 2 (FROSINONEVSLAZIO-1)] | key='frosinonevslazio1' | https://ntvs.cx/watch/raptor/ppv-33802?source=1
+[ntvs.m3u] 19:45 - Lecce vs. Inter Milan [RAPTOR - Source 1 (SERIEA)] | key='seriea' | https://ntvs.cx/watch/raptor/ppv-33803?source=0
+[ntvs.m3u] 19:45 - Lecce vs. Inter Milan [RAPTOR - Source 2 (LECCEVSINTERMILAN-1)] | key='leccevsintermilan1' | https://ntvs.cx/watch/raptor/ppv-33803?source=1
+[ntvs.m3u] 14:00 - Sassuolo vs. Parma [RAPTOR - Source 1 (SERIEA)] | key='seriea' | https://ntvs.cx/watch/raptor/ppv-33804?source=0
+[ntvs.m3u] 14:00 - Sassuolo vs. Parma [RAPTOR - Source 2 (SASSUOLOVSPARMA-1)] | key='sassuolovsparma1' | https://ntvs.cx/watch/raptor/ppv-33804?source=1
+[ntvs.m3u] 17:00 - AC Milan vs. Como [RAPTOR - Source 1 (SERIEA)] | key='seriea' | https://ntvs.cx/watch/raptor/ppv-33805?source=0
+[ntvs.m3u] 17:00 - AC Milan vs. Como [RAPTOR - Source 2 (ACMILANVSCOMO-1)] | key='acmilanvscomo1' | https://ntvs.cx/watch/raptor/ppv-33805?source=1
+[ntvs.m3u] 19:45 - AS Roma vs. Juventus [RAPTOR - Source 1 (SERIEA)] | key='seriea' | https://ntvs.cx/watch/raptor/ppv-33806?source=0
+[ntvs.m3u] 19:45 - AS Roma vs. Juventus [RAPTOR - Source 2 (ASROMAVSJUVENTUS-1)] | key='asromavsjuventus1' | https://ntvs.cx/watch/raptor/ppv-33806?source=1
+[ntvs.m3u] 11:30 - Fiorentina vs. Bologna [RAPTOR - Source 1 (SERIEA)] | key='seriea' | https://ntvs.cx/watch/raptor/ppv-33807?source=0
+[ntvs.m3u] 11:30 - Fiorentina vs. Bologna [RAPTOR - Source 2 (FIORENTINAVSBOLOGNA-1)] | key='fiorentinavsbologna1' | https://ntvs.cx/watch/raptor/ppv-33807?source=1
+[ntvs.m3u] 14:00 - Torino vs. Cagliari [RAPTOR - Source 1 (SERIEA)] | key='seriea' | https://ntvs.cx/watch/raptor/ppv-33808?source=0
+[ntvs.m3u] 14:00 - Torino vs. Cagliari [RAPTOR - Source 2 (TORINOVSCAGLIARI-1)] | key='torinovscagliari1' | https://ntvs.cx/watch/raptor/ppv-33808?source=1
+[ntvs.m3u] 14:00 - Venezia vs. Monza [RAPTOR - Source 1 (SERIEA)] | key='seriea' | https://ntvs.cx/watch/raptor/ppv-33809?source=0
+[ntvs.m3u] 14:00 - Venezia vs. Monza [RAPTOR - Source 2 (VENEZIAVSMONZA-1)] | key='veneziavsmonza1' | https://ntvs.cx/watch/raptor/ppv-33809?source=1
+[ntvs.m3u] 17:00 - Genoa vs. Udinese [RAPTOR - Source 1 (SERIEA)] | key='seriea' | https://ntvs.cx/watch/raptor/ppv-33810?source=0
+[ntvs.m3u] 17:00 - Genoa vs. Udinese [RAPTOR - Source 2 (GENOAVSUDINESE-1)] | key='genoavsudinese1' | https://ntvs.cx/watch/raptor/ppv-33810?source=1
+[ntvs.m3u] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 1 (SERIEA)] | key='seriea' | https://ntvs.cx/watch/raptor/ppv-33811?source=0
+[ntvs.m3u] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)] | key='atalantavsnapoli1' | https://ntvs.cx/watch/raptor/ppv-33811?source=1
+[ntvs.m3u] 14:30 - Parma vs. Igokea [TITAN - Source 1] | key='1430parmavsigokea' | https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:parma-igokea
+[ntvs.m3u] 20:00 - Inter Milan vs. Lazio [TITAN - Source 1] | key='2000intermilanvslazio' | https://ntvs.cx/watch/titan/titan-2612849
+[ntvs.m3u] 17:00 - Tofaş SK vs. Napoli Basket [TITAN - Source 1] | key='1700tofaskvsnapolibasket' | https://ntvs.cx/watch/titan/titan-2588542
+[ntvs.m3u] 19:00 - Napoli Basket vs. BC Neptūnas [TITAN - Source 1] | key='1900napolibasketvsbcneptnas' | https://ntvs.cx/watch/titan/titan-2588568
+[ntvs.m3u] 19:00 - Trento vs. Napoli Basket [TITAN - Source 1] | key='1900trentovsnapolibasket' | https://ntvs.cx/watch/titan/titan-2588585
+[ntvs.m3u] 19:00 - Napoli Basket vs. Niners Chemnitz [TITAN - Source 1] | key='1900napolibasketvsninerschemnitz' | https://ntvs.cx/watch/titan/titan-2611690
+[ntvs.m3u] 19:30 - Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1] | key='1930maximaromavscb1939canarias' | https://ntvs.cx/watch/titan/titan-2588527
+[ntvs.m3u] 19:00 - Reyer Venezia Mestre vs. Maxima Roma [TITAN - Source 1] | key='1900reyerveneziamestrevsmaximaroma' | https://ntvs.cx/watch/titan/titan-2588539
+[ntvs.m3u] 16:00 - AS Monaco Basket vs. BC Roma SPQR [TITAN - Source 1] | key='1600asmonacobasketvsbcromaspqr' | https://ntvs.cx/watch/titan/titan-2588562
+[ntvs.m3u] 19:30 - Maxima Roma vs. BC Šiauliai [TITAN - Source 1] | key='1930maximaromavsbciauliai' | https://ntvs.cx/watch/titan/titan-2588569
+[ntvs.m3u] 18:30 - KK Bosna Royal vs. BC Roma SPQR [TITAN - Source 1] | key='1830kkbosnaroyalvsbcromaspqr' | https://ntvs.cx/watch/titan/titan-2608080
+[ntvs.m3u] 19:30 - London Lions vs. Maxima Roma [TITAN - Source 1] | key='1930londonlionsvsmaximaroma' | https://ntvs.cx/watch/titan/titan-2588576
+[ntvs.m3u] 19:00 - BC Roma SPQR vs. PAOK BC [TITAN - Source 1] | key='1900bcromaspqrvspaokbc' | https://ntvs.cx/watch/titan/titan-2588581
+[ntvs.m3u] 18:00 - Ulm vs. BC Roma SPQR [TITAN - Source 1] | key='1800ulmvsbcromaspqr' | https://ntvs.cx/watch/titan/titan-2611680
+[ntvs.m3u] 19:30 - Maxima Roma vs. Skyliners Frankfurt [TITAN - Source 1] | key='1930maximaromavsskylinersfrankfurt' | https://ntvs.cx/watch/titan/titan-2611683
+[sport.m3u] ══════ EVENTI DI OGGI (15/12/2026) ══════ | key='eventidioggi' | http://127.0.0.1/intestazione_eventi.m3u8
+[sport.m3u] [IT] Bologna x Palermo - 15/12/2026 20:00 (HD7) | key='hd7' | https://sportsonliinne.click/channels/hd/hd7.php
+[sport.m3u] [ES] América de Cali x Once Caldas - 15/12/2026 00:30 (HD8) | key='hd8' | https://sportsonliinne.click/channels/hd/hd8.php
+[sport.m3u] [ES] Al Hazm x Al Quadisiya - 15/12/2026 14:50 (HD9) | key='hd9' | https://sportsonliinne.click/channels/hd/hd9.php
+[sport.m3u] [BR] Al-Ahli x Al Ittifaq - 15/12/2026 17:30 (BR1) | key='br1' | https://sportsonliinne.click/channels/bra/br1.php
+[sport.m3u] [EN] Al-Ahli x Al Ittifaq - 15/12/2026 17:30 (HD4) | key='hd4' | https://sportsonliinne.click/channels/hd/hd4.php
+[sport.m3u] [BR] Zamora x Real Betis - 15/12/2026 18:00 (BR3) | key='br3' | https://sportsonliinne.click/channels/bra/br3.php
+[sport.m3u] [ES] Zamora x Real Betis - 15/12/2026 18:00 (HD10) | key='hd10' | https://sportsonliinne.click/channels/hd/hd10.php
+[sport.m3u] [ES] Europa x Málaga - 15/12/2026 18:00 (HD11) | key='hd11' | https://sportsonliinne.click/channels/hd/hd11.php
+[sport.m3u] [BR] Manchester City x Bradford City - 15/12/2026 20:00 (BR6) | key='br6' | https://sportsonliinne.click/channels/bra/br6.php
+[sport.m3u] [BR] Real Zaragoza x Barcelona - 15/12/2026 20:00 (BR2) | key='br2' | https://sportsonliinne.click/channels/bra/br2.php
+[sport.m3u] [EN] Bologna x Palermo - 15/12/2026 20:00 (HD5) | key='hd5' | https://sportsonliinne.click/channels/hd/hd5.php
+[sport.m3u] [ES] Antequera x Villarreal - 15/12/2026 20:00 (HD9) | key='hd9' | https://sportsonliinne.click/channels/hd/hd9.php
+[sport.m3u] [ES] Cartagena x Sevilla - 15/12/2026 20:00 (HD8) | key='hd8' | https://sportsonliinne.click/channels/hd/hd8.php
+[sport.m3u] [ES] Real Zaragoza x Barcelona - 15/12/2026 20:00 (HD6) | key='hd6' | https://sportsonliinne.click/channels/hd/hd6.php
+[sport.m3u] [BR] Corinthians U17 x Athletico-PR U17 - 15/12/2026 23:00 (BR1) | key='br1' | https://sportsonliinne.click/channels/bra/br1.php
