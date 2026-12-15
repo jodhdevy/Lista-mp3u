@@ -1,64 +1,14 @@
 #EXTM3U url-tvg="https://www.open-epg.com/files/italy.xml.gz"
-#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] 01:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Orlando Magic 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]" group-title="Eventi Live IT" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Sky_Sport_Basket_-_Logo_2025.svg/960px-Sky_Sport_Basket_-_Logo_2025.svg.png",[IT] 01:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Orlando Magic 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]
-https://thedaddy.li/stream/stream-875.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 01:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Orlando Magic 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/7515537.png",[IT] 01:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Orlando Magic 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]
-https://thedaddy.li/stream/stream-461.php
 #EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] 02:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]" group-title="Eventi Live IT" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Sky_Sport_Basket_-_Logo_2025.svg/960px-Sky_Sport_Basket_-_Logo_2025.svg.png",[IT] 02:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]
 https://thedaddy.li/stream/stream-875.php
 #EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 02:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/7515537.png",[IT] 02:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]
 https://thedaddy.li/stream/stream-461.php
 #EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 14:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) [V1]" group-title="Eventi Live IT" tvg-logo="https://i.imgur.com/olQJgm7.png",[IT] 14:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) [V1]
 https://thedaddy.li/stream/stream-878.php
-#EXTINF:-1 tvg-id="dlhd-live-3047" tvg-name="[IT] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (DAZN IT - ID 3047) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609174.png",[IT] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (DAZN IT - ID 3047) [V1]
-https://thedaddy.li/stream/stream-3047.php
-#EXTINF:-1 tvg-id="dlhd-live-59" tvg-name="[IT] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (DAZN IT - ID 59) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609174.png",[IT] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (DAZN IT - ID 59) [V1]
-https://thedaddy.li/stream/stream-59.php
-#EXTINF:-1 tvg-id="dlhd-live-1211" tvg-name="[IT] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (Event SD Stream - ID 1211) [V1]" group-title="Eventi Live IT",[IT] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (Event SD Stream - ID 1211) [V1]
-https://thedaddy.li/stream/stream-1211.php
-#EXTINF:-1 tvg-id="ZonaDazn.it" tvg-name="[IT] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (ZONA DAZN Italy - ID 877) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/7515557.png",[IT] 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 (ZONA DAZN Italy - ID 877) [V1]
-https://thedaddy.li/stream/stream-877.php
 #EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 20:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) [V1]" group-title="Eventi Live IT" tvg-logo="https://i.imgur.com/olQJgm7.png",[IT] 20:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) [V1]
 https://thedaddy.li/stream/stream-878.php
-#EXTINF:-1 tvg-id="SkySport253.it" tvg-name="[IT] 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹 (Sky Calcio 3 (253) Italy - ID 873) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609326.png",[IT] 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹 (Sky Calcio 3 (253) Italy - ID 873) [V1]
-https://thedaddy.li/stream/stream-873.php
-#EXTINF:-1 tvg-id="SkySport253.it" tvg-name="[IT] 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹 (Sky Sport 253 Italia - ID 6) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609315.png",[IT] 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹 (Sky Sport 253 Italia - ID 6) [V1]
-https://thedaddy.li/stream/stream-6.php
-#EXTINF:-1 tvg-id="dlhd-live-2020" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 2020) [V1]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 2020) [V1]
-https://thedaddy.li/stream/stream-2020.php
-#EXTINF:-1 tvg-id="dlhd-live-4009" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 4009) [V1]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 4009) [V1]
-https://thedaddy.li/stream/stream-4009.php
-#EXTINF:-1 tvg-id="dlhd-live-5011" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 5011) [V1]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 5011) [V1]
-https://thedaddy.li/stream/stream-5011.php
-#EXTINF:-1 tvg-id="dlhd-live-5030" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 5030) [V1]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 5030) [V1]
-https://thedaddy.li/stream/stream-5030.php
-#EXTINF:-1 tvg-id="dlhd-live-5050" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 5050) [V1]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 5050) [V1]
-https://thedaddy.li/stream/stream-5050.php
-#EXTINF:-1 tvg-id="dlhd-live-69" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (DAZN IT - ID 69) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609174.png",[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (DAZN IT - ID 69) [V1]
-https://thedaddy.li/stream/stream-69.php
-#EXTINF:-1 tvg-id="dlhd-live-1227" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Event SD Stream - ID 1227) [V1]" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Event SD Stream - ID 1227) [V1]
-https://thedaddy.li/stream/stream-1227.php
-#EXTINF:-1 tvg-id="SkySport251.it" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Sky Sport 251 IT - ID 871) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609326.png",[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Sky Sport 251 IT - ID 871) [V1]
-https://thedaddy.li/stream/stream-871.php
-#EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Sky Sport Calcio IT - ID 3047) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609326.png",[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Sky Sport Calcio IT - ID 3047) [V1]
-https://thedaddy.li/stream/stream-3047.php
-#EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Sky Sport Calcio IT - ID 870) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609326.png",[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Sky Sport Calcio IT - ID 870) [V1]
-https://thedaddy.li/stream/stream-870.php
-#EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Sky Sport Calcio Italy - ID 870) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609326.png",[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Sky Sport Calcio Italy - ID 870) [V1]
-https://thedaddy.li/stream/stream-870.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Sky Sport Uno IT - ID 461) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/7515537.png",[IT] 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹 (Sky Sport Uno IT - ID 461) [V1]
-https://thedaddy.li/stream/stream-461.php
-#EXTINF:-1 tvg-id="RaiSport.it" tvg-name="[IT] 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹 (RAI Sport 1 IT - ID 882) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/7515484.png",[IT] 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹 (RAI Sport 1 IT - ID 882) [V1]
-https://thedaddy.li/stream/stream-882.php
-#EXTINF:-1 tvg-id="SkySport252.it" tvg-name="[IT] 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹 (Sky Calcio 2 (252) Italy - ID 872) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609326.png",[IT] 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹 (Sky Calcio 2 (252) Italy - ID 872) [V1]
-https://thedaddy.li/stream/stream-872.php
-#EXTINF:-1 tvg-id="SkySport252.it" tvg-name="[IT] 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹 (Sky Sport 252 Italia - ID 7) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609314.png",[IT] 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹 (Sky Sport 252 Italia - ID 7) [V1]
-https://thedaddy.li/stream/stream-7.php
-#EXTINF:-1 tvg-id="SkySportMax.it" tvg-name="[IT] 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹 (Sky Sport Max IT - ID 460) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609529.png",[IT] 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹 (Sky Sport Max IT - ID 460) [V1]
-https://thedaddy.li/stream/stream-460.php
 #EXTINF:-1 tvg-id="Italia1.it" tvg-name="[IT] 21:00 ⚽ Coppa Italia : Bologna 🇮🇹 vs Palermo 🇮🇹 (Italia 1 Italy - ID 854) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609220.png",[IT] 21:00 ⚽ Coppa Italia : Bologna 🇮🇹 vs Palermo 🇮🇹 (Italia 1 Italy - ID 854) [V1]
 https://thedaddy.li/stream/stream-854.php
-#EXTINF:-1 tvg-id="SkySportArena.it" tvg-name="[IT] 21:00 ⚽ England - Premier League : Hull City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Tottenham Hotspur 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Arena IT - ID 462) [V1]" group-title="Eventi Live IT" tvg-logo="https://images.open-epg.com/25609325.png",[IT] 21:00 ⚽ England - Premier League : Hull City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Tottenham Hotspur 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Arena IT - ID 462) [V1]
-https://thedaddy.li/stream/stream-462.php
 #EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V1" group-title="Italia" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png",[IT] 20 Mediaset Italy (ID 857) - V1
 https://thedaddy.li/stream/stream-857.php
 #EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V2" group-title="Italia" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png",[IT] 20 Mediaset Italy (ID 857) - V2
@@ -67,22 +17,6 @@ https://thedaddy.li/cast/stream-857.php
 https://thedaddy.li/watch/stream-857.php
 #EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V4" group-title="Italia" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png",[IT] 20 Mediaset Italy (ID 857) - V4
 https://thedaddy.li/plus/stream-857.php
-#EXTINF:-1 tvg-id="dlhd-59-v1" tvg-name="[IT] DAZN IT (ID 59) - V1 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609174.png",[IT] DAZN IT (ID 59) - V1 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]
-https://thedaddy.li/stream/stream-59.php
-#EXTINF:-1 tvg-id="dlhd-59-v2" tvg-name="[IT] DAZN IT (ID 59) - V2 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609174.png",[IT] DAZN IT (ID 59) - V2 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]
-https://thedaddy.li/cast/stream-59.php
-#EXTINF:-1 tvg-id="dlhd-59-v3" tvg-name="[IT] DAZN IT (ID 59) - V3 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609174.png",[IT] DAZN IT (ID 59) - V3 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]
-https://thedaddy.li/watch/stream-59.php
-#EXTINF:-1 tvg-id="dlhd-59-v4" tvg-name="[IT] DAZN IT (ID 59) - V4 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609174.png",[IT] DAZN IT (ID 59) - V4 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹]
-https://thedaddy.li/plus/stream-59.php
-#EXTINF:-1 tvg-id="dlhd-69-v1" tvg-name="[IT] DAZN IT (ID 69) - V1 [LIVE: 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609174.png",[IT] DAZN IT (ID 69) - V1 [LIVE: 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]
-https://thedaddy.li/stream/stream-69.php
-#EXTINF:-1 tvg-id="dlhd-69-v2" tvg-name="[IT] DAZN IT (ID 69) - V2 [LIVE: 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609174.png",[IT] DAZN IT (ID 69) - V2 [LIVE: 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]
-https://thedaddy.li/cast/stream-69.php
-#EXTINF:-1 tvg-id="dlhd-69-v3" tvg-name="[IT] DAZN IT (ID 69) - V3 [LIVE: 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609174.png",[IT] DAZN IT (ID 69) - V3 [LIVE: 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]
-https://thedaddy.li/watch/stream-69.php
-#EXTINF:-1 tvg-id="dlhd-69-v4" tvg-name="[IT] DAZN IT (ID 69) - V4 [LIVE: 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609174.png",[IT] DAZN IT (ID 69) - V4 [LIVE: 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]
-https://thedaddy.li/plus/stream-69.php
 #EXTINF:-1 tvg-id="ZonaDazn.it" tvg-name="[IT] DAZN ZONA Italy (ID 877) - V1" group-title="Italia" tvg-logo="https://images.open-epg.com/7515557.png",[IT] DAZN ZONA Italy (ID 877) - V1
 https://thedaddy.li/stream/stream-877.php
 #EXTINF:-1 tvg-id="ZonaDazn.it" tvg-name="[IT] DAZN ZONA Italy (ID 877) - V2" group-title="Italia" tvg-logo="https://images.open-epg.com/7515557.png",[IT] DAZN ZONA Italy (ID 877) - V2
@@ -307,22 +241,6 @@ https://thedaddy.li/cast/stream-869.php
 https://thedaddy.li/watch/stream-869.php
 #EXTINF:-1 tvg-id="SkySport24.it" tvg-name="[IT] Sky Sport 24 Italy (ID 869) - V4" group-title="Italia" tvg-logo="https://images.open-epg.com/25609312.png",[IT] Sky Sport 24 Italy (ID 869) - V4
 https://thedaddy.li/plus/stream-869.php
-#EXTINF:-1 tvg-id="SkySport252.it" tvg-name="[IT] Sky Sport 252 Italia (ID 7) - V1 [LIVE: 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609314.png",[IT] Sky Sport 252 Italia (ID 7) - V1 [LIVE: 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹]
-https://thedaddy.li/stream/stream-7.php
-#EXTINF:-1 tvg-id="SkySport252.it" tvg-name="[IT] Sky Sport 252 Italia (ID 7) - V2 [LIVE: 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609314.png",[IT] Sky Sport 252 Italia (ID 7) - V2 [LIVE: 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹]
-https://thedaddy.li/cast/stream-7.php
-#EXTINF:-1 tvg-id="SkySport252.it" tvg-name="[IT] Sky Sport 252 Italia (ID 7) - V3 [LIVE: 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609314.png",[IT] Sky Sport 252 Italia (ID 7) - V3 [LIVE: 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹]
-https://thedaddy.li/watch/stream-7.php
-#EXTINF:-1 tvg-id="SkySport252.it" tvg-name="[IT] Sky Sport 252 Italia (ID 7) - V4 [LIVE: 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609314.png",[IT] Sky Sport 252 Italia (ID 7) - V4 [LIVE: 20:45 ⚽ Italy - Serie C : Latina 🇮🇹 vs Livorno 🇮🇹]
-https://thedaddy.li/plus/stream-7.php
-#EXTINF:-1 tvg-id="SkySport253.it" tvg-name="[IT] Sky Sport 253 Italia (ID 6) - V1 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609315.png",[IT] Sky Sport 253 Italia (ID 6) - V1 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]
-https://thedaddy.li/stream/stream-6.php
-#EXTINF:-1 tvg-id="SkySport253.it" tvg-name="[IT] Sky Sport 253 Italia (ID 6) - V2 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609315.png",[IT] Sky Sport 253 Italia (ID 6) - V2 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]
-https://thedaddy.li/cast/stream-6.php
-#EXTINF:-1 tvg-id="SkySport253.it" tvg-name="[IT] Sky Sport 253 Italia (ID 6) - V3 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609315.png",[IT] Sky Sport 253 Italia (ID 6) - V3 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]
-https://thedaddy.li/watch/stream-6.php
-#EXTINF:-1 tvg-id="SkySport253.it" tvg-name="[IT] Sky Sport 253 Italia (ID 6) - V4 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609315.png",[IT] Sky Sport 253 Italia (ID 6) - V4 [LIVE: 20:30 ⚽ Italy - Serie C : Barletta 🇮🇹 vs Sorrento 🇮🇹]
-https://thedaddy.li/plus/stream-6.php
 #EXTINF:-1 tvg-id="SkySportArena.it" tvg-name="[IT] Sky Sport Arena Italy (ID 462) - V1" group-title="Italia" tvg-logo="https://images.open-epg.com/25609325.png",[IT] Sky Sport Arena Italy (ID 462) - V1
 https://thedaddy.li/stream/stream-462.php
 #EXTINF:-1 tvg-id="SkySportArena.it" tvg-name="[IT] Sky Sport Arena Italy (ID 462) - V2" group-title="Italia" tvg-logo="https://images.open-epg.com/25609325.png",[IT] Sky Sport Arena Italy (ID 462) - V2
@@ -339,14 +257,6 @@ https://thedaddy.li/cast/stream-875.php
 https://thedaddy.li/watch/stream-875.php
 #EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] Sky Sport Basket Italy (ID 875) - V4" group-title="Italia" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Sky_Sport_Basket_-_Logo_2025.svg/960px-Sky_Sport_Basket_-_Logo_2025.svg.png",[IT] Sky Sport Basket Italy (ID 875) - V4
 https://thedaddy.li/plus/stream-875.php
-#EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] Sky Sport Calcio IT (ID 3047) - V1 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 / 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609326.png",[IT] Sky Sport Calcio IT (ID 3047) - V1 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 / 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]
-https://thedaddy.li/stream/stream-3047.php
-#EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] Sky Sport Calcio IT (ID 3047) - V2 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 / 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609326.png",[IT] Sky Sport Calcio IT (ID 3047) - V2 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 / 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]
-https://thedaddy.li/cast/stream-3047.php
-#EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] Sky Sport Calcio IT (ID 3047) - V3 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 / 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609326.png",[IT] Sky Sport Calcio IT (ID 3047) - V3 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 / 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]
-https://thedaddy.li/watch/stream-3047.php
-#EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] Sky Sport Calcio IT (ID 3047) - V4 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 / 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]" group-title="Italia" tvg-logo="https://images.open-epg.com/25609326.png",[IT] Sky Sport Calcio IT (ID 3047) - V4 [LIVE: 18:30 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Genoa 🇮🇹 / 20:45 ⚽ Italy - Serie A : Juventus 🇮🇹 vs Monza 🇮🇹]
-https://thedaddy.li/plus/stream-3047.php
 #EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] Sky Sport Calcio Italy (ID 870) - V1" group-title="Italia" tvg-logo="https://images.open-epg.com/25609326.png",[IT] Sky Sport Calcio Italy (ID 870) - V1
 https://thedaddy.li/stream/stream-870.php
 #EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] Sky Sport Calcio Italy (ID 870) - V2" group-title="Italia" tvg-logo="https://images.open-epg.com/25609326.png",[IT] Sky Sport Calcio Italy (ID 870) - V2

@@ -1,5 +1,5 @@
 CANALI 24/7 TROVATI: 38
-EVENTI LIVE TROVATI: 51
+EVENTI LIVE TROVATI: 44
 
 --- LOG ESTRAZIONE ---
 DOMINIO ATTIVO: https://ntvs.cx (principale)
@@ -45,21 +45,11 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 24/7 Sky UNO Italy -> https://ntvs.cx/channel/phoenix/881
 
 [LIVE 4 SERVER] Scansione eventi:
-[PHOENIX] Eventi raccolti: 207 | Rilevanti IT: 19
-  [OK] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 4 (ZONA DAZN Italy)] -> https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=3
-  [OK] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 5 (DAZN IT)] -> https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=4
-  [OK] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 26 (DAZN IT)] -> https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=25
-  [OK] 19:30 - Italy - Serie C : Barletta vs. Sorrento [PHOENIX - Source 1 (Sky Sport 253 Italia)] -> https://ntvs.cx/watch/phoenix/dlhd-ee34f5f201199c9cf1bcc90ae91ddfd5?source=0
-  [OK] 19:45 - Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 1 (Sky Sport 252 Italia)] -> https://ntvs.cx/watch/phoenix/dlhd-4e8e4334b227526be6a52430922132b3?source=0
-  [OK] 19:45 - Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 2 (RAI Sport 1 IT)] -> https://ntvs.cx/watch/phoenix/dlhd-4e8e4334b227526be6a52430922132b3?source=1
-  [OK] 19:45 - Italy - Serie C : Latina vs. Livorno [PHOENIX - Source 3 (Sky Sport Max IT)] -> https://ntvs.cx/watch/phoenix/dlhd-4e8e4334b227526be6a52430922132b3?source=2
-  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 3 (Sky Sport 251 IT)] -> https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=2
-  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 4 (Sky Sport Uno IT)] -> https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=3
-  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 5 (Sky Sport Calcio IT)] -> https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=4
-  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 6 (DAZN IT)] -> https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=5
-  [OK] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 25 (Sky Sport Calcio IT)] -> https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=24
+[PHOENIX] Eventi raccolti: 151 | Rilevanti IT: 14
   [OK] 20:00 - Coppa Italia : Bologna vs. Palermo [PHOENIX - Source 2 (Italia 1 Italy)] -> https://ntvs.cx/watch/phoenix/dlhd-127b21d485dcfb9da2fcfcf8cdff66fd?source=1
-[RAPTOR] Eventi raccolti: 80 | Rilevanti IT: 11
+[RAPTOR] Eventi raccolti: 81 | Rilevanti IT: 12
+  [OK] 20:00 - Bologna vs. Palermo [RAPTOR - Source 1 (COPPAITALIA)] -> https://ntvs.cx/watch/raptor/ppv-33891?source=0
+  [OK] 20:00 - Bologna vs. Palermo [RAPTOR - Source 2 (BOLOGNAVSPALERMO-1)] -> https://ntvs.cx/watch/raptor/ppv-33891?source=1
   [OK] 20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)] -> https://ntvs.cx/watch/raptor/ppv-33815?source=0
   [OK] 20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 2 (ATALANTAVSMJLLBYAIF-1)] -> https://ntvs.cx/watch/raptor/ppv-33815?source=1
   [OK] 17:30 - Frosinone vs. Lazio [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33802?source=0
@@ -82,16 +72,19 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 17:00 - Genoa vs. Udinese [RAPTOR - Source 2 (GENOAVSUDINESE-1)] -> https://ntvs.cx/watch/raptor/ppv-33810?source=1
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=0
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=1
-[FALCON] Eventi raccolti: 54 | Rilevanti IT: 4
-[TITAN] Eventi raccolti: 98 | Rilevanti IT: 20
-  [OK] 14:30 - Parma vs. Igokea [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:parma-igokea
-  [OK] 20:00 - Bologna vs. Palermo [TITAN - Source 8 (MBC Action)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:bologna-palermo?source=7
+[FALCON] Eventi raccolti: 73 | Rilevanti IT: 5
+[TITAN] Eventi raccolti: 91 | Rilevanti IT: 20
+  [OK] Parma vs. Igokea [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:parma-igokea
+  [OK] 17:00 - BC Balkan Botevgrad vs. BC Roma SPQR [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588536
+  [OK] 19:30 - Perugia Volley vs. Sada Cruzeiro [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:perugiavolley-sadacruzeiro
   [OK] 20:00 - Inter Milan vs. Lazio [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2612849
+  [OK] 19:00 - Napoli BasketvsŚląsk Wrocław [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588535
   [OK] 17:00 - Tofaş SK vs. Napoli Basket [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588542
   [OK] 19:00 - Napoli Basket vs. BC Neptūnas [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588568
   [OK] 19:00 - Trento vs. Napoli Basket [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588585
   [OK] 19:00 - Napoli Basket vs. Niners Chemnitz [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2611690
   [OK] 19:30 - Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588527
+  [OK] 20:00 - BC Roma SPQR vs. Basquet Manresa [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588551
   [OK] 19:00 - Reyer Venezia Mestre vs. Maxima Roma [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588539
   [OK] 16:00 - AS Monaco Basket vs. BC Roma SPQR [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588562
   [OK] 19:30 - Maxima Roma vs. BC Šiauliai [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588569
