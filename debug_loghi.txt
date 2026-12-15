@@ -1,84 +1,270 @@
-AGGIORNAMENTO LOGHI: 2026-12-15 01:40:32 UTC
-VOCI DATABASE LOGHI: 34397 (italia1=OK)
+AGGIORNAMENTO LOGHI: 2026-12-15 01:46:06 UTC
+VOCI DATABASE LOGHI: 34397 | URL VERIFICATI: 457 (validi: 396, rotti: 61)
 
 === RIEPILOGO PER FILE ===
-dlhd.m3u: 160/160 canali con logo (+160 aggiunti, 0 mancanti)
-freeshot.m3u: 35/35 canali con logo (+0 aggiunti, 0 mancanti)
-iptvweb.m3u: 84/84 canali con logo (+0 aggiunti, 0 mancanti)
-italia.m3u: 387/452 canali con logo (+387 aggiunti, 65 mancanti)
-ntvs.m3u: 49/89 canali con logo (+49 aggiunti, 40 mancanti)
-pluto.m3u: 131/131 canali con logo (+0 aggiunti, 0 mancanti)
-sport.m3u: 8/24 canali con logo (+8 aggiunti, 16 mancanti)
+dlhd.m3u: 82/160 canali con logo (+82 aggiornati, 78 mancanti)
+freeshot.m3u: 12/12 canali con logo (+0 aggiornati, 0 mancanti)
+iptvweb.m3u: 74/84 canali con logo (+2 aggiornati, 10 mancanti)
+italia.m3u: 309/453 canali con logo (+309 aggiornati, 144 mancanti)
+ntvs.m3u: 23/89 canali con logo (+23 aggiornati, 66 mancanti)
+pluto.m3u: 131/131 canali con logo (+0 aggiornati, 0 mancanti)
+sport.m3u: 6/24 canali con logo (+6 aggiornati, 18 mancanti)
 
-=== CANALI ANCORA SENZA LOGO (121) ===
+=== LINK ROTTI RIMOSSI/SOSTITUITI (12) ===
+[iptvweb.m3u] ROSSO: https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Rai_1_-_Logo_2016.svg/960px-Rai_1_-_Logo_2016.svg.png -> NUOVO: NESSUNO
+[iptvweb.m3u] ROSSO: https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Rai_2_-_Logo_2016.svg/960px-Rai_2_-_Logo_2016.svg.png -> NUOVO: NESSUNO
+[iptvweb.m3u] ROSSO: https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Rai_3_-_Logo_2016.svg/960px-Rai_3_-_Logo_2016.svg.png -> NUOVO: NESSUNO
+[iptvweb.m3u] ROSSO: https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Rai_5_-_Logo_2017.svg/960px-Rai_5_-_Logo_2017.svg.png -> NUOVO: NESSUNO
+[iptvweb.m3u] ROSSO: https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Rai_Storia_-_Logo_2017.svg/960px-Rai_Storia_-_Logo_2017.svg.png -> NUOVO: NESSUNO
+[iptvweb.m3u] ROSSO: https://upload.wikimedia.org/wikipedia/it/d/df/Logo_Rete_Veneta.png -> NUOVO: NESSUNO
+[iptvweb.m3u] ROSSO: https://upload.wikimedia.org/wikipedia/it/thumb/8/86/Logo_Radio_Televisione_Peloritana.svg/512px-Logo_Radio_Televisione_Peloritana.svg.png -> NUOVO: https://i.imgur.com/cECNvvr.png
+[iptvweb.m3u] ROSSO: https://upload.wikimedia.org/wikipedia/commons/a/a6/Telemia.png -> NUOVO: NESSUNO
+[iptvweb.m3u] ROSSO: https://upload.wikimedia.org/wikipedia/commons/a/a6/Telemia.png -> NUOVO: NESSUNO
+[iptvweb.m3u] ROSSO: https://upload.wikimedia.org/wikipedia/commons/6/66/LOGO_telePAVIA.png -> NUOVO: NESSUNO
+[iptvweb.m3u] ROSSO: https://upload.wikimedia.org/wikipedia/it/thumb/6/6d/TV8_Logo_2016.svg/500px-TV8_Logo_2016.svg.png -> NUOVO: https://i.imgur.com/nM9iIYX.png
+[iptvweb.m3u] ROSSO: https://upload.wikimedia.org/wikipedia/it/thumb/0/0f/TVA_Vicenza_-_Logo_2018.svg/512px-TVA_Vicenza_-_Logo_2018.svg.png -> NUOVO: NESSUNO
+
+=== CANALI ANCORA SENZA LOGO (316) ===
+[dlhd.m3u] [IT] 01:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Orlando Magic 🇺🇸 (Sky Sport Uno IT - ID 461) [V1] | key='0100nbaphiladelphia76ersvsorlandomagic' | https://thedaddy.li/stream/stream-461.php
+[dlhd.m3u] [IT] 02:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Uno IT - ID 461) [V1] | key='0200nbasanantoniospursvsclevelandcavaliers' | https://thedaddy.li/stream/stream-461.php
+[dlhd.m3u] [IT] Italia 1 Italy ID: 854 (ID 854) - V1 | key='italia1' | https://thedaddy.li/stream/stream-854.php
+[dlhd.m3u] [IT] Italia 1 Italy ID: 854 (ID 854) - V2 | key='italia1' | https://thedaddy.li/cast/stream-854.php
+[dlhd.m3u] [IT] Italia 1 Italy ID: 854 (ID 854) - V3 | key='italia1' | https://thedaddy.li/watch/stream-854.php
+[dlhd.m3u] [IT] Italia 1 Italy ID: 854 (ID 854) - V4 | key='italia1' | https://thedaddy.li/plus/stream-854.php
+[dlhd.m3u] [IT] Rai 1 Italy ID: 850 (ID 850) - V1 | key='rai1' | https://thedaddy.li/stream/stream-850.php
+[dlhd.m3u] [IT] Rai 1 Italy ID: 850 (ID 850) - V2 | key='rai1' | https://thedaddy.li/cast/stream-850.php
+[dlhd.m3u] [IT] Rai 1 Italy ID: 850 (ID 850) - V3 | key='rai1' | https://thedaddy.li/watch/stream-850.php
+[dlhd.m3u] [IT] Rai 1 Italy ID: 850 (ID 850) - V4 | key='rai1' | https://thedaddy.li/plus/stream-850.php
+[dlhd.m3u] [IT] Rai 2 Italy ID: 851 (ID 851) - V1 | key='rai2' | https://thedaddy.li/stream/stream-851.php
+[dlhd.m3u] [IT] Rai 2 Italy ID: 851 (ID 851) - V2 | key='rai2' | https://thedaddy.li/cast/stream-851.php
+[dlhd.m3u] [IT] Rai 2 Italy ID: 851 (ID 851) - V3 | key='rai2' | https://thedaddy.li/watch/stream-851.php
+[dlhd.m3u] [IT] Rai 2 Italy ID: 851 (ID 851) - V4 | key='rai2' | https://thedaddy.li/plus/stream-851.php
+[dlhd.m3u] [IT] Rai 3 Italy ID: 852 (ID 852) - V1 | key='rai3' | https://thedaddy.li/stream/stream-852.php
+[dlhd.m3u] [IT] Rai 3 Italy ID: 852 (ID 852) - V2 | key='rai3' | https://thedaddy.li/cast/stream-852.php
+[dlhd.m3u] [IT] Rai 3 Italy ID: 852 (ID 852) - V3 | key='rai3' | https://thedaddy.li/watch/stream-852.php
+[dlhd.m3u] [IT] Rai 3 Italy ID: 852 (ID 852) - V4 | key='rai3' | https://thedaddy.li/plus/stream-852.php
+[dlhd.m3u] [IT] Sky Calcio 1 (251) Italy ID: 871 (ID 871) - V1 | key='skycalcio1' | https://thedaddy.li/stream/stream-871.php
+[dlhd.m3u] [IT] Sky Calcio 1 (251) Italy ID: 871 (ID 871) - V2 | key='skycalcio1' | https://thedaddy.li/cast/stream-871.php
+[dlhd.m3u] [IT] Sky Calcio 1 (251) Italy ID: 871 (ID 871) - V3 | key='skycalcio1' | https://thedaddy.li/watch/stream-871.php
+[dlhd.m3u] [IT] Sky Calcio 1 (251) Italy ID: 871 (ID 871) - V4 | key='skycalcio1' | https://thedaddy.li/plus/stream-871.php
+[dlhd.m3u] [IT] Sky Calcio 4 (254) Italy ID: 874 (ID 874) - V1 | key='skycalcio4' | https://thedaddy.li/stream/stream-874.php
+[dlhd.m3u] [IT] Sky Calcio 4 (254) Italy ID: 874 (ID 874) - V2 | key='skycalcio4' | https://thedaddy.li/cast/stream-874.php
+[dlhd.m3u] [IT] Sky Calcio 4 (254) Italy ID: 874 (ID 874) - V3 | key='skycalcio4' | https://thedaddy.li/watch/stream-874.php
+[dlhd.m3u] [IT] Sky Calcio 4 (254) Italy ID: 874 (ID 874) - V4 | key='skycalcio4' | https://thedaddy.li/plus/stream-874.php
+[dlhd.m3u] [IT] Sky Cinema Collection Italy ID: 859 (ID 859) - V1 | key='skycinemacollection' | https://thedaddy.li/stream/stream-859.php
+[dlhd.m3u] [IT] Sky Cinema Collection Italy ID: 859 (ID 859) - V2 | key='skycinemacollection' | https://thedaddy.li/cast/stream-859.php
+[dlhd.m3u] [IT] Sky Cinema Collection Italy ID: 859 (ID 859) - V3 | key='skycinemacollection' | https://thedaddy.li/watch/stream-859.php
+[dlhd.m3u] [IT] Sky Cinema Collection Italy ID: 859 (ID 859) - V4 | key='skycinemacollection' | https://thedaddy.li/plus/stream-859.php
+[dlhd.m3u] [IT] Sky Cinema Romance Italy ID: 864 (ID 864) - V1 | key='skycinemaromance' | https://thedaddy.li/stream/stream-864.php
+[dlhd.m3u] [IT] Sky Cinema Romance Italy ID: 864 (ID 864) - V2 | key='skycinemaromance' | https://thedaddy.li/cast/stream-864.php
+[dlhd.m3u] [IT] Sky Cinema Romance Italy ID: 864 (ID 864) - V3 | key='skycinemaromance' | https://thedaddy.li/watch/stream-864.php
+[dlhd.m3u] [IT] Sky Cinema Romance Italy ID: 864 (ID 864) - V4 | key='skycinemaromance' | https://thedaddy.li/plus/stream-864.php
+[dlhd.m3u] [IT] Sky Cinema Suspense Italy ID: 868 (ID 868) - V1 | key='skycinemasuspense' | https://thedaddy.li/stream/stream-868.php
+[dlhd.m3u] [IT] Sky Cinema Suspense Italy ID: 868 (ID 868) - V2 | key='skycinemasuspense' | https://thedaddy.li/cast/stream-868.php
+[dlhd.m3u] [IT] Sky Cinema Suspense Italy ID: 868 (ID 868) - V3 | key='skycinemasuspense' | https://thedaddy.li/watch/stream-868.php
+[dlhd.m3u] [IT] Sky Cinema Suspense Italy ID: 868 (ID 868) - V4 | key='skycinemasuspense' | https://thedaddy.li/plus/stream-868.php
+[dlhd.m3u] [IT] Sky Cinema Uno +24 Italy ID: 863 (ID 863) - V1 | key='skycinemauno24' | https://thedaddy.li/stream/stream-863.php
+[dlhd.m3u] [IT] Sky Cinema Uno +24 Italy ID: 863 (ID 863) - V2 | key='skycinemauno24' | https://thedaddy.li/cast/stream-863.php
+[dlhd.m3u] [IT] Sky Cinema Uno +24 Italy ID: 863 (ID 863) - V3 | key='skycinemauno24' | https://thedaddy.li/watch/stream-863.php
+[dlhd.m3u] [IT] Sky Cinema Uno +24 Italy ID: 863 (ID 863) - V4 | key='skycinemauno24' | https://thedaddy.li/plus/stream-863.php
+[dlhd.m3u] [IT] Sky Cinema Uno Italy ID: 860 (ID 860) - V1 | key='skycinemauno' | https://thedaddy.li/stream/stream-860.php
+[dlhd.m3u] [IT] Sky Cinema Uno Italy ID: 860 (ID 860) - V2 | key='skycinemauno' | https://thedaddy.li/cast/stream-860.php
+[dlhd.m3u] [IT] Sky Cinema Uno Italy ID: 860 (ID 860) - V3 | key='skycinemauno' | https://thedaddy.li/watch/stream-860.php
+[dlhd.m3u] [IT] Sky Cinema Uno Italy ID: 860 (ID 860) - V4 | key='skycinemauno' | https://thedaddy.li/plus/stream-860.php
+[dlhd.m3u] [IT] Sky Sport 24 Italy ID: 869 (ID 869) - V1 | key='skysport24' | https://thedaddy.li/stream/stream-869.php
+[dlhd.m3u] [IT] Sky Sport 24 Italy ID: 869 (ID 869) - V2 | key='skysport24' | https://thedaddy.li/cast/stream-869.php
+[dlhd.m3u] [IT] Sky Sport 24 Italy ID: 869 (ID 869) - V3 | key='skysport24' | https://thedaddy.li/watch/stream-869.php
+[dlhd.m3u] [IT] Sky Sport 24 Italy ID: 869 (ID 869) - V4 | key='skysport24' | https://thedaddy.li/plus/stream-869.php
+[dlhd.m3u] [IT] Sky Sport Arena Italy ID: 462 (ID 462) - V1 | key='skysportarena' | https://thedaddy.li/stream/stream-462.php
+[dlhd.m3u] [IT] Sky Sport Arena Italy ID: 462 (ID 462) - V2 | key='skysportarena' | https://thedaddy.li/cast/stream-462.php
+[dlhd.m3u] [IT] Sky Sport Arena Italy ID: 462 (ID 462) - V3 | key='skysportarena' | https://thedaddy.li/watch/stream-462.php
+[dlhd.m3u] [IT] Sky Sport Arena Italy ID: 462 (ID 462) - V4 | key='skysportarena' | https://thedaddy.li/plus/stream-462.php
+[dlhd.m3u] [IT] Sky Sport Calcio Italy ID: 870 (ID 870) - V1 | key='skysportcalcio' | https://thedaddy.li/stream/stream-870.php
+[dlhd.m3u] [IT] Sky Sport Calcio Italy ID: 870 (ID 870) - V2 | key='skysportcalcio' | https://thedaddy.li/cast/stream-870.php
+[dlhd.m3u] [IT] Sky Sport Calcio Italy ID: 870 (ID 870) - V3 | key='skysportcalcio' | https://thedaddy.li/watch/stream-870.php
+[dlhd.m3u] [IT] Sky Sport Calcio Italy ID: 870 (ID 870) - V4 | key='skysportcalcio' | https://thedaddy.li/plus/stream-870.php
+[dlhd.m3u] [IT] Sky Sport F1 Italy ID: 577 (ID 577) - V1 | key='skysportf1' | https://thedaddy.li/stream/stream-577.php
+[dlhd.m3u] [IT] Sky Sport F1 Italy ID: 577 (ID 577) - V2 | key='skysportf1' | https://thedaddy.li/cast/stream-577.php
+[dlhd.m3u] [IT] Sky Sport F1 Italy ID: 577 (ID 577) - V3 | key='skysportf1' | https://thedaddy.li/watch/stream-577.php
+[dlhd.m3u] [IT] Sky Sport F1 Italy ID: 577 (ID 577) - V4 | key='skysportf1' | https://thedaddy.li/plus/stream-577.php
+[dlhd.m3u] [IT] Sky Sport MotoGP Italy ID: 575 (ID 575) - V1 | key='skysportmotogp' | https://thedaddy.li/stream/stream-575.php
+[dlhd.m3u] [IT] Sky Sport MotoGP Italy ID: 575 (ID 575) - V2 | key='skysportmotogp' | https://thedaddy.li/cast/stream-575.php
+[dlhd.m3u] [IT] Sky Sport MotoGP Italy ID: 575 (ID 575) - V3 | key='skysportmotogp' | https://thedaddy.li/watch/stream-575.php
+[dlhd.m3u] [IT] Sky Sport MotoGP Italy ID: 575 (ID 575) - V4 | key='skysportmotogp' | https://thedaddy.li/plus/stream-575.php
+[dlhd.m3u] [IT] Sky Sport Tennis Italy ID: 576 (ID 576) - V1 | key='skysporttennis' | https://thedaddy.li/stream/stream-576.php
+[dlhd.m3u] [IT] Sky Sport Tennis Italy ID: 576 (ID 576) - V2 | key='skysporttennis' | https://thedaddy.li/cast/stream-576.php
+[dlhd.m3u] [IT] Sky Sport Tennis Italy ID: 576 (ID 576) - V3 | key='skysporttennis' | https://thedaddy.li/watch/stream-576.php
+[dlhd.m3u] [IT] Sky Sport Tennis Italy ID: 576 (ID 576) - V4 | key='skysporttennis' | https://thedaddy.li/plus/stream-576.php
+[dlhd.m3u] [IT] Sky Sport UNO Italy ID: 461 (ID 461) - V1 | key='skysportuno' | https://thedaddy.li/stream/stream-461.php
+[dlhd.m3u] [IT] Sky Sport UNO Italy ID: 461 (ID 461) - V2 | key='skysportuno' | https://thedaddy.li/cast/stream-461.php
+[dlhd.m3u] [IT] Sky Sport UNO Italy ID: 461 (ID 461) - V3 | key='skysportuno' | https://thedaddy.li/watch/stream-461.php
+[dlhd.m3u] [IT] Sky Sport UNO Italy ID: 461 (ID 461) - V4 | key='skysportuno' | https://thedaddy.li/plus/stream-461.php
+[dlhd.m3u] [IT] Sky UNO Italy ID: 881 (ID 881) - V1 | key='skyuno' | https://thedaddy.li/stream/stream-881.php
+[dlhd.m3u] [IT] Sky UNO Italy ID: 881 (ID 881) - V2 | key='skyuno' | https://thedaddy.li/cast/stream-881.php
+[dlhd.m3u] [IT] Sky UNO Italy ID: 881 (ID 881) - V3 | key='skyuno' | https://thedaddy.li/watch/stream-881.php
+[dlhd.m3u] [IT] Sky UNO Italy ID: 881 (ID 881) - V4 | key='skyuno' | https://thedaddy.li/plus/stream-881.php
+[iptvweb.m3u] [IT] Rai 1 | key='rai1' | https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rai_uno/live.livx/playlist.m3u8
+[iptvweb.m3u] [IT] Rai 2 | key='rai2' | https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/rai_due/live.livx/playlist.m3u8
+[iptvweb.m3u] [IT] Rai 3 | key='rai3' | https://tgrfriulibis-live.akamaized.net/hls/live/2025579/tgrfriulibis/tgrfriulibis/playlist.m3u8
+[iptvweb.m3u] [IT] Rai 5 | key='rai5' | http://team-tv.co:81/rai5/index.m3u8
+[iptvweb.m3u] [IT] Rai Storia | key='raistoria' | https://d3k8wzt41aflvx.cloudfront.net/RAIStoria/Live.m3u8
+[iptvweb.m3u] [IT] Reteveneta | key='reteveneta' | https://59d7d6f47d7fc.streamlock.net/reteveneta/reteveneta/playlist.m3u8
+[iptvweb.m3u] [IT] TeleMia | key='telemia' | https://playerssl.telemia.tv/fileadmin/hls/TelemiaHD/telemia85_mediachunks.m3u8
+[iptvweb.m3u] [IT] TeleMia Extra | key='telemiaextra' | https://playerssl.telemia.tv/fileadmin/hls/TelemiaExtra/telemiaextra_mediachunks.m3u8
+[iptvweb.m3u] [IT] Telepavia | key='telepavia' | http://wms.shared.streamshow.it/telepavia/telepavia/playlist.m3u8
+[iptvweb.m3u] [IT] TVA Vicenza | key='tvavicenza' | http://fms.tvavicenza.it:1935/live/diretta_1/playlist.m3u8
+[italia.m3u] SKY SPORT CALCIO (7) | key='skysportcalcio' | https://geil.to/live/play/449990998
+[italia.m3u] SKY SPORT UNO (7) | key='skysportuno' | https://geil.to/live/play/3192996672
+[italia.m3u] SKY CINEMA DUE (6) | key='skycinemadue' | https://geil.to/live/play/1228534500
+[italia.m3u] SKY CINEMA SUSPENSE (7) | key='skycinemasuspense' | https://geil.to/live/play/3060043751
+[italia.m3u] SKY CINEMA UNO (7) | key='skycinemauno' | https://geil.to/live/play/1759625738
+[italia.m3u] RAI 1 (6) | key='rai1' | https://geil.to/live/play/875922788
+[italia.m3u] SKY UNO+ (6) | key='skyuno' | https://geil.to/live/play/2083332887
+[italia.m3u] SKY UNO (6) | key='skyuno' | https://geil.to/live/play/2130523218
+[italia.m3u] SKY CINEMA COLLECTION (7) | key='skycinemacollection' | https://geil.to/live/play/3525837057
+[italia.m3u] SKY CINEMA ROMANCE (6) | key='skycinemaromance' | https://geil.to/live/play/2890008905
+[italia.m3u] SKY SPORT SERIE A (6) | key='skysportseriea' | https://geil.to/live/play/2077387085
 [italia.m3u] SKY CINEMA STORIES (6) | key='skycinemastories' | https://geil.to/live/play/2451443049
+[italia.m3u] RAI 2 (6) | key='rai2' | https://geil.to/live/play/1939210164
+[italia.m3u] SKY SPORT 24 (6) | key='skysport24' | https://geil.to/live/play/2775802255
+[italia.m3u] SKY INVESTIGATION (6) | key='skyinvestigation' | https://geil.to/live/play/1968640789
+[italia.m3u] SKY SPORT ARENA (6) | key='skysportarena' | https://geil.to/live/play/3007400791
+[italia.m3u] SKY CINEMA UNO +24 (7) | key='skycinemauno24' | https://geil.to/live/play/1699876530
+[italia.m3u] 27 TWENTY SEVEN (7) | key='27twentyseven' | https://geil.to/live/play/608774683
 [italia.m3u] SKY PRIMAFILA PREMIERE 02 (7) | key='skyprimafilapremiere02' | https://geil.to/live/play/991484828
 [italia.m3u] 70-80.IT (6) | key='7080it' | https://geil.to/live/play/3701871205
 [italia.m3u] EUROSPORT 6 TIMVISION (6) | key='eurosport6timvision' | https://geil.to/live/play/3421031748
+[italia.m3u] PADRE PIO TV (6) | key='padrepiotv' | https://geil.to/live/play/435016866
 [italia.m3u] BBC TOP GEAR ITALY (6) | key='bbctopgear' | https://geil.to/live/play/2330946937
-[italia.m3u] VIDEOSTAR TV (6) | key='videostartv' | https://geil.to/live/play/2499488584
-[italia.m3u] DISCOVERY DMAX (7) | key='discoverydmax' | https://geil.to/live/play/3710269273
+[italia.m3u] SKY SPORT F1 (6) | key='skysportf1' | https://geil.to/live/play/4246774056
+[italia.m3u] SKY TG 24 (6) | key='skytg24' | https://geil.to/live/play/3376031355
+[italia.m3u] RAI 3 (6) | key='rai3' | https://geil.to/live/play/1324733956
+[italia.m3u] SKY SPORT MOTO GP (6) | key='skysportmotogp' | https://geil.to/live/play/3036316886
+[italia.m3u] RSI LA 2 (6) | key='rsila2' | https://geil.to/live/play/3590183307
+[italia.m3u] SKY SPORT TENNIS (7) | key='skysporttennis' | https://geil.to/live/play/78546677
+[italia.m3u] RSI LA 1 (6) | key='rsila1' | https://geil.to/live/play/2455610203
+[italia.m3u] CINE 34 (6) | key='cine34' | https://geil.to/live/play/62558606
 [italia.m3u] ALICE (6) | key='alice' | https://geil.to/live/play/3092239866
+[italia.m3u] SKY SPORT FOOTBALL [LIVE DURING EVENTS ONLY] (7) | key='skysportfootball' | https://geil.to/live/play/1989309231
+[italia.m3u] DISCOVERY DMAX (7) | key='discoverydmax' | https://geil.to/live/play/3710269273
+[italia.m3u] FOCUS (7) | key='focus' | https://geil.to/live/play/2982550433
 [italia.m3u] CANALE TELECHIARA (7) | key='canaletelechiara' | https://geil.to/live/play/3065008757
-[italia.m3u] CANALE 21 LAZIO (7) | key='canale21lazio' | https://geil.to/live/play/3674488455
 [italia.m3u] DISCOVERY NOVE (7) | key='discoverynove' | https://geil.to/live/play/1574591400
+[italia.m3u] CANALE 21 LAZIO (7) | key='canale21lazio' | https://geil.to/live/play/3674488455
+[italia.m3u] GIALLO (6) | key='giallo' | https://geil.to/live/play/2373936189
 [italia.m3u] SPORT ITALIA SOLO CALCIO [LIVE DURING EVENTS ONLY] (7) | key='sportsolocalcio' | https://geil.to/live/play/830949486
+[italia.m3u] NAT GEO (7) | key='natgeo' | https://geil.to/live/play/179844839
+[italia.m3u] RAI 5 (6) | key='rai5' | https://geil.to/live/play/3249873828
+[italia.m3u] ITALIA 1 (6) | key='italia1' | https://geil.to/live/play/663536394
 [italia.m3u] CINE 34 MEDIASET (7) | key='cine34mediaset' | https://geil.to/live/play/1768670187
+[italia.m3u] LA 5 (6) | key='la5' | https://geil.to/live/play/84139639
+[italia.m3u] SKY SPORT LEGEND (6) | key='skysportlegend' | https://geil.to/live/play/2613300769
+[italia.m3u] RAI SCUOLA (6) | key='raiscuola' | https://geil.to/live/play/2007798511
+[italia.m3u] RAI STORIA (6) | key='raistoria' | https://geil.to/live/play/78838793
 [italia.m3u] EUROSPORT 4 TIMVISION (6) | key='eurosport4timvision' | https://geil.to/live/play/1668185301
-[italia.m3u] DISCOVERY GIALLO (7) | key='discoverygiallo' | https://geil.to/live/play/4257908524
-[italia.m3u] DISCOVERY FOCUS (7) | key='discoveryfocus' | https://geil.to/live/play/2113273064
 [italia.m3u] ARTE NETWORK (6) | key='artenetwork' | https://geil.to/live/play/430570853
+[italia.m3u] 7 GOLD (6) | key='7gold' | https://geil.to/live/play/195163217
 [italia.m3u] CG GRANDI FILM (6) | key='cggrandifilm' | https://geil.to/live/play/1754858967
-[italia.m3u] BLOOMBERG TV EMEA LIVE EVENT (7) | key='bloombergtvemeaevent' | https://geil.to/live/play/2530106969
-[italia.m3u] CREMONA 1 (6) | key='cremona1' | https://geil.to/live/play/4137427510
-[italia.m3u] CANALE 88 MADEINBO (7) | key='canale88madeinbo' | https://geil.to/live/play/888430169
+[italia.m3u] DISCOVERY GIALLO (7) | key='discoverygiallo' | https://geil.to/live/play/4257908524
 [italia.m3u] SUPERSIX LOMBARDIA (6) | key='supersixlombardia' | https://geil.to/live/play/849124464
-[italia.m3u] ARANCIA TV (6) | key='aranciatv' | https://geil.to/live/play/1792428355
-[italia.m3u] CACCIA (6) | key='caccia' | https://geil.to/live/play/1692155417
+[italia.m3u] RTL 102.5 (6) | key='rtl1025' | https://geil.to/live/play/3168132911
+[italia.m3u] PREMIUM CRIME (7) | key='premiumcrime' | https://geil.to/live/play/444768053
+[italia.m3u] BLOOMBERG TV EMEA LIVE EVENT (7) | key='bloombergtvemeaevent' | https://geil.to/live/play/2530106969
+[italia.m3u] CANALE 88 MADEINBO (7) | key='canale88madeinbo' | https://geil.to/live/play/888430169
 [italia.m3u] BELLLA & MONELLA TV (6) | key='belllamonellatv' | https://geil.to/live/play/161144675
-[italia.m3u] DISCOVERY MOTOR TREND (7) | key='discoverymotortrend' | https://geil.to/live/play/97773955
+[italia.m3u] DISCOVERY FOCUS (7) | key='discoveryfocus' | https://geil.to/live/play/2113273064
+[italia.m3u] ARANCIA TV (6) | key='aranciatv' | https://geil.to/live/play/1792428355
+[italia.m3u] CREMONA 1 (6) | key='cremona1' | https://geil.to/live/play/4137427510
+[italia.m3u] TELE MIA (7) | key='telemia' | https://geil.to/live/play/1206543036
+[italia.m3u] CACCIA (6) | key='caccia' | https://geil.to/live/play/1692155417
 [italia.m3u] CAFE 24 (6) | key='cafe24' | https://geil.to/live/play/1625923783
+[italia.m3u] ESPERIA TV (6) | key='esperiatv' | https://geil.to/live/play/3525104604
+[italia.m3u] MEDIASET IRIS (7) | key='mediasetiris' | https://geil.to/live/play/23919988
+[italia.m3u] MEDIASET ITALIA 2 (7) | key='mediasetitalia2' | https://geil.to/live/play/3538009430
 [italia.m3u] BBC SERIES (6) | key='bbcseries' | https://geil.to/live/play/1640233647
 [italia.m3u] CRIME + INV (7) | key='crimeinv' | https://geil.to/live/play/1968339149
-[italia.m3u] RTL 102.5 (6) | key='rtl1025' | https://geil.to/live/play/3168132911
-[italia.m3u] BELLA RADIO TV (6) | key='bellaradiotv' | https://geil.to/live/play/1585005860
-[italia.m3u] MEDIASET ITALIA 2 (7) | key='mediasetitalia2' | https://geil.to/live/play/3538009430
+[italia.m3u] BOOMERANG (6) | key='boomerang' | https://geil.to/live/play/2705627802
 [italia.m3u] TV QUI (MODENA) (7) | key='tvqui' | https://geil.to/live/play/3845119578
-[italia.m3u] SUPER TV BRESCIA (6) | key='supertvbrescia' | https://geil.to/live/play/2061826034
-[italia.m3u] MEDIASET IRIS (7) | key='mediasetiris' | https://geil.to/live/play/23919988
+[italia.m3u] DISCOVERY MOTOR TREND (7) | key='discoverymotortrend' | https://geil.to/live/play/97773955
+[italia.m3u] TV 2000 (6) | key='tv2000' | https://geil.to/live/play/1949044924
+[italia.m3u] BELLA RADIO TV (6) | key='bellaradiotv' | https://geil.to/live/play/1585005860
+[italia.m3u] TVA VICENZA (7) | key='tvavicenza' | https://geil.to/live/play/3038112906
+[italia.m3u] DISNEY+ FILM (6) | key='disneyfilm' | https://geil.to/live/play/1264775727
+[italia.m3u] ESPERIA TV 18 (7) | key='esperiatv18' | https://geil.to/live/play/1812508372
 [italia.m3u] SKY PRIMAFILA PREMIERE 01 (7) | key='skyprimafilapremiere01' | https://geil.to/live/play/2092474700
 [italia.m3u] ITALIA 2 NEWS (6) | key='italia2news' | https://geil.to/live/play/3924446857
-[italia.m3u] GRANDE FRATELLO (6) | key='grandefratello' | https://geil.to/live/play/1300189057
 [italia.m3u] M2O (6) | key='m2o' | https://geil.to/live/play/215827632
+[italia.m3u] SUPER TV BRESCIA (6) | key='supertvbrescia' | https://geil.to/live/play/2061826034
 [italia.m3u] LOVE FM TV (6) | key='lovefmtv' | https://geil.to/live/play/3344963942
 [italia.m3u] QUARTA RETE (7) | key='quartarete' | https://geil.to/live/play/2804189085
 [italia.m3u] PESCA (6) | key='pesca' | https://geil.to/live/play/714472867
 [italia.m3u] ITALIA 3 (7) | key='italia3' | https://geil.to/live/play/1200985239
-[italia.m3u] RETE SOLE (6) | key='retesole' | https://geil.to/live/play/3692927513
+[italia.m3u] GRANDE FRATELLO (6) | key='grandefratello' | https://geil.to/live/play/1300189057
+[italia.m3u] TV MODA (7) | key='tvmoda' | https://geil.to/live/play/582038569
 [italia.m3u] NAUTICAL (7) | key='nautical' | https://geil.to/live/play/4198788770
 [italia.m3u] MS MOTOR (7) | key='msmotor' | https://geil.to/live/play/3935279354
-[italia.m3u] GLOBUS TELEVISION (6) | key='globustelevision' | https://geil.to/live/play/2116902817
+[italia.m3u] M2O TV (7) | key='m2otv' | https://geil.to/live/play/1278984600
+[italia.m3u] RETE SOLE (6) | key='retesole' | https://geil.to/live/play/3692927513
+[italia.m3u] VCO AZZURRA TV (6) | key='vcoazzurratv' | https://geil.to/live/play/2070070755
+[italia.m3u] RMC 101 (6) | key='rmc101' | https://geil.to/live/play/2209352147
 [italia.m3u] TELESPAZIO TV (6) | key='telespaziotv' | https://geil.to/live/play/386765643
 [italia.m3u] SUPER TV ARISTANIS (6) | key='supertvaristanis' | https://geil.to/live/play/11653719
-[italia.m3u] TV MODA (7) | key='tvmoda' | https://geil.to/live/play/582038569
+[italia.m3u] TELEPACE TRENTO (HISTORY LAB) (6) | key='telepacetrento' | https://geil.to/live/play/1794299695
+[italia.m3u] STAR LIFE (6) | key='starlife' | https://geil.to/live/play/3946128844
+[italia.m3u] GLOBUS TELEVISION (6) | key='globustelevision' | https://geil.to/live/play/2116902817
+[italia.m3u] VIDEOTOLENTINO (6) | key='videotolentino' | https://geil.to/live/play/2015312510
 [italia.m3u] RTTR (6) | key='rttr' | https://geil.to/live/play/3799362189
 [italia.m3u] LAZIO TV 13 (6) | key='laziotv13' | https://geil.to/live/play/566527512
-[italia.m3u] VCO AZZURRA TV (6) | key='vcoazzurratv' | https://geil.to/live/play/2070070755
 [italia.m3u] SPORTITALIA PLUS (6) | key='sportitaliaplus' | https://geil.to/live/play/3342849313
-[italia.m3u] RMC 101 (6) | key='rmc101' | https://geil.to/live/play/2209352147
-[italia.m3u] RAKUTEN TV ASIAN CINEMA ITALY (6) | key='rakutentvasiancinema' | https://geil.to/live/play/3214597554
 [italia.m3u] UNINETTUNO (7) | key='uninettuno' | https://geil.to/live/play/797328723
+[italia.m3u] TELECITTA (6) | key='telecitta' | https://geil.to/live/play/2676235978
+[italia.m3u] RETE VENETA (6) | key='reteveneta' | https://geil.to/live/play/1085172353
+[italia.m3u] SKY SPORT CALCIO (6) | key='skysportcalcio' | https://geil.to/live/play/1665920101
+[italia.m3u] SKY SPORT UNO (6) | key='skysportuno' | https://geil.to/live/play/210669162
+[italia.m3u] SKY CINEMA COLLECTION (6) | key='skycinemacollection' | https://geil.to/live/play/1759653413
+[italia.m3u] SKY CINEMA SUSPENSE (6) | key='skycinemasuspense' | https://geil.to/live/play/1820997555
+[italia.m3u] SKY CINEMA DUE (7) | key='skycinemadue' | https://geil.to/live/play/2330574729
+[italia.m3u] SKY CINEMA UNO (6) | key='skycinemauno' | https://geil.to/live/play/2872151911
+[italia.m3u] SKY SPORT 24 [LIVE DURING EVENTS ONLY] (7) | key='skysport24' | https://geil.to/live/play/3445562519
+[italia.m3u] SKY UNO (7) | key='skyuno' | https://geil.to/live/play/322024849
+[italia.m3u] SKY CINEMA UNO +24 (6) | key='skycinemauno24' | https://geil.to/live/play/2236517134
+[italia.m3u] SKY SPORT ARENA (7) | key='skysportarena' | https://geil.to/live/play/2555960713
+[italia.m3u] 27 TWENTYSEVEN (6) | key='27twentyseven' | https://geil.to/live/play/80896559
+[italia.m3u] SKY SPORT MOTOGP (7) | key='skysportmotogp' | https://geil.to/live/play/2090703806
+[italia.m3u] RAI 2 (7) | key='rai2' | https://geil.to/live/play/246253359
+[italia.m3u] SKY SPORT TENNIS (6) | key='skysporttennis' | https://geil.to/live/play/2100771782
+[italia.m3u] SKY CINEMA ROMANCE (7) | key='skycinemaromance' | https://geil.to/live/play/1281264885
+[italia.m3u] RAI 1 (7) | key='rai1' | https://geil.to/live/play/1225653759
+[italia.m3u] NAT GEO (6) | key='natgeo' | https://geil.to/live/play/1735702308
 [italia.m3u] DISCOVERY NOVE (BACKUP) (7) | key='discoverynove' | https://geil.to/live/play/626836488
 [italia.m3u] ALICE (7) | key='alice' | https://geil.to/live/play/3312954721
+[italia.m3u] RSI LA 2 (7) | key='rsila2' | https://geil.to/live/play/3475299702
+[italia.m3u] RSI LA 1 (7) | key='rsila1' | https://geil.to/live/play/2290395046
+[italia.m3u] SKY TG 24 (7) | key='skytg24' | https://geil.to/live/play/318057128
 [italia.m3u] DISCOVERY DMAX (6) | key='discoverydmax' | https://geil.to/live/play/519469620
+[italia.m3u] RAI 5 (7) | key='rai5' | https://geil.to/live/play/3163380543
+[italia.m3u] GIALLO (7) | key='giallo' | https://geil.to/live/play/4060499455
+[italia.m3u] RAI 3 (7) | key='rai3' | https://geil.to/live/play/869117599
 [italia.m3u] SUPERSIX LOMBARDIA (7) | key='supersixlombardia' | https://geil.to/live/play/3531610572
-[italia.m3u] SUPER TV BRESCIA (7) | key='supertvbrescia' | https://geil.to/live/play/58542785
+[italia.m3u] PADRE PIO TV (7) | key='padrepiotv' | https://geil.to/live/play/355981260
+[italia.m3u] LA 5 (7) | key='la5' | https://geil.to/live/play/1425667375
+[italia.m3u] RAI STORIA (7) | key='raistoria' | https://geil.to/live/play/57338653
 [italia.m3u] RTL 102.5 (7) | key='rtl1025' | https://geil.to/live/play/1729811452
+[italia.m3u] TELEMIA (6) | key='telemia' | https://geil.to/live/play/3243762931
+[italia.m3u] SUPER TV BRESCIA (7) | key='supertvbrescia' | https://geil.to/live/play/58542785
+[italia.m3u] TV2000 (7) | key='tv2000' | https://geil.to/live/play/1133734972
 [italia.m3u] TV QUI (6) | key='tvqui' | https://geil.to/live/play/2202937518
+[italia.m3u] TVA VICENZA (6) | key='tvavicenza' | https://geil.to/live/play/3071392662
+[italia.m3u] RAI SCUOLA (7) | key='raiscuola' | https://geil.to/live/play/1886684667
 [italia.m3u] M2O (7) | key='m2o' | https://geil.to/live/play/1189750614
 [ntvs.m3u] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 5 (DAZN IT)] | key='daznit' | https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=4
 [ntvs.m3u] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 26 (DAZN IT)] | key='daznit' | https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=25
+[ntvs.m3u] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 3 (Sky Sport 251 IT)] | key='skysport251it' | https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=2
+[ntvs.m3u] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 4 (Sky Sport Uno IT)] | key='skysportunoit' | https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=3
+[ntvs.m3u] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 5 (Sky Sport Calcio IT)] | key='skysportcalcioit' | https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=4
 [ntvs.m3u] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 6 (DAZN IT)] | key='daznit' | https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=5
+[ntvs.m3u] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 25 (Sky Sport Calcio IT)] | key='skysportcalcioit' | https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=24
+[ntvs.m3u] 20:00 - Coppa Italia : Bologna vs. Palermo [PHOENIX - Source 2 (Italia 1 Italy)] | key='italia1' | https://ntvs.cx/watch/phoenix/dlhd-127b21d485dcfb9da2fcfcf8cdff66fd?source=1
 [ntvs.m3u] 20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)] | key='conferenceleague' | https://ntvs.cx/watch/raptor/ppv-33815?source=0
 [ntvs.m3u] 20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 2 (ATALANTAVSMJLLBYAIF-1)] | key='atalantavsmjllbyaif1' | https://ntvs.cx/watch/raptor/ppv-33815?source=1
 [ntvs.m3u] 17:30 - Frosinone vs. Lazio [RAPTOR - Source 1 (SERIEA)] | key='seriea' | https://ntvs.cx/watch/raptor/ppv-33802?source=0
@@ -116,6 +302,27 @@ sport.m3u: 8/24 canali con logo (+8 aggiunti, 16 mancanti)
 [ntvs.m3u] 19:00 - BC Roma SPQR vs. PAOK BC [TITAN - Source 1] | key='1900bcromaspqrvspaokbc' | https://ntvs.cx/watch/titan/titan-2588581
 [ntvs.m3u] 18:00 - Ulm vs. BC Roma SPQR [TITAN - Source 1] | key='1800ulmvsbcromaspqr' | https://ntvs.cx/watch/titan/titan-2611680
 [ntvs.m3u] 19:30 - Maxima Roma vs. Skyliners Frankfurt [TITAN - Source 1] | key='1930maximaromavsskylinersfrankfurt' | https://ntvs.cx/watch/titan/titan-2611683
+[ntvs.m3u] [IT] Italia 1 Italy | key='italia1' | https://ntvs.cx/channel/phoenix/854
+[ntvs.m3u] [IT] Rai 1 Italy | key='rai1' | https://ntvs.cx/channel/phoenix/850
+[ntvs.m3u] [IT] Rai 2 Italy | key='rai2' | https://ntvs.cx/channel/phoenix/851
+[ntvs.m3u] [IT] Rai 3 Italy | key='rai3' | https://ntvs.cx/channel/phoenix/852
+[ntvs.m3u] [IT] Sky Calcio 1 (251) Italy | key='skycalcio1' | https://ntvs.cx/channel/phoenix/871
+[ntvs.m3u] [IT] Sky Calcio 2 (252) Italy | key='skycalcio2' | https://ntvs.cx/channel/phoenix/872
+[ntvs.m3u] [IT] Sky Calcio 3 (253) Italy | key='skycalcio3' | https://ntvs.cx/channel/phoenix/873
+[ntvs.m3u] [IT] Sky Calcio 4 (254) Italy | key='skycalcio4' | https://ntvs.cx/channel/phoenix/874
+[ntvs.m3u] [IT] Sky Cinema Collection Italy | key='skycinemacollection' | https://ntvs.cx/channel/phoenix/859
+[ntvs.m3u] [IT] Sky Cinema Romance Italy | key='skycinemaromance' | https://ntvs.cx/channel/phoenix/864
+[ntvs.m3u] [IT] Sky Cinema Suspense Italy | key='skycinemasuspense' | https://ntvs.cx/channel/phoenix/868
+[ntvs.m3u] [IT] Sky Cinema Uno +24 Italy | key='skycinemauno24' | https://ntvs.cx/channel/phoenix/863
+[ntvs.m3u] [IT] Sky Cinema Uno Italy | key='skycinemauno' | https://ntvs.cx/channel/phoenix/860
+[ntvs.m3u] [IT] Sky Sport 24 Italy | key='skysport24' | https://ntvs.cx/channel/phoenix/869
+[ntvs.m3u] [IT] Sky Sport Arena Italy | key='skysportarena' | https://ntvs.cx/channel/phoenix/462
+[ntvs.m3u] [IT] Sky Sport Calcio Italy | key='skysportcalcio' | https://ntvs.cx/channel/phoenix/870
+[ntvs.m3u] [IT] Sky Sport F1 Italy | key='skysportf1' | https://ntvs.cx/channel/phoenix/577
+[ntvs.m3u] [IT] Sky Sport MotoGP Italy | key='skysportmotogp' | https://ntvs.cx/channel/phoenix/575
+[ntvs.m3u] [IT] Sky Sport Tennis Italy | key='skysporttennis' | https://ntvs.cx/channel/phoenix/576
+[ntvs.m3u] [IT] Sky Sport UNO Italy | key='skysportuno' | https://ntvs.cx/channel/phoenix/461
+[ntvs.m3u] [IT] Sky UNO Italy | key='skyuno' | https://ntvs.cx/channel/phoenix/881
 [sport.m3u] ══════ EVENTI DI OGGI (15/12/2026) ══════ | key='eventidioggi' | http://127.0.0.1/intestazione_eventi.m3u8
 [sport.m3u] [IT] Bologna x Palermo - 15/12/2026 20:00 (HD7) | key='hd7' | https://sportsonliinne.click/channels/hd/hd7.php
 [sport.m3u] [ES] América de Cali x Once Caldas - 15/12/2026 00:30 (HD8) | key='hd8' | https://sportsonliinne.click/channels/hd/hd8.php
@@ -123,11 +330,13 @@ sport.m3u: 8/24 canali con logo (+8 aggiunti, 16 mancanti)
 [sport.m3u] [BR] Al-Ahli x Al Ittifaq - 15/12/2026 17:30 (BR1) | key='br1' | https://sportsonliinne.click/channels/bra/br1.php
 [sport.m3u] [EN] Al-Ahli x Al Ittifaq - 15/12/2026 17:30 (HD4) | key='hd4' | https://sportsonliinne.click/channels/hd/hd4.php
 [sport.m3u] [BR] Zamora x Real Betis - 15/12/2026 18:00 (BR3) | key='br3' | https://sportsonliinne.click/channels/bra/br3.php
+[sport.m3u] [EN] Zamora x Real Betis - 15/12/2026 18:00 (HD2) | key='hd2' | https://sportsonliinne.click/channels/hd/hd2.php
 [sport.m3u] [ES] Zamora x Real Betis - 15/12/2026 18:00 (HD10) | key='hd10' | https://sportsonliinne.click/channels/hd/hd10.php
 [sport.m3u] [ES] Europa x Málaga - 15/12/2026 18:00 (HD11) | key='hd11' | https://sportsonliinne.click/channels/hd/hd11.php
 [sport.m3u] [BR] Manchester City x Bradford City - 15/12/2026 20:00 (BR6) | key='br6' | https://sportsonliinne.click/channels/bra/br6.php
 [sport.m3u] [BR] Real Zaragoza x Barcelona - 15/12/2026 20:00 (BR2) | key='br2' | https://sportsonliinne.click/channels/bra/br2.php
 [sport.m3u] [EN] Bologna x Palermo - 15/12/2026 20:00 (HD5) | key='hd5' | https://sportsonliinne.click/channels/hd/hd5.php
+[sport.m3u] [EN] Real Zaragoza x Barcelona - 15/12/2026 20:00 (HD2) | key='hd2' | https://sportsonliinne.click/channels/hd/hd2.php
 [sport.m3u] [ES] Antequera x Villarreal - 15/12/2026 20:00 (HD9) | key='hd9' | https://sportsonliinne.click/channels/hd/hd9.php
 [sport.m3u] [ES] Cartagena x Sevilla - 15/12/2026 20:00 (HD8) | key='hd8' | https://sportsonliinne.click/channels/hd/hd8.php
 [sport.m3u] [ES] Real Zaragoza x Barcelona - 15/12/2026 20:00 (HD6) | key='hd6' | https://sportsonliinne.click/channels/hd/hd6.php

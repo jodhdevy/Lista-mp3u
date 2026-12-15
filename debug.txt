@@ -1,12 +1,12 @@
-CANALI ITALIANI ESTRATTI: 452
+CANALI ITALIANI ESTRATTI: 453
 --- STRUTTURA JSON ---
 {"type": "dict", "keys": ["items", "nextCursor", "features"]}
 --- ENDPOINT ---
 [200] (+300) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
-[200] (+152) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
-[PAG-offset=452] (+0 nuovi) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&offset=452
-[200] (+600) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&offset=452
+[200] (+153) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
+[PAG-offset=453] (+0 nuovi) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&offset=453
+[200] (+600) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&offset=453
 [PAG-page=2] (+0 nuovi) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&page=2
 [200] (+600) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&page=2
-[PAG-skip=452] (+0 nuovi) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&skip=452
-[200] (+600) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&skip=452
+[PAG-skip=453] (+0 nuovi) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&skip=453
+[200] (+600) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&skip=453
