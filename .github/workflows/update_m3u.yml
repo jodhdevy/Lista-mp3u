@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'generate_*.py'
+      - 'update_logos.py'
       - '.github/workflows/update_m3u.yml'
   schedule:
     - cron: '5 * * * *'
@@ -49,215 +50,22 @@ jobs:
             python "$script" || echo "ERRORE in $script"
           done
 
-      - name: Aggiorna loghi (solo dlhd.m3u e italia.m3u) e unisci Lista.m3u
+      - name: Aggiorna loghi (dlhd.m3u e italia.m3u) e unisci Lista.m3u
+        run: python update_logos.py
+
+      - name: Commit and push
         run: |
-          python - << 'EOF'
-          from concurrent.futures import ThreadPoolExecutor
-          import csv, datetime, difflib, glob, io, re, requests, zipfile
-
-          TARGET_FILES = {"dlhd.m3u", "italia.m3u"}
-          HDR = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"}
-
-          def is_wiki(u: str) -> bool:
-              ul = (u or "").lower()
-              return "wikimedia.org" in ul or "wikipedia.org" in ul
-
-          DLHD_ID_MAP = {
-              "850": ["rai1"],
-              "851": ["rai2"],
-              "852": ["rai3"],
-              "853": ["rai4"],
-              "854": ["italia1"],
-              "855": ["la7"],
-              "856": ["la7d"],
-              "857": ["20", "20mediaset", "mediaset20"],
-              "858": ["raipremium"],
-              "859": ["skycinemacollection", "skycinemauno"],
-              "860": ["skycinemauno"],
-              "861": ["skycinemaaction", "skycinemauno"],
-              "862": ["skycinemacomedy", "skycinemauno"],
-              "863": ["skycinemauno24", "skycinemauno"],
-              "864": ["skycinemaromance", "skycinemauno"],
-              "865": ["skycinemafamily", "skycinemauno"],
-              "867": ["skycinemadrama", "skycinemauno"],
-              "868": ["skycinemasuspense", "skycinemauno"],
-              "869": ["skysport24", "skysportuno"],
-              "870": ["skysportcalcio", "skysportuno"],
-              "871": ["skysportcalcio", "skycalcio1", "skysport251"],
-              "872": ["skysportcalcio", "skycalcio2", "skysport252"],
-              "873": ["skysportcalcio", "skycalcio3", "skysport253"],
-              "874": ["skysportcalcio", "skycalcio4", "skysport254"],
-              "875": ["skysportbasket", "skysportnba", "skysportuno"],
-              "877": ["zonadazn", "dazn1", "dazn"],
-              "878": ["eurosport1"],
-              "879": ["eurosport2"],
-              "880": ["skyserie", "skyuno"],
-              "881": ["skyuno"],
-              "882": ["raisport", "raisportpiuhd"],
-              "362": ["skyatlantic", "skyuno"],
-              "460": ["skysportmax", "skysportuno"],
-              "461": ["skysportuno"],
-              "462": ["skysportarena", "skysportuno"],
-              "574": ["skysportgolf", "skysportsgolf", "skysportuno"],
-              "575": ["skysportmotogp", "skysportuno"],
-              "576": ["skysporttennis", "skysportuno"],
-              "577": ["skysportf1", "skysportuno"],
-          }
-
-          ALIASES = {
-              "20mediaset": ["20", "mediaset20", "20mediaset"],
-              "mediaset20": ["20", "20mediaset", "mediaset20"],
-              "27twentyseven": ["twentyseven", "27twentyseven", "27"],
-              "twentyseven": ["twentyseven", "27twentyseven", "27"],
-              "zonadazn": ["zonadazn", "dazn1", "dazn"],
-              "daznzona": ["zonadazn", "dazn1", "dazn"],
-              "daznit": ["dazn1", "dazn", "zonadazn"],
-              "rai1": ["rai1"], "rai2": ["rai2"], "rai3": ["rai3"], "rai4": ["rai4"], "rai5": ["rai5"],
-              "rainews24": ["rainews24"], "raisport": ["raisport", "raisportpiuhd"], "raisport1": ["raisport"],
-              "raimovie": ["raimovie"], "raipremium": ["raipremium"], "raiitalia": ["raiitalia"],
-              "raiscuola": ["raiscuola"], "raistoria": ["raistoria"], "raigulp": ["raigulp"], "raiyoyo": ["raiyoyo"],
-              "canale5": ["canale5"], "italia1": ["italia1"], "italia2": ["italia2", "italia2tv"],
-              "mediasetitalia2": ["italia2", "italia2tv"], "mediasetiris": ["iris"],
-              "rete4": ["rete4"], "tgcom24": ["tgcom24"], "mediasetextra": ["mediasetextra"],
-              "cine34": ["cine34"], "cine34mediaset": ["cine34"],
-              "la7": ["la7"], "la7d": ["la7d"], "la7cinema": ["la7cinema", "la7d"], "la5": ["la5"],
-              "tv8": ["tv8"], "nove": ["nove"], "discoverynove": ["nove"], "cielo": ["cielo"],
-              "tv2000": ["tv2000"], "dmax": ["dmax"], "discoverydmax": ["dmax"],
-              "realtime": ["realtime"], "giallo": ["giallo"], "discoverygiallo": ["giallo"],
-              "focus": ["focus"], "discoveryfocus": ["focus"],
-              "motortrend": ["motortrend"], "discoverymotortrend": ["motortrend"],
-              "topcrime": ["topcrime"], "boing": ["boing"], "boingplus": ["boingplus", "boing"],
-              "cartoonito": ["cartoonito"], "k2": ["k2"], "discoveryk2": ["k2"], "frisbee": ["frisbee"],
-              "rsila1": ["rsila1"], "rsila2": ["rsila2"],
-              "skysportuno": ["skysportuno"], "skysportunoit": ["skysportuno"],
-              "skysportcalcio": ["skysportcalcio"], "skysportcalcioit": ["skysportcalcio"],
-              "skysportseriea": ["skysportseriea", "skysportcalcio"],
-              "skysportsgolf": ["skysportgolf", "skysportsgolf", "skysportuno"],
-              "skysportgolf": ["skysportgolf", "skysportsgolf", "skysportuno"],
-              "skysportnba": ["skysportnba", "skysportbasket", "skysportuno"],
-              "skysportbasket": ["skysportbasket", "skysportnba", "skysportuno"],
-              "skysportsarena": ["skysportarena", "skysportuno"],
-              "skysportarena": ["skysportarena", "skysportuno"],
-              "skysportfootball": ["skysportfootball", "skysportcalcio", "skysportuno"],
-              "skysportlegend": ["skysportlegend", "skysportuno"],
-              "skysportmotogp": ["skysportmotogp", "skysportuno"],
-              "skysportf1": ["skysportf1", "skysportuno"],
-              "skysporttennis": ["skysporttennis", "skysportuno"],
-              "skysupertennis": ["supertennis"],
-              "skysportmax": ["skysportmax", "skysportuno"],
-              "skysport24": ["skysport24", "skysportuno"],
-              "skytg24": ["skytg24"],
-              "skycinemauno24": ["skycinemauno24", "skycinemauno"],
-              "skycinemastories": ["skycinemastories", "skycinemauno"],
-              "skyinvestigation": ["skyinvestigation", "skycrime", "skyuno"],
-              "skyprimafilapremiere01": ["skyprimafila1", "skyprimafila"],
-              "skyprimafilapremiere02": ["skyprimafila2", "skyprimafila"],
-              "skycalcio1": ["skysportcalcio", "skycalcio1"],
-              "skycalcio2": ["skysportcalcio", "skycalcio2"],
-              "skycalcio3": ["skysportcalcio", "skycalcio3"],
-              "skycalcio4": ["skysportcalcio", "skycalcio4"],
-              "sportsolocalcio": ["sportitaliasolocalcio", "sportitalia"],
-              "solocalcio": ["sportitaliasolocalcio", "sportitalia"],
-              "sportitaliaplus": ["sportitalia"],
-              "eurosport4timvision": ["eurosport1", "eurosport"],
-              "eurosport6timvision": ["eurosport2", "eurosport"],
-              "supertennis": ["supertennis"], "milantv": ["milantv"], "intertv": ["intertv"],
-              "bikechannel": ["bikechannel"], "euronews": ["euronews"],
-              "rtl1025": ["rtl1025", "rtl1025tv"], "m2o": ["m2otv", "m2o"],
-              "7gold": ["7gold"], "padrepiotv": ["padrepiotv"], "reteveneta": ["reteveneta"],
-              "tvavicenza": ["tvavicenza"], "telemia": ["telemia"],
-              "canaletelechiara": ["telechiara"], "uniresat": ["uniresat", "equitv"],
-              "telepacetrento": ["telepace", "telepacetrento"],
-              "belllamonellatv": ["bellamonellatv", "radiobelllaemonella"],
-          }
-
-          def extract_channel_label(title: str) -> str:
-              m = re.search(r"\(([^()]+)\)(?:\s*\[[^\]]+\])*\s*$", title)
-              if m and any(k in title.lower() for k in (" vs", " - ", "serie ", "nba", "coppa", "league")):
-                  inner = re.sub(r"\s*-\s*id\s*\d+.*$", "", m.group(1), flags=re.I)
-                  if not re.fullmatch(r"\d+", inner.strip()):
-                      return inner.strip()
-              return title
-
-          def norm(s: str) -> str:
-              s = extract_channel_label(s)
-              s = re.sub(r"^\[id\s*\d+\]\s*", "", s, flags=re.I)
-              s = re.sub(r"\bid\s*[:=-]?\s*\d+\b", "", s, flags=re.I)
-              s = re.sub(r"^24/7\s+", "", s, flags=re.I)
-              s = re.sub(r"\[.*?\]|\(.*?\)", " ", s.lower())
-              s = re.sub(r"\s*-\s*v\d+\s*$", "", s)
-              s = re.sub(r"^(it|ita|italy|uk|us|usa|es|de|fr)\s*[:|-]\s*", "", s)
-              s = re.sub(r"\b(hd\+|hd|fhd|uhd|4k|sd|hq|1080p|720p|ita|italy|backup|live|vip|ch)\b", " ", s)
-              s = re.sub(r"\bitalia\b(?!\s*\d)", " ", s)
-              return re.sub(r"[^a-z0-9]", "", s)
-
-          db = {}
-          def add_db(k: str, url: str, prio: int):
-              if not k or not url.startswith("http"):
-                  return
-              lst = db.setdefault(k, [])
-              if not any(u == url for _, u in lst):
-                  lst.append((prio, url))
-
-          # 1. Scarica archivio ZIP tv-logos (PNG diretti, nessun rate-limit API GitHub)
-          tv_logos_count = 0
-          try:
-              z_resp = requests.get("https://codeload.github.com/tv-logos/tv-logos/zip/refs/heads/main", headers=HDR, timeout=30)
-              z_resp.raise_for_status()
-              with zipfile.ZipFile(io.BytesIO(z_resp.content)) as zf:
-                  for name in zf.namelist():
-                      if name.startswith("tv-logos-main/countries/") and name.endswith(".png"):
-                          rel = name[len("tv-logos-main/"):]
-                          stem = re.sub(r"(-it|-italy|-uk|-us|-ch|-es|-de|-fr|-hd|-fhd)?\.png$", "", rel.rsplit("/", 1)[-1], flags=re.I)
-                          prio = 0 if rel.startswith("countries/italy/") else 1
-                          add_db(norm(stem), f"https://raw.githubusercontent.com/tv-logos/tv-logos/main/{rel}", prio)
-                          tv_logos_count += 1
-          except Exception as e:
-              print("Avviso tv-logos ZIP:", e)
-
-          # 2. Scarica iptv-org (non-Wiki prima, Wiki IT verificato come ultimo fallback)
-          try:
-              ch_txt = requests.get("https://raw.githubusercontent.com/iptv-org/database/master/data/channels.csv", headers=HDR, timeout=20).text
-              lg_txt = requests.get("https://raw.githubusercontent.com/iptv-org/database/master/data/logos.csv", headers=HDR, timeout=20).text
-              names_map = {}
-              for r in csv.DictReader(io.StringIO(ch_txt)):
-                  ns = [r.get("name", "")] + (r.get("alt_names") or "").split(";")
-                  names_map[r["id"]] = (r.get("country") == "IT", [x for x in ns if x.strip()])
-              for r in csv.DictReader(io.StringIO(lg_txt)):
-                  cid, u = r.get("channel", ""), r.get("url", "").strip()
-                  if cid in names_map and u.startswith("http"):
-                      is_it, ns = names_map[cid]
-                      if is_wiki(u) and not is_it:
-                          continue
-                      prio = 4 if is_wiki(u) else (2 if is_it else 3)
-                      for x in ns:
-                          add_db(norm(x), u, prio)
-          except Exception as e:
-              print("Avviso iptv-org:", e)
-
-          for k in db:
-              db[k].sort(key=lambda x: x[0])
-
-          keys = list(db.keys())
-          print(f"Database loghi caricato: {len(keys)} voci (tv-logos PNG: {tv_logos_count})")
-
-          def get_candidate_urls(title: str, stream_url: str = "", existing_logo: str = "") -> list:
-              urls = []
-              def push_key(cand_key: str):
-                  if cand_key in db:
-                      for _, u in db[cand_key]:
-                          if u not in urls:
-                              urls.append(u)
-                  else:
-                      for m in difflib.get_close_matches(cand_key, keys, n=2, cutoff=0.88):
-                          for _, u in db[m]:
-                              if u not in urls:
-                                  urls.append(u)
-
-              if existing_logo and not is_wiki(existing_logo):
-                  urls.append(existing_logo)
-
-              for src in (title, stream_url):
-                  m_id = re.search(r"(?:id\s*[:=-]?\s*|stream[-_/])(\d{2,4})\b", src, flags=re.I)
-                  if m_id and m_id.group(1) in DLHD_ID_MAP:
-                      for ck in DLHD_ID_MAP[m_id.group(1)]:
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add *.m3u *.txt
+          if ! git diff --staged --quiet; then
+            git commit -m "Update liste - $(date '+%Y-%m-%d %H:%M:%S')"
+            git pull --rebase --autostash origin ${GITHUB_REF_NAME}
+            git push origin HEAD:${GITHUB_REF_NAME}
+          elif [ "${{ inputs.forza_commit }}" = "true" ]; then
+            git commit --allow-empty -m "Forza update liste - $(date '+%Y-%m-%d %H:%M:%S')"
+            git pull --rebase --autostash origin ${GITHUB_REF_NAME}
+            git push origin HEAD:${GITHUB_REF_NAME}
+          else
+            echo "Nessuna modifica da committare"
+          fi
