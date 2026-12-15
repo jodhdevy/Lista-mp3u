@@ -54,26 +54,81 @@ jobs:
           python - << 'EOF'
           import csv, difflib, glob, io, re, requests
 
+          DLHD_ID_MAP = {
+              "850": ["rai1"],
+              "851": ["rai2"],
+              "852": ["rai3"],
+              "853": ["rai4"],
+              "854": ["italia1"],
+              "855": ["la7"],
+              "856": ["la7d"],
+              "857": ["20", "20mediaset", "mediaset20"],
+              "858": ["raipremium"],
+              "859": ["skycinemacollection", "skycinemauno"],
+              "860": ["skycinemauno"],
+              "861": ["skycinemaaction", "skycinemauno"],
+              "862": ["skycinemacomedy", "skycinemauno"],
+              "863": ["skycinemauno24", "skycinemauno"],
+              "864": ["skycinemaromance", "skycinemauno"],
+              "865": ["skycinemafamily", "skycinemauno"],
+              "867": ["skycinemadrama", "skycinemauno"],
+              "868": ["skycinemasuspense", "skycinemauno"],
+              "869": ["skysport24", "skysportuno"],
+              "870": ["skysportcalcio", "skysportuno"],
+              "871": ["skycalcio1", "skysport251", "skysportcalcio"],
+              "872": ["skycalcio2", "skysport252", "skysportcalcio"],
+              "873": ["skycalcio3", "skysport253", "skysportcalcio"],
+              "874": ["skycalcio4", "skysport254", "skysportcalcio"],
+              "875": ["skysportbasket", "skysportnba", "skysportuno"],
+              "877": ["zonadazn", "dazn1", "dazn"],
+              "878": ["eurosport1"],
+              "879": ["eurosport2"],
+              "880": ["skyserie", "skyuno"],
+              "881": ["skyuno"],
+              "882": ["raisport", "raisportpiuhd"],
+              "362": ["skyatlantic", "skyuno"],
+              "460": ["skysportmax", "skysportuno"],
+              "461": ["skysportuno"],
+              "462": ["skysportarena", "skysportuno"],
+              "574": ["skysportgolf", "skysportsgolf", "skysportuno"],
+              "575": ["skysportmotogp", "skysportuno"],
+              "576": ["skysporttennis", "skysportuno"],
+              "577": ["skysportf1", "skysportuno"],
+          }
+
           ALIASES = {
-              "20mediaset": "20", "mediaset20": "20", "zonadazn": "dazn1", "daznzona": "dazn1",
-              "rai1": "rai1", "rai2": "rai2", "rai3": "rai3", "rai4": "rai4", "rai5": "rai5",
-              "rainews24": "rainews24", "raisport": "raisport", "raisport1": "raisport",
-              "raimovie": "raimovie", "raipremium": "raipremium", "raiitalia": "raiitalia",
-              "canale5": "canale5", "italia1": "italia1", "italia2": "italia2", "italia2tv": "italia2",
-              "rete4": "rete4", "tgcom24": "tgcom24", "mediasetextra": "mediasetextra",
-              "la7": "la7", "la7d": "la7d", "tv8": "tv8", "nove": "nove", "cielo": "cielo",
-              "tv2000": "tv2000", "dmax": "dmax", "realtime": "realtime", "giallo": "giallo",
-              "focus": "focus", "cine34": "cine34", "topcrime": "topcrime", "boing": "boing",
-              "cartoonito": "cartoonito", "k2": "k2", "frisbee": "frisbee",
-              "skysportuno": "skysportuno", "skysportsgolf": "skysportgolf",
-              "skysportsarena": "skysportarena", "skysportmotogp": "skysportmotogp",
-              "skysport251": "skysportcalcio", "skysport252": "skysportcalcio",
-              "skysport253": "skysportcalcio", "skysport254": "skysportcalcio",
-              "skycalcio1": "skysportcalcio", "skycalcio2": "skysportcalcio",
-              "skycalcio3": "skysportcalcio", "skycalcio4": "skysportcalcio",
-              "solocalcio": "sportitaliasolocalcio", "sportitalia": "sportitalia",
-              "supertennis": "supertennis", "milantv": "milantv", "intertv": "intertv",
-              "bikechannel": "bikechannel", "euronews": "euronews"
+              "20mediaset": ["20", "mediaset20"],
+              "mediaset20": ["20", "20mediaset"],
+              "zonadazn": ["zonadazn", "dazn1", "dazn"],
+              "daznzona": ["zonadazn", "dazn1", "dazn"],
+              "rai1": ["rai1"], "rai2": ["rai2"], "rai3": ["rai3"], "rai4": ["rai4"], "rai5": ["rai5"],
+              "rainews24": ["rainews24"], "raisport": ["raisport"], "raisport1": ["raisport"],
+              "raimovie": ["raimovie"], "raipremium": ["raipremium"], "raiitalia": ["raiitalia"],
+              "canale5": ["canale5"], "italia1": ["italia1"], "italia2": ["italia2", "italia2tv"],
+              "rete4": ["rete4"], "tgcom24": ["tgcom24"], "mediasetextra": ["mediasetextra"],
+              "la7": ["la7"], "la7d": ["la7d"], "tv8": ["tv8"], "nove": ["nove"], "cielo": ["cielo"],
+              "tv2000": ["tv2000"], "dmax": ["dmax"], "realtime": ["realtime"], "giallo": ["giallo"],
+              "focus": ["focus"], "cine34": ["cine34"], "topcrime": ["topcrime"], "boing": ["boing"],
+              "cartoonito": ["cartoonito"], "k2": ["k2"], "frisbee": ["frisbee"],
+              "skysportuno": ["skysportuno"],
+              "skysportsgolf": ["skysportgolf", "skysportsgolf", "skysportuno"],
+              "skysportgolf": ["skysportgolf", "skysportsgolf", "skysportuno"],
+              "skysportbasket": ["skysportbasket", "skysportnba", "skysportuno"],
+              "skysportsarena": ["skysportarena", "skysportuno"],
+              "skysportarena": ["skysportarena", "skysportuno"],
+              "skysportmotogp": ["skysportmotogp", "skysportuno"],
+              "skysportf1": ["skysportf1", "skysportuno"],
+              "skysporttennis": ["skysporttennis", "skysportuno"],
+              "skysportmax": ["skysportmax", "skysportuno"],
+              "skysport24": ["skysport24", "skysportuno"],
+              "skycinemauno24": ["skycinemauno24", "skycinemauno"],
+              "skycalcio1": ["skycalcio1", "skysportcalcio"],
+              "skycalcio2": ["skycalcio2", "skysportcalcio"],
+              "skycalcio3": ["skycalcio3", "skysportcalcio"],
+              "skycalcio4": ["skycalcio4", "skysportcalcio"],
+              "solocalcio": ["sportitaliasolocalcio", "sportitalia"],
+              "supertennis": ["supertennis"], "milantv": ["milantv"], "intertv": ["intertv"],
+              "bikechannel": ["bikechannel"], "euronews": ["euronews"],
           }
 
           def extract_channel_label(title: str) -> str:
@@ -87,12 +142,12 @@ jobs:
           def norm(s: str) -> str:
               s = extract_channel_label(s)
               s = re.sub(r"^\[id\s*\d+\]\s*", "", s, flags=re.I)
+              s = re.sub(r"\bid\s*[:=-]?\s*\d+\b", "", s, flags=re.I)
               s = re.sub(r"^24/7\s+", "", s, flags=re.I)
               s = re.sub(r"\[.*?\]|\(.*?\)", " ", s.lower())
               s = re.sub(r"^(it|ita|italy|uk|us|usa|es|de|fr)\s*[:|-]\s*", "", s)
               s = re.sub(r"\b(hd\+|hd|fhd|uhd|4k|sd|hq|1080p|720p|ita|italy|italia|backup|live|vip|ch)\b", " ", s)
-              k = re.sub(r"[^a-z0-9]", "", s)
-              return ALIASES.get(k, k)
+              return re.sub(r"[^a-z0-9]", "", s)
 
           db, hdr = {}, {"User-Agent": "Mozilla/5.0"}
           try:
@@ -128,14 +183,30 @@ jobs:
           keys = list(db.keys())
           print(f"Database loghi caricato: {len(keys)} voci")
 
-          def find_logo(title: str) -> str:
+          def lookup_candidates(cands: list) -> str:
+              for c in cands:
+                  if c in db:
+                      return db[c]
+              for c in cands:
+                  m = difflib.get_close_matches(c, keys, n=1, cutoff=0.84)
+                  if m:
+                      return db[m[0]]
+              return ""
+
+          def find_logo(title: str, stream_url: str = "") -> str:
+              for src in (title, stream_url):
+                  m_id = re.search(r"(?:id\s*[:=-]?\s*|stream[-_/])(\d{2,4})\b", src, flags=re.I)
+                  if m_id and m_id.group(1) in DLHD_ID_MAP:
+                      logo = lookup_candidates(DLHD_ID_MAP[m_id.group(1)])
+                      if logo:
+                          return logo
               k = norm(title)
               if not k:
                   return ""
-              if k in db:
-                  return db[k]
-              m = difflib.get_close_matches(k, keys, n=1, cutoff=0.84)
-              return db[m[0]] if m else ""
+              cands = ALIASES.get(k, [k])
+              if k not in cands:
+                  cands = [k] + cands
+              return lookup_candidates(cands)
 
           merged = ["#EXTM3U"]
           for fn in sorted(glob.glob("*.m3u")):
@@ -143,12 +214,14 @@ jobs:
                   continue
               with open(fn, encoding="utf-8", errors="ignore") as f:
                   lines = f.read().splitlines()
-              updated, added = [], 0
-              for line in lines:
+              updated, added, total_ch, with_logo = [], 0, 0, 0
+              for idx, line in enumerate(lines):
                   if line.startswith("#EXTINF:") and "," in line:
+                      total_ch += 1
                       meta, title = line.rsplit(",", 1)
+                      next_url = lines[idx + 1].strip() if idx + 1 < len(lines) else ""
                       if not re.search(r'tvg-logo="https?://[^"]+"', meta):
-                          logo = find_logo(title)
+                          logo = find_logo(title, next_url)
                           if logo:
                               if 'tvg-logo="' in meta:
                                   meta = re.sub(r'tvg-logo="[^"]*"', f'tvg-logo="{logo}"', meta)
@@ -156,13 +229,15 @@ jobs:
                                   meta = f'{meta} tvg-logo="{logo}"'
                               line = f"{meta},{title}"
                               added += 1
+                      if re.search(r'tvg-logo="https?://[^"]+"', line):
+                          with_logo += 1
                   updated.append(line)
                   s = line.strip()
                   if s and not s.startswith("#EXTM3U"):
                       merged.append(s)
               with open(fn, "w", encoding="utf-8") as f:
                   f.write(chr(10).join(updated) + chr(10))
-              print(f"{fn}: +{added} loghi aggiunti")
+              print(f"{fn}: {with_logo}/{total_ch} canali con logo (+{added} aggiunti)")
 
           with open("Lista.m3u", "w", encoding="utf-8") as f:
               f.write(chr(10).join(merged) + chr(10))
