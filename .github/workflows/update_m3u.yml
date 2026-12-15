@@ -49,9 +49,124 @@ jobs:
             python "$script" || echo "ERRORE in $script"
           done
 
-      - name: Merge Lista.m3u
+      - name: Aggiungi loghi e unisci Lista.m3u
         run: |
-          python -c "import glob; files = [f for f in sorted(glob.glob('*.m3u')) if f.lower() != 'lista.m3u']; lines = ['#EXTM3U'] + [l.strip() for fn in files for l in open(fn, encoding='utf-8', errors='ignore') if l.strip() and not l.startswith('#EXTM3U')]; open('Lista.m3u', 'w', encoding='utf-8').write(chr(10).join(lines) + chr(10))"
+          python - << 'EOF'
+          import csv, difflib, glob, io, re, requests
+
+          ALIASES = {
+              "20mediaset": "20", "mediaset20": "20", "zonadazn": "dazn1", "daznzona": "dazn1",
+              "rai1": "rai1", "rai2": "rai2", "rai3": "rai3", "rai4": "rai4", "rai5": "rai5",
+              "rainews24": "rainews24", "raisport": "raisport", "raisport1": "raisport",
+              "raimovie": "raimovie", "raipremium": "raipremium", "raiitalia": "raiitalia",
+              "canale5": "canale5", "italia1": "italia1", "italia2": "italia2", "italia2tv": "italia2",
+              "rete4": "rete4", "tgcom24": "tgcom24", "mediasetextra": "mediasetextra",
+              "la7": "la7", "la7d": "la7d", "tv8": "tv8", "nove": "nove", "cielo": "cielo",
+              "tv2000": "tv2000", "dmax": "dmax", "realtime": "realtime", "giallo": "giallo",
+              "focus": "focus", "cine34": "cine34", "topcrime": "topcrime", "boing": "boing",
+              "cartoonito": "cartoonito", "k2": "k2", "frisbee": "frisbee",
+              "skysportuno": "skysportuno", "skysportsgolf": "skysportgolf",
+              "skysportsarena": "skysportarena", "skysportmotogp": "skysportmotogp",
+              "skysport251": "skysportcalcio", "skysport252": "skysportcalcio",
+              "skysport253": "skysportcalcio", "skysport254": "skysportcalcio",
+              "skycalcio1": "skysportcalcio", "skycalcio2": "skysportcalcio",
+              "skycalcio3": "skysportcalcio", "skycalcio4": "skysportcalcio",
+              "solocalcio": "sportitaliasolocalcio", "sportitalia": "sportitalia",
+              "supertennis": "supertennis", "milantv": "milantv", "intertv": "intertv",
+              "bikechannel": "bikechannel", "euronews": "euronews"
+          }
+
+          def extract_channel_label(title: str) -> str:
+              m = re.search(r"\(([^()]+)\)\s*\]?\s*$", title)
+              if m and any(k in title.lower() for k in (" vs", " - ", "serie ", "nba", "coppa")):
+                  inner = re.sub(r"\s*-\s*id\s*\d+.*$", "", m.group(1), flags=re.I)
+                  if not re.fullmatch(r"\d+", inner.strip()):
+                      return inner.strip()
+              return title
+
+          def norm(s: str) -> str:
+              s = extract_channel_label(s)
+              s = re.sub(r"^\[id\s*\d+\]\s*", "", s, flags=re.I)
+              s = re.sub(r"^24/7\s+", "", s, flags=re.I)
+              s = re.sub(r"\[.*?\]|\(.*?\)", " ", s.lower())
+              s = re.sub(r"^(it|ita|italy|uk|us|usa|es|de|fr)\s*[:|-]\s*", "", s)
+              s = re.sub(r"\b(hd\+|hd|fhd|uhd|4k|sd|hq|1080p|720p|ita|italy|italia|backup|live|vip|ch)\b", " ", s)
+              k = re.sub(r"[^a-z0-9]", "", s)
+              return ALIASES.get(k, k)
+
+          db, hdr = {}, {"User-Agent": "Mozilla/5.0"}
+          try:
+              ch_txt = requests.get("https://raw.githubusercontent.com/iptv-org/database/master/data/channels.csv", headers=hdr, timeout=20).text
+              lg_txt = requests.get("https://raw.githubusercontent.com/iptv-org/database/master/data/logos.csv", headers=hdr, timeout=20).text
+              names_map = {}
+              for r in csv.DictReader(io.StringIO(ch_txt)):
+                  ns = [r.get("name", "")] + (r.get("alt_names") or "").split(";")
+                  names_map[r["id"]] = (r.get("country") == "IT", [x for x in ns if x.strip()])
+              for r in csv.DictReader(io.StringIO(lg_txt)):
+                  cid, u = r.get("channel", ""), r.get("url", "")
+                  if cid in names_map and u.startswith("http"):
+                      is_it, ns = names_map[cid]
+                      for x in ns:
+                          k = norm(x)
+                          if k and (is_it or k not in db):
+                              db[k] = u
+          except Exception as e:
+              print("Avviso iptv-org:", e)
+
+          try:
+              tree = requests.get("https://api.github.com/repos/tv-logos/tv-logos/git/trees/main?recursive=1", headers=hdr, timeout=20).json().get("tree", [])
+              for it in tree:
+                  p = it.get("path", "")
+                  if p.startswith("countries/") and p.endswith(".png"):
+                      stem = re.sub(r"(-it|-italy|-uk|-us|-hd|-fhd)?\.png$", "", p.rsplit("/", 1)[-1], flags=re.I)
+                      k = norm(stem)
+                      if k and (p.startswith("countries/italy/") or k not in db):
+                          db[k] = f"https://raw.githubusercontent.com/tv-logos/tv-logos/main/{p}"
+          except Exception as e:
+              print("Avviso tv-logos:", e)
+
+          keys = list(db.keys())
+          print(f"Database loghi caricato: {len(keys)} voci")
+
+          def find_logo(title: str) -> str:
+              k = norm(title)
+              if not k:
+                  return ""
+              if k in db:
+                  return db[k]
+              m = difflib.get_close_matches(k, keys, n=1, cutoff=0.84)
+              return db[m[0]] if m else ""
+
+          merged = ["#EXTM3U"]
+          for fn in sorted(glob.glob("*.m3u")):
+              if fn.lower() == "lista.m3u":
+                  continue
+              with open(fn, encoding="utf-8", errors="ignore") as f:
+                  lines = f.read().splitlines()
+              updated, added = [], 0
+              for line in lines:
+                  if line.startswith("#EXTINF:") and "," in line:
+                      meta, title = line.rsplit(",", 1)
+                      if not re.search(r'tvg-logo="https?://[^"]+"', meta):
+                          logo = find_logo(title)
+                          if logo:
+                              if 'tvg-logo="' in meta:
+                                  meta = re.sub(r'tvg-logo="[^"]*"', f'tvg-logo="{logo}"', meta)
+                              else:
+                                  meta = f'{meta} tvg-logo="{logo}"'
+                              line = f"{meta},{title}"
+                              added += 1
+                  updated.append(line)
+                  s = line.strip()
+                  if s and not s.startswith("#EXTM3U"):
+                      merged.append(s)
+              with open(fn, "w", encoding="utf-8") as f:
+                  f.write(chr(10).join(updated) + chr(10))
+              print(f"{fn}: +{added} loghi aggiunti")
+
+          with open("Lista.m3u", "w", encoding="utf-8") as f:
+              f.write(chr(10).join(merged) + chr(10))
+          EOF
 
       - name: Commit and push
         run: |
