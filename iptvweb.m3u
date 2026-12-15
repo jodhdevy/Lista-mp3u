@@ -45,7 +45,7 @@ https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/rai_due/live.livx/playlist.
 https://tgrfriulibis-live.akamaized.net/hls/live/2025579/tgrfriulibis/tgrfriulibis/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] Rai 4" tvg-logo="https://i.imgur.com/sEY21rg.png" group-title="Unknown",[IT] Rai 4
 https://i.imgur.com/sEY21rg.png&quot;],&quot;src&quot;:[1,[[0,&quot;https://mediapolisevent.rai.it/relinker/relinkerServlet.htm?cont=746966&quot;],[0,&quot;http://team-tv.co:81/rai4/index.m3u8&quot;]]],&quot;data-astro-cid-7l64zp7b&quot;:[0,true]}
-#EXTINF:-1 tvg-id="" tvg-name="[IT] Rai 5" group-title="Unknown",[IT] Rai 5
+#EXTINF:-1 tvg-id="" tvg-name="[IT] Rai 5" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Rai_5_-_Logo_2017.svg/960px-Rai_5_-_Logo_2017.svg.png" group-title="Unknown",[IT] Rai 5
 http://team-tv.co:81/rai5/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] Rai Gulp" tvg-logo="https://i.imgur.com/irAhPJM.png" group-title="Unknown",[IT] Rai Gulp
 https://i.imgur.com/irAhPJM.png&quot;],&quot;src&quot;:[1,[[0,&quot;https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746953&quot;],[0,&quot;http://5.180.164.197:8080/RAIGULP/index.m3u8&quot;]]],&quot;data-astro-cid-7l64zp7b&quot;:[0,true]}
@@ -53,7 +53,7 @@ https://i.imgur.com/irAhPJM.png&quot;],&quot;src&quot;:[1,[[0,&quot;https://medi
 https://d3k8wzt41aflvx.cloudfront.net/RAIHD/Live.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] Rai Premium" tvg-logo="https://i.imgur.com/40g5Urz.png" group-title="Unknown",[IT] Rai Premium
 http://95.141.36.9:8080/stream/170/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="[IT] Rai Storia" group-title="Unknown",[IT] Rai Storia
+#EXTINF:-1 tvg-id="" tvg-name="[IT] Rai Storia" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Rai_Storia_-_Logo_2017.svg/960px-Rai_Storia_-_Logo_2017.svg.png" group-title="Unknown",[IT] Rai Storia
 https://d3k8wzt41aflvx.cloudfront.net/RAIStoria/Live.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] Rai Sudtirol" tvg-logo="https://i.imgur.com/Z3npd4M.png" group-title="Unknown",[IT] Rai Sudtirol
 https://wzstreaming.rai.it/TVlive/smil:liveStream.smil/index.m3u8
@@ -65,7 +65,7 @@ https://stream.rdstv.radio/out/v1/ec85f72b87f04555aa41d616d5be41dc/index.m3u8
 https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/REALTIME/CMAF/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] ReggioTV" tvg-logo="https://i.imgur.com/cEwJkRV.png" group-title="Unknown",[IT] ReggioTV
 https://cdn10.streamshow.it/cloud-reggiotv/reggiotv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="[IT] Rete 4" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Rete_4_-_Logo_2018.svg/500px-Rete_4_-_Logo_2018.svg.png" group-title="Unknown",[IT] Rete 4
+#EXTINF:-1 tvg-id="" tvg-name="[IT] Rete 4" group-title="Unknown",[IT] Rete 4
 https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/rete_4/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] Rete 55" tvg-logo="https://i.imgur.com/UtS9YLc.png" group-title="Unknown",[IT] Rete 55
 https://live1.giocabet.tv/stream/6/index.m3u8
@@ -125,7 +125,7 @@ http://wms.shared.streamshow.it:1935/telemonteneve/telemonteneve/live.m3u8
 https://5db313b643fd8.streamlock.net/Telenord/Telenord/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] Telenova" tvg-logo="https://i.imgur.com/lo9OiWg.png" group-title="Unknown",[IT] Telenova
 https://64b16f23efbee.streamlock.net/telenova/telenova/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="[IT] Telepavia" group-title="Unknown",[IT] Telepavia
+#EXTINF:-1 tvg-id="" tvg-name="[IT] Telepavia" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/66/LOGO_telePAVIA.png" group-title="Unknown",[IT] Telepavia
 http://wms.shared.streamshow.it/telepavia/telepavia/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="[IT] Telesud Trapani" tvg-logo="https://i.imgur.com/JNohS1G.png" group-title="Unknown",[IT] Telesud Trapani
 https://5cbd3bc28341f.streamlock.net:444/telesud/live/playlist.m3u8
