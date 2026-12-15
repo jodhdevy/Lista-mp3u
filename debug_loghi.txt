@@ -1,67 +1,81 @@
-AGGIORNAMENTO LOGHI: 2026-12-15 01:05:41 UTC
+AGGIORNAMENTO LOGHI: 2026-12-15 01:40:32 UTC
 VOCI DATABASE LOGHI: 34397 (italia1=OK)
 
 === RIEPILOGO PER FILE ===
 dlhd.m3u: 160/160 canali con logo (+160 aggiunti, 0 mancanti)
-freeshot.m3u: 12/12 canali con logo (+0 aggiunti, 0 mancanti)
+freeshot.m3u: 35/35 canali con logo (+0 aggiunti, 0 mancanti)
 iptvweb.m3u: 84/84 canali con logo (+0 aggiunti, 0 mancanti)
-italia.m3u: 249/300 canali con logo (+249 aggiunti, 51 mancanti)
+italia.m3u: 387/452 canali con logo (+387 aggiunti, 65 mancanti)
 ntvs.m3u: 49/89 canali con logo (+49 aggiunti, 40 mancanti)
 pluto.m3u: 131/131 canali con logo (+0 aggiunti, 0 mancanti)
 sport.m3u: 8/24 canali con logo (+8 aggiunti, 16 mancanti)
 
-=== CANALI ANCORA SENZA LOGO (107) ===
+=== CANALI ANCORA SENZA LOGO (121) ===
 [italia.m3u] SKY CINEMA STORIES (6) | key='skycinemastories' | https://geil.to/live/play/2451443049
-[italia.m3u] RTL 102.5 (6) | key='rtl1025' | https://geil.to/live/play/3168132911
-[italia.m3u] DISCOVERY DMAX (7) | key='discoverydmax' | https://geil.to/live/play/3710269273
-[italia.m3u] SPORT ITALIA SOLO CALCIO [LIVE DURING EVENTS ONLY] (7) | key='sportsolocalcio' | https://geil.to/live/play/830949486
-[italia.m3u] ALICE (6) | key='alice' | https://geil.to/live/play/3092239866
 [italia.m3u] SKY PRIMAFILA PREMIERE 02 (7) | key='skyprimafilapremiere02' | https://geil.to/live/play/991484828
 [italia.m3u] 70-80.IT (6) | key='7080it' | https://geil.to/live/play/3701871205
 [italia.m3u] EUROSPORT 6 TIMVISION (6) | key='eurosport6timvision' | https://geil.to/live/play/3421031748
 [italia.m3u] BBC TOP GEAR ITALY (6) | key='bbctopgear' | https://geil.to/live/play/2330946937
-[italia.m3u] CANALE 21 LAZIO (6) | key='canale21lazio' | https://geil.to/live/play/4028475481
+[italia.m3u] VIDEOSTAR TV (6) | key='videostartv' | https://geil.to/live/play/2499488584
+[italia.m3u] DISCOVERY DMAX (7) | key='discoverydmax' | https://geil.to/live/play/3710269273
+[italia.m3u] ALICE (6) | key='alice' | https://geil.to/live/play/3092239866
 [italia.m3u] CANALE TELECHIARA (7) | key='canaletelechiara' | https://geil.to/live/play/3065008757
+[italia.m3u] CANALE 21 LAZIO (7) | key='canale21lazio' | https://geil.to/live/play/3674488455
 [italia.m3u] DISCOVERY NOVE (7) | key='discoverynove' | https://geil.to/live/play/1574591400
-[italia.m3u] DISCOVERY FOCUS (7) | key='discoveryfocus' | https://geil.to/live/play/2113273064
-[italia.m3u] CACCIA (6) | key='caccia' | https://geil.to/live/play/1692155417
+[italia.m3u] SPORT ITALIA SOLO CALCIO [LIVE DURING EVENTS ONLY] (7) | key='sportsolocalcio' | https://geil.to/live/play/830949486
 [italia.m3u] CINE 34 MEDIASET (7) | key='cine34mediaset' | https://geil.to/live/play/1768670187
 [italia.m3u] EUROSPORT 4 TIMVISION (6) | key='eurosport4timvision' | https://geil.to/live/play/1668185301
-[italia.m3u] CREMONA 1 (6) | key='cremona1' | https://geil.to/live/play/4137427510
-[italia.m3u] ARANCIA TV (6) | key='aranciatv' | https://geil.to/live/play/1792428355
-[italia.m3u] DISCOVERY MOTOR TREND (7) | key='discoverymotortrend' | https://geil.to/live/play/97773955
 [italia.m3u] DISCOVERY GIALLO (7) | key='discoverygiallo' | https://geil.to/live/play/4257908524
-[italia.m3u] TV QUI (MODENA) (7) | key='tvqui' | https://geil.to/live/play/3845119578
-[italia.m3u] SUPERSIX LOMBARDIA (6) | key='supersixlombardia' | https://geil.to/live/play/849124464
-[italia.m3u] SUPER TV BRESCIA (6) | key='supertvbrescia' | https://geil.to/live/play/2061826034
-[italia.m3u] BELLA RADIO TV (6) | key='bellaradiotv' | https://geil.to/live/play/1585005860
+[italia.m3u] DISCOVERY FOCUS (7) | key='discoveryfocus' | https://geil.to/live/play/2113273064
 [italia.m3u] ARTE NETWORK (6) | key='artenetwork' | https://geil.to/live/play/430570853
-[italia.m3u] MEDIASET IRIS (7) | key='mediasetiris' | https://geil.to/live/play/23919988
-[italia.m3u] BBC SERIES (6) | key='bbcseries' | https://geil.to/live/play/1640233647
-[italia.m3u] GLOBUS TELEVISION (6) | key='globustelevision' | https://geil.to/live/play/2116902817
-[italia.m3u] BELLLA & MONELLA TV (6) | key='belllamonellatv' | https://geil.to/live/play/161144675
-[italia.m3u] CRIME + INV (7) | key='crimeinv' | https://geil.to/live/play/1968339149
-[italia.m3u] QUARTA RETE (7) | key='quartarete' | https://geil.to/live/play/2804189085
-[italia.m3u] MEDIASET ITALIA 2 (7) | key='mediasetitalia2' | https://geil.to/live/play/3538009430
-[italia.m3u] PESCA (6) | key='pesca' | https://geil.to/live/play/714472867
-[italia.m3u] DISNEY+ FILM (6) | key='disneyfilm' | https://geil.to/live/play/1264775727
+[italia.m3u] CG GRANDI FILM (6) | key='cggrandifilm' | https://geil.to/live/play/1754858967
 [italia.m3u] BLOOMBERG TV EMEA LIVE EVENT (7) | key='bloombergtvemeaevent' | https://geil.to/live/play/2530106969
-[italia.m3u] MS MOTOR (7) | key='msmotor' | https://geil.to/live/play/3935279354
+[italia.m3u] CREMONA 1 (6) | key='cremona1' | https://geil.to/live/play/4137427510
 [italia.m3u] CANALE 88 MADEINBO (7) | key='canale88madeinbo' | https://geil.to/live/play/888430169
-[italia.m3u] NAUTICAL (7) | key='nautical' | https://geil.to/live/play/4198788770
-[italia.m3u] ITALIA 3 (7) | key='italia3' | https://geil.to/live/play/1200985239
-[italia.m3u] TV MODA (7) | key='tvmoda' | https://geil.to/live/play/582038569
-[italia.m3u] RTTR (6) | key='rttr' | https://geil.to/live/play/3799362189
-[italia.m3u] RETE SOLE (6) | key='retesole' | https://geil.to/live/play/3692927513
+[italia.m3u] SUPERSIX LOMBARDIA (6) | key='supersixlombardia' | https://geil.to/live/play/849124464
+[italia.m3u] ARANCIA TV (6) | key='aranciatv' | https://geil.to/live/play/1792428355
+[italia.m3u] CACCIA (6) | key='caccia' | https://geil.to/live/play/1692155417
+[italia.m3u] BELLLA & MONELLA TV (6) | key='belllamonellatv' | https://geil.to/live/play/161144675
+[italia.m3u] DISCOVERY MOTOR TREND (7) | key='discoverymotortrend' | https://geil.to/live/play/97773955
+[italia.m3u] CAFE 24 (6) | key='cafe24' | https://geil.to/live/play/1625923783
+[italia.m3u] BBC SERIES (6) | key='bbcseries' | https://geil.to/live/play/1640233647
+[italia.m3u] CRIME + INV (7) | key='crimeinv' | https://geil.to/live/play/1968339149
+[italia.m3u] RTL 102.5 (6) | key='rtl1025' | https://geil.to/live/play/3168132911
+[italia.m3u] BELLA RADIO TV (6) | key='bellaradiotv' | https://geil.to/live/play/1585005860
+[italia.m3u] MEDIASET ITALIA 2 (7) | key='mediasetitalia2' | https://geil.to/live/play/3538009430
+[italia.m3u] TV QUI (MODENA) (7) | key='tvqui' | https://geil.to/live/play/3845119578
+[italia.m3u] SUPER TV BRESCIA (6) | key='supertvbrescia' | https://geil.to/live/play/2061826034
+[italia.m3u] MEDIASET IRIS (7) | key='mediasetiris' | https://geil.to/live/play/23919988
+[italia.m3u] SKY PRIMAFILA PREMIERE 01 (7) | key='skyprimafilapremiere01' | https://geil.to/live/play/2092474700
+[italia.m3u] ITALIA 2 NEWS (6) | key='italia2news' | https://geil.to/live/play/3924446857
+[italia.m3u] GRANDE FRATELLO (6) | key='grandefratello' | https://geil.to/live/play/1300189057
 [italia.m3u] M2O (6) | key='m2o' | https://geil.to/live/play/215827632
 [italia.m3u] LOVE FM TV (6) | key='lovefmtv' | https://geil.to/live/play/3344963942
-[italia.m3u] ITALIA 2 NEWS (6) | key='italia2news' | https://geil.to/live/play/3924446857
-[italia.m3u] LAZIO TV 13 (6) | key='laziotv13' | https://geil.to/live/play/566527512
-[italia.m3u] RAKUTEN TV CRIME SERIES ITALY (6) | key='rakutentvcrimeseries' | https://geil.to/live/play/2528607377
+[italia.m3u] QUARTA RETE (7) | key='quartarete' | https://geil.to/live/play/2804189085
+[italia.m3u] PESCA (6) | key='pesca' | https://geil.to/live/play/714472867
+[italia.m3u] ITALIA 3 (7) | key='italia3' | https://geil.to/live/play/1200985239
+[italia.m3u] RETE SOLE (6) | key='retesole' | https://geil.to/live/play/3692927513
+[italia.m3u] NAUTICAL (7) | key='nautical' | https://geil.to/live/play/4198788770
+[italia.m3u] MS MOTOR (7) | key='msmotor' | https://geil.to/live/play/3935279354
+[italia.m3u] GLOBUS TELEVISION (6) | key='globustelevision' | https://geil.to/live/play/2116902817
+[italia.m3u] TELESPAZIO TV (6) | key='telespaziotv' | https://geil.to/live/play/386765643
 [italia.m3u] SUPER TV ARISTANIS (6) | key='supertvaristanis' | https://geil.to/live/play/11653719
+[italia.m3u] TV MODA (7) | key='tvmoda' | https://geil.to/live/play/582038569
+[italia.m3u] RTTR (6) | key='rttr' | https://geil.to/live/play/3799362189
+[italia.m3u] LAZIO TV 13 (6) | key='laziotv13' | https://geil.to/live/play/566527512
+[italia.m3u] VCO AZZURRA TV (6) | key='vcoazzurratv' | https://geil.to/live/play/2070070755
 [italia.m3u] SPORTITALIA PLUS (6) | key='sportitaliaplus' | https://geil.to/live/play/3342849313
 [italia.m3u] RMC 101 (6) | key='rmc101' | https://geil.to/live/play/2209352147
-[italia.m3u] TELESPAZIO TV (6) | key='telespaziotv' | https://geil.to/live/play/386765643
+[italia.m3u] RAKUTEN TV ASIAN CINEMA ITALY (6) | key='rakutentvasiancinema' | https://geil.to/live/play/3214597554
+[italia.m3u] UNINETTUNO (7) | key='uninettuno' | https://geil.to/live/play/797328723
+[italia.m3u] DISCOVERY NOVE (BACKUP) (7) | key='discoverynove' | https://geil.to/live/play/626836488
+[italia.m3u] ALICE (7) | key='alice' | https://geil.to/live/play/3312954721
+[italia.m3u] DISCOVERY DMAX (6) | key='discoverydmax' | https://geil.to/live/play/519469620
+[italia.m3u] SUPERSIX LOMBARDIA (7) | key='supersixlombardia' | https://geil.to/live/play/3531610572
+[italia.m3u] SUPER TV BRESCIA (7) | key='supertvbrescia' | https://geil.to/live/play/58542785
+[italia.m3u] RTL 102.5 (7) | key='rtl1025' | https://geil.to/live/play/1729811452
+[italia.m3u] TV QUI (6) | key='tvqui' | https://geil.to/live/play/2202937518
+[italia.m3u] M2O (7) | key='m2o' | https://geil.to/live/play/1189750614
 [ntvs.m3u] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 5 (DAZN IT)] | key='daznit' | https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=4
 [ntvs.m3u] 17:30 - Italy - Serie A : Atalanta vs. Genoa [PHOENIX - Source 26 (DAZN IT)] | key='daznit' | https://ntvs.cx/watch/phoenix/dlhd-e19d6b8217aab65ecdd29e246c9aaedc?source=25
 [ntvs.m3u] 19:45 - Italy - Serie A : Juventus vs. Monza [PHOENIX - Source 6 (DAZN IT)] | key='daznit' | https://ntvs.cx/watch/phoenix/dlhd-d111b2bedf09f5b9b4b92aa83a92d27f?source=5
