@@ -82,10 +82,10 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 17:00 - Genoa vs. Udinese [RAPTOR - Source 2 (GENOAVSUDINESE-1)] -> https://ntvs.cx/watch/raptor/ppv-33810?source=1
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=0
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=1
-[FALCON] Eventi raccolti: 59 | Rilevanti IT: 5
-[TITAN] Eventi raccolti: 117 | Rilevanti IT: 20
+[FALCON] Eventi raccolti: 67 | Rilevanti IT: 4
+[TITAN] Eventi raccolti: 118 | Rilevanti IT: 20
   [OK] 14:30 - Parma vs. Igokea [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:parma-igokea
-  [OK] 20:00 - Bologna vs. Palermo [TITAN - Source 8 (MBC Action)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:bologna-palermo?source=7
+  [OK] 20:00 - Bologna vs. Palermo [TITAN - Source 4 (MBC Action)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-15:bologna-palermo?source=3
   [OK] 20:00 - Inter Milan vs. Lazio [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2612849
   [OK] 17:00 - Tofaş SK vs. Napoli Basket [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588542
   [OK] 19:00 - Napoli Basket vs. BC Neptūnas [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588568
