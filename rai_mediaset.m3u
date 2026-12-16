@@ -1,1 +1,55 @@
 #EXTM3U
+#EXTINF:-1 tvg-id="Rai1.it" tvg-name="Rai 1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-1-it.png" group-title="RaiPlay",Rai 1
+https://www.raiplay.it/dirette/rai1
+#EXTINF:-1 tvg-id="Rai2.it" tvg-name="Rai 2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-2-it.png" group-title="RaiPlay",Rai 2
+https://www.raiplay.it/dirette/rai2
+#EXTINF:-1 tvg-id="Rai3.it" tvg-name="Rai 3" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-3-it.png" group-title="RaiPlay",Rai 3
+https://www.raiplay.it/dirette/rai3
+#EXTINF:-1 tvg-id="Rai4.it" tvg-name="Rai 4" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-4-it.png" group-title="RaiPlay",Rai 4
+https://www.raiplay.it/dirette/rai4
+#EXTINF:-1 tvg-id="Rai5.it" tvg-name="Rai 5" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-5-it.png" group-title="RaiPlay",Rai 5
+https://www.raiplay.it/dirette/rai5
+#EXTINF:-1 tvg-id="RaiMovie.it" tvg-name="Rai Movie" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-movie-it.png" group-title="RaiPlay",Rai Movie
+https://www.raiplay.it/dirette/raimovie
+#EXTINF:-1 tvg-id="RaiPremium.it" tvg-name="Rai Premium" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-premium-it.png" group-title="RaiPlay",Rai Premium
+https://www.raiplay.it/dirette/raipremium
+#EXTINF:-1 tvg-id="RaiGulp.it" tvg-name="Rai Gulp" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-gulp-it.png" group-title="RaiPlay",Rai Gulp
+https://www.raiplay.it/dirette/raigulp
+#EXTINF:-1 tvg-id="RaiYoyo.it" tvg-name="Rai Yoyo" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-yoyo-it.png" group-title="RaiPlay",Rai Yoyo
+https://www.raiplay.it/dirette/raiyoyo
+#EXTINF:-1 tvg-id="RaiNews24.it" tvg-name="Rai News 24" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-news-24-it.png" group-title="RaiPlay",Rai News 24
+https://www.raiplay.it/dirette/rainews24
+#EXTINF:-1 tvg-id="RaiStoria.it" tvg-name="Rai Storia" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-storia-it.png" group-title="RaiPlay",Rai Storia
+https://www.raiplay.it/dirette/raistoria
+#EXTINF:-1 tvg-id="RaiScuola.it" tvg-name="Rai Scuola" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-scuola-it.png" group-title="RaiPlay",Rai Scuola
+https://www.raiplay.it/dirette/raiscuola
+#EXTINF:-1 tvg-id="RaiSport.it" tvg-name="Rai Sport" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-sport-it.png" group-title="RaiPlay",Rai Sport
+https://www.raiplay.it/dirette/raisport
+#EXTINF:-1 tvg-id="Canale5.it" tvg-name="Canale 5" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/canale-5-it.png" group-title="Mediaset Infinity",Canale 5
+https://mediasetinfinity.mediaset.it/diretta/canale-5_cC5
+#EXTINF:-1 tvg-id="Italia1.it" tvg-name="Italia 1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/italia-1-it.png" group-title="Mediaset Infinity",Italia 1
+https://mediasetinfinity.mediaset.it/diretta/italia-1_cI1
+#EXTINF:-1 tvg-id="Rete4.it" tvg-name="Rete 4" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rete-4-it.png" group-title="Mediaset Infinity",Rete 4
+https://mediasetinfinity.mediaset.it/diretta/rete-4_cR4
+#EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="20 Mediaset" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/20-mediaset-it.png" group-title="Mediaset Infinity",20 Mediaset
+https://mediasetinfinity.mediaset.it/diretta/20-mediaset_cLB
+#EXTINF:-1 tvg-id="Iris.it" tvg-name="Iris" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/iris-it.png" group-title="Mediaset Infinity",Iris
+https://mediasetinfinity.mediaset.it/diretta/iris_cKI
+#EXTINF:-1 tvg-id="La5.it" tvg-name="La5" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/la5-it.png" group-title="Mediaset Infinity",La5
+https://mediasetinfinity.mediaset.it/diretta/la5_cKA
+#EXTINF:-1 tvg-id="Cine34.it" tvg-name="Cine34" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/cine34-it.png" group-title="Mediaset Infinity",Cine34
+https://mediasetinfinity.mediaset.it/diretta/cine34_cB6
+#EXTINF:-1 tvg-id="Focus.it" tvg-name="Focus" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/focus-it.png" group-title="Mediaset Infinity",Focus
+https://mediasetinfinity.mediaset.it/diretta/focus_cFU
+#EXTINF:-1 tvg-id="TopCrime.it" tvg-name="Top Crime" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/top-crime-it.png" group-title="Mediaset Infinity",Top Crime
+https://mediasetinfinity.mediaset.it/diretta/top-crime_cLT
+#EXTINF:-1 tvg-id="Italia2.it" tvg-name="Italia 2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/italia-2-it.png" group-title="Mediaset Infinity",Italia 2
+https://mediasetinfinity.mediaset.it/diretta/italia-2_cI2
+#EXTINF:-1 tvg-id="MediasetExtra.it" tvg-name="Mediaset Extra" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/mediaset-extra-it.png" group-title="Mediaset Infinity",Mediaset Extra
+https://mediasetinfinity.mediaset.it/diretta/mediaset-extra_cKQ
+#EXTINF:-1 tvg-id="TgCom24.it" tvg-name="TgCom24" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/tgcom24-it.png" group-title="Mediaset Infinity",TgCom24
+https://mediasetinfinity.mediaset.it/diretta/tgcom24_cKF
+#EXTINF:-1 tvg-id="Boing.it" tvg-name="Boing" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/boing-it.png" group-title="Mediaset Infinity",Boing
+https://mediasetinfinity.mediaset.it/diretta/boing_cKB
+#EXTINF:-1 tvg-id="Cartoonito.it" tvg-name="Cartoonito" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/cartoonito-it.png" group-title="Mediaset Infinity",Cartoonito
+https://mediasetinfinity.mediaset.it/diretta/cartoonito_cLA
