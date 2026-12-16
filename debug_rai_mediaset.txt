@@ -1,4 +1,4 @@
-SCANSIONE RAI + MEDIASET VIA EASYPROXY (https://easy.jodh.it): 2026-12-16 19:53
+SCANSIONE RAI + MEDIASET VIA EASYPROXY (https://easy.jodh.it): 2026-12-16 20:05
 Open-EPG caricati: 0 canali
 --- RAIPLAY (1080p via EasyProxy) ---
   - Rai 1: OK (1280x720) [JSON_API] | EPG: Rai1.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=16
