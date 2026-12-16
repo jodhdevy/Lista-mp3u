@@ -1,0 +1,30 @@
+SCANSIONE RAI + MEDIASET (IT): 2026-12-16 19:28
+--- RAIPLAY ---
+  - Rai 1: NO_STREAM | EPG: NO -> N/D
+  - Rai 2: NO_STREAM | EPG: NO -> N/D
+  - Rai 3: NO_STREAM | EPG: NO -> N/D
+  - Rai 4: NO_STREAM | EPG: NO -> N/D
+  - Rai 5: NO_STREAM | EPG: NO -> N/D
+  - Rai Movie: NO_STREAM | EPG: NO -> N/D
+  - Rai Premium: NO_STREAM | EPG: NO -> N/D
+  - Rai Gulp: NO_STREAM | EPG: NO -> N/D
+  - Rai Yoyo: NO_STREAM | EPG: NO -> N/D
+  - Rai News 24: NO_STREAM | EPG: NO -> N/D
+  - Rai Storia: NO_STREAM | EPG: NO -> N/D
+  - Rai Scuola: NO_STREAM | EPG: NO -> N/D
+  - Rai Sport: NO_STREAM | EPG: NO -> N/D
+--- MEDIASET INFINITY ---
+  - Canale 5: NO_STREAM | EPG: NO -> N/D
+  - Italia 1: NO_STREAM | EPG: NO -> N/D
+  - Rete 4: NO_STREAM | EPG: NO -> N/D
+  - 20 Mediaset: NO_STREAM | EPG: NO -> N/D
+  - Iris: NO_STREAM | EPG: NO -> N/D
+  - La5: NO_STREAM | EPG: NO -> N/D
+  - Cine34: NO_STREAM | EPG: NO -> N/D
+  - Focus: NO_STREAM | EPG: NO -> N/D
+  - Top Crime: NO_STREAM | EPG: NO -> N/D
+  - Mediaset Extra: NO_STREAM | EPG: NO -> N/D
+  - Italia 2: NO_STREAM | EPG: NO -> N/D
+  - TgCom24: NO_STREAM | EPG: NO -> N/D
+  - Boing: NO_STREAM | EPG: NO -> N/D
+  - Cartoonito: NO_STREAM | EPG: NO -> N/D

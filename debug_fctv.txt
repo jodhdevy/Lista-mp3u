@@ -1,5 +1,5 @@
-ORA SCANSIONE (IT): 2026-12-16 19:14
+ORA SCANSIONE (IT): 2026-12-16 19:27
 LIVE ITALIANE TROVATE: 0
 --- LOG ---
-Home URL finale: about:blank | Eventi candidati trovati: 0 | Payload intercettati: 7
+Home URL finale: about:blank | Eventi candidati trovati: 0 | Payload intercettati: 1
 --- EVENTI ESTRATTI ---
