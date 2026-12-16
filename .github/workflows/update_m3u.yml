@@ -49,7 +49,7 @@ jobs:
       - name: Run Scripts
         run: |
           set +e
-          for script in generate_m3u.py generate_sport.py generate_fctv.py generate_ntvs.py generate_dlhd.py generate_iptvweb.py generate_pluto.py generate_freeshot.py; do
+          for script in generate_m3u.py generate_sport.py generate_fctv.py generate_rai_mediaset.py generate_ntvs.py generate_dlhd.py generate_iptvweb.py generate_pluto.py generate_freeshot.py; do
             echo "=== Avvio $script ==="
             python "$script" || echo "ERRORE in $script"
           done
