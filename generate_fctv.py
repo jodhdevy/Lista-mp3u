@@ -173,42 +173,65 @@ def read_varint(buf: bytes, pos: int) -> tuple[int, int]:
     return val, pos
 
 
-def extract_proto_strings(buf: bytes, min_len: int = 3) -> list[str]:
-    """Estrae tutte le stringhe UTF-8 leggibili da un payload Protobuf."""
-    out = []
+def decode_proto_tree(buf: bytes, depth: int = 0):
+    """Decodifica ricorsivamente i campi Protobuf (field_num -> valori/stringhe/submessaggi)."""
+    fields = []
     pos = 0
     n = len(buf)
     while pos < n:
-        try:
-            tag, next_pos = read_varint(buf, pos)
-            wire = tag & 0x07
-            if wire == 0:  # varint
-                _, pos = read_varint(buf, next_pos)
-            elif wire == 1:  # 64-bit
-                pos = next_pos + 8
-            elif wire == 2:  # length-delimited
-                length, start = read_varint(buf, next_pos)
-                end = start + length
-                if length > 0 and end <= n:
-                    chunk = buf[start:end]
-                    try:
-                        s = chunk.decode("utf-8")
-                        if len(s) >= min_len and all(c.isprintable() or c in " \t" for c in s):
-                            out.append(s.strip())
-                        else:
-                            out.extend(extract_proto_strings(chunk, min_len))
-                    except UnicodeDecodeError:
-                        out.extend(extract_proto_strings(chunk, min_len))
-                    pos = end
-                else:
-                    pos = next_pos + 1
-            elif wire == 5:  # 32-bit
-                pos = next_pos + 4
+        tag, next_pos = read_varint(buf, pos)
+        field_num = tag >> 3
+        wire = tag & 0x07
+        if field_num == 0 or wire > 5:
+            return None
+        if wire == 0:
+            val, pos = read_varint(buf, next_pos)
+            fields.append((field_num, "int", val))
+        elif wire == 1:
+            if next_pos + 8 > n:
+                return None
+            fields.append((field_num, "fix64", int.from_bytes(buf[next_pos:next_pos + 8], "little")))
+            pos = next_pos + 8
+        elif wire == 2:
+            length, start = read_varint(buf, next_pos)
+            end = start + length
+            if end > n:
+                return None
+            chunk = buf[start:end]
+            sub = decode_proto_tree(chunk, depth + 1) if (depth < 5 and length > 1) else None
+            if sub and len(sub) >= 2:
+                fields.append((field_num, "msg", sub))
             else:
-                pos += 1
-        except Exception:
-            pos += 1
-    return out
+                try:
+                    s = chunk.decode("utf-8")
+                    if all(c.isprintable() or c in "\r\n\t" for c in s):
+                        fields.append((field_num, "str", s))
+                    else:
+                        fields.append((field_num, "bytes", len(chunk)))
+                except UnicodeDecodeError:
+                    fields.append((field_num, "bytes", len(chunk)))
+            pos = end
+        elif wire == 5:
+            if next_pos + 4 > n:
+                return None
+            fields.append((field_num, "fix32", int.from_bytes(buf[next_pos:next_pos + 4], "little")))
+            pos = next_pos + 4
+        else:
+            return None
+    return fields
+
+
+def find_match_records(node, out: list):
+    """Cerca tutti i sottomessaggi Protobuf che rappresentano una partita."""
+    if not isinstance(node, list):
+        return
+    strs = [v for _, t, v in node if t == "str"]
+    if any(" vs " in s.lower() or "-vs-" in s.lower() for s in strs):
+        out.append(node)
+        return
+    for _, t, v in node:
+        if t == "msg":
+            find_match_records(v, out)
 
 
 def extract_ascii_tokens(blob: bytes) -> list[str]:
@@ -300,10 +323,7 @@ def main():
             logs.append(f"[{ts()}] [BROWSER] Avviato Chromium {browser.version} (headless={use_headless})")
             context = build_context(browser, logs)
 
-            captured_event_urls = []
-            seen_ev_urls = set()
             live_api_payloads = []
-
             for h_url in HOME_URLS:
                 logs.append(f"[{ts()}] [HOME] Apertura {h_url} ...")
                 home_page = context.new_page()
@@ -333,60 +353,29 @@ def main():
                 if live_api_payloads:
                     break
 
+            match_records = []
             for api_u, raw_b in live_api_payloads:
-                strings = extract_proto_strings(raw_b, min_len=3)
-                slugs = [s for s in strings if "-vs-" in s.lower()]
-                matches_txt = [s for s in strings if " vs " in s.lower()]
-                it_hits = sorted(set(s for s in strings if ITALIAN_TOKEN_REGEX.search(s)))
-                logs.append(
-                    f"[{ts()}] [PROTOBUF] Estratte {len(strings)} stringhe | "
-                    f"partite_vs={len(matches_txt)} | slugs={len(slugs)} | it_hits={it_hits[:10]}"
-                )
-                logs.append(f"[{ts()}] [PROTOBUF:SAMPLE-VS] {matches_txt[:15]}")
-                logs.append(f"[{ts()}] [PROTOBUF:SAMPLE-SLUGS] {slugs[:15]}")
-                for sl in dict.fromkeys(slugs):
-                    # Conserva gli slug unici trovati nel protobuf
-                    if sl not in seen_ev_urls:
-                        seen_ev_urls.add(sl)
-                        captured_event_urls.append(sl)
+                tree = decode_proto_tree(raw_b)
+                if tree:
+                    find_match_records(tree, match_records)
+                logs.append(f"[{ts()}] [PROTO-TREE] Record partita strutturati trovati: {len(match_records)}")
+                for r_i, rec in enumerate(match_records[:6], 1):
+                    summary = [(fn, t, (v if t != "msg" else f"msg({len(v)})")) for fn, t, v in rec]
+                    logs.append(f"    RECORD #{r_i}: {summary}")
 
-            logs.append(f"[{ts()}] [TOTALE] Slug partite estratti da Protobuf: {len(captured_event_urls)}")
-            browser.close()
-    except Exception:
-        errors.append(traceback.format_exc())
+            # Costruisci gli URL completi delle pagine partita e testali
+            candidate_urls = []
+            for rec in match_records:
+                ints = [v for fn, t, v in rec if t == "int" and v > 1000]
+                strs = [v for fn, t, v in rec if t == "str"]
+                slug = next((s for s in strs if "-vs-" in s.lower()), "")
+                title = next((s for s in strs if " vs " in s.lower()), slug)
+                match_id = ints[0] if ints else ""
+                if slug and match_id:
+                    candidate_urls.append((title, f"https://www.fctv33go.me/it/football/{slug}-{match_id}.html"))
+                elif slug:
+                    candidate_urls.append((title, f"https://www.fctv33go.me/it/football/{slug}.html"))
 
-    elapsed = round(time.monotonic() - t0, 2)
-    date_header = now_rome.strftime("%d/%m/%Y")
-    out = [
-        "#EXTM3U",
-        f'#EXTINF:-1 tvg-name="══════ FCTV LIVE IT ({date_header}) ══════" group-title="{GROUP_NAME}",══════ FCTV LIVE IT ({date_header}) ══════',
-        "http://127.0.0.1/intestazione_fctv.m3u8",
-    ]
-    for item in results:
-        out.append(
-            f'#EXTINF:-1 tvg-id="{item["tvg_id"]}" tvg-name="{item["name"]}" tvg-logo="{item["logo"]}" group-title="{GROUP_NAME}",{item["name"]}'
-        )
-        out.append(f'#EXTVLCOPT:http-user-agent={USER_AGENT}')
-        out.append(f'#EXTVLCOPT:http-referrer={item["referer"]}')
-        out.append(item["url"])
+            logs.append(f"[{ts()}] [CANDIDATE-URLS] Costruiti {len(candidate_urls)} URL partita")
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        f.write("\n".join(out) + "\n")
-
-    dbg = [
-        f"ORA SCANSIONE (IT): {now_rome.strftime('%Y-%m-%d %H:%M:%S')} (durata: {elapsed}s)",
-        f"LIVE ITALIANE TROVATE: {len(results)}",
-        "--- LOG DETTAGLIATO ---",
-        *logs,
-        "--- EVENTI ESTRATTI ---",
-        *[f"  - {r['name']} | Canale: {r['channel']} | EPG: {r['tvg_id'] or 'NO'} -> {r['url']}" for r in results],
-    ]
-    if errors:
-        dbg += ["--- ERRORI FATALI ---", *errors]
-
-    with open(DEBUG_FILE, "w", encoding="utf-8") as f:
-        f.write("\n".join(dbg) + "\n")
-
-
-if __name__ == "__main__":
-    main()
+            for idx_m, (match_title, ev_url)
