@@ -1,3 +1,4 @@
-DATA ITALIA: 2026-12-16 23:52 | EVENTI ITALIANI: 1 | CON LOGO: 0 | CON EPG: 0
+DATA ITALIA: 2026-12-17 00:13 | EVENTI ITALIANI: 2 | CON LOGO: 2 | CON EPG: 0
 --- DETTAGLIO EVENTI IT ---
-  - 21:00 Napoli x Fiorentina (ITALIA 1) [HD7] | Data IT: 16/12/2026 | Canale: ITALIA 1 | EPG: NO | Logo: NO
+  - 21:00 Atalanta x Mjällby (SKY SPORT UNO) [HD7] | Data IT: 17/12/2026 | Canale: SKY SPORT UNO | EPG: NO | Logo: OK
+  - 21:00 Real Ávila x Real Madrid (DAZN) [HD8] | Data IT: 17/12/2026 | Canale: DAZN | EPG: NO | Logo: OK

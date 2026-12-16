@@ -1,5 +1,7 @@
 #EXTM3U
-#EXTINF:-1 tvg-name="══════ SPORT LIVE IT (16/12/2026) ══════" group-title="Sport Live IT",══════ SPORT LIVE IT (16/12/2026) ══════
+#EXTINF:-1 tvg-name="══════ SPORT LIVE IT (17/12/2026) ══════" group-title="Sport Live IT",══════ SPORT LIVE IT (17/12/2026) ══════
 http://127.0.0.1/intestazione_eventi.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="21:00 Napoli x Fiorentina (ITALIA 1) [HD7]" tvg-logo="" group-title="Sport Live IT",21:00 Napoli x Fiorentina (ITALIA 1) [HD7]
+#EXTINF:-1 tvg-id="" tvg-name="21:00 Atalanta x Mjällby (SKY SPORT UNO) [HD7]" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png" group-title="Sport Live IT",21:00 Atalanta x Mjällby (SKY SPORT UNO) [HD7]
 https://sportsonliinne.click/channels/hd/hd7.php
+#EXTINF:-1 tvg-id="" tvg-name="21:00 Real Ávila x Real Madrid (DAZN) [HD8]" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png" group-title="Sport Live IT",21:00 Real Ávila x Real Madrid (DAZN) [HD8]
+https://sportsonliinne.click/channels/hd/hd8.php
