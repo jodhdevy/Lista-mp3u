@@ -1,21 +1,40 @@
-ORA SCANSIONE (IT): 2026-12-16 23:26
-CANALI ITALIANI UNICI ESTRATTI: 285 | LOGHI IN DIZIONARIO: 34
-TOTALE GREZZO LETTO: 285 | DOPPIONI RIMOSSI: 0
-EVENTI SPORTIVI RILEVATI OGGI: 14 | ABBINATI A VAVOO: 8 (con logo: 8)
+ORA SCANSIONE (IT): 2026-12-16 23:52
+CANALI ITALIANI UNICI ESTRATTI: 318 | LOGHI IN DIZIONARIO: 34
+TOTALE GREZZO LETTO: 318 | DOPPIONI RIMOSSI: 0
+EVENTI SPORTIVI RILEVATI OGGI: 44 | ABBINATI A VAVOO: 26 (con logo: 26)
 --- FONTI PALINSESTO SPORT ---
-[OA SPORT] ERRORE parsing: mismatched tag: line 93, column 2
+[OA SPORT] 'Sport in tv oggi (mercoledì 16 dicembre): orari e programma. Dove vedere gli eventi in streaming' -> HTTP 200 (eventi=30)
 [SUPERSCOMMESSE] HTTP 403 (eventi=0)
 [GOAL.COM IT] HTTP 200 (eventi=14)
 --- EVENTI LIVE VAVOO (OGGI) ---
   - 11:00 Lecce-Como (Campionato Primavera) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
+  - 13:30 Freccette Paddy Power World Darts Championship: primo turno (sessione pomeridiana) – Diretta streaming su DAZN. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
   - 14:00 Cesena-Inter (Campionato Primavera) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
+  - 14:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione del pomeriggio) – Diretta tv su Eurosport1 HD fino alle 18:00; in streaming su Discovery+ HBO Max e su DAZN. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 14:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione del pomeriggio) – Diretta tv su Eurosport1 HD fino alle 18:00; in streaming su Discovery+ HBO Max e su DAZN. (EUROSPORT 1 - 7) [LOGO OK] -> https://geil.to/live/play/3448075317
   - 16:00 Atalanta-Juventus (Campionato Primavera) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
-  - 17:00 PSG-Mamelodi Sundowns (Finale Coppa Intercontinentale) (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 17:00 Calcio Coppa Intercontinentale 2026: finale Paris Saint-Germain vs Mamelodi Sundowns – Diretta streaming su DAZN. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 17:30 Basket EuroCup 2026-2027: Türk Telekom Ankara vs Reyer Venezia – Diretta tv su Sky Sport Arena (204); in streaming su NOW. (SKY SPORT ARENA - 6) [LOGO OK] -> https://geil.to/live/play/3007400791
+  - 17:30 Basket EuroCup 2026-2027: Türk Telekom Ankara vs Reyer Venezia – Diretta tv su Sky Sport Arena (204); in streaming su NOW. (SKY SPORT ARENA - 7) [LOGO OK] -> https://geil.to/live/play/2555960713
+  - 17:30 Curling Grand Slam of Curling KIOTI Players’ Cup a Kingston (Canada): girone draw 5 – Diretta streaming su DAZN e su Rock Channel. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
   - 18:00 Milan-Parma (Campionato Primavera) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
+  - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano – Diretta tv su Sky Sport Uno (201) Sky Sport Max (206); in streaming su DAZN e su NOW. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano – Diretta tv su Sky Sport Uno (201) Sky Sport Max (206); in streaming su DAZN e su NOW. (SKY SPORT UNO - 7) [LOGO OK] -> https://geil.to/live/play/3192996672
   - 18:30 Al Fayha-Al Nassr (Saudi League) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
-  - 19:00 Reus-Real Sociedad (Coppa del Re) (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
-  - 21:00 Arosa-Atletico Madrid (Coppa del Re) (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 19:00 Basket EuroCup 2026-2027: Chemnitz vs Aquila Trento – Diretta tv su Sky Sport 251; in streaming su NOW. (SKY SPORT CALCIO - 6) [LOGO OK] -> https://geil.to/live/play/1665920101
+  - 19:00 Basket EuroCup 2026-2027: Chemnitz vs Aquila Trento – Diretta tv su Sky Sport 251; in streaming su NOW. (SKY SPORT CALCIO - 7) [LOGO OK] -> https://geil.to/live/play/449990998
+  - 19:00 Calcio Copa del Rey (sedicesimi di finale): Castellón vs Albacete – Diretta streaming su DAZN. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 19:15 Hockey su ghiaccio win2day ICE Hockey League: Olimpija Ljubljana vs Milano – Diretta streaming su DAZN e su SportEurope.TV. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 20:00 Freccette Paddy Power World Darts Championship: primo turno (sessione serale) – Diretta streaming su DAZN. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 20:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione serale) – Diretta tv su Eurosport1 HD fino alle 00:00; in streaming su Discovery+ HBO Max e su DAZN. (EUROSPORT 1 - 7) [LOGO OK] -> https://geil.to/live/play/3448075317
+  - 20:15 Basket Eurolega 2026-2027: Panathinaikos vs Crvena Zvezda – Diretta tv su Sky Sport 252; in streaming su NOW. (SKY SPORT CALCIO - 6) [LOGO OK] -> https://geil.to/live/play/1665920101
+  - 20:15 Basket Eurolega 2026-2027: Panathinaikos vs Crvena Zvezda – Diretta tv su Sky Sport 252; in streaming su NOW. (SKY SPORT CALCIO - 7) [LOGO OK] -> https://geil.to/live/play/449990998
+  - 20:30 Volley femminile Champions League 2026-2027: Novara vs Dresda – Diretta tv su Sky Sport Uno (201) e Sky Sport Max (206); in streaming su DAZN e su NOW. (SKY SPORT UNO - 7) [LOGO OK] -> https://geil.to/live/play/3192996672
+  - 20:30 Volley Mondiale per Club FIVB maschile a Katowice (girone B): Perugia vs Al Ahly – Diretta streaming su DAZN e su VBTV. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 21:00 Calcio Copa del Rey (sedicesimi di finale): Arosa vs Atlético Madrid – Diretta streaming su DAZN. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 21:30 Curling Grand Slam of Curling KIOTI Players’ Cup a Kingston (Canada): girone draw 6 – Diretta streaming su DAZN e su Rock Channel. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
 --- ENDPOINT ---
-[200] (+285 nuovi, 0 doppioni, totale=285, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
+[200] (+300 nuovi, 0 doppioni, totale=300, nextCursor=300) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
+[200] (+18 nuovi, 0 doppioni, totale=318, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
 --- DOPPIONI RIMOSSI (primi 50) ---
 Nessun doppione trovato
