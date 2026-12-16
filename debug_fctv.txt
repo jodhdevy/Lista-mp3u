@@ -1,5 +1,20 @@
-ORA SCANSIONE (IT): 2026-12-16 21:07
+ORA SCANSIONE (IT): 2026-12-16 21:15
 LIVE ITALIANE TROVATE: 0
 --- LOG DETTAGLIATO ---
+[HOME] Apertura https://www.fctv33go.me/it ...
 [HOME] Apertura https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/ ...
+[NET-POPUP] 200 (37402 B) -> https://apis-data10.tcpwe138stya.ru/api/common/params
+[NET-HOME] 200 (37402 B) -> https://apis-data10.tcpwe138stya.ru/api/common/params
+[NET-POPUP] 200 (132 B) -> https://apis-data-defra10.tcpwe138stya.ru/api/common/bs/home?sportType=0
+[NET-HOME] 200 (132 B) -> https://apis-data-defra10.tcpwe138stya.ru/api/common/bs/home?sportType=0
+[NET-POPUP] 200 (39311 B) -> https://apis-data-defra10.tcpwe138stya.ru/sfverg5d4b54be762d3cf28eab6cb76764c3d42/api/match/live?sportType=0&language=8&stream=true
+[NET-HOME] 200 (39311 B) -> https://apis-data-defra10.tcpwe138stya.ru/sfverg5d4b54be762d3cf28eab6cb76764c3d42/api/match/live?sportType=0&language=8&stream=true
+[NET-POPUP] 200 (117 B) -> https://apis-data-defra10.tcpwe138stya.ru/sfverg05ec53774e43814c315c9facba897ca3b/api/match/count
+[NET-HOME] 200 (117 B) -> https://apis-data-defra10.tcpwe138stya.ru/sfverg05ec53774e43814c315c9facba897ca3b/api/match/count
+[PROTO] Token estratti dal payload (39311 bytes): 1640
+[PROTO] Primi 45 token: ['SuccessR', '4R', 'Snooker', 'Billar:', 'Snooker', 'vs', 'ronda', 'da-3-vs-2-ronda', 'snooker-billar-snooker', 'ICE', 'Hockey', 'League', 'https://logos1.tcrbg61levl.cfd/aelogo/hockey/competition/42cce7da4e6ca324b0cec4a1008c7ac0.png', 'Austria', '5https://logos1.tcrbg61levl.cfd/aelogo/country/aut.png', 'Olimpija', 'vs', 'Rossoblu', 'qRo', 'HK', 'Olimpija', 'Vhttps://logos1.tcrbg61levl.cfd/aelogo/v2/team/23605132036a717deee192e50120c097.png', 'w80', 'nRl', 'Rossoblu', 'Vhttps://logos1.tcrbg61levl.cfd/aelogo/v2/team/1ebf09a4d72e8747acad3624ba5645f8.png', 'w80', 'Tivoli', 'Hall', 'olimpija-vs-rossoblu', 'ice-hockey-league', '4R', 'Hockey', 'hierba', 'FIH', 'Pro', 'League', 'masculina', 'Espa', 'vs', 'Pa', 'ses', 'Bajos', 'Espa', 'Pa']
+[PROTO] Eventi live ricostruiti su https://nadia05bp.hjhf42ballooni4myqoterm.sbs: 0
+[PROTO] Token estratti dal payload (39311 bytes): 1640
+[PROTO] Primi 45 token: ['SuccessR', '4R', 'Snooker', 'Billar:', 'Snooker', 'vs', 'ronda', 'da-3-vs-2-ronda', 'snooker-billar-snooker', 'ICE', 'Hockey', 'League', 'https://logos1.tcrbg61levl.cfd/aelogo/hockey/competition/42cce7da4e6ca324b0cec4a1008c7ac0.png', 'Austria', '5https://logos1.tcrbg61levl.cfd/aelogo/country/aut.png', 'Olimpija', 'vs', 'Rossoblu', 'qRo', 'HK', 'Olimpija', 'Vhttps://logos1.tcrbg61levl.cfd/aelogo/v2/team/23605132036a717deee192e50120c097.png', 'w80', 'nRl', 'Rossoblu', 'Vhttps://logos1.tcrbg61levl.cfd/aelogo/v2/team/1ebf09a4d72e8747acad3624ba5645f8.png', 'w80', 'Tivoli', 'Hall', 'olimpija-vs-rossoblu', 'ice-hockey-league', '4R', 'Hockey', 'hierba', 'FIH', 'Pro', 'League', 'masculina', 'Espa', 'vs', 'Pa', 'ses', 'Bajos', 'Espa', 'Pa']
+[PROTO] Eventi live ricostruiti su https://nadia05bp.hjhf42ballooni4myqoterm.sbs: 0
 --- EVENTI ESTRATTI ---

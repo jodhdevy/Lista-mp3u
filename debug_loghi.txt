@@ -1,10 +1,10 @@
-AGGIORNAMENTO LOGHI + EPG (SOLO dlhd.m3u, italia.m3u): 2026-12-16 20:11:22 UTC
+AGGIORNAMENTO LOGHI + EPG (SOLO dlhd.m3u, italia.m3u): 2026-12-16 20:19:14 UTC
 EPG OPEN-EPG: 350 canali | DATABASE LOGHI: 32360 voci (tv-logos: 0, Open-EPG: 350)
-URL VERIFICATI: 221 (validi: 213, rotti: 8)
+URL VERIFICATI: 222 (validi: 214, rotti: 8)
 
 === RIEPILOGO PER FILE ===
 dlhd.m3u: loghi 166/178 (+166 aggiornati, 12 mancanti) | EPG tvg-id 166/178
-italia.m3u: loghi 279/299 (+248 aggiornati, 20 mancanti) | EPG tvg-id 141/299
+italia.m3u: loghi 294/315 (+256 aggiornati, 21 mancanti) | EPG tvg-id 153/315
 
 === LOGHI SOSTITUITI/RIMOSSI (11) ===
 [italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sport-italia-it.png -> NUOVO: https://i.imgur.com/ORCu0w0.png
@@ -19,7 +19,7 @@ italia.m3u: loghi 279/299 (+248 aggiornati, 20 mancanti) | EPG tvg-id 141/299
 [italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png -> NUOVO: https://images.open-epg.com/25609196.png
 [italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sport-italia-it.png -> NUOVO: https://i.imgur.com/ORCu0w0.png
 
-=== CANALI ANCORA SENZA LOGO (32) ===
+=== CANALI ANCORA SENZA LOGO (33) ===
 [dlhd.m3u] [IT] 18:00 🏀 Euroleague : Besiktas 🇹🇷 vs Olimpia Milano 🇮🇹 (Event SD Stream - ID 1213) [V1] | key='eventstream' | epg='NESSUNO' | https://thedaddy.li/stream/stream-1213.php
 [dlhd.m3u] [IT] 19:00 🏒 HockeyAllsvenskan : Visby/Roma 🇸🇪 vs Leksands 🇸🇪 (Event SD Stream - ID 1201) [V1] | key='eventstream' | epg='NESSUNO' | https://thedaddy.li/stream/stream-1201.php
 [dlhd.m3u] [IT] 21:00 ⚽ Coppa Italia : Napoli 🇮🇹 vs Fiorentina 🇮🇹 (Backup Stream - ID 4107) [V1] | key='stream' | epg='NESSUNO' | https://thedaddy.li/stream/stream-4107.php
@@ -32,23 +32,24 @@ italia.m3u: loghi 279/299 (+248 aggiornati, 20 mancanti) | EPG tvg-id 141/299
 [dlhd.m3u] [IT] 21:00 ⚽ UEFA Women's Champions League : PSG W 🇫🇷 vs Juventus W 🇮🇹 (Backup Stream - ID 5039) [V1] | key='stream' | epg='NESSUNO' | https://thedaddy.li/stream/stream-5039.php
 [dlhd.m3u] [IT] 21:00 ⚽ UEFA Women's Champions League : PSG W 🇫🇷 vs Juventus W 🇮🇹 (Event SD Stream - ID 1236) [V1] | key='eventstream' | epg='NESSUNO' | https://thedaddy.li/stream/stream-1236.php
 [dlhd.m3u] [IT] 21:00 ⚽ UEFA Women's Champions League : Roma W 🇮🇹 vs Real Madrid W 🇪🇸 (Event SD Stream - ID 1243) [V1] | key='eventstream' | epg='NESSUNO' | https://thedaddy.li/stream/stream-1243.php
-[italia.m3u] DISNEY+ FILM (6) | key='disneyfilm' | epg='NESSUNO' | https://geil.to/live/play/1264775727
 [italia.m3u] ITALIA 3 (7) | key='italia3' | epg='NESSUNO' | https://geil.to/live/play/1200985239
+[italia.m3u] CAFE 24 (6) | key='cafe24' | epg='NESSUNO' | https://geil.to/live/play/1625923783
+[italia.m3u] CG GRANDI FILM (6) | key='cggrandifilm' | epg='NESSUNO' | https://geil.to/live/play/1754858967
+[italia.m3u] TV QUI (MODENA) (7) | key='tvqui' | epg='NESSUNO' | https://geil.to/live/play/3845119578
 [italia.m3u] AVENGERS GRIMM CHANNEL (6) | key='avengersgrimmchannel' | epg='NESSUNO' | https://geil.to/live/play/1506307932
 [italia.m3u] BELLA RADIO TV (6) | key='bellaradiotv' | epg='NESSUNO' | https://geil.to/live/play/1585005860
-[italia.m3u] TV QUI (MODENA) (7) | key='tvqui' | epg='NESSUNO' | https://geil.to/live/play/3845119578
+[italia.m3u] RETE SOLE (6) | key='retesole' | epg='NESSUNO' | https://geil.to/live/play/3692927513
 [italia.m3u] RAKUTEN TV SCI-FI ITALY (6) | key='rakutentvscifi' | epg='NESSUNO' | https://geil.to/live/play/93275560
-[italia.m3u] VCO AZZURRA TV (6) | key='vcoazzurratv' | epg='NESSUNO' | https://geil.to/live/play/2070070755
 [italia.m3u] TELESPAZIO TV (6) | key='telespaziotv' | epg='NESSUNO' | https://geil.to/live/play/386765643
-[italia.m3u] BELLLA & MONELLA TV (6) | key='belllamonellatv' | epg='NESSUNO' | https://geil.to/live/play/161144675
+[italia.m3u] VCO AZZURRA TV (6) | key='vcoazzurratv' | epg='NESSUNO' | https://geil.to/live/play/2070070755
+[italia.m3u] 70-80.IT (6) | key='7080' | epg='NESSUNO' | https://geil.to/live/play/3701871205
 [italia.m3u] CANALE 88 MADEINBO (7) | key='canale88madeinbo' | epg='NESSUNO' | https://geil.to/live/play/888430169
-[italia.m3u] CREMONA 1 (6) | key='cremona1' | epg='NESSUNO' | https://geil.to/live/play/4137427510
+[italia.m3u] QUARTA RETE (7) | key='quartarete' | epg='NESSUNO' | https://geil.to/live/play/2804189085
 [italia.m3u] NAUTICAL (7) | key='nautical' | epg='NESSUNO' | https://geil.to/live/play/4198788770
-[italia.m3u] GLOBUS TELEVISION (6) | key='globustelevision' | epg='NESSUNO' | https://geil.to/live/play/2116902817
+[italia.m3u] CANALE 21 LAZIO (6) | key='canale21lazio' | epg='NESSUNO' | https://geil.to/live/play/4028475481
 [italia.m3u] LAZIO TV 13 (6) | key='laziotv13' | epg='NESSUNO' | https://geil.to/live/play/566527512
 [italia.m3u] SUPER TV BRESCIA (6) | key='supertvbrescia' | epg='NESSUNO' | https://geil.to/live/play/2061826034
-[italia.m3u] BYOBLU (7) | key='byoblu' | epg='NESSUNO' | https://geil.to/live/play/3607765638
-[italia.m3u] CANALE 21 LAZIO (7) | key='canale21lazio' | epg='NESSUNO' | https://geil.to/live/play/3674488455
-[italia.m3u] QUARTA RETE (7) | key='quartarete' | epg='NESSUNO' | https://geil.to/live/play/2804189085
+[italia.m3u] VIDEOSTAR TV (6) | key='videostartv' | epg='NESSUNO' | https://geil.to/live/play/2499488584
 [italia.m3u] RAKUTEN TV ASIAN CINEMA ITALY (6) | key='rakutentvasiancinema' | epg='NESSUNO' | https://geil.to/live/play/3214597554
-[italia.m3u] LOVE FM TV (6) | key='lovefmtv' | epg='NESSUNO' | https://geil.to/live/play/3344963942
+[italia.m3u] BYOBLU (6) | key='byoblu' | epg='NESSUNO' | https://geil.to/live/play/2826111812
+[italia.m3u] TV QUI (6) | key='tvqui' | epg='NESSUNO' | https://geil.to/live/play/2202937518
