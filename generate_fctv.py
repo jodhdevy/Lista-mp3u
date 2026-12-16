@@ -164,7 +164,7 @@ def extract_ascii_tokens(blob: bytes) -> list[str]:
     return [m.group(0).decode("utf-8", errors="ignore") for m in re.finditer(rb"[a-zA-Z0-9._:/-]{2,}", blob)]
 
 
-def build_context(browser):
+def build_context(browser, logs: list[str]):
     ctx = browser.new_context(
         locale="it-IT",
         timezone_id="Europe/Rome",
@@ -180,7 +180,37 @@ def build_context(browser):
         window.chrome = { runtime: {}, loadTimes: () => {}, csi: () => {} };
         window.close = () => {};
     """)
-    ctx.route(AD_DOMAINS_REGEX, lambda r: r.abort())
+
+    def handle_route(route):
+        url = route.request.url
+        if AD_DOMAINS_REGEX.search(url):
+            route.abort()
+            return
+        # Disarma disable-devtool dentro qualunque bundle JS del sito prima dell'esecuzione
+        if route.request.resource_type == "script" or ".js" in url:
+            try:
+                resp = route.fetch(timeout=15000)
+                body = resp.text()
+                if "dd detect" in body or "use DEVTOOL" in body or "ondevtoolopen" in body or "disable-devtool" in body:
+                    patched = body
+                    patched = patched.replace("You don't have permission to use DEVTOOL!", "DEVTOOL_BYPASSED")
+                    patched = patched.replace("dd detect", "dd_bypassed")
+                    # Neutralizza la callback ondevtoolopen e il trigger di rilevamento
+                    patched = re.sub(r"ondevtoolopen\s*:", "ondevtoolopen_disabled:", patched)
+                    patched = re.sub(r"\.onDevToolOpen\b", ".onDevToolOpenDisabled", patched)
+                    patched = re.sub(r"window\.close\s*\(\s*\)", "void(0)", patched)
+                    patched = re.sub(r"location\.href\s*=\s*['\"]about:blank['\"]", "void(0)", patched)
+                    patched = re.sub(r"location\.replace\s*\(\s*['\"]about:blank['\"]\s*\)", "void(0)", patched)
+                    logs.append(f"[{ts()}] [JS-PATCH] Neutralizzato disable-devtool in {url.split('/')[-1][:60]}")
+                    route.fulfill(response=resp, body=patched)
+                    return
+                route.fulfill(response=resp, body=body)
+                return
+            except Exception:
+                pass
+        route.continue_()
+
+    ctx.route("**/*", handle_route)
     return ctx
 
 
@@ -209,7 +239,7 @@ def main():
                 ],
             )
             logs.append(f"[{ts()}] [BROWSER] Avviato Chromium {browser.version} (headless={use_headless})")
-            context = build_context(browser)
+            context = build_context(browser, logs)
 
             captured_event_urls = []
             seen_ev_urls = set()
@@ -242,12 +272,6 @@ def main():
                 logs.append(f"[{ts()}] [HOME] Apertura {h_url} ...")
                 try:
                     home_page = context.new_page()
-                    home_page.on(
-                        "console",
-                        lambda msg: logs.append(f"[{ts()}] [HOME:CONSOLE:{msg.type}] {short(msg.text, 200)}")
-                        if msg.type in ("error", "warning")
-                        else None,
-                    )
 
                     def on_home_resp(resp):
                         u = resp.url
