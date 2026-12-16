@@ -76,22 +76,22 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 17:00 - Genoa vs. Udinese [RAPTOR - Source 2 (GENOAVSUDINESE-1)] -> https://ntvs.cx/watch/raptor/ppv-33810?source=1
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=0
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=1
-[FALCON] Eventi raccolti: 101 | Rilevanti IT: 9
-[TITAN] Eventi raccolti: 133 | Rilevanti IT: 27
+[FALCON] Eventi raccolti: 94 | Rilevanti IT: 9
+[TITAN] Eventi raccolti: 138 | Rilevanti IT: 27
+  [OK] Napoli vs. Fiorentina [TITAN - Source 10 (MBC Action)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:napoli-fiorentina?source=9
+  [OK] PSG W vs. Juventus W [TITAN - Source 1 (VIP beIN SPORTS 4 FHD)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:psgw-juventusw?source=0
+  [OK] Roma W vs. Real Madrid W [TITAN - Source 1 (VIP beIN SPORTS 6 FHD)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:romaw-realmadridw?source=0
   [OK] Fortitudo Bologna vs. Pesaro [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:fortitudobologna-pesaro
   [OK] Maxima Roma vs. Tenerife [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:maximaroma-tenerife
   [OK] Novara W vs. Dresdner SC W [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:novaraw-dresdnerscw
-  [OK] 20:00 - Napoli vs. Fiorentina [TITAN - Source 10 (MBC Action)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:napoli-fiorentina?source=9
-  [OK] 20:00 - PSG W vs. Juventus W [TITAN - Source 1 (VIP beIN SPORTS 4 FHD)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:psgw-juventusw?source=0
+  [OK] 20:00 - Inter Milan vs. Lazio [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2612849
   [OK] 16:30 - Türk Telekom BK vs. Reyer Venezia Mestre [TITAN - Source 2 (Teledeporte FHD)] -> https://ntvs.cx/watch/titan/titan-2588522?source=1
   [OK] 18:00 - Niners Chemnitz vs. Trento [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588532
   [OK] 19:30 - Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588527
-  [OK] 20:00 - Inter Milan vs. Lazio [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2612849
   [OK] 17:00 - Tofaş SK vs. Napoli Basket [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588542
   [OK] 19:00 - Napoli Basket vs. BC Neptūnas [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588568
   [OK] 19:00 - Trento vs. Napoli Basket [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588585
   [OK] 19:00 - Napoli Basket vs. Niners Chemnitz [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2611690
-  [OK] 20:00 - Roma W vs. Real Madrid W [TITAN - Source 1 (VIP beIN SPORTS 6 FHD)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:romaw-realmadridw?source=0
   [OK] 19:00 - Reyer Venezia Mestre vs. Maxima Roma [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588539
   [OK] 16:00 - AS Monaco Basket vs. BC Roma SPQR [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588562
   [OK] 19:30 - Maxima Roma vs. BC Šiauliai [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588569
