@@ -1,4 +1,4 @@
-GENERAZIONE RAI + MEDIASET (PAGINE DIRETTE): 2026-12-16 21:01
+GENERAZIONE RAI + MEDIASET (PAGINE DIRETTE): 2026-12-16 21:07
 TOTALE CANALI: 27
   - [RaiPlay] Rai 1 -> https://www.raiplay.it/dirette/rai1
   - [RaiPlay] Rai 2 -> https://www.raiplay.it/dirette/rai2

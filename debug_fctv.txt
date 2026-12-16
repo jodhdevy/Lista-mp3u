@@ -1,7 +1,5 @@
-ORA SCANSIONE (IT): 2026-12-16 21:01
+ORA SCANSIONE (IT): 2026-12-16 21:07
 LIVE ITALIANE TROVATE: 0
 --- LOG DETTAGLIATO ---
 [HOME] Apertura https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/ ...
-[HOME] status=200 | final_url=about:blank | title='' | html_len=39
-[HOME] Link totali nel DOM: 0 | Link eventi trovati: 0
 --- EVENTI ESTRATTI ---

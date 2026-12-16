@@ -81,7 +81,7 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] Fortitudo Bologna vs. Pesaro [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:fortitudobologna-pesaro
   [OK] Maxima Roma vs. Tenerife [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:maximaroma-tenerife
   [OK] Novara W vs. Dresdner SC W [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:novaraw-dresdnerscw
-  [OK] 20:00 - Napoli vs. Fiorentina [TITAN - Source 10 (MBC Action)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:napoli-fiorentina?source=9
+  [OK] 20:00 - Napoli vs. Fiorentina [TITAN - Source 9 (MBC Action)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:napoli-fiorentina?source=8
   [OK] 20:00 - PSG W vs. Juventus W [TITAN - Source 1 (VIP beIN SPORTS 4 FHD)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:psgw-juventusw?source=0
   [OK] 16:30 - Türk Telekom BK vs. Reyer Venezia Mestre [TITAN - Source 2 (Teledeporte FHD)] -> https://ntvs.cx/watch/titan/titan-2588522?source=1
   [OK] 18:00 - Niners Chemnitz vs. Trento [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588532
