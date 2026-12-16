@@ -1,28 +1,17 @@
-permissions:
-  contents: write
-
-name: Aggiorna Playlist M3U Italia
+name: Aggiorna Liste IPTV
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'generate_*.py'
-      - 'update_logos.py'
-      - '.github/workflows/update_m3u.yml'
   schedule:
-    - cron: '23 * * * *'
+    - cron: "0 */6 * * *"
   workflow_dispatch:
     inputs:
-      forza_commit:
-        description: 'Forza il commit anche se i canali non sono cambiati'
+      force_commit:
+        description: "Forza un commit anche senza modifiche"
         required: false
-        default: true
-        type: boolean
+        default: "false"
 
-concurrency:
-  group: update-m3u-playlist
-  cancel-in-progress: false
+permissions:
+  contents: write
 
 jobs:
   extract:
@@ -32,32 +21,36 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          persist-credentials: true
           fetch-depth: 0
 
-      - name: Set up Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
-      - name: Install dependencies
+      - name: Installa dipendenze e Playwright Chromium
         run: |
           python -m pip install --upgrade pip
           pip install playwright requests beautifulsoup4
           playwright install --with-deps chromium
 
-      - name: Run Scripts
+      - name: Esegui generatori liste
         run: |
           set +e
-          for script in generate_m3u.py generate_sport.py generate_fctv.py generate_rai_mediaset.py generate_ntvs.py generate_dlhd.py generate_iptvweb.py generate_pluto.py generate_freeshot.py; do
+          for script in generate_m3u.py generate_sport.py generate_dlhd.py; do
             echo "=== Avvio $script ==="
             xvfb-run -a python "$script" || echo "ERRORE in $script"
           done
 
-      - name: Aggiorna loghi (dlhd.m3u e italia.m3u) e unisci Lista.m3u
-        run: python update_logos.py
+      - name: Aggiorna loghi ed EPG
+        run: |
+          if [ -f update_logos.py ]; then
+            python update_logos.py || echo "ERRORE in update_logos.py"
+          fi
 
-      - name: Commit and push
+      - name: Commit e push modifiche
+        env:
+          FORCE_COMMIT: ${{ github.event.inputs.force_commit }}
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -66,7 +59,7 @@ jobs:
             git commit -m "Update liste - $(date '+%Y-%m-%d %H:%M:%S')"
             git pull --rebase --autostash origin ${GITHUB_REF_NAME}
             git push origin HEAD:${GITHUB_REF_NAME}
-          elif [ "${{ inputs.forza_commit }}" = "true" ]; then
+          elif [ "$FORCE_COMMIT" = "true" ]; then
             git commit --allow-empty -m "Forza update liste - $(date '+%Y-%m-%d %H:%M:%S')"
             git pull --rebase --autostash origin ${GITHUB_REF_NAME}
             git push origin HEAD:${GITHUB_REF_NAME}
