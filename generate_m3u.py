@@ -153,6 +153,8 @@ TRAILING_NOISE_REGEX = re.compile(
     re.I,
 )
 
+TRAILING_USELESS_NUM_REGEX = re.compile(r"\s*[-–|•:/]\s*\d+\s*$")
+
 
 def clean(val) -> str:
     return re.sub(r"\s+", " ", str(val or "")).replace('"', "").replace(",", " ").strip()
@@ -164,8 +166,18 @@ def sanitize_event_text(val: str) -> str:
     return clean(txt)
 
 
+def strip_useless_trailing_number(name: str) -> str:
+    txt = str(name or "").strip()
+    while TRAILING_USELESS_NUM_REGEX.search(txt):
+        cand = TRAILING_USELESS_NUM_REGEX.sub("", txt).strip()
+        if not cand or re.fullmatch(r"(?:rai|canale|italia|rete|dazn|sky\s+sport|eurosport)", cand, re.I):
+            break
+        txt = cand
+    return txt
+
+
 def normalize_channel_key(name: str) -> str:
-    txt = sanitize_event_text(name).lower()
+    txt = strip_useless_trailing_number(sanitize_event_text(name)).lower()
     txt = re.sub(r"\[[^\]]*\]|\([^\)]*\)", " ", txt)
     txt = re.sub(r"[^a-z0-9]+", " ", txt).strip()
     if not txt:
@@ -205,6 +217,7 @@ def format_vavoo_channel_name(raw_name: str) -> str:
         return ""
 
     txt = re.sub(r"\b(?:mediaset|italia)\s*1\b", "Italia 1", txt, flags=re.I)
+    txt = strip_useless_trailing_number(txt)
 
     link_suffix = ""
     m_link = re.search(r"\s*(\[(?:Link|Server|Ch|Stream)\s*\d+\])\s*$", txt, re.I)
@@ -220,6 +233,7 @@ def format_vavoo_channel_name(raw_name: str) -> str:
             break
         txt = cleaned_once
 
+    txt = strip_useless_trailing_number(txt)
     txt = re.sub(r"\s*[-–|•:]\s*$", "", txt).strip()
     txt = re.sub(r"\s+", " ", txt)
 
@@ -286,7 +300,7 @@ def find_channel_logo(channel_name: str, logos_map: dict, existing_logo: str = "
         return existing_logo
 
     base_name = re.sub(r"\s*\[[^\]]+\]\s*$", "", str(channel_name or "")).strip()
-    base_name = re.sub(r"\s*[-–]\s*\d+$", "", base_name).strip()
+    base_name = strip_useless_trailing_number(base_name)
     key = normalize_channel_key(base_name) or normalize_channel_key(channel_name)
     if not key:
         return ""
@@ -860,113 +874,4 @@ def main():
             base_url = (
                 captured_urls[0]
                 if captured_urls
-                else "/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy"
-            )
-            if not unique:
-                raw = page.evaluate("async (u) => (await fetch(u)).text()", base_url)
-                if raw:
-                    process_payload("FETCH", base_url, raw)
-
-            steps = 0
-            while pending_cursors and not no_more_data and steps < 30:
-                if api_total is not None and len(unique) >= api_total:
-                    break
-                cur = pending_cursors.pop(0)
-                if cur in fetched_cursors:
-                    continue
-                steps += 1
-                next_url = with_query_param(base_url, "cursor", cur)
-                raw = page.evaluate(
-                    "async (u) => { const r = await fetch(u); return r.ok ? await r.text() : ''; }",
-                    next_url,
-                )
-                if not raw:
-                    break
-                process_payload(f"CURSOR={cur}", next_url, raw)
-
-            today_events = fetch_today_sports_events(now_rome, schedule_logs, browser=browser)
-            browser.close()
-    except Exception:
-        errors.append(traceback.format_exc())
-
-    vavoo_lookup = build_vavoo_lookup(unique)
-    live_sport_entries = []
-    seen_live_slots = set()
-
-    for ev in today_events:
-        matched_channels = match_vavoo_channels(ev["channel"], vavoo_lookup)
-        if not matched_channels:
-            continue
-
-        time_prefix = f"{ev['time']} " if ev["time"] else ""
-        for vch in matched_channels:
-            ch_disp = format_channel_inside_parens(vch["name"])
-            label = clean(f"{time_prefix}{ev['title']} ({ch_disp})")
-            slot_key = (ev["time"], vch["url"].lower()) if ev["time"] else (label.lower(), vch["url"].lower())
-            if slot_key in seen_live_slots:
-                continue
-            seen_live_slots.add(slot_key)
-
-            logo_url = find_channel_logo(vch["name"], logos_map, vch["logo"])
-
-            dt = ev.get("dt")
-            if dt is not None:
-                sort_hour = dt.hour + 24 if dt.hour < 3 else dt.hour
-                sort_key = (sort_hour, dt.minute, label.lower())
-            else:
-                sort_key = (99, 99, label.lower())
-
-            live_sport_entries.append({
-                "sort_key": sort_key,
-                "name": label,
-                "logo": logo_url,
-                "url": vch["url"],
-            })
-
-    live_sport_entries.sort(key=lambda x: x["sort_key"])
-
-    nl = chr(10)
-    m3u = ["#EXTM3U"]
-
-    for item in live_sport_entries:
-        n, lg = item["name"], item["logo"]
-        m3u.append(f'#EXTINF:-1 tvg-name="{n}" tvg-logo="{lg}" group-title="Eventi Live Vavoo",{n}')
-        m3u.append(item["url"])
-
-    for ch in unique:
-        n, lg = ch["name"], ch["logo"]
-        m3u.append(f'#EXTINF:-1 tvg-name="{n}" tvg-logo="{lg}" group-title="Italy",{n}')
-        m3u.append(ch["url"])
-
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        f.write(nl.join(m3u) + nl)
-
-    logos_assigned_live = sum(1 for e in live_sport_entries if e["logo"])
-    dbg = [
-        f"ORA SCANSIONE (IT): {now_rome.strftime('%Y-%m-%d %H:%M')}",
-        f"CANALI ITALIANI UNICI ESTRATTI: {len(unique)} | LOGHI IN DIZIONARIO: {len(logos_map)}",
-        f"TOTALE GREZZO LETTO: {raw_count} | DOPPIONI RIMOSSI: {raw_count - len(unique)}",
-        f"EVENTI SPORTIVI RILEVATI OGGI: {len(today_events)} | ABBINATI A VAVOO: {len(live_sport_entries)} (con logo: {logos_assigned_live})",
-    ]
-    if api_total is not None:
-        dbg.append(f"TOTALE DICHIARATO DAL SITO/API: {api_total}")
-    dbg += ["--- FONTI PALINSESTO SPORT ---"] + (schedule_logs if schedule_logs else ["Nessun log palinsesto"])
-    dbg += ["--- EVENTI LIVE VAVOO (OGGI) ---"]
-    if live_sport_entries:
-        dbg += [
-            f"  - {e['name']} [{'LOGO OK' if e['logo'] else 'NO LOGO'}] -> {e['url']}"
-            for e in live_sport_entries
-        ]
-    else:
-        dbg += ["  Nessun evento sportivo abbinato"]
-    dbg += ["--- ENDPOINT ---"] + logs
-    dbg += ["--- DOPPIONI RIMOSSI (primi 50) ---"] + (duplicates_log if duplicates_log else ["Nessun doppione trovato"])
-    if errors:
-        dbg += ["--- ERRORI ---"] + errors
-
-    with open(DEBUG_FILE, "w", encoding="utf-8") as f:
-        f.write(nl.join(dbg) + nl)
-
-
-if __name__ == "__main__":
-    main()
+                else "/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D
