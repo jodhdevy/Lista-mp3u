@@ -1,22 +1,15 @@
-import json
 import re
 import traceback
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
-ENTRY_URLS = [
-    "https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/",
-    "https://www.fctv33go.me/it",
-]
-
-DIRECT_LIVE_API = (
-    "https://apis-data-defra10.tcpwe138stya.ru/"
-    "sfvergcf6f6851a20b025d252eac70a75a6cc4e/api/match/live?sportType=0&language=8&stream=true"
-)
+MAIN_SITE = "https://www.fctv33go.me/it"
+FALLBACK_PLAYER_ORIGIN = "https://nadia05bp.hjhf42ballooni4myqoterm.sbs"
+API_BASE = "https://apis-data-defra10.tcpwe138stya.ru"
 
 OUTPUT_FILE = "fctv.m3u"
 DEBUG_FILE = "debug_fctv.txt"
@@ -36,9 +29,12 @@ USER_AGENT = (
     " (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 
-HTTP_HEADERS = {
+API_HEADERS = {
     "User-Agent": USER_AGENT,
+    "Accept": "*/*",
     "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
+    "Origin": MAIN_SITE.rstrip("/it"),
+    "Referer": MAIN_SITE,
 }
 
 DEFAULT_LOGOS = {
@@ -66,13 +62,18 @@ DEFAULT_LOGOS = {
     "sportitalia": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sport-italia-it.png",
 }
 
-ITALIAN_KEYWORDS = re.compile(
-    r"\b(?:it|ita|italian|italiano|italiana|italy|italia|"
-    r"sky\s*sport|dazn|rai\s*sport|rai\s*[123]|italia\s*1|canale\s*5|sportitalia|eurosport\s*[12])\b",
+ITALIAN_BTN_REGEX = re.compile(
+    r"^(?:dz\s*it|dazn(?:\s*\d+)?(?:\s*it)?|sky(?:\s*sport[^\n]{0,18})?(?:\s*it)?|"
+    r"rai\s*(?:sport|[123])|italia\s*1|canale\s*5|eurosport\s*[12]\s*it|sportitalia|it|ita|italian[oa]?)$",
     re.I,
 )
 
 STREAM_URL_REGEX = re.compile(r"https?://[^\s\"'<>]+?\.(?:m3u8|mpd|ts)(?:\?[^\s\"'<>]*)?", re.I)
+
+AD_DOMAINS_REGEX = re.compile(
+    r"luugy\.com|yandex\.ru|ukankingwithea\.com|google\.com/ServiceLogin|facebook\.com/login|doubleclick\.net",
+    re.I,
+)
 
 
 def clean(val) -> str:
@@ -85,13 +86,13 @@ def normalize_channel_key(name: str) -> str:
     txt = re.sub(r"[^a-z0-9]+", " ", txt).strip()
     if not txt:
         return ""
+    txt = re.sub(r"\bdz\s*it\b|\bdazn\b|\bzona\s+dazn\b", "dazn 1", txt)
     txt = re.sub(r"\brai\s*uno\b|\brai\s*1\b", "rai 1", txt)
     txt = re.sub(r"\brai\s*due\b|\brai\s*2\b", "rai 2", txt)
     txt = re.sub(r"\brai\s*tre\b|\brai\s*3\b", "rai 3", txt)
     txt = re.sub(r"\bcanale\s*5\b", "canale 5", txt)
     txt = re.sub(r"\bitalia\s*1\b", "italia 1", txt)
     txt = re.sub(r"\bsport\s+italia\b", "sportitalia", txt)
-    txt = re.sub(r"\bzona\s+dazn\b", "dazn 1", txt)
     txt = re.sub(r"\bsky\s+sports?\b", "sky sport", txt)
     txt = re.sub(r"\beurosport\s*1\b", "eurosport 1", txt)
     txt = re.sub(r"\beurosport\s*2\b", "eurosport 2", txt)
@@ -99,12 +100,12 @@ def normalize_channel_key(name: str) -> str:
     return " ".join(t for t in txt.split() if t not in drop)
 
 
-def load_epg_and_logos(logs: list[str]) -> tuple[dict, dict]:
+def load_epg_and_logos() -> tuple[dict, dict]:
     logos = dict(DEFAULT_LOGOS)
     epg_ids = {}
     for xml_url in OPEN_EPG_URLS:
         try:
-            req = urllib.request.Request(xml_url, headers=HTTP_HEADERS)
+            req = urllib.request.Request(xml_url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=12) as resp:
                 raw_xml = resp.read()
             root = ET.fromstring(raw_xml)
@@ -125,39 +126,211 @@ def load_epg_and_logos(logs: list[str]) -> tuple[dict, dict]:
     return logos, epg_ids
 
 
-def resolve_meta(text_hint: str, logos_map: dict, epg_map: dict) -> tuple[str, str, str]:
-    m_ch = re.search(
-        r"\b(sky sport uno|sky sport calcio|sky sport max|sky sport arena|sky sport f1|"
-        r"sky sport motogp|sky sport tennis|sky sport nba|sky sport|dazn 1|dazn|"
-        r"eurosport 1|eurosport 2|rai sport|rai 1|rai 2|rai 3|italia 1|canale 5|tv8|nove|sportitalia)\b",
-        text_hint or "",
-        re.I,
-    )
-    ch_name = clean(m_ch.group(1)).upper() if m_ch else "DAZN 1"
+def resolve_meta(btn_label: str, logos_map: dict, epg_map: dict) -> tuple[str, str, str]:
+    lbl = clean(btn_label).upper()
+    if re.search(r"\bDZ\s*IT\b|\bDAZN\b", lbl):
+        ch_name = "DAZN 1"
+    elif re.search(r"\bSKY\b", lbl):
+        ch_name = lbl if "SKY" in lbl else "SKY SPORT"
+    elif re.search(r"\bRAI\b", lbl):
+        ch_name = lbl
+    elif re.search(r"\bEUROSPORT\b", lbl):
+        ch_name = lbl
+    else:
+        ch_name = lbl or "DAZN 1"
+
     key = normalize_channel_key(ch_name)
     logo = logos_map.get(key) or logos_map.get("dazn 1", "")
     tvg_id = epg_map.get(key) or epg_map.get("dazn 1", "")
     return ch_name, logo, tvg_id
 
 
-def fetch_direct_api(logs: list[str]) -> dict | list | None:
-    """Chiama direttamente l'API JSON delle dirette con Origin/Referer del mirror."""
-    hdrs = {
-        "User-Agent": USER_AGENT,
-        "Accept": "application/json, text/plain, */*",
-        "Accept-Language": "it-IT,it;q=0.9",
-        "Origin": "https://nadia05bp.hjhf42ballooni4myqoterm.sbs",
-        "Referer": "https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/",
+def parse_protobuf_strings(blob: bytes) -> list[str]:
+    out = []
+    n = len(blob)
+    i = 0
+
+    def read_varint(pos: int):
+        val = 0
+        shift = 0
+        while pos < n:
+            b = blob[pos]
+            pos += 1
+            val |= (b & 0x7F) << shift
+            if not (b & 0x80):
+                return val, pos
+            shift += 7
+            if shift > 63:
+                return None, pos
+        return None, pos
+
+    while i < n:
+        tag, next_i = read_varint(i)
+        if tag is None:
+            i += 1
+            continue
+        wire_type = tag & 0x07
+        if wire_type == 0:
+            _, i = read_varint(next_i)
+        elif wire_type == 1:
+            i = next_i + 8
+        elif wire_type == 5:
+            i = next_i + 4
+        elif wire_type == 2:
+            length, data_start = read_varint(next_i)
+            if length is not None and 0 < length <= (n - data_start):
+                chunk = blob[data_start:data_start + length]
+                nested = parse_protobuf_strings(chunk)
+                if nested:
+                    out.extend(nested)
+                else:
+                    try:
+                        s = chunk.decode("utf-8")
+                        if len(s) >= 2 and all(c.isprintable() or c in "\t\n\r" for c in s):
+                            out.append(s.strip())
+                    except UnicodeDecodeError:
+                        pass
+                i = data_start + length
+            else:
+                i = next_i
+        else:
+            i += 1
+    return out
+
+
+def fetch_bytes(url: str) -> bytes:
+    req = urllib.request.Request(url, headers=API_HEADERS)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return resp.read()
+
+
+def discover_matches_from_api(logs: list[str], player_origin: str) -> list[dict]:
+    home_blob = fetch_bytes(f"{API_BASE}/api/common/bs/home?sportType=0")
+    home_strings = parse_protobuf_strings(home_blob)
+    hashes = [s for s in home_strings if re.fullmatch(r"[0-9a-f]{32}", s)]
+    logs.append(f"[API] Hash sessione trovati: {hashes}")
+
+    if not hashes:
+        return []
+
+    live_blob = None
+    used_hash = ""
+    for h in hashes:
+        try:
+            candidate = fetch_bytes(f"{API_BASE}/sfverg{h}/api/match/live?sportType=0&language=8&stream=true")
+            if len(candidate) > 100 and b"Success" in candidate[:40]:
+                live_blob = candidate
+                used_hash = h
+                break
+        except Exception:
+            continue
+
+    if not live_blob:
+        logs.append("[API] Nessun hash valido per /api/match/live")
+        return []
+
+    strings = parse_protobuf_strings(live_blob)
+    logs.append(f"[API] /sfverg{used_hash}/api/match/live -> {len(live_blob)} bytes, {len(strings)} stringhe estratte")
+
+    matches = []
+    seen = set()
+    sports = {
+        "football", "basketball", "tennis", "volleyball", "handball",
+        "ice-hockey", "baseball", "american-football", "motorsport",
+        "boxing", "mma", "snooker", "table-tennis",
     }
+    for idx, tok in enumerate(strings):
+        if tok in sports and idx + 2 < len(strings):
+            comp_slug = strings[idx + 1]
+            match_slug = strings[idx + 2]
+            if re.fullmatch(r"[a-z0-9-]+-\d+", comp_slug) and re.fullmatch(r"[a-z0-9-]+", match_slug):
+                page_url = f"{player_origin}/it/{tok}/{comp_slug}/{match_slug}.html?icg=SVQ"
+                if page_url not in seen:
+                    seen.add(page_url)
+                    title = match_slug.replace("-", " ").title()
+                    matches.append({
+                        "sport": tok,
+                        "competition": comp_slug,
+                        "title": title,
+                        "page_url": page_url,
+                    })
+
+    logs.append(f"[API] Partite live ricostruite su {player_origin}: {len(matches)}")
+    return matches
+
+
+def inspect_player_page(player_page, title: str, ref_url: str, logos_map: dict, epg_map: dict, seen_streams: set, logs: list[str], idx_m: int) -> list[dict]:
+    """Scansiona la scheda/popup del player sul dominio lungo, clicca DZ IT / canali italiani e cattura l'm3u8."""
+    extracted = []
+    captured_m3u8 = []
+
+    def on_req(req, b_m3u=captured_m3u8):
+        if STREAM_URL_REGEX.search(req.url):
+            b_m3u.append(req.url)
+
+    player_page.on("request", on_req)
     try:
-        req = urllib.request.Request(DIRECT_LIVE_API, headers=hdrs)
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            raw = resp.read().decode("utf-8", errors="ignore")
-        logs.append(f"[API DIRECT] Status 200 | len={len(raw)} | snippet={clean(raw)[:300]}")
-        return json.loads(raw)
-    except Exception as e:
-        logs.append(f"[API DIRECT] Errore: {type(e).__name__} - {e}")
-        return None
+        player_page.wait_for_load_state("domcontentloaded", timeout=20000)
+        player_page.wait_for_timeout(3500)
+    except Exception:
+        pass
+
+    all_btns = player_page.locator("button, a, div, span").all()
+    visible_channels = []
+    it_buttons = []
+
+    for el in all_btns:
+        try:
+            if not el.is_visible(timeout=150):
+                continue
+            txt = clean(el.inner_text(timeout=150))
+            if not (2 <= len(txt) <= 22):
+                continue
+            if re.search(r"\b(?:DZ|DAZN|SKY|ESPN|MOVISTAR|RAI|EUROSPORT|TYR|TNT|BT|BEIN|CANAL)\b", txt, re.I):
+                if txt not in visible_channels:
+                    visible_channels.append(txt)
+            if ITALIAN_BTN_REGEX.match(txt):
+                it_buttons.append((el, txt))
+        except Exception:
+            continue
+
+    if idx_m <= 12 or it_buttons:
+        logs.append(
+            f"[MATCH {idx_m}] {title} | url={player_page.url} | canali={visible_channels} | italiani={[b[1] for b in it_buttons]}"
+        )
+
+    for el, btn_label in it_buttons:
+        before_count = len(captured_m3u8)
+        try:
+            el.click(timeout=1500)
+            player_page.wait_for_timeout(3000)
+        except Exception:
+            pass
+
+        new_streams = captured_m3u8[before_count:] or captured_m3u8
+        try:
+            for m_s in STREAM_URL_REGEX.finditer(player_page.content()):
+                if m_s.group(0) not in new_streams:
+                    new_streams.append(m_s.group(0))
+        except Exception:
+            pass
+
+        ch_label, logo_url, tvg_id = resolve_meta(btn_label, logos_map, epg_map)
+        for s_url in dict.fromkeys(new_streams):
+            if s_url in seen_streams:
+                continue
+            seen_streams.add(s_url)
+            full_title = clean(f"[IT] {title} ({ch_label})")
+            extracted.append({
+                "name": full_title,
+                "url": s_url,
+                "logo": logo_url,
+                "tvg_id": tvg_id,
+                "channel": ch_label,
+                "referer": ref_url,
+            })
+
+    return extracted
 
 
 def main():
@@ -167,15 +340,8 @@ def main():
     results = []
     seen_streams = set()
 
-    logos_map, epg_map = load_epg_and_logos(logs)
+    logos_map, epg_map = load_epg_and_logos()
 
-    # 1. Prova prima chiamata diretta all'API JSON intercettata
-    api_payload = fetch_direct_api(logs)
-    captured_api_responses = []
-    if api_payload is not None:
-        captured_api_responses.append((DIRECT_LIVE_API, api_payload))
-
-    # 2. Avvia Playwright con blocco anti-redirect verso about:blank per catturare API e m3u8
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(
@@ -190,73 +356,97 @@ def main():
                 locale="it-IT",
                 timezone_id="Europe/Rome",
                 user_agent=USER_AGENT,
-                viewport={"width": 1366, "height": 900},
+                viewport={"width": 1280, "height": 900},
                 ignore_https_errors=True,
             )
-
-            # Evita rilevamento headless e blocca redirect su about:blank
+            # Mantiene attivo window.open così i popup verso il dominio lungo si aprono regolarmente
             context.add_init_script("""
                 Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
                 window.chrome = { runtime: {} };
-                const origAssign = window.location.assign.bind(window.location);
-                const origReplace = window.location.replace.bind(window.location);
-                window.location.assign = (u) => { if (!String(u).startsWith('about:')) origAssign(u); };
-                window.location.replace = (u) => { if (!String(u).startsWith('about:')) origReplace(u); };
             """)
+            context.route(AD_DOMAINS_REGEX, lambda r: r.abort())
 
-            page = context.new_page()
+            # 1. Rileva dinamicamente il dominio lungo attivo aprendo fctv33go.me o catturando il popup
+            player_origin = FALLBACK_PLAYER_ORIGIN
+            home_page = context.new_page()
 
-            # Blocca navigazioni verso about:blank
-            page.route("about:blank*", lambda route: route.abort())
-
-            def on_response(resp):
-                u = resp.url
-                if "/api/" in u or "match" in u or "stream" in u or "live" in u:
-                    ct = resp.headers.get("content-type", "")
-                    if "json" in ct or "/api/" in u:
-                        try:
-                            txt = resp.text()
-                            logs.append(f"[API CAPTURED] {resp.status} {u} -> {clean(txt)[:260]}")
-                            data = json.loads(txt)
-                            captured_api_responses.append((u, data))
-                        except Exception:
-                            pass
-
-            page.on("response", on_response)
-
-            for entry in ENTRY_URLS:
+            def on_popup_created(popup):
                 try:
-                    logs.append(f"[PROBE] Apertura {entry} ...")
-                    resp = page.goto(entry, wait_until="networkidle", timeout=35000)
-                    page.wait_for_timeout(4000)
-                    status = resp.status if resp else "NO_RESP"
-                    title = clean(page.title())
-                    html = page.content()
-                    logs.append(f"[PROBE] status={status} | url={page.url} | title='{title}' | len={len(html)}")
-                    if len(html) > 500 and page.url != "about:blank":
-                        break
+                    popup.wait_for_load_state("domcontentloaded", timeout=10000)
+                    u = popup.url
+                    if ".html" in u or "/it/" in u:
+                        parsed = urlparse(u)
+                        if parsed.scheme and parsed.netloc:
+                            nonlocal player_origin
+                            player_origin = f"{parsed.scheme}://{parsed.netloc}"
+                            logs.append(f"[POPUP] Rilevato dominio lungo attivo: {player_origin}")
+                except Exception:
+                    pass
+
+            context.on("page", on_popup_created)
+
+            try:
+                home_page.goto(MAIN_SITE, wait_until="domcontentloaded", timeout=25000)
+                home_page.wait_for_timeout(3000)
+                if home_page.url.startswith("http") and "fctv33go" not in home_page.url:
+                    pu = urlparse(home_page.url)
+                    player_origin = f"{pu.scheme}://{pu.netloc}"
+                    logs.append(f"[REDIRECT] Dominio lungo attivo da redirect: {player_origin}")
+            except Exception as e:
+                logs.append(f"[HOME] Nota apertura {MAIN_SITE}: {type(e).__name__}")
+            finally:
+                try:
+                    home_page.close()
+                except Exception:
+                    pass
+
+            # 2. Ricostruisce i match live dall'API Protobuf usando il dominio lungo attivo
+            matches = discover_matches_from_api(logs, player_origin)
+
+            # 3. Apre ciascun match e gestisce eventuali ulteriori popup/nuove schede del player
+            for idx_m, m in enumerate(matches[:50], 1):
+                match_page = context.new_page()
+                popups_opened = []
+                match_page.on("popup", lambda pop, b=popups_opened: b.append(pop))
+
+                try:
+                    match_page.goto(m["page_url"], wait_until="domcontentloaded", timeout=25000)
+                    match_page.wait_for_timeout(3000)
                 except Exception as e:
-                    logs.append(f"[PROBE] Eccezione {entry}: {type(e).__name__} - {e}")
+                    logs.append(f"[MATCH {idx_m}] Errore apertura {m['title']}: {type(e).__name__}")
+                    match_page.close()
+                    continue
+
+                # Se si è aperto un popup verso la vera pagina player, ispeziona il popup; altrimenti la pagina stessa
+                target_page = match_page
+                for pop in popups_opened:
+                    try:
+                        pop.wait_for_load_state("domcontentloaded", timeout=10000)
+                        if pop.url.startswith("http") and not AD_DOMAINS_REGEX.search(pop.url):
+                            target_page = pop
+                            logs.append(f"[MATCH {idx_m}] Seguita scheda popup player -> {pop.url}")
+                            break
+                    except Exception:
+                        pass
+
+                found = inspect_player_page(
+                    target_page, m["title"], target_page.url, logos_map, epg_map, seen_streams, logs, idx_m
+                )
+                results.extend(found)
+
+                for pop in popups_opened:
+                    try:
+                        pop.close()
+                    except Exception:
+                        pass
+                try:
+                    match_page.close()
+                except Exception:
+                    pass
 
             browser.close()
     except Exception:
         errors.append(traceback.format_exc())
-
-    # 3. Analizza eventuali payload JSON raccolti per ispezionarne la struttura
-    logs.append(f"[SUMMARY] Risposte API JSON raccolte: {len(captured_api_responses)}")
-    for api_url, payload in captured_api_responses:
-        items = []
-        if isinstance(payload, list):
-            items = payload
-        elif isinstance(payload, dict):
-            for k in ("data", "matches", "list", "items", "result", "records"):
-                if isinstance(payload.get(k), list):
-                    items = payload[k]
-                    break
-        logs.append(f"  * {api_url} -> elementi lista trovati: {len(items)}")
-        if items and isinstance(items[0], dict):
-            logs.append(f"    Chiavi primo elemento: {list(items[0].keys())}")
-            logs.append(f"    Esempio primo elemento: {clean(json.dumps(items[0], ensure_ascii=False))[:350]}")
 
     date_header = now_rome.strftime("%d/%m/%Y")
     out = [
@@ -268,6 +458,8 @@ def main():
         out.append(
             f'#EXTINF:-1 tvg-id="{item["tvg_id"]}" tvg-name="{item["name"]}" tvg-logo="{item["logo"]}" group-title="{GROUP_NAME}",{item["name"]}'
         )
+        out.append(f'#EXTVLCOPT:http-user-agent={USER_AGENT}')
+        out.append(f'#EXTVLCOPT:http-referrer={item["referer"]}')
         out.append(item["url"])
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
@@ -278,6 +470,8 @@ def main():
         f"LIVE ITALIANE TROVATE: {len(results)}",
         "--- LOG DETTAGLIATO ---",
         *logs,
+        "--- EVENTI ESTRATTI ---",
+        *[f"  - {r['name']} | Canale: {r['channel']} | EPG: {r['tvg_id'] or 'NO'} -> {r['url']}" for r in results],
     ]
     if errors:
         dbg += ["--- ERRORI ---", *errors]
