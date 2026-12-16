@@ -1,3 +1,5 @@
+import base64
+import json
 import os
 import re
 import time
@@ -164,6 +166,27 @@ def extract_ascii_tokens(blob: bytes) -> list[str]:
     return [m.group(0).decode("utf-8", errors="ignore") for m in re.finditer(rb"[a-zA-Z0-9._:/-]{2,}", blob)]
 
 
+def inspect_api_payload(raw_b: bytes) -> str:
+    txt = raw_b.decode("utf-8", errors="replace").strip()
+    preview = short(txt, 380)
+    try:
+        obj = json.loads(txt)
+        if isinstance(obj, dict):
+            keys = list(obj.keys())
+            data_val = obj.get("data")
+            if isinstance(data_val, str) and len(data_val) > 40:
+                try:
+                    dec = base64.b64decode(data_val + "===")
+                    dec_txt = dec.decode("utf-8", errors="replace")
+                    return f"JSON keys={keys} | data(b64->{len(dec)}B)={short(dec_txt, 320)}"
+                except Exception:
+                    return f"JSON keys={keys} | data(str,{len(data_val)})={short(data_val, 320)}"
+            return f"JSON keys={keys} | preview={preview}"
+    except Exception:
+        pass
+    return f"RAW({len(raw_b)}B)={preview}"
+
+
 def build_context(browser, logs: list[str]):
     ctx = browser.new_context(
         locale="it-IT",
@@ -173,7 +196,6 @@ def build_context(browser, logs: list[str]):
         screen={"width": 1366, "height": 768},
         ignore_https_errors=True,
     )
-    # Blocca window.open('', '_self').close() usato da disable-devtool per chiudere la tab corrente!
     ctx.add_init_script("""
         Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
         Object.defineProperty(navigator, 'languages', {get: () => ['it-IT', 'it', 'en-US', 'en']});
@@ -193,10 +215,12 @@ def build_context(browser, logs: list[str]):
         window.open = function() { return fakeWin; };
     """)
 
-    dumped_snippets = set()
-
     def handle_route(route):
         url = route.request.url
+        if url.startswith("about:blank"):
+            logs.append(f"[{ts()}] [BLOCK-ABOUT-BLANK] Bloccato redirect su about:blank!")
+            route.abort()
+            return
         if AD_DOMAINS_REGEX.search(url):
             route.abort()
             return
@@ -204,14 +228,12 @@ def build_context(browser, logs: list[str]):
             try:
                 resp = route.fetch(timeout=15000)
                 body = resp.text()
-                idx = body.find("dd detect")
-                if idx != -1:
-                    fname = url.split("/")[-1][:50]
-                    if fname not in dumped_snippets:
-                        dumped_snippets.add(fname)
-                        snip = body[max(0, idx - 220): idx + 280]
-                        logs.append(f"[{ts()}] [JS-SNIPPET:{fname}] {short(snip, 500)}")
-                    patched = body.replace("dd detect", "dd_off").replace("use DEVTOOL!", "DEVTOOL_OFF")
+                if "dd detect" in body or "use DEVTOOL!" in body:
+                    patched = (
+                        body.replace("dd detect", "dd_off")
+                        .replace("use DEVTOOL!", "DEVTOOL_OFF")
+                        .replace("about:blank", "javascript:void(0)")
+                    )
                     route.fulfill(response=resp, body=patched)
                     return
                 route.fulfill(response=resp, body=body)
@@ -302,13 +324,7 @@ def main():
                         pass
 
             for api_u, raw_b in live_api_payloads:
-                toks = extract_ascii_tokens(raw_b)
-                it_toks = sorted(set(t for t in toks if ITALIAN_TOKEN_REGEX.search(t)))
-                html_toks = sorted(set(t for t in toks if ".html" in t))
-                logs.append(
-                    f"[{ts()}] [API-LIVE-DUMP] {api_u} | bytes={len(raw_b)} | tokens={len(toks)} "
-                    f"| it_hits={it_toks[:15]} | html_hits={html_toks[:10]}"
-                )
+                logs.append(f"[{ts()}] [API-LIVE-INSPECT] {api_u} -> {inspect_api_payload(raw_b)}")
 
             if opened and home_page and not home_page.is_closed():
                 try:
