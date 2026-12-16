@@ -44,7 +44,7 @@ LANG_INITIALS = {
     "ENGLISH": "EN", "UK": "EN", "US": "EN", "EN": "EN", "ENG": "EN",
     "SPANISH": "ES", "ES": "ES", "ESP": "ES",
     "PORTUGUESE": "PT", "PT": "PT", "POR": "PT",
-    "BRAZILIAN": "BR", "BRA": "BR", "BR": "BR",
+    "BRAZILIAN": "BR", "BRA": "BR",
     "GERMAN": "DE", "DE": "DE", "GER": "DE",
     "FRENCH": "FR", "FR": "FR", "FRA": "FR",
     "TURKISH": "TR", "TR": "TR", "TUR": "TR",
@@ -165,7 +165,7 @@ def normalize_channel_key(name: str) -> str:
     txt = re.sub(r"\brai\s*tre\b|\brai\s*3\b", "rai 3", txt)
     txt = re.sub(r"\bla\s*7\b", "la7", txt)
     txt = re.sub(r"\bcanale\s*5\b", "canale 5", txt)
-    txt = re.sub(r"\bitalia\s*1\b", "italia 1", txt)
+    txt = re.sub(r"\b(?:italia|mediaset)\s*1\b", "italia 1", txt)
     txt = re.sub(r"\bitalia\s*2\b", "italia 2", txt)
     txt = re.sub(r"\brete\s*4\b", "rete 4", txt)
     txt = re.sub(r"\btv\s*8\b", "tv8", txt)
@@ -289,7 +289,6 @@ def tokenize_title(text: str) -> set[str]:
 def fetch_italian_guide_events(today_rome: date) -> list[dict]:
     guide = []
 
-    # 1. OA Sport RSS (orari gia' in ora italiana)
     try:
         xml_raw = http_get_bytes(OASPORT_RSS_URL, timeout=15).decode("utf-8", errors="ignore")
         root = ET.fromstring(xml_raw.encode("utf-8", errors="ignore"))
@@ -318,7 +317,6 @@ def fetch_italian_guide_events(today_rome: date) -> list[dict]:
     except Exception:
         pass
 
-    # 2. Goal.com IT (filtrato solo su oggi in ora italiana)
     try:
         html_goal = http_get_bytes(GOAL_IT_URL, timeout=15).decode("utf-8", errors="ignore")
         soup = BeautifulSoup(html_goal, "html.parser")
@@ -407,6 +405,17 @@ def to_initials(lang_raw: str) -> str:
     return "/".join(codes) if codes else "INT"
 
 
+def parse_link_end_code(url: str) -> tuple[str, str]:
+    # Estrae il finale del link (es. .../channels/hd/hd7.php -> folder="HD", link_end="HD7")
+    mp = re.search(r"/channels/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)\.php(?:\?.*)?$", url, re.I)
+    if mp:
+        return mp.group(1).upper(), mp.group(2).upper()
+
+    tail = url.rstrip("/").split("/")[-1]
+    tail = re.sub(r"\.(?:php|m3u8|html?)(?:\?.*)?$", "", tail, flags=re.I)
+    return "", tail.upper()
+
+
 def main():
     now_rome = datetime.now(ROME_TZ)
     today_rome = now_rome.date()
@@ -418,41 +427,55 @@ def main():
     if "<html" in raw.lower() or "<pre" in raw.lower():
         raw = re.sub(r"<[^>]+>", "\n", raw)
 
-    lines = [l.strip() for l in raw.splitlines() if l.strip()]
+    lines = [re.sub(r"\s+", " ", l).strip() for l in raw.splitlines() if l.strip()]
     base_date_rome = detect_base_date_rome(raw, today_rome)
     current_date_rome = base_date_rome
-    lang_map = {}
+    day_lang_map = {}
     channels = []
-
-    for line in lines:
-        m = re.match(r"^([A-Z]{2,4}\d{1,2})\s+([A-Z &/]+)$", line)
-        if m:
-            lang_map[m.group(1).upper()] = m.group(2).strip()
+    total_parsed = 0
+    total_it_found = 0
 
     for line in lines:
         up = line.upper()
+
+        # Cambio giorno: azzera e rilegge la legenda specifica di quel giorno
         if up in DAYS_MAP:
-            current_date_rome = base_date_rome + timedelta(days=(DAYS_MAP[up] - base_date_rome.weekday()) % 7)
+            target_wd = DAYS_MAP[up]
+            diff = (target_wd - base_date_rome.weekday()) % 7
+            if diff == 6 and (today_rome - base_date_rome).days <= 1:
+                current_date_rome = base_date_rome - timedelta(days=1)
+            else:
+                current_date_rome = base_date_rome + timedelta(days=diff)
+            day_lang_map = {}
+            continue
+
+        # Riga legenda del giorno corrente (es. "HD7 ITALIAN" o "HD8 ITALIAN")
+        m_leg = re.match(r"^([A-Z]{2,5}\d{1,2})\s+([A-Z &/]+)$", up)
+        if m_leg:
+            code_k = m_leg.group(1).strip()
+            lang_v = re.sub(r"\s+", " ", m_leg.group(2)).strip()
+            day_lang_map[code_k] = f"{day_lang_map[code_k]} & {lang_v}" if code_k in day_lang_map else lang_v
             continue
 
         m = re.match(r"^(\d{1,2}:\d{2})\s+(.+?)\s*\|\s*(https?://\S+)$", line)
         if m:
+            total_parsed += 1
             raw_hm = f"{int(m.group(1).split(':')[0]):02d}:{int(m.group(1).split(':')[1]):02d}"
             ev_date_rome, time_rome_str = convert_src_time_to_rome(current_date_rome, raw_hm)
 
-            if ONLY_TODAY and ev_date_rome != today_rome:
-                continue
-
-            event = m.group(2).strip().replace(",", " ")
+            event = re.sub(r"\s+", " ", m.group(2)).strip().replace(",", " ")
             url = m.group(3).strip()
 
-            mp = re.search(r"/channels/([a-zA-Z]+)/([a-zA-Z0-9_-]+)\.php", url)
-            folder = mp.group(1).upper() if mp else ""
-            code = mp.group(2).upper() if mp else ""
-
-            raw_lang = lang_map.get(code) or folder or "INT"
+            folder, link_end = parse_link_end_code(url)
+            raw_lang = day_lang_map.get(link_end) or folder or "INT"
             initials = to_initials(raw_lang)
-            is_italian = "IT" in initials.split("/")
+            is_italian = "IT" in initials.split("/") or "/it/" in url.lower()
+
+            if is_italian:
+                total_it_found += 1
+
+            if ONLY_TODAY and ev_date_rome != today_rome:
+                continue
 
             if ONLY_ITALIAN and not is_italian:
                 continue
@@ -466,8 +489,8 @@ def main():
             date_str = ev_date_rome.strftime("%d/%m/%Y")
 
             title = f"{time_rome_str} {event} ({broadcaster_label})"
-            if code:
-                title += f" [{code}]"
+            if link_end:
+                title += f" [{link_end}]"
 
             channels.append({
                 "name": title,
@@ -499,7 +522,7 @@ def main():
     with_logo = sum(1 for c in channels if c["logo"])
     with_epg = sum(1 for c in channels if c["tvg_id"])
     dbg_lines = [
-        f"DATA ITALIA: {now_rome.strftime('%Y-%m-%d %H:%M')} | EVENTI ITALIANI: {len(channels)} | CON LOGO: {with_logo} | CON EPG: {with_epg}",
+        f"DATA ITALIA: {now_rome.strftime('%Y-%m-%d %H:%M')} | EVENTI LETTI: {total_parsed} | IT RILEVATI: {total_it_found} | EVENTI FINALI: {len(channels)} | CON LOGO: {with_logo} | CON EPG: {with_epg}",
         "--- DETTAGLIO EVENTI IT ---",
     ] + [
         f"  - {c['name']} | Data IT: {c['date_str']} | Canale: {c['broadcaster']} | EPG: {c['tvg_id'] or 'NO'} | Logo: {'OK' if c['logo'] else 'NO'}"
