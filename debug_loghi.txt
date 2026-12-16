@@ -1,10 +1,10 @@
-AGGIORNAMENTO LOGHI + EPG (SOLO dlhd.m3u, italia.m3u): 2026-12-16 09:49:00 UTC
+AGGIORNAMENTO LOGHI + EPG (SOLO dlhd.m3u, italia.m3u): 2026-12-16 09:58:51 UTC
 EPG OPEN-EPG: 350 canali | DATABASE LOGHI: 32360 voci (tv-logos: 0, Open-EPG: 350)
-URL VERIFICATI: 290 (validi: 277, rotti: 13)
+URL VERIFICATI: 290 (validi: 278, rotti: 12)
 
 === RIEPILOGO PER FILE ===
 dlhd.m3u: loghi 166/166 (+166 aggiornati, 0 mancanti) | EPG tvg-id 166/166
-italia.m3u: loghi 455/486 (+404 aggiornati, 31 mancanti) | EPG tvg-id 244/486
+italia.m3u: loghi 451/479 (+403 aggiornati, 28 mancanti) | EPG tvg-id 240/479
 
 === LOGHI SOSTITUITI/RIMOSSI (33) ===
 [italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sport-italia-it.png -> NUOVO: https://i.imgur.com/ORCu0w0.png
@@ -41,35 +41,32 @@ italia.m3u: loghi 455/486 (+404 aggiornati, 31 mancanti) | EPG tvg-id 244/486
 [italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png -> NUOVO: https://images.open-epg.com/25609196.png
 [italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rete-4-it.png -> NUOVO: https://images.open-epg.com/25609277.png
 
-=== CANALI ANCORA SENZA LOGO (31) ===
+=== CANALI ANCORA SENZA LOGO (28) ===
 [italia.m3u] CANALE 88 MADEINBO (7) | key='canale88madeinbo' | epg='NESSUNO' | https://geil.to/live/play/888430169
 [italia.m3u] ARANCIA TV (6) | key='aranciatv' | epg='NESSUNO' | https://geil.to/live/play/1792428355
 [italia.m3u] CREMONA 1 (6) | key='cremona1' | epg='NESSUNO' | https://geil.to/live/play/4137427510
 [italia.m3u] ITALIA 3 (7) | key='italia3' | epg='NESSUNO' | https://geil.to/live/play/1200985239
 [italia.m3u] CG GRANDI FILM (6) | key='cggrandifilm' | epg='NESSUNO' | https://geil.to/live/play/1754858967
 [italia.m3u] TV QUI (MODENA) (7) | key='tvqui' | epg='NESSUNO' | https://geil.to/live/play/3845119578
-[italia.m3u] 70-80.IT (6) | key='7080' | epg='NESSUNO' | https://geil.to/live/play/3701871205
+[italia.m3u] ITALIA 2 NEWS (6) | key='italia2news' | epg='NESSUNO' | https://geil.to/live/play/3924446857
 [italia.m3u] BELLLA & MONELLA TV (6) | key='belllamonellatv' | epg='NESSUNO' | https://geil.to/live/play/161144675
+[italia.m3u] 70-80.IT (6) | key='7080' | epg='NESSUNO' | https://geil.to/live/play/3701871205
 [italia.m3u] BELLA RADIO TV (6) | key='bellaradiotv' | epg='NESSUNO' | https://geil.to/live/play/1585005860
 [italia.m3u] SUPER TV ARISTANIS (6) | key='supertvaristanis' | epg='NESSUNO' | https://geil.to/live/play/11653719
 [italia.m3u] GRANDE FRATELLO (6) | key='grandefratello' | epg='NESSUNO' | https://geil.to/live/play/1300189057
-[italia.m3u] CANALE 21 LAZIO (6) | key='canale21lazio' | epg='NESSUNO' | https://geil.to/live/play/4028475481
 [italia.m3u] QUARTA RETE (7) | key='quartarete' | epg='NESSUNO' | https://geil.to/live/play/2804189085
-[italia.m3u] SUPER TV BRESCIA (7) | key='supertvbrescia' | epg='NESSUNO' | https://geil.to/live/play/58542785
-[italia.m3u] AVENGERS GRIMM CHANNEL (6) | key='avengersgrimmchannel' | epg='NESSUNO' | https://geil.to/live/play/1506307932
 [italia.m3u] RETE SOLE (6) | key='retesole' | epg='NESSUNO' | https://geil.to/live/play/3692927513
-[italia.m3u] ITALIA 2 NEWS (6) | key='italia2news' | epg='NESSUNO' | https://geil.to/live/play/3924446857
-[italia.m3u] RAKUTEN TV ASIAN CINEMA ITALY (6) | key='rakutentvasiancinema' | epg='NESSUNO' | https://geil.to/live/play/3214597554
+[italia.m3u] SUPER TV BRESCIA (7) | key='supertvbrescia' | epg='NESSUNO' | https://geil.to/live/play/58542785
 [italia.m3u] LAZIO TV 13 (6) | key='laziotv13' | epg='NESSUNO' | https://geil.to/live/play/566527512
-[italia.m3u] RTTR (6) | key='rttr' | epg='NESSUNO' | https://geil.to/live/play/3799362189
-[italia.m3u] RAKUTEN TV SCI-FI ITALY (6) | key='rakutentvscifi' | epg='NESSUNO' | https://geil.to/live/play/93275560
 [italia.m3u] ARTE NETWORK (6) | key='artenetwork' | epg='NESSUNO' | https://geil.to/live/play/430570853
+[italia.m3u] LOVE FM TV (6) | key='lovefmtv' | epg='NESSUNO' | https://geil.to/live/play/3344963942
+[italia.m3u] VIDEOTOLENTINO (6) | key='videotolentino' | epg='NESSUNO' | https://geil.to/live/play/2015312510
+[italia.m3u] RTTR (6) | key='rttr' | epg='NESSUNO' | https://geil.to/live/play/3799362189
 [italia.m3u] NAUTICAL (7) | key='nautical' | epg='NESSUNO' | https://geil.to/live/play/4198788770
 [italia.m3u] GLOBUS TELEVISION (6) | key='globustelevision' | epg='NESSUNO' | https://geil.to/live/play/2116902817
-[italia.m3u] LOVE FM TV (6) | key='lovefmtv' | epg='NESSUNO' | https://geil.to/live/play/3344963942
-[italia.m3u] BYOBLU (6) | key='byoblu' | epg='NESSUNO' | https://geil.to/live/play/2826111812
+[italia.m3u] CANALE 21 LAZIO (7) | key='canale21lazio' | epg='NESSUNO' | https://geil.to/live/play/3674488455
 [italia.m3u] TELESPAZIO TV (6) | key='telespaziotv' | epg='NESSUNO' | https://geil.to/live/play/386765643
 [italia.m3u] VCO AZZURRA TV (6) | key='vcoazzurratv' | epg='NESSUNO' | https://geil.to/live/play/2070070755
 [italia.m3u] STAR LIFE (6) | key='starlife' | epg='NESSUNO' | https://geil.to/live/play/3946128844
-[italia.m3u] OL3 RADIO (6) | key='ol3radio' | epg='NESSUNO' | https://geil.to/live/play/68102734
+[italia.m3u] VIDEOSTAR TV (6) | key='videostartv' | epg='NESSUNO' | https://geil.to/live/play/2499488584
 [italia.m3u] SUPER TV BRESCIA (6) | key='supertvbrescia' | epg='NESSUNO' | https://geil.to/live/play/2061826034
