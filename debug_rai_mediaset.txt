@@ -1,30 +1,18 @@
-SCANSIONE RAI + MEDIASET (IT): 2026-12-16 19:37
---- RAIPLAY ---
-  - Rai 1: NO_STREAM | EPG: NO -> N/D
-  - Rai 2: NO_STREAM | EPG: NO -> N/D
-  - Rai 3: NO_STREAM | EPG: NO -> N/D
-  - Rai 4: NO_STREAM | EPG: NO -> N/D
-  - Rai 5: NO_STREAM | EPG: NO -> N/D
-  - Rai Movie: NO_STREAM | EPG: NO -> N/D
-  - Rai Premium: NO_STREAM | EPG: NO -> N/D
-  - Rai Gulp: NO_STREAM | EPG: NO -> N/D
-  - Rai Yoyo: NO_STREAM | EPG: NO -> N/D
-  - Rai News 24: NO_STREAM | EPG: NO -> N/D
-  - Rai Storia: NO_STREAM | EPG: NO -> N/D
-  - Rai Scuola: NO_STREAM | EPG: NO -> N/D
-  - Rai Sport: NO_STREAM | EPG: NO -> N/D
---- MEDIASET INFINITY ---
-  - Canale 5: NO_STREAM | EPG: NO -> N/D
-  - Italia 1: NO_STREAM | EPG: NO -> N/D
-  - Rete 4: NO_STREAM | EPG: NO -> N/D
-  - 20 Mediaset: NO_STREAM | EPG: NO -> N/D
-  - Iris: NO_STREAM | EPG: NO -> N/D
-  - La5: NO_STREAM | EPG: NO -> N/D
-  - Cine34: NO_STREAM | EPG: NO -> N/D
-  - Focus: NO_STREAM | EPG: NO -> N/D
-  - Top Crime: NO_STREAM | EPG: NO -> N/D
-  - Mediaset Extra: NO_STREAM | EPG: NO -> N/D
-  - Italia 2: NO_STREAM | EPG: NO -> N/D
-  - TgCom24: NO_STREAM | EPG: NO -> N/D
-  - Boing: NO_STREAM | EPG: NO -> N/D
-  - Cartoonito: NO_STREAM | EPG: NO -> N/D
+SCANSIONE RAI + MEDIASET VIA EASYPROXY (https://easy.jodh.it): 2026-12-16 19:53
+Open-EPG caricati: 0 canali
+--- RAIPLAY (1080p via EasyProxy) ---
+  - Rai 1: OK (1280x720) [JSON_API] | EPG: Rai1.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=16
+  - Rai 2: OK (1280x720) [JSON_API] | EPG: Rai2.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=16
+  - Rai 3: OK (1280x720) [JSON_API] | EPG: Rai3.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=16
+  - Rai 4: OK (1280x720) [JSON_API] | EPG: Rai4.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966&output=16
+  - Rai 5: OK (1280x720) [JSON_API] | EPG: Rai5.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=395276&output=16
+  - Rai Movie: OK (1280x720) [JSON_API] | EPG: RaiMovie.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747002&output=16
+  - Rai Premium: OK (1280x720) [JSON_API] | EPG: RaiPremium.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746992&output=16
+  - Rai Gulp: OK (1280x720) [JSON_API] | EPG: RaiGulp.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746953&output=16
+  - Rai Yoyo: OK (1280x720) [JSON_API] | EPG: RaiYoyo.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746899&output=16
+  - Rai News 24: OK (1280x720) [JSON_API] | EPG: RaiNews24.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=1&output=16
+  - Rai Storia: OK (1280x720) [JSON_API] | EPG: RaiStoria.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746990&output=16
+  - Rai Scuola: OK (1280x720) [RELINKER_FALLBACK] | EPG: RaiScuola.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747011&output=16&forceUserAgent=rainet/4.0.5
+  - Rai Sport: OK (1280x720) [JSON_API] | EPG: RaiSport.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=16
+--- MEDIASET FTA (via EasyProxy) ---
+  - TgCom24: ERR (HTTPError) | EPG: TgCom24.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-kf/kf-clr-01.isml/index.m3u8

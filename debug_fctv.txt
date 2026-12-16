@@ -1,10 +1,28 @@
-ORA SCANSIONE (IT): 2026-12-16 19:37
+ORA SCANSIONE (IT): 2026-12-16 19:53
 LIVE ITALIANE TROVATE: 0
---- LOG ---
+--- LOG DETTAGLIATO ---
+[EPG] Errore https://www.open-epg.com/files/italy1.xml: HTTPError - HTTP Error 404: Not Found
+[EPG] Errore https://www.open-epg.com/files/italy2.xml: HTTPError - HTTP Error 404: Not Found
+[EPG] Errore https://www.open-epg.com/files/italy3.xml: HTTPError - HTTP Error 404: Not Found
+[EPG] Errore https://www.open-epg.com/files/italy4.xml: HTTPError - HTTP Error 404: Not Found
+[EPG] Sorgenti OK: 0/4 | Canali mappati: 0
+[PROBE] Apertura https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/ ...
+[PROBE] Risultato: status=200 | server=Byte-nginx | cf-ray=- | final_url=about:blank | title='' | html_len=39
+[PROBE] Anteprima testo visibile: 
+[PROBE] Snippet HTML bloccato/corto: <html><head></head><body></body></html>
+[PROBE] Apertura https://www.fctv33go.me/it ...
+[PROBE] Risultato: status=200 | server=Byte-nginx | cf-ray=- | final_url=about:blank | title='' | html_len=39
+[PROBE] Anteprima testo visibile: 
+[PROBE] Snippet HTML bloccato/corto: <html><head></head><body></body></html>
+[PROBE] Apertura https://fctv33go.me/it ...
+[PROBE] Risultato: status=200 | server=Byte-nginx | cf-ray=- | final_url=about:blank | title='' | html_len=39
+[PROBE] Anteprima testo visibile: 
+[PROBE] Snippet HTML bloccato/corto: <html><head></head><body></body></html>
+[NET] Richieste fallite (10): https://accounts.google.com/ServiceLogin?passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Ffavicon.ico&uilel=3&hl=en&service=youtube -> net::ERR_BLOCKED_BY_ORB | https://accounts.google.com/ServiceLogin?passive=true&continue=https%3A%2F%2Fwww.google.com%2Ffavicon.ico&uilel=3&hl=en&service=mail -> net::ERR_BLOCKED_BY_ORB | https://www.facebook.com/login.php?next=https%3A%2F%2Fwww.facebook.com%2Ffavicon.ico%3F_rdr%3Dp -> net::ERR_BLOCKED_BY_ORB | https://ukankingwithea.com/ -> net::ERR_FAILED | https://undefined/RXlaWVMkGzk0bCREOH8mNxVnfGEDXGgfN3IWOWEpdhUvbyAzFnQ6PyoMPj8hKhcudz0gDX9rFQ8oMBshEiwpMQsyLH9rFSE9AAMXdytsOhIPGDs3GXI/MiohCRALFxERHiwSYgMbOBo4PDE9FCkMAAscBBEKKxU/MjwUMAY3OxsANAoQaxwXLAo3OxYIMxE0YyooLQhgCkpjbhIWCmIfFhAXGxsWDzgYFyAVHj0OGzw0LD8kAzcUCjw2L2sAJBVLY2wDdkEvFRULLjseYy8vGzU4I0sIHxAoKDcVBio6FAowLz8MMjUjFC0YBygNbTg4JjoUIGsxKyJ0O30cAhM2DUoibDAiPzg9YDEXGyA/fRwCExsEEz5gNy0vAx5hcA4bGx0zH2gqBRIuMSgeLjgSCRcyFw8+EjIpaDoQCS4ibTcXTAM7YXAOGxwePDAgAzcHSiJsEhcvADgAJgsNLmZ9HAITCwETNT4fFxUVOGA2EQ0bOHczMzoFEitjbzAUPxw4BBMAEjUnfRwCExcGE2IoHgMVFTgkdEobaCt2HBIIBA0UCDQwBF8wKjwrCWcSOTcODCwfHCMRaStwDBA -> net::ERR_NAME_NOT_RESOLVED | https://apis-data-defra10.tcpwe138stya.ru/sfvergcf6f6851a20b025d252eac70a75a6cc4e/api/match/live?sportType=0&language=8&stream=true -> net::ERR_ABORTED | https://mc.yandex.ru/sync_cookie_image_start?cid=97781020&redirect_domain=mc.yandex.com&scid=db1f3299-53fe-342b-b6fb-aed4d8f033f2&token=11235.W5UKEYqmsC6G_Y3ZvvaVJWudF94xJzwV8beV39tfSTeks_pHA1Xxq-KhU2-q8sLV.Ldjj0fzjk-iS4ScZ3amMIluPeM8%2C -> net::ERR_ABORTED | https://luugy.com/5/12198762/?oo=1&js_build=iclick-v1.2042.0-rc&userId=08040e002c7c4644e0f49d7aff28d2c7&fsa=3&dmn=llvpn.com&tt=2&ix=0&tspl=840&cslt=81 -> net::ERR_ABORTED
 --- EVENTI ESTRATTI ---
 --- ERRORI ---
 Traceback (most recent call last):
-  File "/home/runner/work/Lista-mp3u/Lista-mp3u/generate_fctv.py", line 254, in main
+  File "/home/runner/work/Lista-mp3u/Lista-mp3u/generate_fctv.py", line 305, in main
     raise RuntimeError("Nessun mirror FCTV raggiungibile")
 RuntimeError: Nessun mirror FCTV raggiungibile
 
