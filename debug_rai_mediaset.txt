@@ -1,18 +1,33 @@
-SCANSIONE RAI + MEDIASET VIA EASYPROXY (https://easy.jodh.it): 2026-12-16 20:05
-Open-EPG caricati: 0 canali
+SCANSIONE RAI + MEDIASET VIA EASYPROXY (https://easy.jodh.it): 2026-12-16 20:12
+Open-EPG caricati: 0 canali | Feed Mediaset trovati: 0 callSign
+
 --- RAIPLAY (1080p via EasyProxy) ---
-  - Rai 1: OK (1280x720) [JSON_API] | EPG: Rai1.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=16
-  - Rai 2: OK (1280x720) [JSON_API] | EPG: Rai2.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=16
-  - Rai 3: OK (1280x720) [JSON_API] | EPG: Rai3.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=16
-  - Rai 4: OK (1280x720) [JSON_API] | EPG: Rai4.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966&output=16
-  - Rai 5: OK (1280x720) [JSON_API] | EPG: Rai5.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=395276&output=16
-  - Rai Movie: OK (1280x720) [JSON_API] | EPG: RaiMovie.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747002&output=16
-  - Rai Premium: OK (1280x720) [JSON_API] | EPG: RaiPremium.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746992&output=16
-  - Rai Gulp: OK (1280x720) [JSON_API] | EPG: RaiGulp.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746953&output=16
-  - Rai Yoyo: OK (1280x720) [JSON_API] | EPG: RaiYoyo.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746899&output=16
-  - Rai News 24: OK (1280x720) [JSON_API] | EPG: RaiNews24.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=1&output=16
-  - Rai Storia: OK (1280x720) [JSON_API] | EPG: RaiStoria.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746990&output=16
-  - Rai Scuola: OK (1280x720) [RELINKER_FALLBACK] | EPG: RaiScuola.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747011&output=16&forceUserAgent=rainet/4.0.5
-  - Rai Sport: OK (1280x720) [JSON_API] | EPG: RaiSport.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=16
---- MEDIASET FTA (via EasyProxy) ---
-  - TgCom24: ERR (HTTPError) | EPG: TgCom24.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-kf/kf-clr-01.isml/index.m3u8
+  - Rai 1: ERR (HTTPError) [JSON_API_1080P] | EPG: Rai1.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=62
+  - Rai 2: ERR (HTTPError) [JSON_API_1080P] | EPG: Rai2.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=62
+  - Rai 3: ERR (HTTPError) [JSON_API_1080P] | EPG: Rai3.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=62
+  - Rai 4: ERR (HTTPError) [JSON_API_1080P] | EPG: Rai4.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966&output=62
+  - Rai 5: ERR (HTTPError) [JSON_API_1080P] | EPG: Rai5.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=395276&output=62
+  - Rai Movie: ERR (HTTPError) [JSON_API_1080P] | EPG: RaiMovie.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747002&output=62
+  - Rai Premium: ERR (HTTPError) [JSON_API_1080P] | EPG: RaiPremium.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746992&output=62
+  - Rai Gulp: ERR (HTTPError) [JSON_API_1080P] | EPG: RaiGulp.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746953&output=62
+  - Rai Yoyo: ERR (HTTPError) [JSON_API_1080P] | EPG: RaiYoyo.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746899&output=62
+  - Rai News 24: ERR (HTTPError) [JSON_API_1080P] | EPG: RaiNews24.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=1&output=62
+  - Rai Storia: ERR (HTTPError) [JSON_API_1080P] | EPG: RaiStoria.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746990&output=62
+  - Rai Scuola: ERR (HTTPError) [RELINKER_1080P] | EPG: RaiScuola.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747011&output=62
+  - Rai Sport: ERR (HTTPError) [JSON_API_1080P] | EPG: RaiSport.it -> https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=62
+
+--- MEDIASET INFINITY (via EasyProxy) ---
+  - Canale 5 [C5]: ERR (HTTPError) [CDN_URL] | EPG: Canale5.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-c5/c5-clr-01.isml/index.m3u8
+  - Italia 1 [I1]: ERR (HTTPError) [CDN_URL] | EPG: Italia1.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-i1/i1-clr-01.isml/index.m3u8
+  - Rete 4 [R4]: ERR (HTTPError) [CDN_URL] | EPG: Rete4.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-r4/r4-clr-01.isml/index.m3u8
+  - 20 Mediaset [LB]: ERR (HTTPError) [CDN_URL] | EPG: 20Mediaset.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-lb/lb-clr-01.isml/index.m3u8
+  - Iris [KI]: ERR (HTTPError) [CDN_URL] | EPG: Iris.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-ki/ki-clr-01.isml/index.m3u8
+  - La5 [KA]: ERR (HTTPError) [CDN_URL] | EPG: La5.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-ka/ka-clr-01.isml/index.m3u8
+  - Cine34 [B6]: ERR (HTTPError) [CDN_URL] | EPG: Cine34.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-b6/b6-clr-01.isml/index.m3u8
+  - Focus [FU]: ERR (HTTPError) [CDN_URL] | EPG: Focus.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-fu/fu-clr-01.isml/index.m3u8
+  - Top Crime [LT]: ERR (HTTPError) [CDN_URL] | EPG: TopCrime.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-lt/lt-clr-01.isml/index.m3u8
+  - Italia 2 [I2]: ERR (HTTPError) [CDN_URL] | EPG: Italia2.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-i2/i2-clr-01.isml/index.m3u8
+  - Mediaset Extra [KQ]: ERR (HTTPError) [CDN_URL] | EPG: MediasetExtra.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-kq/kq-clr-01.isml/index.m3u8
+  - TgCom24 [KF]: ERR (HTTPError) [CDN_URL] | EPG: TgCom24.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-kf/kf-clr-01.isml/index.m3u8
+  - Boing [KB]: ERR (HTTPError) [CDN_URL] | EPG: Boing.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-kb/kb-clr-01.isml/index.m3u8
+  - Cartoonito [LA]: ERR (HTTPError) [CDN_URL] | EPG: Cartoonito.it -> https://live02-seg.msf.cdn.mediaset.net/live/ch-la/la-clr-01.isml/index.m3u8
