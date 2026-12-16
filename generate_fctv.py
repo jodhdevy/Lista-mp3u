@@ -173,35 +173,45 @@ def build_context(browser, logs: list[str]):
         screen={"width": 1366, "height": 768},
         ignore_https_errors=True,
     )
+    # Blocca window.open('', '_self').close() usato da disable-devtool per chiudere la tab corrente!
     ctx.add_init_script("""
         Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
         Object.defineProperty(navigator, 'languages', {get: () => ['it-IT', 'it', 'en-US', 'en']});
         Object.defineProperty(navigator, 'plugins', {get: () => [1, 2, 3, 4, 5]});
         window.chrome = { runtime: {}, loadTimes: () => {}, csi: () => {} };
+        const fakeWin = {
+            close: () => {},
+            focus: () => {},
+            blur: () => {},
+            postMessage: () => {},
+            document: { write: () => {}, close: () => {}, open: () => {} },
+            location: { href: '', replace: () => {}, assign: () => {} }
+        };
         window.close = () => {};
+        self.close = () => {};
+        top.close = () => {};
+        window.open = function() { return fakeWin; };
     """)
+
+    dumped_snippets = set()
 
     def handle_route(route):
         url = route.request.url
         if AD_DOMAINS_REGEX.search(url):
             route.abort()
             return
-        # Disarma disable-devtool dentro qualunque bundle JS del sito prima dell'esecuzione
         if route.request.resource_type == "script" or ".js" in url:
             try:
                 resp = route.fetch(timeout=15000)
                 body = resp.text()
-                if "dd detect" in body or "use DEVTOOL" in body or "ondevtoolopen" in body or "disable-devtool" in body:
-                    patched = body
-                    patched = patched.replace("You don't have permission to use DEVTOOL!", "DEVTOOL_BYPASSED")
-                    patched = patched.replace("dd detect", "dd_bypassed")
-                    # Neutralizza la callback ondevtoolopen e il trigger di rilevamento
-                    patched = re.sub(r"ondevtoolopen\s*:", "ondevtoolopen_disabled:", patched)
-                    patched = re.sub(r"\.onDevToolOpen\b", ".onDevToolOpenDisabled", patched)
-                    patched = re.sub(r"window\.close\s*\(\s*\)", "void(0)", patched)
-                    patched = re.sub(r"location\.href\s*=\s*['\"]about:blank['\"]", "void(0)", patched)
-                    patched = re.sub(r"location\.replace\s*\(\s*['\"]about:blank['\"]\s*\)", "void(0)", patched)
-                    logs.append(f"[{ts()}] [JS-PATCH] Neutralizzato disable-devtool in {url.split('/')[-1][:60]}")
+                idx = body.find("dd detect")
+                if idx != -1:
+                    fname = url.split("/")[-1][:50]
+                    if fname not in dumped_snippets:
+                        dumped_snippets.add(fname)
+                        snip = body[max(0, idx - 220): idx + 280]
+                        logs.append(f"[{ts()}] [JS-SNIPPET:{fname}] {short(snip, 500)}")
+                    patched = body.replace("dd detect", "dd_off").replace("use DEVTOOL!", "DEVTOOL_OFF")
                     route.fulfill(response=resp, body=patched)
                     return
                 route.fulfill(response=resp, body=body)
@@ -244,27 +254,6 @@ def main():
             captured_event_urls = []
             seen_ev_urls = set()
             live_api_payloads = []
-
-            def on_new_page(new_pg):
-                try:
-                    new_pg.wait_for_load_state("domcontentloaded", timeout=7000)
-                    new_pg.wait_for_timeout(1000)
-                    u = new_pg.url
-                    if u.startswith("http") and ".html" in u and not AD_DOMAINS_REGEX.search(u):
-                        if u not in seen_ev_urls:
-                            seen_ev_urls.add(u)
-                            captured_event_urls.append(u)
-                            logs.append(f"[{ts()}] [POPUP-MATCH] Catturato URL partita: {u}")
-                except Exception:
-                    pass
-                finally:
-                    try:
-                        if not new_pg.is_closed():
-                            new_pg.close()
-                    except Exception:
-                        pass
-
-            context.on("page", on_new_page)
 
             opened = False
             home_page = None
