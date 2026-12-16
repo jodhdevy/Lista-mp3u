@@ -1,5 +1,9 @@
-ORA SCANSIONE (IT): 2026-12-16 20:27
+ORA SCANSIONE (IT): 2026-12-16 20:38
 LIVE ITALIANE TROVATE: 0
 --- LOG DETTAGLIATO ---
-[API] Hash sessione trovati: []
+[API] Home bytes=132 | Hash sessione trovati: ['56725ad6dd0c07adb7de7facd7c484d0', 'c47deb3bf30310850d0413babb325e63', '9e4d9b89c631943d6dbb4a22d7126aee']
+[API] Hash 56725ad6dd0c07adb7de7facd7c484d0 scartato: HTTPError
+[API] Hash c47deb3bf30310850d0413babb325e63 scartato: HTTPError
+[API] Hash 9e4d9b89c631943d6dbb4a22d7126aee scartato: HTTPError
+[API] Nessun hash valido per /api/match/live
 --- EVENTI ESTRATTI ---
