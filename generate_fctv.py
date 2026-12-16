@@ -1,15 +1,17 @@
-import json
 import re
 import traceback
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
-TARGET_URL = "https://www.fctv33go.me/it"
+ENTRY_URLS = [
+    "https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/",
+    "https://www.fctv33go.me/it",
+]
 OUTPUT_FILE = "fctv.m3u"
 DEBUG_FILE = "debug_fctv.txt"
 GROUP_NAME = "FCTV Live IT"
@@ -146,10 +148,11 @@ def is_italian_stream(label: str, url: str = "") -> bool:
     return False
 
 
-def extract_event_links(html: str, base_url: str, today_rome: datetime) -> list[dict]:
+def extract_event_links(html: str, active_url: str, today_rome: datetime) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     events = []
     seen_urls = set()
+    active_host = urlparse(active_url).netloc
     today_str_it = today_rome.strftime("%d/%m")
     today_iso = today_rome.strftime("%Y-%m-%d")
 
@@ -157,24 +160,29 @@ def extract_event_links(html: str, base_url: str, today_rome: datetime) -> list[
         href = a["href"].strip()
         if not href or href.startswith("#") or href.startswith("javascript:"):
             continue
-        full_url = urljoin(base_url, href)
+        full_url = urljoin(active_url, href)
         if full_url in seen_urls:
             continue
 
-        # Prende il contesto del blocco/riga partita
+        parsed = urlparse(full_url)
+        if parsed.netloc and active_host and parsed.netloc != active_host:
+            continue
+        if parsed.path.rstrip("/") in ("", "/it", "/en", "/es", "/fr", "/de"):
+            continue
+
         parent = a.find_parent(["tr", "li", "article", "div"]) or a
         ctx_text = clean(parent.get_text(" ", strip=True))
         link_text = clean(a.get_text(" ", strip=True))
 
-        # Filtra link plausibili di match/dirette
         is_match_link = bool(
-            re.search(r"/(?:match|event|live|watch|stream|game|partita|diretta)/", full_url, re.I)
+            re.search(r"/(?:match|event|live|watch|stream|game|partita|diretta|football|soccer|basket|tennis)/", full_url, re.I)
             or re.search(r"\b\d{1,2}[:.]\d{2}\b", ctx_text)
+            or " vs " in ctx_text.lower()
+            or " - " in link_text
         )
         if not is_match_link or len(ctx_text) < 6:
             continue
 
-        # Verifica data se presente nel blocco
         if ONLY_TODAY:
             m_iso = re.search(r"\b(20\d{2}-\d{2}-\d{2})\b", ctx_text)
             if m_iso and m_iso.group(1) != today_iso:
@@ -231,33 +239,29 @@ def main():
             )
             page = context.new_page()
 
-            api_payloads = []
+            loaded = False
+            for entry in ENTRY_URLS:
+                try:
+                    page.goto(entry, wait_until="domcontentloaded", timeout=35000)
+                    page.wait_for_timeout(4500)
+                    if len(page.content()) > 500:
+                        loaded = True
+                        break
+                except Exception as e:
+                    logs.append(f"Tentativo fallito su {entry}: {e}")
 
-            def on_response(resp):
-                u = resp.url
-                ct = (resp.headers.get("content-type") or "").lower()
-                if "json" in ct or any(k in u.lower() for k in ("api", "match", "live", "stream", "schedule")):
-                    try:
-                        txt = resp.text()
-                        if txt and len(txt) < 2_000_000:
-                            api_payloads.append((u, txt))
-                    except Exception:
-                        pass
+            if not loaded:
+                raise RuntimeError("Nessun mirror FCTV raggiungibile")
 
-            page.on("response", on_response)
-            page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=45000)
-            page.wait_for_timeout(4500)
-
-            # Scroll per caricare eventuali liste lazy-loaded
             for _ in range(5):
                 page.evaluate("window.scrollBy(0, document.body.scrollHeight)")
                 page.wait_for_timeout(1000)
 
+            active_url = page.url
             home_html = page.content()
-            candidate_events = extract_event_links(home_html, page.url, now_rome)
-            logs.append(f"Home URL finale: {page.url} | Eventi candidati trovati: {len(candidate_events)} | Payload intercettati: {len(api_payloads)}")
+            candidate_events = extract_event_links(home_html, active_url, now_rome)
+            logs.append(f"Mirror attivo: {active_url} | Eventi candidati trovati: {len(candidate_events)}")
 
-            # Ispeziona ciascun evento per cercare link/flussi italiani
             for ev in candidate_events[:60]:
                 ev_page = context.new_page()
                 captured_m3u8 = []
@@ -283,7 +287,6 @@ def main():
                     if 2 <= len(txt_el) <= 60 and is_italian_stream(txt_el):
                         it_buttons.append((el, txt_el))
 
-                # Se nella pagina evento sono presenti pulsanti/link lingua IT, prova a cliccarli per catturare lo stream
                 for idx in range(min(len(it_buttons), 4)):
                     _, btn_label = it_buttons[idx]
                     try:
@@ -294,12 +297,10 @@ def main():
                     except Exception:
                         pass
 
-                # Estrae eventuali URL stream diretti dall'HTML + richieste intercettate
                 raw_streams = set(captured_m3u8)
                 for m_s in STREAM_URL_REGEX.finditer(ev_page.content()):
                     raw_streams.add(m_s.group(0))
 
-                # Se non ci sono .m3u8 diretti ma l'evento/pulsante è italiano, salva il link player
                 has_it_tag = bool(it_buttons) or is_italian_stream(ev["context"], ev["page_url"])
 
                 if raw_streams and has_it_tag:
@@ -319,9 +320,10 @@ def main():
                             "logo": logo_url,
                             "tvg_id": tvg_id,
                             "channel": ch_label,
+                            "referer": ev_page.url,
                         })
                 elif has_it_tag:
-                    p_url = ev["page_url"]
+                    p_url = ev_page.url
                     if p_url not in seen_streams:
                         seen_streams.add(p_url)
                         hint = it_buttons[0][1] if it_buttons else ev["context"]
@@ -335,6 +337,7 @@ def main():
                             "logo": logo_url,
                             "tvg_id": tvg_id,
                             "channel": ch_label,
+                            "referer": active_url,
                         })
 
                 ev_page.close()
@@ -355,6 +358,8 @@ def main():
         out.append(
             f'#EXTINF:-1 tvg-id="{item["tvg_id"]}" tvg-name="{item["name"]}" tvg-logo="{item["logo"]}" group-title="{GROUP_NAME}",{item["name"]}'
         )
+        out.append(f'#EXTVLCOPT:http-user-agent={HTTP_HEADERS["User-Agent"]}')
+        out.append(f'#EXTVLCOPT:http-referrer={item["referer"]}')
         out.append(item["url"])
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
