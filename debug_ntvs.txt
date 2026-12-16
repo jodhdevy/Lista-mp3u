@@ -77,7 +77,7 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 17:00 - Genoa vs. Udinese [RAPTOR - Source 2 (GENOAVSUDINESE-1)] -> https://ntvs.cx/watch/raptor/ppv-33810?source=1
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=0
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=1
-[FALCON] Eventi raccolti: 52 | Rilevanti IT: 4
+[FALCON] Eventi raccolti: 59 | Rilevanti IT: 2
 [TITAN] Eventi raccolti: 120 | Rilevanti IT: 26
   [OK] 16:30 - Türk Telekom BK vs. Reyer Venezia Mestre [TITAN - Source 2 (Teledeporte FHD)] -> https://ntvs.cx/watch/titan/titan-2588522?source=1
   [OK] 19:30 - Novara W vs. Dresdner SC W [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:novaraw-dresdnerscw

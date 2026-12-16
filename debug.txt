@@ -1,26 +1,25 @@
-ORA SCANSIONE (IT): 2026-12-16 07:34
-CANALI ITALIANI UNICI ESTRATTI: 464
-TOTALE GREZZO LETTO: 464 | DOPPIONI RIMOSSI: 0
-EVENTI SPORTIVI RILEVATI OGGI: 45 | ABBINATI A VAVOO: 13
+ORA SCANSIONE (IT): 2026-12-16 07:54
+CANALI ITALIANI UNICI ESTRATTI: 454 | LOGHI IN DIZIONARIO: 487
+TOTALE GREZZO LETTO: 454 | DOPPIONI RIMOSSI: 0
+EVENTI SPORTIVI RILEVATI OGGI: 45 | ABBINATI A VAVOO: 13 (con logo: 13)
 --- FONTI PALINSESTO SPORT ---
 [MIRROR] https://thedaddy.li -> HTTP 200 (JSON=0, DOM=45)
-[GUIDA TV] https://www.staseraintv.com/programmi_tv_sport.html -> HTTP 404 (eventi=0)
 --- EVENTI LIVE VAVOO (OGGI) ---
-  - 14:00 🎱 Scottish Open | Round 1 (EUROSPORT 1 (6)) -> https://geil.to/live/play/3481346857
-  - 14:00 🎱 Scottish Open | Round 1 (EUROSPORT 1 (7)) -> https://geil.to/live/play/3448075317
-  - 18:00 🏐 Champions League Women : Rzeszow W 🇵🇱 vs Conegliano W 🇮🇹 (SKY SPORT MAX (6)) -> https://geil.to/live/play/2066326916
-  - 18:00 🏐 Champions League Women : Rzeszow W 🇵🇱 vs Conegliano W 🇮🇹 (SKY SPORT UNO (7)) -> https://geil.to/live/play/3192996672
-  - 20:00 🎱 Scottish Open | Round 1 (EUROSPORT 1 (6)) -> https://geil.to/live/play/3481346857
-  - 20:00 🎱 Scottish Open | Round 1 (EUROSPORT 1 (7)) -> https://geil.to/live/play/3448075317
-  - 20:30 🏐 Champions League Women : Novara W 🇮🇹 vs Dresdner SC W 🇩🇪 (SKY SPORT MAX (6)) -> https://geil.to/live/play/2066326916
-  - 20:30 🏐 Champions League Women : Novara W 🇮🇹 vs Dresdner SC W 🇩🇪 (SKY SPORT UNO (7)) -> https://geil.to/live/play/3192996672
-  - 20:30 🤽 LEN Champions League : Pro Recco 🇮🇹 vs Radnicki 🇷🇸 (SKY SPORT ARENA (6)) -> https://geil.to/live/play/3007400791
-  - 20:30 🤽 LEN Champions League : Pro Recco 🇮🇹 vs Radnicki 🇷🇸 (SKY SPORT ARENA (7)) -> https://geil.to/live/play/2555960713
-  - 21:00 ⚽ Coppa Italia : Bologna 🇮🇹 vs Palermo 🇮🇹 (ITALIA 1 (6)) -> https://geil.to/live/play/663536394
-  - 21:00 ⚽ Coppa Italia : Napoli 🇮🇹 vs Fiorentina 🇮🇹 (ITALIA 1 (6)) -> https://geil.to/live/play/663536394
-  - 02:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (SKY SPORT UNO (7)) -> https://geil.to/live/play/3192996672
+  - 14:00 🎱 Scottish Open | Round 1 (EUROSPORT 1 - 6) [LOGO OK] -> https://geil.to/live/play/3481346857
+  - 14:00 🎱 Scottish Open | Round 1 (EUROSPORT 1 - 7) [LOGO OK] -> https://geil.to/live/play/3448075317
+  - 18:00 🏐 Champions League Women : Rzeszow W 🇵🇱 vs Conegliano W 🇮🇹 (SKY SPORT MAX - 6) [LOGO OK] -> https://geil.to/live/play/2066326916
+  - 18:00 🏐 Champions League Women : Rzeszow W 🇵🇱 vs Conegliano W 🇮🇹 (SKY SPORT UNO - 7) [LOGO OK] -> https://geil.to/live/play/3192996672
+  - 20:00 🎱 Scottish Open | Round 1 (EUROSPORT 1 - 6) [LOGO OK] -> https://geil.to/live/play/3481346857
+  - 20:00 🎱 Scottish Open | Round 1 (EUROSPORT 1 - 7) [LOGO OK] -> https://geil.to/live/play/3448075317
+  - 20:30 🏐 Champions League Women : Novara W 🇮🇹 vs Dresdner SC W 🇩🇪 (SKY SPORT MAX - 6) [LOGO OK] -> https://geil.to/live/play/2066326916
+  - 20:30 🏐 Champions League Women : Novara W 🇮🇹 vs Dresdner SC W 🇩🇪 (SKY SPORT UNO - 7) [LOGO OK] -> https://geil.to/live/play/3192996672
+  - 20:30 🤽 LEN Champions League : Pro Recco 🇮🇹 vs Radnicki 🇷🇸 (SKY SPORT ARENA - 6) [LOGO OK] -> https://geil.to/live/play/3007400791
+  - 20:30 🤽 LEN Champions League : Pro Recco 🇮🇹 vs Radnicki 🇷🇸 (SKY SPORT ARENA - 7) [LOGO OK] -> https://geil.to/live/play/2555960713
+  - 21:00 ⚽ Coppa Italia : Bologna 🇮🇹 vs Palermo 🇮🇹 (ITALIA 1 - 6) [LOGO OK] -> https://geil.to/live/play/663536394
+  - 21:00 ⚽ Coppa Italia : Napoli 🇮🇹 vs Fiorentina 🇮🇹 (ITALIA 1 - 6) [LOGO OK] -> https://geil.to/live/play/663536394
+  - 02:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (SKY SPORT UNO - 7) [LOGO OK] -> https://geil.to/live/play/3192996672
 --- ENDPOINT ---
 [200] (+300 nuovi, 0 doppioni, totale=300, nextCursor=300) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
-[200] (+164 nuovi, 0 doppioni, totale=464, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
+[200] (+154 nuovi, 0 doppioni, totale=454, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
 --- DOPPIONI RIMOSSI (primi 50) ---
 Nessun doppione trovato
