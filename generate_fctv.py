@@ -232,13 +232,28 @@ def main():
 
             def collect_dom_links(pg, label: str):
                 try:
-                    hrefs = pg.evaluate("""() => {
-                        return Array.from(document.querySelectorAll('a[href]')).map(a => ({
+                    info = pg.evaluate("""() => {
+                        const anchors = Array.from(document.querySelectorAll('a[href]')).map(a => ({
                             href: a.href,
                             text: (a.innerText || '').trim()
                         }));
+                        const bodyTxt = (document.body && document.body.innerText || '').replace(/\s+/g, ' ').trim();
+                        return {
+                            title: document.title,
+                            url: location.href,
+                            anchorsCount: anchors.length,
+                            sampleAnchors: anchors.slice(0, 15),
+                            allAnchors: anchors,
+                            bodySnippet: bodyTxt.slice(0, 350)
+                        };
                     }""")
-                    for item in hrefs:
+                    logs.append(
+                        f"[DOM-{label}] url={info.get('url')} | title={info.get('title')} "
+                        f"| anchors={info.get('anchorsCount')} | text={info.get('bodySnippet')}"
+                    )
+                    for item in info.get("sampleAnchors", [])[:8]:
+                        logs.append(f"   link: {item.get('text')[:40]} -> {item.get('href')}")
+                    for item in info.get("allAnchors", []):
                         h = item.get("href", "")
                         if ".html" in h and any(
                             sp in h for sp in ["/football/", "/basketball/", "/tennis/", "/ice-hockey/", "/volleyball/", "/handball/", "/motorsport/", "/snooker/"]
@@ -246,19 +261,18 @@ def main():
                             slug = h.split("/")[-1].split(".")[0]
                             title = clean(item.get("text")) or slug.replace("-", " ").title()
                             dom_matches.append({"sport": "live", "title": title, "url": h})
-                    if dom_matches:
-                        logs.append(f"[DOM-{label}] Link eventi trovati: {len(dom_matches)}")
-                except Exception:
-                    pass
+                except Exception as e:
+                    logs.append(f"[DOM-{label}] Errore ispezione: {type(e).__name__}")
 
             def attach_api_listener(pg, label="HOME"):
                 def on_resp(resp):
                     u = resp.url
-                    if "/api/" in u and resp.status == 200:
+                    ct = resp.headers.get("content-type", "")
+                    if any(k in u for k in ["/api/", "match", "live", "schedule", "proto"]) or "octet-stream" in ct or "protobuf" in ct:
                         try:
                             b = resp.body()
-                            if ("/api/match/live" in u or "/match/" in u) and len(b) > 800:
-                                logs.append(f"[NET-{label}] {resp.status} ({len(b)} B) -> {u}")
+                            logs.append(f"[NET-{label}] {resp.status} ({len(b)} B) [{ct[:30]}] -> {u}")
+                            if len(b) > 800:
                                 live_blobs.append(b)
                         except Exception:
                             pass
@@ -269,7 +283,7 @@ def main():
                 attach_api_listener(new_pg, "POPUP")
                 try:
                     new_pg.wait_for_load_state("domcontentloaded", timeout=8000)
-                    new_pg.wait_for_timeout(4500)
+                    new_pg.wait_for_timeout(5000)
                     u = new_pg.url
                     if u.startswith("http") and "fctv33go" not in u and not AD_DOMAINS_REGEX.search(u):
                         pu = urlparse(u)
@@ -290,7 +304,13 @@ def main():
                 logs.append(f"[HOME] Apertura {entry} ...")
                 try:
                     page.goto(entry, wait_until="domcontentloaded", timeout=25000)
-                    page.wait_for_timeout(6000)
+                    page.wait_for_timeout(5000)
+                    # Simula interazione utente per innescare eventuale redirect/popunder
+                    try:
+                        page.mouse.click(680, 420)
+                        page.wait_for_timeout(4500)
+                    except Exception:
+                        pass
                     if page.url.startswith("http") and "fctv33go" not in page.url and page.url != "about:blank":
                         pu = urlparse(page.url)
                         player_origin = f"{pu.scheme}://{pu.netloc}"
