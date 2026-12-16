@@ -1,5 +1,4 @@
 import json
-import os
 import re
 import traceback
 import xml.etree.ElementTree as ET
@@ -81,7 +80,7 @@ ITALIAN_CHANNEL_TOKENS = (
     "sky sport 254", "sky sport 255", "sky sport 256", "sky sport 257",
     "sky sport 258", "sky sport 259", "sky sport",
     "zona dazn", "dazn 1", "dazn 2", "dazn",
-    "eurosport 1", "eurosport 2",
+    "eurosport1", "eurosport2", "eurosport 1", "eurosport 2",
     "rai sport", "rai 1", "rai 2", "rai 3", "rai1", "rai2", "rai3",
     "canale 5", "italia 1", "italia 2", "rete 4", "20 mediaset",
     "la7", "la 7", "tv8", "nove", "cielo",
@@ -92,6 +91,17 @@ ITALIAN_CHANNEL_TOKENS = (
 CHANNEL_EXTRACT_REGEX = re.compile(
     r"\b(?:" + "|".join(re.escape(c) for c in ITALIAN_CHANNEL_TOKENS) + r")\b",
     re.I,
+)
+
+ITALIAN_MONTHS = {
+    "gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4,
+    "maggio": 5, "giugno": 6, "luglio": 7, "agosto": 8,
+    "settembre": 9, "ottobre": 10, "novembre": 11, "dicembre": 12,
+}
+
+WEEKDAY_NAMES = (
+    "lunedì", "lunedi", "martedì", "martedi", "mercoledì", "mercoledi",
+    "giovedì", "giovedi", "venerdì", "venerdi", "sabato", "domenica",
 )
 
 
@@ -106,14 +116,12 @@ def sanitize_event_text(val: str) -> str:
 
 
 def format_channel_inside_parens(vavoo_name: str) -> str:
-    """Converte 'SKY SPORT UNO (7)' in 'SKY SPORT UNO - 7' per evitare parentesi annidate."""
     txt = clean(vavoo_name)
     txt = re.sub(r"\s*\(([^()]+)\)\s*$", r" - \1", txt)
     return txt.replace("(", "").replace(")", "").strip()
 
 
 def normalize_channel_key(name: str) -> str:
-    """Normalizza il nome canale per abbinare palinsesto sportivo, Vavoo e loghi."""
     txt = sanitize_event_text(name).lower()
     txt = re.sub(r"\[[^\]]*\]|\([^\)]*\)", " ", txt)
     txt = re.sub(r"[^a-z0-9]+", " ", txt).strip()
@@ -148,30 +156,8 @@ def normalize_channel_key(name: str) -> str:
     return " ".join(tokens)
 
 
-def load_logos_map(errors: list) -> dict:
-    """Carica i loghi da mappa interna, playlist locali esistenti e Open-EPG Italy."""
+def load_logos_map() -> dict:
     logos = dict(DEFAULT_LOGOS)
-
-    for m3u_path in (OUTPUT_FILE, "dlhd.m3u"):
-        if not os.path.exists(m3u_path):
-            continue
-        try:
-            with open(m3u_path, "r", encoding="utf-8") as f:
-                for line in f:
-                    if not line.startswith("#EXTINF"):
-                        continue
-                    m_logo = re.search(r'tvg-logo="([^"]+)"', line)
-                    if not m_logo or not m_logo.group(1).startswith("http"):
-                        continue
-                    logo_url = m_logo.group(1).strip()
-                    raw_title = line.split(",", 1)[-1].strip()
-                    if re.match(r"^\d{1,2}:\d{2}\b", raw_title):
-                        continue
-                    key = normalize_channel_key(raw_title)
-                    if key:
-                        logos[key] = logo_url
-        except Exception as e:
-            errors.append(f"Lettura loghi locali ({m3u_path}): {e}")
 
     for xml_url in OPEN_EPG_URLS:
         try:
@@ -230,8 +216,62 @@ def parse_rome_time(time_str: str, now_rome: datetime):
     return dt, f"{hour:02d}:{minute:02d}"
 
 
+def detect_heading_day_status(heading_text: str, now_rome: datetime) -> str:
+    """
+    Restituisce:
+    - 'today' se l'intestazione indica chiaramente oggi o la data odierna
+    - 'other' se indica chiaramente un altro giorno (domani, altro giorno della settimana o altra data)
+    - 'neutral' se non specifica alcun giorno
+    """
+    low = clean(heading_text).lower()
+    if not low:
+        return "neutral"
+
+    today = now_rome.date()
+    today_day_name = WEEKDAY_NAMES[today.weekday() * 2]
+    today_day_name_alt = WEEKDAY_NAMES[today.weekday() * 2 + 1]
+    month_name = next((k for k, v in ITALIAN_MONTHS.items() if v == today.month), "")
+
+    # Controlla date esplicite GG mese (es. "16 dicembre" o "20 dicembre")
+    m_date = re.search(
+        r"\b(\d{1,2})\s+(" + "|".join(ITALIAN_MONTHS.keys()) + r")\b",
+        low,
+    )
+    if m_date:
+        day_num = int(m_date.group(1))
+        mon_num = ITALIAN_MONTHS[m_date.group(2)]
+        if day_num == today.day and mon_num == today.month:
+            return "today"
+        return "other"
+
+    # Controlla date numeriche GG/MM o GG-MM
+    m_num_date = re.search(r"\b(\d{1,2})[/-](\d{1,2})(?:[/-]\d{2,4})?\b", low)
+    if m_num_date:
+        d_val, m_val = int(m_num_date.group(1)), int(m_num_date.group(2))
+        if d_val == today.day and m_val == today.month:
+            return "today"
+        if 1 <= d_val <= 31 and 1 <= m_val <= 12:
+            return "other"
+
+    if re.search(r"\b(?:domani|dopodomani|ieri)\b", low):
+        return "other"
+
+    has_today_wd = bool(re.search(rf"\b(?:{re.escape(today_day_name)}|{re.escape(today_day_name_alt)})\b", low))
+    other_wds = [
+        w for w in WEEKDAY_NAMES
+        if w not in (today_day_name, today_day_name_alt)
+    ]
+    has_other_wd = bool(re.search(r"\b(?:" + "|".join(re.escape(w) for w in other_wds) + r")\b", low))
+
+    if has_other_wd and not has_today_wd:
+        return "other"
+    if "oggi" in low or "stasera" in low or has_today_wd or (month_name and month_name in low):
+        return "today"
+
+    return "neutral"
+
+
 def extract_tv_channels(raw_text: str) -> list[str]:
-    """Estrae tutti i canali TV italiani citati in una stringa (es. 'Sky Sport Uno, Sky Sport Max')."""
     if not raw_text:
         return []
     found = []
@@ -290,20 +330,25 @@ def fetch_oasport_events(now_rome: datetime, schedule_logs: list, browser=None) 
                 break
 
         if not article_html:
-            schedule_logs.append(f"[OA SPORT] Nessun articolo 'Sport in tv oggi' nel feed (eventi=0)")
+            schedule_logs.append("[OA SPORT] Nessun articolo 'Sport in tv oggi' nel feed (eventi=0)")
             return events
 
         soup = BeautifulSoup(article_html, "html.parser")
         for line in soup.get_text("\n").splitlines():
             line = line.strip()
+            if not line or detect_heading_day_status(line, now_rome) == "other":
+                continue
             m = re.match(r"^(\d{1,2}[:.]\d{2})\s+(.+)$", line)
             if not m:
                 continue
             dt_rome, hhmm = parse_rome_time(m.group(1), now_rome)
             rest = m.group(2).strip()
 
-            # Separa il titolo dell'evento dalla parentesi con i canali TV
-            m_paren = re.search(r"\(([^()]*(?:diretta|tv|sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia)[^()]*)\)\s*$", rest, re.I)
+            m_paren = re.search(
+                r"\(([^()]*(?:diretta|tv|sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia)[^()]*)\)\s*$",
+                rest,
+                re.I,
+            )
             if m_paren:
                 ev_title = sanitize_event_text(rest[:m_paren.start()].rstrip(" –-:"))
                 broadcast_info = m_paren.group(1)
@@ -333,17 +378,32 @@ def parse_italian_article_schedule(html: str, source_name: str, now_rome: dateti
     events = []
     soup = BeautifulSoup(html, "html.parser")
 
-    for tag in soup.find_all(["h2", "h3", "h4", "tr", "li", "p"]):
-        if tag.name in ("h2", "h3", "h4"):
-            h_txt = tag.get_text(" ", strip=True).lower()
-            if "domani" in h_txt:
-                break
+    # Assume 'today' finché non viene incontrata un'intestazione di un altro giorno (es. domani / sabato / domenica)
+    current_day_status = "today"
+    skipped_other_day = 0
+
+    for tag in soup.find_all(["h1", "h2", "h3", "h4", "tr", "li", "p"]):
+        if tag.name in ("h1", "h2", "h3", "h4"):
+            h_txt = clean(tag.get_text(" ", strip=True))
+            day_st = detect_heading_day_status(h_txt, now_rome)
+            if day_st in ("today", "other"):
+                current_day_status = day_st
             continue
 
         if tag.name == "tr":
             cols = [clean(c.get_text(" ", strip=True)) for c in tag.find_all(["td", "th"])]
+            if not cols:
+                continue
+            row_joined = " ".join(cols)
+            row_day_st = detect_heading_day_status(row_joined, now_rome)
+            if row_day_st in ("today", "other"):
+                current_day_status = row_day_st
+            if current_day_status == "other":
+                skipped_other_day += 1
+                continue
             if len(cols) < 2:
                 continue
+
             time_idx = next((i for i, c in enumerate(cols) if re.match(r"^\d{1,2}[:.]\d{2}$", c)), None)
             if time_idx is None:
                 continue
@@ -352,7 +412,6 @@ def parse_italian_article_schedule(html: str, source_name: str, now_rome: dateti
             if len(other_cols) < 2:
                 continue
 
-            # Identifica la colonna con i canali TV e quella con il nome della partita
             ch_col_idx = next((i for i, c in enumerate(other_cols) if extract_tv_channels(c)), None)
             if ch_col_idx is None:
                 continue
@@ -369,22 +428,36 @@ def parse_italian_article_schedule(html: str, source_name: str, now_rome: dateti
                         "source": source_name,
                     })
         else:
-            # Ignora paragrafi/liste già contenuti in una tabella
             if tag.find_parent("table"):
                 continue
             txt = clean(tag.get_text(" ", strip=True))
-            if len(txt) < 12 or len(txt) > 220:
+            if not txt:
                 continue
+            # Se un paragrafo/voce non ha orario iniziale ma dichiara un altro giorno, aggiorna lo stato
             m = re.match(r"^(\d{1,2}[:.]\d{2})\s*[-–:]?\s*(.+)$", txt)
             if not m:
+                line_day_st = detect_heading_day_status(txt, now_rome)
+                if line_day_st in ("today", "other") and len(txt) <= 80:
+                    current_day_status = line_day_st
+                continue
+
+            if current_day_status == "other":
+                skipped_other_day += 1
+                continue
+
+            if len(txt) < 12 or len(txt) > 220:
                 continue
             dt_rome, hhmm = parse_rome_time(m.group(1), now_rome)
             rest = m.group(2)
             channels = extract_tv_channels(rest)
             if not channels:
                 continue
-            # Rimuove la parte finale con i canali dal titolo della partita
-            ev_title = re.split(r"\s*(?:\(|–|-|\||diretta\s+tv|dove\s+vederla)\s*(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia)", rest, maxsplit=1, flags=re.I)[0]
+            ev_title = re.split(
+                r"\s*(?:\(|–|-|\||diretta\s+tv|dove\s+vederla)\s*(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia)",
+                rest,
+                maxsplit=1,
+                flags=re.I,
+            )[0]
             ev_title = sanitize_event_text(ev_title)
             if ev_title and len(ev_title) >= 5:
                 for ch in channels:
@@ -414,7 +487,7 @@ def fetch_today_sports_events(now_rome: datetime, schedule_logs: list, browser=N
     else:
         schedule_logs.append(f"[SUPERSCOMMESSE] HTTP {st_sc} (eventi=0)")
 
-    # 3. Goal.com Italia (guida TV calcio oggi)
+    # 3. Goal.com Italia (guida TV calcio filtrata sulla data di oggi)
     st_goal, html_goal = fetch_html_with_fallback(GOAL_IT_URL, browser=browser)
     if html_goal:
         goal_events = parse_italian_article_schedule(html_goal, "Goal.com IT", now_rome)
@@ -574,7 +647,7 @@ def main():
     no_more_data = False
     today_events = []
 
-    logos_map = load_logos_map(errors)
+    logos_map = load_logos_map()
 
     def add_channels(batch: list, source_tag: str) -> tuple[int, int]:
         nonlocal raw_count
