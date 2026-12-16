@@ -58,7 +58,7 @@ DEFAULT_LOGOS = {
 
 ITALIAN_BTN_REGEX = re.compile(
     r"^(?:dz\s*it|dazn(?:\s*\d+)?(?:\s*it)?|sky(?:\s*sport[^\n]{0,18})?(?:\s*it)?|"
-    r"rai\s*(?:sport|[123])|italia\s*1|mediaset\s*1|canale\s*5|tv\s*8|nove|eurosport\s*[12]\s*it|sportitalia|it|ita|italian[oa]?)$",
+    r"rai\s*(?:sport|[123])|italia\s*1|mediaset\s*1|canale\s*5|tv\s*8|nove|eurosport\s*[12]\s*it|sportitalia|it|ita)$",
     re.I,
 )
 
@@ -257,6 +257,16 @@ def build_context(browser):
         self.close = () => {};
         top.close = () => {};
         window.open = function() { return fakeWin; };
+        const origReplace = Location.prototype.replace;
+        Location.prototype.replace = function(u) {
+            if (String(u).includes('about:blank')) return;
+            return origReplace.call(this, u);
+        };
+        const origAssign = Location.prototype.assign;
+        Location.prototype.assign = function(u) {
+            if (String(u).includes('about:blank')) return;
+            return origAssign.call(this, u);
+        };
     """)
 
     def handle_route(route):
@@ -271,7 +281,7 @@ def build_context(browser):
             try:
                 resp = route.fetch(timeout=15000)
                 body = resp.text()
-                if "dd detect" in body or "use DEVTOOL!" in body:
+                if "about:blank" in body or "dd detect" in body or "use DEVTOOL!" in body or "disable-devtool" in body:
                     patched = (
                         body.replace("dd detect", "dd_off")
                         .replace("use DEVTOOL!", "DEVTOOL_OFF")
@@ -407,6 +417,9 @@ def main():
 
                 if ev_page.is_closed():
                     continue
+
+                if captured_m3u8:
+                    logs.append(f"    [M3U8-HIT] {captured_m3u8[:3]}")
 
                 cur_ev_url = ev_page.url
                 visible_channels = []
