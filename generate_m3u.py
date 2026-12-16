@@ -82,7 +82,7 @@ ITALIAN_CHANNEL_TOKENS = (
     "zona dazn", "dazn 1", "dazn 2", "dazn",
     "eurosport1", "eurosport2", "eurosport 1", "eurosport 2",
     "rai sport", "rai 1", "rai 2", "rai 3", "rai1", "rai2", "rai3",
-    "canale 5", "italia 1", "italia 2", "rete 4", "20 mediaset",
+    "canale 5", "italia 1", "mediaset 1", "italia 2", "rete 4", "20 mediaset",
     "la7", "la 7", "tv8", "nove", "cielo",
     "sportitalia", "solo calcio", "solocalcio", "supertennis",
     "rsi la 1", "rsi la 2",
@@ -104,6 +104,55 @@ WEEKDAY_NAMES = (
     "giovedì", "giovedi", "venerdì", "venerdi", "sabato", "domenica",
 )
 
+CANONICAL_DISPLAY_NAMES = {
+    "rai 1": "Rai 1",
+    "rai 2": "Rai 2",
+    "rai 3": "Rai 3",
+    "rai sport": "Rai Sport",
+    "canale 5": "Canale 5",
+    "italia 1": "Italia 1",
+    "italia 2": "Italia 2",
+    "rete 4": "Rete 4",
+    "20 mediaset": "20 Mediaset",
+    "la7": "LA7",
+    "tv8": "TV8",
+    "nove": "NOVE",
+    "cielo": "Cielo",
+    "dazn": "DAZN",
+    "dazn 1": "DAZN 1",
+    "dazn 2": "DAZN 2",
+    "zona dazn": "Zona DAZN",
+    "eurosport 1": "Eurosport 1",
+    "eurosport 2": "Eurosport 2",
+    "sportitalia": "Sportitalia",
+    "solocalcio": "SoloCalcio",
+    "supertennis": "SuperTennis",
+    "sky sport": "Sky Sport",
+    "sky sport uno": "Sky Sport Uno",
+    "sky sport calcio": "Sky Sport Calcio",
+    "sky sport max": "Sky Sport Max",
+    "sky sport arena": "Sky Sport Arena",
+    "sky sport f1": "Sky Sport F1",
+    "sky sport motogp": "Sky Sport MotoGP",
+    "sky sport tennis": "Sky Sport Tennis",
+    "sky sport nba": "Sky Sport NBA",
+    "sky sport basket": "Sky Sport Basket",
+    "sky sport golf": "Sky Sport Golf",
+    "sky sport 24": "Sky Sport 24",
+    "sky sport mix": "Sky Sport Mix",
+    "sky sport collection": "Sky Sport Collection",
+    "sky sport action": "Sky Sport Action",
+    "sky sport football": "Sky Sport Football",
+    "sky sport serie a": "Sky Sport Serie A",
+    "rsi la 1": "RSI LA 1",
+    "rsi la 2": "RSI LA 2",
+}
+
+TRAILING_NOISE_REGEX = re.compile(
+    r"(?:\s*[-–|•:/]\s*|\s+)(?:it|ita|italy|italia|italian|italiano|hd|fhd|uhd|4k|sd|hevc|h265|h264|raw|bk|backup|tv)$",
+    re.I,
+)
+
 
 def clean(val) -> str:
     return re.sub(r"\s+", " ", str(val or "")).replace('"', "").replace(",", " ").strip()
@@ -113,12 +162,6 @@ def sanitize_event_text(val: str) -> str:
     txt = re.sub(r"\(?\bID\s*:?\s*\d+\)?", "", str(val or ""), flags=re.I)
     txt = re.sub(r"^(?:LIVE\s*[•|\-:]?\s*|[▼▶►▾▸>•\-]\s+)+", "", txt, flags=re.I)
     return clean(txt)
-
-
-def format_channel_inside_parens(vavoo_name: str) -> str:
-    txt = clean(vavoo_name)
-    txt = re.sub(r"\s*\(([^()]+)\)\s*$", r" - \1", txt)
-    return txt.replace("(", "").replace(")", "").strip()
 
 
 def normalize_channel_key(name: str) -> str:
@@ -133,7 +176,7 @@ def normalize_channel_key(name: str) -> str:
     txt = re.sub(r"\brai\s*tre\b|\brai\s*3\b", "rai 3", txt)
     txt = re.sub(r"\bla\s*7\b", "la7", txt)
     txt = re.sub(r"\bcanale\s*5\b", "canale 5", txt)
-    txt = re.sub(r"\bitalia\s*1\b", "italia 1", txt)
+    txt = re.sub(r"\b(?:italia|mediaset)\s*1\b", "italia 1", txt)
     txt = re.sub(r"\bitalia\s*2\b", "italia 2", txt)
     txt = re.sub(r"\brete\s*4\b", "rete 4", txt)
     txt = re.sub(r"\btv\s*8\b", "tv8", txt)
@@ -154,6 +197,61 @@ def normalize_channel_key(name: str) -> str:
     }
     tokens = [t for t in txt.split() if t not in drop_tokens]
     return " ".join(tokens)
+
+
+def format_vavoo_channel_name(raw_name: str) -> str:
+    txt = sanitize_event_text(raw_name)
+    if not txt:
+        return ""
+
+    txt = re.sub(r"\b(?:mediaset|italia)\s*1\b", "Italia 1", txt, flags=re.I)
+
+    link_suffix = ""
+    m_link = re.search(r"\s*(\[(?:Link|Server|Ch|Stream)\s*\d+\])\s*$", txt, re.I)
+    if m_link:
+        link_suffix = f" [{clean(m_link.group(1)[1:-1]).title()}]"
+        txt = txt[:m_link.start()].strip()
+
+    txt = re.sub(r"\s*\((?:it|ita|italy|italia|hd|fhd|uhd|4k|sd|hevc|h265|h264|raw|bk|backup)\)\s*$", "", txt, flags=re.I).strip()
+
+    while True:
+        cleaned_once = TRAILING_NOISE_REGEX.sub("", txt).strip()
+        if cleaned_once == txt or not cleaned_once:
+            break
+        txt = cleaned_once
+
+    txt = re.sub(r"\s*[-–|•:]\s*$", "", txt).strip()
+    txt = re.sub(r"\s+", " ", txt)
+
+    key = normalize_channel_key(txt)
+    if key in CANONICAL_DISPLAY_NAMES:
+        base_out = CANONICAL_DISPLAY_NAMES[key]
+    elif re.match(r"^sky sport 25\d$", key):
+        base_out = f"Sky Sport {key.rsplit(' ', 1)[-1]}"
+    else:
+        words = []
+        upper_tokens = {"RAI", "TV8", "LA7", "DAZN", "SKY", "HD", "FHD", "UHD", "4K", "RSI", "NBA", "F1", "UFC", "WWE"}
+        for w in txt.split(" "):
+            w_clean = w.strip()
+            if not w_clean:
+                continue
+            if w_clean.upper() in upper_tokens:
+                words.append(w_clean.upper())
+            elif w_clean.lower() == "motogp":
+                words.append("MotoGP")
+            elif w_clean.lower() == "mediaset":
+                words.append("Mediaset")
+            else:
+                words.append(w_clean.capitalize())
+        base_out = " ".join(words)
+
+    return clean(f"{base_out}{link_suffix}")
+
+
+def format_channel_inside_parens(vavoo_name: str) -> str:
+    txt = format_vavoo_channel_name(vavoo_name)
+    txt = re.sub(r"\s*\(([^()]+)\)\s*$", r" - \1", txt)
+    return txt.replace("(", "").replace(")", "").strip()
 
 
 def load_logos_map() -> dict:
@@ -187,7 +285,8 @@ def find_channel_logo(channel_name: str, logos_map: dict, existing_logo: str = "
     if existing_logo and existing_logo.startswith("http"):
         return existing_logo
 
-    base_name = re.sub(r"\s*[-–]\s*\d+$", "", str(channel_name or "")).strip()
+    base_name = re.sub(r"\s*\[[^\]]+\]\s*$", "", str(channel_name or "")).strip()
+    base_name = re.sub(r"\s*[-–]\s*\d+$", "", base_name).strip()
     key = normalize_channel_key(base_name) or normalize_channel_key(channel_name)
     if not key:
         return ""
@@ -636,7 +735,7 @@ def main():
         dups = 0
         for ch in batch:
             raw_count += 1
-            n = clean(ch["name"])
+            n = format_vavoo_channel_name(ch["name"]) or clean(ch["name"])
             u = ch["url"].strip()
             sid = extract_stream_id(u)
             key_nu = (n.lower(), u.lower())
