@@ -3,11 +3,16 @@ import traceback
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
-BASE_ORIGIN = "https://nadia05bp.hjhf42ballooni4myqoterm.sbs"
-ENTRY_URL = f"{BASE_ORIGIN}/it/"
+ENTRY_URLS = [
+    "https://www.fctv33go.me/it",
+    "https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/",
+]
+FALLBACK_PLAYER_ORIGIN = "https://nadia05bp.hjhf42ballooni4myqoterm.sbs"
+
 OUTPUT_FILE = "fctv.m3u"
 DEBUG_FILE = "debug_fctv.txt"
 GROUP_NAME = "FCTV Live IT"
@@ -140,13 +145,12 @@ def resolve_meta(btn_label: str, logos_map: dict, epg_map: dict) -> tuple[str, s
 
 
 def extract_ascii_tokens(blob: bytes) -> list[str]:
-    """Estrae tutti i token ASCII/UTF-8 leggibili dal blob binario Protobuf."""
     return [m.group(0).decode("utf-8", errors="ignore") for m in re.finditer(rb"[a-zA-Z0-9._:/-]{2,}", blob)]
 
 
-def build_matches_from_live_blob(blob: bytes, logs: list[str]) -> list[dict]:
+def build_matches_from_blob(blob: bytes, player_origin: str, logs: list[str]) -> list[dict]:
     tokens = extract_ascii_tokens(blob)
-    logs.append(f"[PROTO] Token estratti da /api/match/live: {len(tokens)}")
+    logs.append(f"[PROTO] Token estratti dal payload ({len(blob)} bytes): {len(tokens)}")
     logs.append(f"[PROTO] Primi 45 token: {tokens[:45]}")
 
     sports = {
@@ -171,7 +175,7 @@ def build_matches_from_live_blob(blob: bytes, logs: list[str]) -> list[dict]:
                 "",
             )
             if comp_slug and match_slug:
-                ev_url = f"{BASE_ORIGIN}/it/{tok}/{comp_slug}/{match_slug}.html?icg=SVQ"
+                ev_url = f"{player_origin}/it/{tok}/{comp_slug}/{match_slug}.html?icg=SVQ"
                 if ev_url not in seen:
                     seen.add(ev_url)
                     matches.append({
@@ -180,7 +184,7 @@ def build_matches_from_live_blob(blob: bytes, logs: list[str]) -> list[dict]:
                         "url": ev_url,
                     })
 
-    logs.append(f"[PROTO] Eventi live ricostruiti: {len(matches)}")
+    logs.append(f"[PROTO] Eventi live ricostruiti su {player_origin}: {len(matches)}")
     for m in matches[:12]:
         logs.append(f"  * [{m['sport']}] {m['title']} -> {m['url']}")
     return matches
@@ -212,7 +216,6 @@ def main():
                 viewport={"width": 1366, "height": 900},
                 ignore_https_errors=True,
             )
-            # Impedisce a window.close() di chiudere la scheda prima che l'API risponda
             context.add_init_script("""
                 Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
                 window.chrome = { runtime: {} };
@@ -220,36 +223,72 @@ def main():
             """)
             context.route(AD_DOMAINS_REGEX, lambda r: r.abort())
 
+            player_origin = FALLBACK_PLAYER_ORIGIN
             live_blobs = []
-            page = context.new_page()
 
-            def on_home_resp(resp):
-                if "/api/match/live" in resp.url and resp.status == 200:
+            def attach_api_listener(pg, label="HOME"):
+                def on_resp(resp):
+                    u = resp.url
+                    if "/api/" in u:
+                        try:
+                            b = resp.body() if resp.status == 200 else b""
+                            logs.append(f"[NET-{label}] {resp.status} ({len(b)} B) -> {u}")
+                            if ("/api/match/live" in u or "/match/" in u) and len(b) > 800:
+                                live_blobs.append(b)
+                        except Exception:
+                            pass
+
+                pg.on("response", on_resp)
+
+            def on_popup_page(new_pg):
+                attach_api_listener(new_pg, "POPUP")
+                try:
+                    new_pg.wait_for_load_state("domcontentloaded", timeout=8000)
+                    u = new_pg.url
+                    if u.startswith("http") and "fctv33go" not in u and not AD_DOMAINS_REGEX.search(u):
+                        pu = urlparse(u)
+                        nonlocal player_origin
+                        player_origin = f"{pu.scheme}://{pu.netloc}"
+                        logs.append(f"[POPUP] Dominio lungo attivo: {player_origin}")
+                except Exception:
+                    pass
+
+            context.on("page", on_popup_page)
+
+            for entry in ENTRY_URLS:
+                if live_blobs:
+                    break
+                page = context.new_page()
+                attach_api_listener(page, "HOME")
+                logs.append(f"[HOME] Apertura {entry} ...")
+                try:
+                    page.goto(entry, wait_until="domcontentloaded", timeout=25000)
+                    page.wait_for_timeout(5000)
+                    if page.url.startswith("http") and "fctv33go" not in page.url and page.url != "about:blank":
+                        pu = urlparse(page.url)
+                        player_origin = f"{pu.scheme}://{pu.netloc}"
+                        logs.append(f"[HOME] Dominio lungo attivo: {player_origin}")
+                except Exception as e:
+                    logs.append(f"[HOME] Nota su {entry}: {type(e).__name__}")
+                finally:
                     try:
-                        b = resp.body()
-                        if len(b) > 200:
-                            live_blobs.append(b)
-                            logs.append(f"[NET] Catturato /api/match/live ({len(b)} bytes)")
+                        page.close()
                     except Exception:
                         pass
 
-            page.on("response", on_home_resp)
-
-            logs.append(f"[HOME] Apertura {ENTRY_URL} ...")
-            try:
-                page.goto(ENTRY_URL, wait_until="networkidle", timeout=30000)
-                page.wait_for_timeout(4000)
-            except Exception as e:
-                logs.append(f"[HOME] Nota: {type(e).__name__}")
-
-            page.close()
-
             matches = []
             for b in live_blobs:
-                matches.extend(build_matches_from_live_blob(b, logs))
+                matches.extend(build_matches_from_blob(b, player_origin, logs))
 
-            # Apre ciascun evento ricostruito e cattura canali italiani (DZ IT, SKY, DAZN) + stream m3u8
-            for idx_m, m in enumerate(matches[:45], 1):
+            # Deduplica eventi per URL
+            unique_matches = []
+            seen_ev = set()
+            for m in matches:
+                if m["url"] not in seen_ev:
+                    seen_ev.add(m["url"])
+                    unique_matches.append(m)
+
+            for idx_m, m in enumerate(unique_matches[:45], 1):
                 ev_page = context.new_page()
                 captured_m3u8 = []
                 api_tokens = []
@@ -273,14 +312,13 @@ def main():
                 ev_page.on("response", on_ev_resp)
 
                 try:
-                    ev_page.goto(m["url"], wait_until="networkidle", timeout=25000)
-                    ev_page.wait_for_timeout(3500)
+                    ev_page.goto(m["url"], wait_until="domcontentloaded", timeout=25000)
+                    ev_page.wait_for_timeout(4000)
                 except Exception as e:
                     logs.append(f"[EVENTO {idx_m}] Errore {m['title']}: {type(e).__name__}")
                     ev_page.close()
                     continue
 
-                # Cerca pulsanti visibili nel DOM (se non andato su about:blank)
                 visible_channels = []
                 it_buttons = []
                 if ev_page.url != "about:blank":
