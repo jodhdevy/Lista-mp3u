@@ -1,9 +1,10 @@
-ORA SCANSIONE (IT): 2026-12-15 21:17 (Filtro: tutta la giornata)
+ORA SCANSIONE (IT): 2026-12-16 07:07 (Filtro: tutta la giornata)
 MIRROR USATO: https://thedaddy.li
 CANALI LIVE RILEVATI: 0
-EVENTI LIVE ITALIANI: 13 (con titolo: 13, di cui extra da 24/7: 0, solo canale: 0)
+EVENTI LIVE ITALIANI: 21 (con titolo: 21, di cui extra da 24/7: 0, solo canale: 0)
   - [ID 1233] 21:00 ⚽ Coppa Italia : Bologna 🇮🇹 vs Palermo 🇮🇹 (Event SD Stream - ID 1233)
   - [ID 854] 21:00 ⚽ Coppa Italia : Bologna 🇮🇹 vs Palermo 🇮🇹 (Italia 1 Italy - ID 854)
+  - [ID 854] 21:00 ⚽ Coppa Italia : Napoli 🇮🇹 vs Fiorentina 🇮🇹 (Italia 1 - ID 854)
   - [ID 4105] 21:00 ⚽ Coppa Italia : Bologna 🇮🇹 vs Palermo 🇮🇹 (Backup Stream - ID 4105)
   - [ID 4107] 21:00 ⚽ Coppa Italia : Bologna 🇮🇹 vs Palermo 🇮🇹 (Backup Stream - ID 4107)
   - [ID 4119] 21:00 ⚽ Coppa Italia : Bologna 🇮🇹 vs Palermo 🇮🇹 (Backup Stream - ID 4119)
@@ -14,7 +15,14 @@ EVENTI LIVE ITALIANI: 13 (con titolo: 13, di cui extra da 24/7: 0, solo canale: 
   - [ID 1220] 20:30 🏀 Euroleague : Virtus Bologna 🇮🇹 vs Lyon-Villeurbanne 🇫🇷 (Event SD Stream - ID 1220)
   - [ID 1214] 19:30 🏀 Eurocup : Tortona 🇮🇹 vs Aris 🇬🇷 (Event SD Stream - ID 1214)
   - [ID 461] 02:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Uno IT - ID 461)
+  - [ID 461] 18:00 🏐 Champions League Women : Rzeszow W 🇵🇱 vs Conegliano W 🇮🇹 (Sky Sport Uno IT - ID 461)
+  - [ID 461] 20:30 🏐 Champions League Women : Novara W 🇮🇹 vs Dresdner SC W 🇩🇪 (Sky Sport Uno IT - ID 461)
   - [ID 875] 02:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Basket IT - ID 875)
+  - [ID 875] 03:30 🏀 NBA : Los Angeles Lakers 🇺🇸 vs Minnesota Timberwolves 🇺🇸 (Sky Sport Basket IT - ID 875)
+  - [ID 882] 20:00 🏀 Serie A2 : Fortitudo Bologna 🇮🇹 vs Pesaro 🇮🇹 (Rai Sport 1 IT - ID 882)
+  - [ID 460] 18:00 🏐 Champions League Women : Rzeszow W 🇵🇱 vs Conegliano W 🇮🇹 (Sky Sport Max IT - ID 460)
+  - [ID 460] 20:30 🏐 Champions League Women : Novara W 🇮🇹 vs Dresdner SC W 🇩🇪 (Sky Sport Max Italy - ID 460)
+  - [ID 462] 20:30 🤽 LEN Champions League : Pro Recco 🇮🇹 vs Radnicki 🇷🇸 (Sky Sport Arena Italy - ID 462)
 CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
   * [ID 857] 20 Mediaset Italy
   * [ID 877] DAZN ZONA Italy
