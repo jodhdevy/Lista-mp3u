@@ -12,10 +12,11 @@ TARGET_URL = "https://geil.to/#/channels"
 OUTPUT_FILE = "italia.m3u"
 DEBUG_FILE = "debug.txt"
 
-SCHEDULE_URLS = [
-    "https://thedaddy.li/schedule/schedule-generated.json",
-    "https://dlhd.pk/schedule/schedule-generated.json",
-    "https://dlhd.st/schedule/schedule-generated.json",
+SCHEDULE_MIRRORS = [
+    "https://thedaddy.li",
+    "https://dlhd.pk",
+    "https://dlhd.st",
+    "https://thedaddy.pk",
 ]
 GUIDA_SPORT_URL = "https://www.staseraintv.com/programmi_tv_sport.html"
 
@@ -77,6 +78,8 @@ def clean(val) -> str:
 
 def sanitize_event_text(val: str) -> str:
     txt = re.sub(r"\(?\bID\s*:?\s*\d+\)?", "", str(val or ""), flags=re.I)
+    txt = re.sub(r"^(?:LIVE\s*[•|\-:]?\s*|[▼▶►▾▸>v]\s+)+", "", txt, flags=re.I)
+    txt = re.sub(r"\s*[▼▶►▾▸>v]$", "", txt)
     return clean(txt)
 
 
@@ -126,6 +129,16 @@ def is_italian_channel_name(name: str) -> bool:
     if has_it:
         return True
     return any(re.search(r"\b" + re.escape(brand) + r"\b", low) for brand in ITALIAN_DOMESTIC)
+
+
+def is_generic_stream_label(ch_name: str) -> bool:
+    return bool(
+        re.match(
+            r"^(?:(?:channel|ch|stream|link|hd|sd)\s*#?\d+(?:\s*-\s*channel)?|backup\s*stream(?:\s*\d+)?|event\s*(?:sd|hd)\s*stream(?:\s*\d+)?)$",
+            ch_name.strip(),
+            re.I,
+        )
+    )
 
 
 def parse_schedule_date(date_header: str):
@@ -178,10 +191,8 @@ def is_today_event(dt_rome: datetime, now_rome: datetime) -> bool:
     today = now_rome.date()
     if dt_rome.date() == today:
         return True
-    # Eventi serali odierni che sforano dopo mezzanotte (00:00 - 02:59 ora italiana)
     if dt_rome.date() == (today + timedelta(days=1)) and dt_rome.hour < 3:
         return True
-    # Se lo script gira tra 00:00 e 02:59, mantiene i match iniziati nella tarda serata precedente
     if now_rome.hour < 3 and dt_rome.date() == (today - timedelta(days=1)) and dt_rome.hour >= 21:
         return True
     return False
@@ -193,7 +204,7 @@ def walk_schedule_json(obj, out_events: list, now_rome: datetime, date_ctx: str 
             walk_schedule_json(item, out_events, now_rome, date_ctx)
     elif isinstance(obj, dict):
         ch_lists = []
-        for key in ("channels", "channels2", "streams", "links", "servers", "sources"):
+        for key in ("channels", "channels2", "streams", "links", "servers", "sources", "items"):
             val = obj.get(key)
             if isinstance(val, list):
                 ch_lists.extend(val)
@@ -207,6 +218,8 @@ def walk_schedule_json(obj, out_events: list, now_rome: datetime, date_ctx: str 
             or obj.get("name")
             or obj.get("game")
             or obj.get("fixture")
+            or obj.get("event_name")
+            or obj.get("match_name")
         )
         event_time = str(obj.get("time") or obj.get("start_time") or obj.get("kickoff") or "").strip()
         local_date = str(obj.get("date") or obj.get("day") or date_ctx or "").strip()
@@ -220,7 +233,7 @@ def walk_schedule_json(obj, out_events: list, now_rome: datetime, date_ctx: str 
                     if not isinstance(ch, dict):
                         continue
                     c_name = sanitize_event_text(ch.get("channel_name") or ch.get("name") or ch.get("title") or "")
-                    if c_name and is_italian_channel_name(c_name):
+                    if c_name and not is_generic_stream_label(c_name) and is_italian_channel_name(c_name):
                         out_events.append({
                             "time": hhmm,
                             "dt": dt_rome,
@@ -234,51 +247,180 @@ def walk_schedule_json(obj, out_events: list, now_rome: datetime, date_ctx: str 
                 walk_schedule_json(v, out_events, now_rome, next_date)
 
 
-def fetch_today_sports_events(now_rome: datetime, errors: list, browser=None) -> list:
+def fetch_today_sports_events(now_rome: datetime, schedule_logs: list, errors: list, browser=None) -> list:
     events = []
 
-    # 1. Palinsesto JSON sportivo
-    for url in SCHEDULE_URLS:
-        try:
-            r = requests.get(url, headers=HTTP_HEADERS, timeout=20)
-            if r.status_code == 200 and r.text.strip().startswith(("{", "[")):
-                walk_schedule_json(r.json(), events, now_rome)
-                if events:
-                    break
-        except Exception as e:
-            errors.append(f"Schedule JSON ({url}): {e}")
-
-    # Fallback con Playwright se i mirror JSON erano protetti da Cloudflare
-    if not events and browser is not None:
-        for url in SCHEDULE_URLS:
+    # 1. Palinsesto live da thedaddy / dlhd (intercettazione XHR + lettura DOM come generate_dlhd.py)
+    if browser is not None:
+        for mirror in SCHEDULE_MIRRORS:
+            mirror_events = []
             try:
-                sp_page = browser.new_page(locale="it-IT")
-                resp = sp_page.goto(url, wait_until="domcontentloaded", timeout=20000)
-                if resp and resp.status < 400:
-                    body_txt = sp_page.evaluate("() => document.body ? document.body.innerText : ''").strip()
-                    if body_txt.startswith(("{", "[")):
-                        walk_schedule_json(json.loads(body_txt), events, now_rome)
+                sp_page = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
+
+                def on_sched_resp(resp):
+                    u = resp.url.lower()
+                    if not any(d in u for d in ("thedaddy", "dlhd", "dlstreams", "dlive")):
+                        return
+                    if any(u.endswith(e) for e in (".css", ".png", ".jpg", ".svg", ".woff2", ".ico", ".js")):
+                        return
+                    try:
+                        raw_txt = resp.text().strip()
+                        if raw_txt.startswith(("{", "[")):
+                            walk_schedule_json(json.loads(raw_txt), mirror_events, now_rome)
+                    except Exception:
+                        pass
+
+                sp_page.on("response", on_sched_resp)
+                resp = sp_page.goto(mirror + "/", wait_until="domcontentloaded", timeout=25000)
+                status = resp.status if resp else 0
+                if not resp or status >= 400:
+                    schedule_logs.append(f"[MIRROR] {mirror} -> HTTP {status}")
+                    sp_page.close()
+                    continue
+
+                sp_page.wait_for_timeout(4500)
+
+                # Prova anche fetch diretto al JSON dalla sessione autenticata della pagina
+                sched_txt = sp_page.evaluate(
+                    f"async () => {{ try {{ const r = await fetch('{mirror}/schedule/schedule-generated.json'); return r.ok ? await r.text() : ''; }} catch (e) {{ return ''; }} }}"
+                )
+                if sched_txt.strip().startswith(("{", "[")):
+                    walk_schedule_json(json.loads(sched_txt), mirror_events, now_rome)
+
+                json_count = len(mirror_events)
+
+                # Parsing DOM degli eventi visibili in pagina
+                dom_items = sp_page.evaluate(r"""() => {
+                    const out = [];
+                    const timeRe = /\b\d{1,2}:\d{2}\b/;
+                    const pureTimeRe = /^\d{1,2}:\d{2}$/;
+                    const catRe = /^(?:all\s+.*events|soccer|football|basketball|tennis|cricket|motorsport|baseball|hockey|boxing|mma|rugby|golf|schedule|24\/7)$/i;
+
+                    function hasStreamUrl(el) {
+                        if (!el) return false;
+                        const selfHref = (el.getAttribute && el.getAttribute('href')) || '';
+                        if (/stream-\d+\.php|watch\.php|\/(?:stream|watch|cast|plus|player)\/\d+/i.test(selfHref)) {
+                            return true;
+                        }
+                        return Boolean(el.querySelector && el.querySelector('a[href*="stream-"], a[href*="watch.php"], a[href*="/stream/"], a[href*="/watch/"], a[href*="/cast/"], a[href*="/plus/"]'));
+                    }
+
+                    function extractHeader(el, targetEl) {
+                        if (!el || el === targetEl || el.contains(targetEl) || hasStreamUrl(el)) return '';
+                        const txt = (el.textContent || '').trim().replace(/\s+/g, ' ');
+                        if (!txt || txt.length > 220 || catRe.test(txt)) return '';
+                        if (txt.length >= 8 && timeRe.test(txt)) return txt;
+                        if (txt.length >= 6 && !pureTimeRe.test(txt)) {
+                            const prevSib = el.previousElementSibling;
+                            if (prevSib && !hasStreamUrl(prevSib)) {
+                                const prevTxt = (prevSib.textContent || '').trim().replace(/\s+/g, ' ');
+                                if (pureTimeRe.test(prevTxt)) return `${prevTxt} ${txt}`;
+                            }
+                            const nextSib = el.nextElementSibling;
+                            if (nextSib && !hasStreamUrl(nextSib)) {
+                                const nextTxt = (nextSib.textContent || '').trim().replace(/\s+/g, ' ');
+                                if (pureTimeRe.test(nextTxt)) return `${nextTxt} ${txt}`;
+                            }
+                        }
+                        return '';
+                    }
+
+                    function findEventTitle(el) {
+                        const directAttr = el.getAttribute('data-event') || el.getAttribute('data-match') || el.getAttribute('data-title');
+                        if (directAttr && directAttr.trim().length >= 6) return directAttr.trim();
+                        const wrap = el.closest('[data-event], [data-match], [data-title]');
+                        if (wrap && wrap !== el) {
+                            const wAttr = wrap.getAttribute('data-event') || wrap.getAttribute('data-match') || wrap.getAttribute('data-title');
+                            if (wAttr && wAttr.trim().length >= 6) return wAttr.trim();
+                        }
+                        let node = el;
+                        for (let i = 0; i < 8 && node; i++) {
+                            let prev = node.previousElementSibling;
+                            let steps = 0;
+                            while (prev && steps < 5) {
+                                const h = extractHeader(prev, el);
+                                if (h) return h;
+                                prev = prev.previousElementSibling;
+                                steps++;
+                            }
+                            const firstChild = node.firstElementChild;
+                            const hFirst = extractHeader(firstChild, el);
+                            if (hFirst) return hFirst;
+                            node = node.parentElement;
+                        }
+                        return '';
+                    }
+
+                    document.querySelectorAll('a[href], [onclick], [data-id], [data-channel], [data-stream]').forEach(el => {
+                        if (el.closest('nav, header, footer')) return;
+                        const text = (el.textContent || el.getAttribute('title') || '').trim().replace(/\s+/g, ' ');
+                        if (!text || text.length < 2) return;
+                        const evTitle = findEventTitle(el);
+                        if (evTitle) {
+                            out.push({ channel: text, eventTitle: evTitle });
+                        }
+                    });
+                    return out;
+                }""")
+
+                dom_count = 0
+                for item in dom_items:
+                    c_name = sanitize_event_text(item["channel"])
+                    ev_raw = sanitize_event_text(item["eventTitle"])
+                    if not c_name or is_generic_stream_label(c_name) or not is_italian_channel_name(c_name):
+                        continue
+                    dt_rome = parse_event_datetime(ev_raw, "", now_rome, default_uk=True)
+                    if not is_today_event(dt_rome, now_rome):
+                        continue
+                    clean_ev = re.sub(r"^\d{1,2}:\d{2}\s*", "", ev_raw).strip()
+                    hhmm = dt_rome.strftime("%H:%M") if dt_rome else ""
+                    if clean_ev and clean_ev.lower() != c_name.lower():
+                        mirror_events.append({
+                            "time": hhmm,
+                            "dt": dt_rome,
+                            "title": clean_ev,
+                            "channel": c_name,
+                        })
+                        dom_count += 1
+
                 sp_page.close()
-                if events:
+                schedule_logs.append(f"[MIRROR] {mirror} -> HTTP {status} (JSON={json_count}, DOM={dom_count})")
+                if mirror_events:
+                    events.extend(mirror_events)
                     break
             except Exception as e:
-                errors.append(f"Schedule Playwright ({url}): {e}")
+                schedule_logs.append(f"[MIRROR] {mirror} -> ERRORE: {e}")
 
-    # 2. Integrazione da Guida TV Sport Italia (orari già in Europe/Rome)
+    # 2. Integrazione da Guida TV Sport Italia (supporta sia testo sia img[alt] dei canali)
     try:
         r = requests.get(GUIDA_SPORT_URL, headers=HTTP_HEADERS, timeout=20)
+        guida_count = 0
         if r.status_code == 200:
             soup = BeautifulSoup(r.text, "html.parser")
             current_channel = ""
             for tag in soup.find_all(["h2", "h3", "h4", "strong", "div", "p", "li", "tr"]):
+                # Cerca il nome del canale anche dentro eventuali loghi <img alt="...">
+                img_channel = ""
+                for img in tag.find_all("img", alt=True):
+                    alt_txt = sanitize_event_text(img.get("alt") or "")
+                    if alt_txt and is_italian_channel_name(alt_txt):
+                        img_channel = alt_txt
+                        break
+
                 txt = re.sub(r"\s+", " ", tag.get_text(" ", strip=True))
-                if not txt or len(txt) > 180:
+                if not txt and img_channel:
+                    current_channel = img_channel
                     continue
+                if not txt or len(txt) > 220:
+                    continue
+
                 if len(txt) <= 35 and is_italian_channel_name(txt) and not re.search(r"\b\d{1,2}:\d{2}\b", txt):
                     current_channel = sanitize_event_text(txt)
                     continue
-                m_prog = re.match(r"^(\d{1,2}:\d{2})\s*[-–:]?\s*(.+)$", txt)
-                if m_prog and current_channel:
+
+                ch_for_row = img_channel or current_channel
+                m_prog = re.search(r"\b(\d{1,2}:\d{2})\s*[-–:]?\s*(.+)$", txt)
+                if m_prog and ch_for_row:
                     hhmm_raw, prog_title = m_prog.group(1), sanitize_event_text(m_prog.group(2))
                     if SPORTS_KEYWORDS_REGEX.search(prog_title):
                         dt_rome = parse_event_datetime(hhmm_raw, "", now_rome, default_uk=False)
@@ -287,9 +429,12 @@ def fetch_today_sports_events(now_rome: datetime, errors: list, browser=None) ->
                                 "time": dt_rome.strftime("%H:%M") if dt_rome else hhmm_raw,
                                 "dt": dt_rome,
                                 "title": prog_title,
-                                "channel": current_channel,
+                                "channel": ch_for_row,
                             })
+                            guida_count += 1
+        schedule_logs.append(f"[GUIDA TV] {GUIDA_SPORT_URL} -> HTTP {r.status_code} (eventi={guida_count})")
     except Exception as e:
+        schedule_logs.append(f"[GUIDA TV] ERRORE: {e}")
         errors.append(f"Guida TV Sport: {e}")
 
     return events
@@ -309,23 +454,23 @@ def match_vavoo_channels(tv_channel: str, vavoo_lookup: dict) -> list:
     if not key:
         return []
     if key in vavoo_lookup:
-        return vavoo_lookup[key]
+        return vavoo_lookup[key][:3]
 
-    # Fallback: Sky Sport 251-259 -> Sky Sport Calcio se i canali numerati non sono in lista
+    # Fallback: Sky Sport 251-259 -> Sky Sport Calcio / Sky Sport Uno se i canali numerati non sono in lista
     if re.match(r"^sky sport 25\d$", key):
         for fb in ("sky sport calcio", "sky sport uno"):
             if fb in vavoo_lookup:
-                return vavoo_lookup[fb]
+                return vavoo_lookup[fb][:3]
 
     # Fallback: DAZN 1 / Zona DAZN -> primo canale DAZN disponibile su Vavoo
     if key.startswith("dazn"):
         for k, entries in vavoo_lookup.items():
             if k.startswith("dazn"):
-                return entries
+                return entries[:3]
 
     # Fallback: Sky Sport generico -> Sky Sport Uno
     if key == "sky sport" and "sky sport uno" in vavoo_lookup:
-        return vavoo_lookup["sky sport uno"]
+        return vavoo_lookup["sky sport uno"][:3]
 
     return []
 
@@ -436,7 +581,7 @@ def main():
 
     raw_count = 0
     duplicates_log = []
-    logs, errors = [], []
+    logs, schedule_logs, errors = [], [], []
     captured_urls = []
     processed_urls = set()
     fetched_cursors = set()
@@ -514,7 +659,14 @@ def main():
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+            browser = p.chromium.launch(
+                headless=True,
+                args=[
+                    "--no-sandbox",
+                    "--disable-dev-shm-usage",
+                    "--disable-blink-features=AutomationControlled",
+                ],
+            )
             page = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
 
             def on_resp(res):
@@ -538,7 +690,6 @@ def main():
                     page.wait_for_timeout(3000)
                     break
 
-            # Scorre fino a fine pagina o finché non si raggiunge il totale
             idle_scrolls = 0
             for _ in range(30):
                 if no_more_data or (api_total is not None and len(unique) >= api_total):
@@ -577,7 +728,6 @@ def main():
                 if raw:
                     process_payload("FETCH", base_url, raw)
 
-            # Continua con i cursori finché ci sono nuovi canali, fino al totale o a fine catalogo
             steps = 0
             while pending_cursors and not no_more_data and steps < 30:
                 if api_total is not None and len(unique) >= api_total:
@@ -595,8 +745,7 @@ def main():
                     break
                 process_payload(f"CURSOR={cur}", next_url, raw)
 
-            # Estrae gli eventi sportivi di oggi e li abbina ai canali Vavoo appena raccolti
-            today_events = fetch_today_sports_events(now_rome, errors, browser=browser)
+            today_events = fetch_today_sports_events(now_rome, schedule_logs, errors, browser=browser)
             browser.close()
     except Exception:
         errors.append(traceback.format_exc())
@@ -637,13 +786,11 @@ def main():
     nl = chr(10)
     m3u = ["#EXTM3U"]
 
-    # Nuova categoria/pagina con gli eventi sportivi live di oggi sui canali Vavoo
     for item in live_sport_entries:
         n, lg = item["name"], item["logo"]
         m3u.append(f'#EXTINF:-1 tvg-name="{n}" tvg-logo="{lg}" group-title="Eventi Live Vavoo",{n}')
         m3u.append(item["url"])
 
-    # Lista completa dei canali Vavoo Italia
     for ch in unique:
         n, lg = ch["name"], ch["logo"]
         m3u.append(f'#EXTINF:-1 tvg-name="{n}" tvg-logo="{lg}" group-title="Italy",{n}')
@@ -660,6 +807,7 @@ def main():
     ]
     if api_total is not None:
         dbg.append(f"TOTALE DICHIARATO DAL SITO/API: {api_total}")
+    dbg += ["--- FONTI PALINSESTO SPORT ---"] + (schedule_logs if schedule_logs else ["Nessun log palinsesto"])
     dbg += ["--- EVENTI LIVE VAVOO (OGGI) ---"]
     if live_sport_entries:
         dbg += [f"  - {e['name']} -> {e['url']}" for e in live_sport_entries]
