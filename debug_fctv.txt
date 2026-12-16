@@ -1,7 +1,7 @@
-ORA SCANSIONE (IT): 2026-12-16 20:45
+ORA SCANSIONE (IT): 2026-12-16 21:01
 LIVE ITALIANE TROVATE: 0
 --- LOG DETTAGLIATO ---
-[ENTRY] Apertura https://www.fctv33go.me/it ...
-[ENTRY] Apertura https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/ ...
-[PROTO] Totale partite live ricostruite su https://nadia05bp.hjhf42ballooni4myqoterm.sbs: 0
+[HOME] Apertura https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/ ...
+[HOME] status=200 | final_url=about:blank | title='' | html_len=39
+[HOME] Link totali nel DOM: 0 | Link eventi trovati: 0
 --- EVENTI ESTRATTI ---
