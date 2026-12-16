@@ -186,7 +186,9 @@ def load_logos_map() -> dict:
 def find_channel_logo(channel_name: str, logos_map: dict, existing_logo: str = "") -> str:
     if existing_logo and existing_logo.startswith("http"):
         return existing_logo
-    key = normalize_channel_key(channel_name)
+
+    base_name = re.sub(r"\s*[-–]\s*\d+$", "", str(channel_name or "")).strip()
+    key = normalize_channel_key(base_name) or normalize_channel_key(channel_name)
     if not key:
         return ""
     if key in logos_map:
@@ -217,12 +219,6 @@ def parse_rome_time(time_str: str, now_rome: datetime):
 
 
 def detect_heading_day_status(heading_text: str, now_rome: datetime) -> str:
-    """
-    Restituisce:
-    - 'today' se l'intestazione indica chiaramente oggi o la data odierna
-    - 'other' se indica chiaramente un altro giorno (domani, altro giorno della settimana o altra data)
-    - 'neutral' se non specifica alcun giorno
-    """
     low = clean(heading_text).lower()
     if not low:
         return "neutral"
@@ -232,7 +228,6 @@ def detect_heading_day_status(heading_text: str, now_rome: datetime) -> str:
     today_day_name_alt = WEEKDAY_NAMES[today.weekday() * 2 + 1]
     month_name = next((k for k, v in ITALIAN_MONTHS.items() if v == today.month), "")
 
-    # Controlla date esplicite GG mese (es. "16 dicembre" o "20 dicembre")
     m_date = re.search(
         r"\b(\d{1,2})\s+(" + "|".join(ITALIAN_MONTHS.keys()) + r")\b",
         low,
@@ -244,7 +239,6 @@ def detect_heading_day_status(heading_text: str, now_rome: datetime) -> str:
             return "today"
         return "other"
 
-    # Controlla date numeriche GG/MM o GG-MM
     m_num_date = re.search(r"\b(\d{1,2})[/-](\d{1,2})(?:[/-]\d{2,4})?\b", low)
     if m_num_date:
         d_val, m_val = int(m_num_date.group(1)), int(m_num_date.group(2))
@@ -377,10 +371,7 @@ def fetch_oasport_events(now_rome: datetime, schedule_logs: list, browser=None) 
 def parse_italian_article_schedule(html: str, source_name: str, now_rome: datetime) -> list:
     events = []
     soup = BeautifulSoup(html, "html.parser")
-
-    # Assume 'today' finché non viene incontrata un'intestazione di un altro giorno (es. domani / sabato / domenica)
     current_day_status = "today"
-    skipped_other_day = 0
 
     for tag in soup.find_all(["h1", "h2", "h3", "h4", "tr", "li", "p"]):
         if tag.name in ("h1", "h2", "h3", "h4"):
@@ -398,10 +389,7 @@ def parse_italian_article_schedule(html: str, source_name: str, now_rome: dateti
             row_day_st = detect_heading_day_status(row_joined, now_rome)
             if row_day_st in ("today", "other"):
                 current_day_status = row_day_st
-            if current_day_status == "other":
-                skipped_other_day += 1
-                continue
-            if len(cols) < 2:
+            if current_day_status == "other" or len(cols) < 2:
                 continue
 
             time_idx = next((i for i, c in enumerate(cols) if re.match(r"^\d{1,2}[:.]\d{2}$", c)), None)
@@ -433,7 +421,6 @@ def parse_italian_article_schedule(html: str, source_name: str, now_rome: dateti
             txt = clean(tag.get_text(" ", strip=True))
             if not txt:
                 continue
-            # Se un paragrafo/voce non ha orario iniziale ma dichiara un altro giorno, aggiorna lo stato
             m = re.match(r"^(\d{1,2}[:.]\d{2})\s*[-–:]?\s*(.+)$", txt)
             if not m:
                 line_day_st = detect_heading_day_status(txt, now_rome)
@@ -441,12 +428,9 @@ def parse_italian_article_schedule(html: str, source_name: str, now_rome: dateti
                     current_day_status = line_day_st
                 continue
 
-            if current_day_status == "other":
-                skipped_other_day += 1
+            if current_day_status == "other" or len(txt) < 12 or len(txt) > 220:
                 continue
 
-            if len(txt) < 12 or len(txt) > 220:
-                continue
             dt_rome, hhmm = parse_rome_time(m.group(1), now_rome)
             rest = m.group(2)
             channels = extract_tv_channels(rest)
@@ -475,10 +459,8 @@ def parse_italian_article_schedule(html: str, source_name: str, now_rome: dateti
 def fetch_today_sports_events(now_rome: datetime, schedule_logs: list, browser=None) -> list:
     events = []
 
-    # 1. OA Sport RSS (tutti gli sport italiani di oggi)
     events.extend(fetch_oasport_events(now_rome, schedule_logs, browser=browser))
 
-    # 2. Superscommesse (tabella calcio in TV oggi)
     st_sc, html_sc = fetch_html_with_fallback(SUPERSCOMMESSE_URL, browser=browser)
     if html_sc:
         sc_events = parse_italian_article_schedule(html_sc, "Superscommesse", now_rome)
@@ -487,7 +469,6 @@ def fetch_today_sports_events(now_rome: datetime, schedule_logs: list, browser=N
     else:
         schedule_logs.append(f"[SUPERSCOMMESSE] HTTP {st_sc} (eventi=0)")
 
-    # 3. Goal.com Italia (guida TV calcio filtrata sulla data di oggi)
     st_goal, html_goal = fetch_html_with_fallback(GOAL_IT_URL, browser=browser)
     if html_goal:
         goal_events = parse_italian_article_schedule(html_goal, "Goal.com IT", now_rome)
