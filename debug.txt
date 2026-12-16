@@ -1,9 +1,9 @@
-ORA SCANSIONE (IT): 2026-12-16 10:10
-CANALI ITALIANI UNICI ESTRATTI: 443 | LOGHI IN DIZIONARIO: 482
-TOTALE GREZZO LETTO: 443 | DOPPIONI RIMOSSI: 0
-EVENTI SPORTIVI RILEVATI OGGI: 152 | ABBINATI A VAVOO: 64 (con logo: 64)
+ORA SCANSIONE (IT): 2026-12-16 10:29
+CANALI ITALIANI UNICI ESTRATTI: 454 | LOGHI IN DIZIONARIO: 476
+TOTALE GREZZO LETTO: 454 | DOPPIONI RIMOSSI: 0
+EVENTI SPORTIVI RILEVATI OGGI: 124 | ABBINATI A VAVOO: 47 (con logo: 47)
 --- FONTI PALINSESTO SPORT ---
-[OA SPORT] 'Sport in tv oggi (mercoledì 16 dicembre): orari e programma. Dove vedere gli eventi in streaming' -> HTTP 200 (eventi=28)
+[OA SPORT] ERRORE parsing: mismatched tag: line 93, column 2
 [SUPERSCOMMESSE] HTTP 403 (eventi=0)
 [GOAL.COM IT] HTTP 200 (eventi=124)
 --- EVENTI LIVE VAVOO (OGGI) ---
@@ -13,9 +13,8 @@ EVENTI SPORTIVI RILEVATI OGGI: 152 | ABBINATI A VAVOO: 64 (con logo: 64)
   - 12:30 Inter U23-Casarano (Serie C) (SKY SPORT - 6) [LOGO OK] -> https://geil.to/live/play/924661659
   - 13:00 Inter-Milan (Campionato Primavera) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
   - 13:30 Brentford-Newcastle (Premier League) (SKY SPORT - 6) [LOGO OK] -> https://geil.to/live/play/924661659
-  - 13:30 Freccette Paddy Power World Darts Championship: primo turno (sessione pomeridiana) – Diretta streaming su DAZN. (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
   - 14:00 Cesena-Inter (Campionato Primavera) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
-  - 14:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione del pomeriggio) – Diretta tv su Eurosport1 HD fino alle 18:00; in streaming su Discovery+ HBO Max e su DAZN. (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
+  - 14:00 Siviglia-Racing Santander (Liga) (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
   - 14:30 Pianese-Spezia (Serie C) (SKY SPORT - 6) [LOGO OK] -> https://geil.to/live/play/924661659
   - 15:00 Bologna-Cesena (Campionato Primavera) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
   - 15:00 Brighton-Ipswich (Premier League) (SKY SPORT - 6) [LOGO OK] -> https://geil.to/live/play/924661659
@@ -24,55 +23,39 @@ EVENTI SPORTIVI RILEVATI OGGI: 152 | ABBINATI A VAVOO: 64 (con logo: 64)
   - 16:00 Atalanta-Juventus (Campionato Primavera) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
   - 16:00 Manchester City-Hull (Premier League) (SKY SPORT - 6) [LOGO OK] -> https://geil.to/live/play/924661659
   - 16:15 Valencia-Espanyol (Liga) (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
-  - 17:00 Calcio Coppa Intercontinentale 2026: finale Paris Saint-Germain vs Mamelodi Sundowns – Diretta streaming su DAZN. (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
+  - 17:00 PSG-Mamelodi Sundowns (Finale Coppa Intercontinentale) (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
   - 17:15 Empoli-Sampdoria (Serie B) (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
   - 17:30 Audace Cerignola-Bari (Serie C) (SKY SPORT - 6) [LOGO OK] -> https://geil.to/live/play/924661659
-  - 17:30 Basket EuroCup 2026-2027: Türk Telekom Ankara vs Reyer Venezia – Diretta tv su Sky Sport Arena (204); in streaming su NOW. (SKY SPORT ARENA - 6) [LOGO OK] -> https://geil.to/live/play/3007400791
-  - 17:30 Basket EuroCup 2026-2027: Türk Telekom Ankara vs Reyer Venezia – Diretta tv su Sky Sport Arena (204); in streaming su NOW. (SKY SPORT ARENA - 7) [LOGO OK] -> https://geil.to/live/play/2555960713
-  - 17:30 Curling Grand Slam of Curling KIOTI Players’ Cup a Kingston (Canada): girone draw 5 – Diretta streaming su DAZN e su Rock Channel. (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
   - 18:00 Genoa-Udinese (Serie A) (SKY SPORT - 6) [LOGO OK] -> https://geil.to/live/play/924661659
   - 18:00 Genoa-Udinese (Serie A) (SKY SPORT CALCIO - 6) [LOGO OK] -> https://geil.to/live/play/1665920101
   - 18:00 Genoa-Udinese (Serie A) (SKY SPORT CALCIO - 7) [LOGO OK] -> https://geil.to/live/play/449990998
+  - 18:00 Milan-Como (Serie A) (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
   - 18:00 Milan-Parma (Campionato Primavera) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
-  - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano – Diretta tv su Sky Sport Uno (201) Sky Sport Max (206); in streaming su DAZN e su NOW. (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
-  - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano – Diretta tv su Sky Sport Uno (201) Sky Sport Max (206); in streaming su DAZN e su NOW. (SKY SPORT MAX - 6) [LOGO OK] -> https://geil.to/live/play/2066326916
-  - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano – Diretta tv su Sky Sport Uno (201) Sky Sport Max (206); in streaming su DAZN e su NOW. (SKY SPORT UNO - 6) [LOGO OK] -> https://geil.to/live/play/210669162
-  - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano – Diretta tv su Sky Sport Uno (201) Sky Sport Max (206); in streaming su DAZN e su NOW. (SKY SPORT UNO - 7) [LOGO OK] -> https://geil.to/live/play/3192996672
   - 18:30 Al Fayha-Al Nassr (Saudi League) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
   - 18:30 Frosinone-Lazio (Serie A) (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
   - 18:30 Frosinone-Lazio (Serie A) (SKY SPORT - 6) [LOGO OK] -> https://geil.to/live/play/924661659
   - 18:30 Frosinone-Lazio (Serie A) (SKY SPORT CALCIO - 6) [LOGO OK] -> https://geil.to/live/play/1665920101
   - 18:30 Frosinone-Lazio (Serie A) (SKY SPORT CALCIO - 7) [LOGO OK] -> https://geil.to/live/play/449990998
-  - 19:00 Basket EuroCup 2026-2027: Chemnitz vs Aquila Trento – Diretta tv su Sky Sport 251; in streaming su NOW. (SKY SPORT CALCIO - 6) [LOGO OK] -> https://geil.to/live/play/1665920101
-  - 19:00 Basket EuroCup 2026-2027: Chemnitz vs Aquila Trento – Diretta tv su Sky Sport 251; in streaming su NOW. (SKY SPORT CALCIO - 7) [LOGO OK] -> https://geil.to/live/play/449990998
-  - 19:00 Calcio Copa del Rey (sedicesimi di finale): Castellón vs Albacete – Diretta streaming su DAZN. (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
-  - 19:15 Hockey su ghiaccio win2day ICE Hockey League: Olimpija Ljubljana vs Milano – Diretta streaming su DAZN e su SportEurope.TV. (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
+  - 19:00 Reus-Real Sociedad (Coppa del Re) (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
   - 19:30 Ascoli-Modena (Serie B) (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
   - 19:30 Schalke 04-Borussia Monchengladbach (Bundesliga) (SKY SPORT - 6) [LOGO OK] -> https://geil.to/live/play/924661659
   - 19:45 Rio Ave-Benfica (Campionato portoghese) (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
-  - 20:00 Freccette Paddy Power World Darts Championship: primo turno (sessione serale) – Diretta streaming su DAZN. (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
-  - 20:15 Basket Eurolega 2026-2027: Panathinaikos vs Crvena Zvezda – Diretta tv su Sky Sport 252; in streaming su NOW. (SKY SPORT CALCIO - 6) [LOGO OK] -> https://geil.to/live/play/1665920101
-  - 20:15 Basket Eurolega 2026-2027: Panathinaikos vs Crvena Zvezda – Diretta tv su Sky Sport 252; in streaming su NOW. (SKY SPORT CALCIO - 7) [LOGO OK] -> https://geil.to/live/play/449990998
   - 20:30 Team Altamura-Salernitana (Serie C) (SKY SPORT - 6) [LOGO OK] -> https://geil.to/live/play/924661659
-  - 20:30 Volley femminile Champions League 2026-2027: Novara vs Dresda – Diretta tv su Sky Sport Uno (201) e Sky Sport Max (206); in streaming su DAZN e su NOW. (SKY SPORT MAX - 6) [LOGO OK] -> https://geil.to/live/play/2066326916
-  - 20:30 Volley femminile Champions League 2026-2027: Novara vs Dresda – Diretta tv su Sky Sport Uno (201) e Sky Sport Max (206); in streaming su DAZN e su NOW. (SKY SPORT UNO - 6) [LOGO OK] -> https://geil.to/live/play/210669162
-  - 20:30 Volley femminile Champions League 2026-2027: Novara vs Dresda – Diretta tv su Sky Sport Uno (201) e Sky Sport Max (206); in streaming su DAZN e su NOW. (SKY SPORT UNO - 7) [LOGO OK] -> https://geil.to/live/play/3192996672
-  - 20:30 Volley Mondiale per Club FIVB maschile a Katowice (girone B): Perugia vs Al Ahly – Diretta streaming su DAZN e su VBTV. (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
+  - 20:30 Verona-Cremonese (Serie B) (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
   - 20:45 Lecce-Inter (Serie A) (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
   - 20:45 Roma-Juventus (Serie A) (SKY SPORT - 6) [LOGO OK] -> https://geil.to/live/play/924661659
   - 20:45 Roma-Juventus (Serie A) (SKY SPORT CALCIO - 6) [LOGO OK] -> https://geil.to/live/play/1665920101
   - 20:45 Roma-Juventus (Serie A) (SKY SPORT CALCIO - 7) [LOGO OK] -> https://geil.to/live/play/449990998
+  - 21:00 Arosa-Atletico Madrid (Coppa del Re) (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
   - 21:00 Atalanta-Mjallby (Conference League) (SKY SPORT UNO - 6) [LOGO OK] -> https://geil.to/live/play/210669162
   - 21:00 Atalanta-Mjallby (Conference League) (SKY SPORT UNO - 7) [LOGO OK] -> https://geil.to/live/play/3192996672
-  - 21:00 Calcio Copa del Rey (sedicesimi di finale): Arosa vs Atlético Madrid – Diretta streaming su DAZN. (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
-  - 21:00 Calcio Coppa Italia 2026-2027 (ottavi di finale): Napoli vs Fiorentina – Diretta tv su Italia 1; in streaming su Mediaset Infinity e su Sportmediaset.it. (ITALIA 1 - 6) [LOGO OK] -> https://geil.to/live/play/663536394
   - 21:00 Diretta Gol Conference League (SKY SPORT - 6) [LOGO OK] -> https://geil.to/live/play/924661659
+  - 21:00 Napoli-Fiorentina (Coppa Italia) (ITALIA 1 - 6) [LOGO OK] -> https://geil.to/live/play/663536394
   - 21:00 Panathinaikos-Brighton (Conference League) (SKY SPORT CALCIO - 6) [LOGO OK] -> https://geil.to/live/play/1665920101
   - 21:00 Panathinaikos-Brighton (Conference League) (SKY SPORT CALCIO - 7) [LOGO OK] -> https://geil.to/live/play/449990998
-  - 21:30 Curling Grand Slam of Curling KIOTI Players’ Cup a Kingston (Canada): girone draw 6 – Diretta streaming su DAZN e su Rock Channel. (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
   - 21:45 Famalicao-Porto (Campionato portoghese) (DAZN 1 - 6) [LOGO OK] -> https://geil.to/live/play/1376440573
 --- ENDPOINT ---
 [200] (+300 nuovi, 0 doppioni, totale=300, nextCursor=300) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
-[200] (+143 nuovi, 0 doppioni, totale=443, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
+[200] (+154 nuovi, 0 doppioni, totale=454, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
 --- DOPPIONI RIMOSSI (primi 50) ---
 Nessun doppione trovato
