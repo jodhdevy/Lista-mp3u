@@ -1,9 +1,10 @@
 import json
 import re
 import traceback
+from urllib.parse import quote, urljoin
 from datetime import datetime, timedelta
-from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
+import requests
 from playwright.sync_api import sync_playwright
 
 EMBED_DOMAIN = "https://thedaddy.li"
@@ -25,6 +26,48 @@ DEBUG_FILE = "debug_dlhd.txt"
 
 ROME_TZ = ZoneInfo("Europe/Rome")
 UK_TZ = ZoneInfo("Europe/London")
+
+HTTP_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        " (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
+}
+
+DEFAULT_LOGOS = {
+    "sky sport uno": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png",
+    "sky sport calcio": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png",
+    "sky sport max": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-max-it.png",
+    "sky sport arena": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-arena-it.png",
+    "sky sport f1": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-f1-it.png",
+    "sky sport motogp": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-motogp-it.png",
+    "sky sport tennis": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-tennis-it.png",
+    "sky sport nba": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-nba-it.png",
+    "sky sport basket": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-nba-it.png",
+    "sky sport golf": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-golf-it.png",
+    "sky sport 24": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-24-it.png",
+    "sky sport": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png",
+    "dazn": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png",
+    "eurosport 1": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png",
+    "eurosport 2": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png",
+    "rai 1": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-1-it.png",
+    "rai 2": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-2-it.png",
+    "rai 3": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-3-it.png",
+    "rai sport": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-sport-it.png",
+    "canale 5": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/canale-5-it.png",
+    "italia 1": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/italia-1-it.png",
+    "italia 2": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/italia-2-it.png",
+    "rete 4": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rete-4-it.png",
+    "la7": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/la7-it.png",
+    "tv8": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/tv8-it.png",
+    "nove": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/nove-it.png",
+    "20 mediaset": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/20-mediaset-it.png",
+    "cielo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/cielo-it.png",
+    "supertennis": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/super-tennis-it.png",
+    "sportitalia": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sport-italia-it.png",
+    "solocalcio": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sport-italia-it.png",
+}
 
 ITALIAN_DOMESTIC = (
     "rai 1", "rai 2", "rai 3", "rai 4", "rai 5", "rai1", "rai2", "rai3",
@@ -97,9 +140,90 @@ MONTH_MAP = {
     "dec": 12, "december": 12,
 }
 
+_BADGE_CACHE: dict[str, str] = {}
+
+NOISE_PREFIXES_REGEX = re.compile(
+    r"^(?:calcio|basket|volley(?:\s+femminile|\s+maschile)?|snooker|tennis|golf|f1|motogp|nba|nhl|nfl)\s+",
+    re.I,
+)
+
+COMPETITION_TAIL_REGEX = re.compile(
+    r"\s*(?:\([^)]*\)|–\s*diretta\b.*|campionato\s+primavera.*|serie\s+[abci].*|coppa\s+italia.*|champions\s+league.*|europa\s+league.*|conference\s+league.*|eurocup.*|eurolega.*|saudi\s+league.*|ottavi\s+di\s+finale.*|quarti\s+di\s+finale.*|semifinale.*|finale.*)$",
+    re.I,
+)
+
+TEAM_SUFFIX_CLEAN_REGEX = re.compile(
+    r"\b(?:fc|cf|ac|as|ss|us|ssd|bc|kk|hc|sc|u19|u21|u23|w|women|femminile)\b",
+    re.I,
+)
+
+
+def clean_team_name(raw_team: str) -> str:
+    t = str(raw_team or "").strip()
+    t = re.sub(r"^\d{1,2}[:.]\d{2}\s+", "", t)
+    t = COMPETITION_TAIL_REGEX.sub("", t).strip()
+    t = TEAM_SUFFIX_CLEAN_REGEX.sub(" ", t)
+    t = re.sub(r"\s+", " ", t).strip(" -–|/.,:")
+    return t
+
+
+def extract_teams(event_title: str) -> tuple[str, str] | None:
+    txt = str(event_title or "").strip()
+    txt = re.sub(r"^\d{1,2}[:.]\d{2}\s+", "", txt)
+    txt = NOISE_PREFIXES_REGEX.sub("", txt)
+    txt = COMPETITION_TAIL_REGEX.sub("", txt).strip()
+
+    parts = re.split(r"\s+(?:vs\.?|v|x|@)\s+|\s+[-–]\s+", txt, maxsplit=1, flags=re.I)
+    if len(parts) != 2:
+        return None
+
+    team_a = clean_team_name(parts[0])
+    team_b = clean_team_name(parts[1])
+    if len(team_a) < 2 or len(team_b) < 2:
+        return None
+    return team_a, team_b
+
+
+def fetch_team_badge_url(team_name: str, timeout: int = 8) -> str:
+    key = team_name.lower().strip()
+    if not key:
+        return ""
+    if key in _BADGE_CACHE:
+        return _BADGE_CACHE[key]
+
+    url = f"https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t={quote(team_name)}"
+    try:
+        r = requests.get(url, headers=HTTP_HEADERS, timeout=timeout)
+        if r.status_code == 200:
+            data = r.json() or {}
+            teams = data.get("teams") or []
+            for item in teams:
+                badge = (item.get("strBadge") or item.get("strTeamBadge") or "").strip()
+                if badge.startswith("http"):
+                    _BADGE_CACHE[key] = badge
+                    return badge
+    except Exception:
+        pass
+
+    _BADGE_CACHE[key] = ""
+    return ""
+
+
+def get_event_logo(event_title: str, fallback_logo: str = "") -> str:
+    teams = extract_teams(event_title)
+    if not teams:
+        return fallback_logo
+
+    team_a, team_b = teams
+    for team in (team_a, team_b):
+        badge = fetch_team_badge_url(team)
+        if badge:
+            return badge
+
+    return fallback_logo
+
 
 def strip_raw_id(val: str) -> str:
-    """Pulisce il testo grezzo dal sito rimuovendo vecchi suffissi ID: xxx e prefissi sporchi."""
     txt = re.sub(r"\(?\bID\s*:?\s*\d+\)?", "", str(val or ""), flags=re.I)
     txt = re.sub(r"^(?:LIVE\s*[•|\-:]?\s*|[▼▶►▾▸>v]\s+)+", "", txt, flags=re.I)
     txt = re.sub(r"\s*[▼▶►▾▸>v]$", "", txt)
@@ -107,27 +231,41 @@ def strip_raw_id(val: str) -> str:
 
 
 def sanitize_m3u_text(val: str) -> str:
-    """Pulisce eventuali virgolette/virgole senza rimuovere il tag (ID xxx) aggiunto da noi."""
     return re.sub(r"\s+", " ", str(val or "")).replace('"', "").replace(",", " ").strip()
 
 
 def normalize_channel_key(name: str) -> str:
-    """Normalizza il nome canale per confrontare Live vs 24/7 (es. 'Sky Sport Calcio IT' == 'Sky Sport Calcio Italy')."""
     txt = strip_raw_id(name).lower()
     txt = re.sub(r"\[(?:it|ita|live(?:\s*#?\d+)?|v\d+)\]", " ", txt, flags=re.I)
     txt = re.sub(r"[^a-z0-9]+", " ", txt).strip()
     if not txt:
         return ""
 
-    # Uniforma varianti note dei canali italiani
     txt = re.sub(r"\brai\s*([1-5])\b", r"rai \1", txt)
     txt = re.sub(r"\bla\s*7\b", "la7", txt)
-    txt = re.sub(r"\bzona\s+dazn\b", "dazn zona", txt)
-    txt = re.sub(r"\bsky\s+(?:sport|calcio)\s*(?:\d+\s*)?(25[1-9])\b", r"sky sport \1", txt)
+    txt = re.sub(r"\bzona\s+dazn\b", "dazn", txt)
+    txt = re.sub(r"\bsky\s+(?:sport|calcio)\s*(?:\d+\s*)?(25[1-9])\b", r"sky sport calcio", txt)
+    txt = re.sub(r"\bsky\s+sport\s+1\b", "sky sport uno", txt)
 
     drop_tokens = {"it", "ita", "italy", "italia", "italian", "italiano", "hd", "fhd", "uhd", "4k", "sd", "tv", "channel"}
     tokens = [t for t in txt.split() if t not in drop_tokens]
     return " ".join(tokens)
+
+
+def find_channel_logo(channel_name: str) -> str:
+    key = normalize_channel_key(channel_name)
+    if not key:
+        return ""
+    if key in DEFAULT_LOGOS:
+        return DEFAULT_LOGOS[key]
+    key_no_num = re.sub(r"\s+\d+$", "", key).strip()
+    if key_no_num in DEFAULT_LOGOS:
+        return DEFAULT_LOGOS[key_no_num]
+    if key.startswith("dazn"):
+        return DEFAULT_LOGOS["dazn"]
+    if key.startswith("sky sport"):
+        return DEFAULT_LOGOS["sky sport"]
+    return ""
 
 
 def parse_schedule_date(date_header: str):
@@ -189,7 +327,6 @@ def parse_event_datetime(time_str: str, date_header: str, now_rome: datetime):
         dt_local = datetime(parsed_date.year, parsed_date.month, parsed_date.day, hour, minute, tzinfo=tz)
         return dt_local.astimezone(ROME_TZ)
 
-    # Senza data esplicita (es. palinsesto del giorno nella home), associa l'orario alla giornata odierna
     now_in_tz = now_rome.astimezone(tz)
     dt_local = now_in_tz.replace(hour=hour, minute=minute, second=0, microsecond=0)
     return dt_local.astimezone(ROME_TZ)
@@ -203,17 +340,14 @@ def format_rome_time(dt_rome: datetime, fallback_time: str) -> str:
 
 
 def is_today_event(time_str: str, date_header: str, now_rome: datetime) -> bool:
-    """Restituisce True se l'evento appartiene alla programmazione di tutta la giornata odierna."""
     dt_rome = parse_event_datetime(time_str, date_header, now_rome)
     if dt_rome is None:
         return True
     today_rome = now_rome.date()
     if dt_rome.date() == today_rome:
         return True
-    # Include eventuali eventi della serata odierna che sforano dopo mezzanotte (00:00 - 02:59 ora italiana)
     if dt_rome.date() == (today_rome + timedelta(days=1)) and dt_rome.hour < 3:
         return True
-    # Se lo script gira tra 00:00 e 02:59, mantiene anche i match iniziati nella tarda serata precedente
     if now_rome.hour < 3 and dt_rome.date() == (today_rome - timedelta(days=1)) and dt_rome.hour >= 21:
         return True
     return False
@@ -409,12 +543,10 @@ def main():
                         const txt = (el.textContent || '').trim().replace(/\s+/g, ' ');
                         if (!txt || txt.length > 220 || catRe.test(txt)) return '';
 
-                        // Caso 1: blocco unico con orario HH:MM + titolo evento
                         if (txt.length >= 8 && timeRe.test(txt)) {
                             return txt;
                         }
 
-                        // Caso 2: orario e titolo sono in due elementi fratelli adiacenti
                         if (txt.length >= 6 && !pureTimeRe.test(txt)) {
                             const prevSib = el.previousElementSibling;
                             if (prevSib && !hasStreamUrl(prevSib)) {
@@ -432,7 +564,6 @@ def main():
                             }
                         }
 
-                        // Caso 3 (fallback senza orario esplicito nel nodo): titolo partita con 'vs' o ':'
                         if (!requireTime && txt.length >= 10 && /(?:\bvs\.?\b|\bv\.?\b|:)/i.test(txt)) {
                             return txt;
                         }
@@ -440,7 +571,6 @@ def main():
                     }
 
                     function findEventTitle(el) {
-                        // 0. Attributi diretti sull'elemento o su un contenitore evento
                         const directAttr = el.getAttribute('data-event') || el.getAttribute('data-match') || el.getAttribute('data-title');
                         if (directAttr && directAttr.trim().length >= 6) return directAttr.trim();
 
@@ -450,7 +580,6 @@ def main():
                             if (wAttr && wAttr.trim().length >= 6) return wAttr.trim();
                         }
 
-                        // 1. Ricerca prioritaria di un header che contenga l'orario HH:MM
                         let node = el;
                         for (let i = 0; i < 8 && node; i++) {
                             let prev = node.previousElementSibling;
@@ -467,7 +596,6 @@ def main():
                             node = node.parentElement;
                         }
 
-                        // 2. Fallback: header immediatamente precedente con 'vs' o ':' anche senza orario
                         node = el;
                         for (let i = 0; i < 6 && node; i++) {
                             let prev = node.previousElementSibling;
@@ -566,7 +694,6 @@ def main():
     except Exception:
         errors.append(traceback.format_exc())
 
-    # Mappa dei canali italiani 24/7 fissi (e indicizzazione per nome normalizzato)
     italian_247_only = {
         ch_id: name
         for ch_id, name in channels_247.items()
@@ -578,7 +705,6 @@ def main():
         if norm_k:
             italian_247_by_norm_name.setdefault(norm_k, []).append((ch_id_247, name_247))
 
-    # Filtra gli eventi live italiani di tutta la giornata odierna (Europe/Rome)
     italian_live_with_event = []
     italian_live_without_event = []
     italian_live_channels = {}
@@ -592,14 +718,14 @@ def main():
             entry["events"].append(full_ev)
 
     def add_live_with_event(cid: str, cname: str, event_title: str):
+        ch_logo = find_channel_logo(cname)
+        ev_logo = get_event_logo(event_title, fallback_logo=ch_logo)
         label = sanitize_m3u_text(f"{event_title} ({cname} - ID {cid})")
         dedup_key = (cid, label.lower())
         if dedup_key not in seen_live_keys:
             seen_live_keys.add(dedup_key)
-            italian_live_with_event.append((cid, label))
+            italian_live_with_event.append((cid, label, ev_logo))
 
-        # Se esiste un canale 24/7 con lo stesso nome normalizzato ma ID (link) diverso,
-        # aggiungilo anche lui in Eventi Live IT con lo stesso titolo partita
         norm_k = normalize_channel_key(cname)
         if norm_k:
             for id_247, name_247 in italian_247_by_norm_name.get(norm_k, []):
@@ -609,7 +735,7 @@ def main():
                 dedup_247 = (id_247, label_247.lower())
                 if dedup_247 not in seen_live_keys:
                     seen_live_keys.add(dedup_247)
-                    italian_live_with_event.append((id_247, label_247))
+                    italian_live_with_event.append((id_247, label_247, ev_logo))
                     matched_247_debug_ids.add((id_247, label_247))
 
     for ch_id, entries in live_events_raw.items():
@@ -647,7 +773,7 @@ def main():
                 dedup_key = (ch_id, label.lower())
                 if dedup_key not in seen_live_keys:
                     seen_live_keys.add(dedup_key)
-                    italian_live_without_event.append((ch_id, label))
+                    italian_live_without_event.append((ch_id, label, find_channel_logo(ch_name)))
 
     for ch_id, dom_entries in dom_live_italian.items():
         for info in dom_entries:
@@ -667,17 +793,13 @@ def main():
                 dedup_key = (ch_id, label.lower())
                 if dedup_key not in seen_live_keys:
                     seen_live_keys.add(dedup_key)
-                    italian_live_without_event.append((ch_id, label))
+                    italian_live_without_event.append((ch_id, label, find_channel_logo(ch_name)))
 
-    # In 'Eventi Live IT' mostra prioritariamente solo le voci che hanno il titolo partita;
-    # usa quelle senza titolo partita solo come paracadute se non ci sono eventi con titolo.
     if italian_live_with_event:
         italian_live_entries = italian_live_with_event
     else:
         italian_live_entries = italian_live_without_event
 
-    # Lista Italia: canali 24/7 fissi + canali temporanei con nome canale per primo
-    # (così es. DAZN IT ID 59 resta in ordine alfabetico sotto D e ha V1-V4 ben visibili prima del titolo evento)
     italian_static = {}
     for ch_id, name in italian_247_only.items():
         italian_static[ch_id] = {"base_name": name, "suffix": "", "is_temp": False}
@@ -711,28 +833,30 @@ def main():
     lines = ["#EXTM3U"]
     base = EMBED_DOMAIN.rstrip("/")
 
-    # Eventi Live IT: solo una versione (V1 / stream) per ogni voce evento live
     main_variant_label, main_variant_folder = PLAYER_VARIANTS[0]
-    for ch_id, label in sorted(italian_live_entries, key=lambda x: x[1].lower()):
+    for ch_id, label, ev_logo in sorted(italian_live_entries, key=lambda x: x[1].lower()):
         base_label = label if label.upper().startswith("[IT]") else f"[IT] {label}"
         full_name = sanitize_m3u_text(f"{base_label} [{main_variant_label}]")
         tvg_id = f"dlhd-live-{ch_id}"
-        lines.append(f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{full_name}" group-title="Eventi Live IT",{full_name}')
+        lines.append(
+            f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{full_name}" tvg-logo="{ev_logo}" group-title="Eventi Live IT",{full_name}'
+        )
         lines.append(f"{base}/{main_variant_folder}/stream-{ch_id}.php")
 
-    # Italia (24/7 + canali live diretti): tutte e 4 le versioni (V1, V2, V3, V4)
-    # con V1-V4 subito dopo (ID xxx) e tvg-id univoco per evitare che i player li uniscano o li tronchino
     for ch_id, item in sorted(italian_static.items(), key=lambda x: (x[1]["base_name"].lower(), int(x[0]) if x[0].isdigit() else 999999)):
         raw_bname = item["base_name"]
         suffix = item["suffix"]
         base_name = raw_bname if raw_bname.upper().startswith("[IT]") else f"[IT] {raw_bname}"
+        ch_logo = find_channel_logo(raw_bname)
         for p_label, folder in PLAYER_VARIANTS:
             if suffix:
                 full_name = sanitize_m3u_text(f"{base_name} (ID {ch_id}) - {p_label} {suffix}")
             else:
                 full_name = sanitize_m3u_text(f"{base_name} (ID {ch_id}) - {p_label}")
             tvg_id = f"dlhd-{ch_id}-{p_label.lower()}"
-            lines.append(f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{full_name}" group-title="Italia",{full_name}')
+            lines.append(
+                f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{full_name}" tvg-logo="{ch_logo}" group-title="Italia",{full_name}'
+            )
             lines.append(f"{base}/{folder}/stream-{ch_id}.php")
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
@@ -747,9 +871,10 @@ def main():
             f" (con titolo: {len(italian_live_with_event)}, di cui extra da 24/7: {len(matched_247_debug_ids)},"
             f" solo canale: {len(italian_live_without_event)})\n"
         )
-        for cid, lbl in italian_live_entries:
+        for cid, lbl, ev_logo in italian_live_entries:
             extra_tag = " [EXTRA 24/7]" if (cid, lbl) in matched_247_debug_ids else ""
-            f.write(f"  - [ID {cid}] {lbl}{extra_tag}\n")
+            logo_tag = " [LOGO OK]" if ev_logo else " [NO LOGO]"
+            f.write(f"  - [ID {cid}] {lbl}{extra_tag}{logo_tag}\n")
         f.write(f"CANALI 24/7 RILEVATI: {len(channels_247)} (Lista Italia: {len(italian_static)})\n")
         for cid, item in sorted(italian_static.items(), key=lambda x: (x[1]["base_name"].lower(), int(x[0]) if x[0].isdigit() else 999999)):
             tag = " [TEMP]" if item["is_temp"] else ""
