@@ -1,4 +1,4 @@
-AGGIORNAMENTO LOGHI + EPG (SOLO dlhd.m3u, italia.m3u): 2026-12-16 23:26:34 UTC
+AGGIORNAMENTO LOGHI + EPG (SOLO dlhd.m3u, italia.m3u): 2026-12-16 23:35:08 UTC
 EPG OPEN-EPG: 350 canali | DATABASE LOGHI: 32360 voci (tv-logos: 0, Open-EPG: 350)
 URL VERIFICATI: 200 (validi: 200, rotti: 0)
 
