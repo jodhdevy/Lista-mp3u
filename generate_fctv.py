@@ -3,16 +3,11 @@ import traceback
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
-from urllib.parse import urlparse
+from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
-ENTRY_URLS = [
-    "https://www.fctv33go.me/it",
-    "https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/",
-]
-FALLBACK_PLAYER_ORIGIN = "https://nadia05bp.hjhf42ballooni4myqoterm.sbs"
-
+BASE_URL = "https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/"
 OUTPUT_FILE = "fctv.m3u"
 DEBUG_FILE = "debug_fctv.txt"
 GROUP_NAME = "FCTV Live IT"
@@ -139,165 +134,20 @@ def resolve_meta(btn_label: str, logos_map: dict, epg_map: dict) -> tuple[str, s
     return ch_name, logo, tvg_id
 
 
-def parse_protobuf_strings(blob: bytes) -> list[str]:
-    out = []
-    n = len(blob)
-    i = 0
-
-    def read_varint(pos: int):
-        val = 0
-        shift = 0
-        while pos < n:
-            b = blob[pos]
-            pos += 1
-            val |= (b & 0x7F) << shift
-            if not (b & 0x80):
-                return val, pos
-            shift += 7
-            if shift > 63:
-                return None, pos
-        return None, pos
-
-    while i < n:
-        tag, next_i = read_varint(i)
-        if tag is None:
-            i += 1
-            continue
-        wire_type = tag & 0x07
-        if wire_type == 0:
-            _, i = read_varint(next_i)
-        elif wire_type == 1:
-            i = next_i + 8
-        elif wire_type == 5:
-            i = next_i + 4
-        elif wire_type == 2:
-            length, data_start = read_varint(next_i)
-            if length is not None and 0 < length <= (n - data_start):
-                chunk = blob[data_start:data_start + length]
-                nested = parse_protobuf_strings(chunk)
-                if nested:
-                    out.extend(nested)
-                else:
-                    try:
-                        s = chunk.decode("utf-8")
-                        if len(s) >= 2 and all(c.isprintable() or c in "\t\n\r" for c in s):
-                            out.append(s.strip())
-                    except UnicodeDecodeError:
-                        pass
-                i = data_start + length
-            else:
-                i = next_i
-        else:
-            i += 1
-    return out
-
-
-def extract_matches_from_blobs(blobs: list[bytes], player_origin: str, logs: list[str]) -> list[dict]:
-    matches = []
-    seen = set()
-    sports = {
-        "football", "soccer", "basketball", "tennis", "volleyball", "handball",
-        "ice-hockey", "baseball", "american-football", "motorsport",
-        "boxing", "mma", "snooker", "table-tennis",
-    }
-
-    for blob in blobs:
-        strings = parse_protobuf_strings(blob)
-        if len(strings) < 10:
-            strings = [m.group(0).decode("utf-8", errors="ignore") for m in re.finditer(rb"[a-zA-Z0-9._:/-]{3,}", blob)]
-        logs.append(f"[PROTO] Analisi blob {len(blob)} bytes -> {len(strings)} token (sample: {strings[:20]})")
-
-        for idx, tok in enumerate(strings):
-            if tok in sports and idx + 2 < len(strings):
-                comp_slug = strings[idx + 1]
-                match_slug = strings[idx + 2]
-                if re.fullmatch(r"[a-z0-9-]+-\d+", comp_slug) and re.fullmatch(r"[a-z0-9-]+", match_slug):
-                    page_url = f"{player_origin}/it/{tok}/{comp_slug}/{match_slug}.html?icg=SVQ"
-                    if page_url not in seen:
-                        seen.add(page_url)
-                        title = match_slug.replace("-", " ").title()
-                        matches.append({
-                            "sport": tok,
-                            "competition": comp_slug,
-                            "title": title,
-                            "page_url": page_url,
-                        })
-
-    logs.append(f"[PROTO] Totale partite live ricostruite su {player_origin}: {len(matches)}")
-    return matches
-
-
-def inspect_player_page(player_page, title: str, ref_url: str, logos_map: dict, epg_map: dict, seen_streams: set, logs: list[str], idx_m: int) -> list[dict]:
-    extracted = []
-    captured_m3u8 = []
-
-    def on_req(req, b_m3u=captured_m3u8):
-        if STREAM_URL_REGEX.search(req.url):
-            b_m3u.append(req.url)
-
-    player_page.on("request", on_req)
+def launch_stealth_browser(p):
+    """Usa Google Chrome reale con --headless=new per evitare il redirect anti-bot su about:blank."""
+    launch_args = [
+        "--headless=new",
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+        "--disable-blink-features=AutomationControlled",
+        "--disable-infobars",
+        "--window-size=1366,900",
+    ]
     try:
-        player_page.wait_for_load_state("domcontentloaded", timeout=20000)
-        player_page.wait_for_timeout(3500)
+        return p.chromium.launch(channel="chrome", headless=False, args=launch_args)
     except Exception:
-        pass
-
-    all_btns = player_page.locator("button, a, div, span").all()
-    visible_channels = []
-    it_buttons = []
-
-    for el in all_btns:
-        try:
-            if not el.is_visible(timeout=150):
-                continue
-            txt = clean(el.inner_text(timeout=150))
-            if not (2 <= len(txt) <= 22):
-                continue
-            if re.search(r"\b(?:DZ|DAZN|SKY|ESPN|MOVISTAR|RAI|EUROSPORT|TYR|TNT|BT|BEIN|CANAL)\b", txt, re.I):
-                if txt not in visible_channels:
-                    visible_channels.append(txt)
-            if ITALIAN_BTN_REGEX.match(txt):
-                it_buttons.append((el, txt))
-        except Exception:
-            continue
-
-    if idx_m <= 12 or it_buttons:
-        logs.append(
-            f"[MATCH {idx_m}] {title} | url={player_page.url} | canali={visible_channels} | italiani={[b[1] for b in it_buttons]}"
-        )
-
-    for el, btn_label in it_buttons:
-        before_count = len(captured_m3u8)
-        try:
-            el.click(timeout=1500)
-            player_page.wait_for_timeout(3000)
-        except Exception:
-            pass
-
-        new_streams = captured_m3u8[before_count:] or captured_m3u8
-        try:
-            for m_s in STREAM_URL_REGEX.finditer(player_page.content()):
-                if m_s.group(0) not in new_streams:
-                    new_streams.append(m_s.group(0))
-        except Exception:
-            pass
-
-        ch_label, logo_url, tvg_id = resolve_meta(btn_label, logos_map, epg_map)
-        for s_url in dict.fromkeys(new_streams):
-            if s_url in seen_streams:
-                continue
-            seen_streams.add(s_url)
-            full_title = clean(f"[IT] {title} ({ch_label})")
-            extracted.append({
-                "name": full_title,
-                "url": s_url,
-                "logo": logo_url,
-                "tvg_id": tvg_id,
-                "channel": ch_label,
-                "referer": ref_url,
-            })
-
-    return extracted
+        return p.chromium.launch(headless=True, args=launch_args)
 
 
 def main():
@@ -311,123 +161,148 @@ def main():
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(
-                headless=True,
-                args=[
-                    "--no-sandbox",
-                    "--disable-dev-shm-usage",
-                    "--disable-blink-features=AutomationControlled",
-                ],
-            )
+            browser = launch_stealth_browser(p)
             context = browser.new_context(
                 locale="it-IT",
                 timezone_id="Europe/Rome",
                 user_agent=USER_AGENT,
-                viewport={"width": 1280, "height": 900},
+                viewport={"width": 1366, "height": 900},
                 ignore_https_errors=True,
             )
             context.add_init_script("""
                 Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
-                window.chrome = { runtime: {} };
+                Object.defineProperty(navigator, 'languages', {get: () => ['it-IT', 'it', 'en-US', 'en']});
+                Object.defineProperty(navigator, 'plugins', {get: () => [1, 2, 3, 4, 5]});
+                window.chrome = { runtime: {}, loadTimes: () => {}, csi: () => {} };
             """)
             context.route(AD_DOMAINS_REGEX, lambda r: r.abort())
 
-            player_origin = FALLBACK_PLAYER_ORIGIN
-            captured_live_blobs = []
+            page = context.new_page()
+            logs.append(f"[HOME] Apertura {BASE_URL} ...")
+            resp = page.goto(BASE_URL, wait_until="domcontentloaded", timeout=35000)
+            page.wait_for_timeout(5000)
 
-            def attach_listeners(pg):
-                def on_resp(resp):
-                    u = resp.url
-                    if "/api/match/live" in u and resp.status == 200:
-                        try:
-                            body = resp.body()
-                            if len(body) > 200:
-                                captured_live_blobs.append(body)
-                                logs.append(f"[NET] Catturato /api/match/live ({len(body)} bytes) da {u}")
-                        except Exception:
-                            pass
-
-                pg.on("response", on_resp)
-
-            def on_new_page(new_pg):
-                attach_listeners(new_pg)
+            # Se c'è un tab "Live" / "In diretta", prova a cliccarlo
+            for tab_txt in ("Live", "In diretta"):
                 try:
-                    new_pg.wait_for_load_state("domcontentloaded", timeout=10000)
-                    u = new_pg.url
-                    if u.startswith("http") and "fctv33go" not in u and not AD_DOMAINS_REGEX.search(u):
-                        pu = urlparse(u)
-                        nonlocal player_origin
-                        player_origin = f"{pu.scheme}://{pu.netloc}"
-                        logs.append(f"[POPUP] Rilevato dominio lungo attivo: {player_origin}")
+                    tab = page.get_by_text(tab_txt, exact=True).first
+                    if tab.is_visible(timeout=1000):
+                        tab.click(timeout=1500)
+                        page.wait_for_timeout(2500)
+                        break
                 except Exception:
                     pass
 
-            context.on("page", on_new_page)
+            html_len = len(page.content())
+            logs.append(
+                f"[HOME] status={resp.status if resp else 'NO'} | final_url={page.url} | title='{clean(page.title())}' | html_len={html_len}"
+            )
 
-            # 1. Apre gli entry URL nel browser per far scattare la chiamata firmata /api/match/live
-            for entry in ENTRY_URLS:
-                if captured_live_blobs:
-                    break
-                pg = context.new_page()
-                attach_listeners(pg)
+            # Estrae direttamente tutti i link degli eventi dalla pagina
+            raw_links = page.evaluate("""
+                () => Array.from(document.querySelectorAll('a[href]')).map(a => ({
+                    href: a.getAttribute('href') || '',
+                    text: (a.innerText || '').trim()
+                }))
+            """)
+
+            event_links = []
+            seen_urls = set()
+            for item in raw_links:
+                href = item["href"]
+                txt = clean(item["text"])
+                if not href or href.startswith(("#", "javascript:")):
+                    continue
+                full_url = urljoin(page.url if page.url.startswith("http") else BASE_URL, href)
+                # I link partita hanno il formato /it/<sport>/<torneo>/<match>.html
+                if re.search(r"/it/[a-z-]+/[a-z0-9-]+/[a-z0-9-]+\.html", full_url, re.I):
+                    if full_url not in seen_urls:
+                        seen_urls.add(full_url)
+                        slug_title = full_url.split("/")[-1].split(".html")[0].replace("-", " ").title()
+                        title = txt if (4 <= len(txt) <= 80 and "vs" in txt.lower()) else slug_title
+                        event_links.append((title, full_url))
+
+            logs.append(f"[HOME] Link totali nel DOM: {len(raw_links)} | Link eventi trovati: {len(event_links)}")
+            for t, u in event_links[:15]:
+                logs.append(f"  * {t} -> {u}")
+
+            page.close()
+
+            # Apre i singoli eventi trovati e cerca canali italiani (es. DZ IT, SKY, DAZN)
+            for idx_m, (title, ev_url) in enumerate(event_links[:50], 1):
+                ev_page = context.new_page()
+                captured_m3u8 = []
+
+                def on_req(req, b_m3u=captured_m3u8):
+                    if STREAM_URL_REGEX.search(req.url):
+                        b_m3u.append(req.url)
+
+                ev_page.on("request", on_req)
+
                 try:
-                    logs.append(f"[ENTRY] Apertura {entry} ...")
-                    pg.goto(entry, wait_until="domcontentloaded", timeout=25000)
-                    pg.wait_for_timeout(5000)
-                    if pg.url.startswith("http") and "fctv33go" not in pg.url and pg.url != "about:blank":
-                        pu = urlparse(pg.url)
-                        player_origin = f"{pu.scheme}://{pu.netloc}"
-                        logs.append(f"[ENTRY] Dominio lungo attivo: {player_origin}")
+                    ev_page.goto(ev_url, wait_until="domcontentloaded", timeout=25000)
+                    ev_page.wait_for_timeout(3500)
                 except Exception as e:
-                    logs.append(f"[ENTRY] Nota su {entry}: {type(e).__name__}")
-                finally:
-                    try:
-                        pg.close()
-                    except Exception:
-                        pass
-
-            # 2. Ricostruisce gli URL delle partite dal payload binario catturato
-            matches = extract_matches_from_blobs(captured_live_blobs, player_origin, logs)
-
-            # 3. Apre ciascun match, segue eventuali popup verso il player e clicca DZ IT / canali italiani
-            for idx_m, m in enumerate(matches[:50], 1):
-                match_page = context.new_page()
-                popups_opened = []
-                match_page.on("popup", lambda pop, b=popups_opened: b.append(pop))
-
-                try:
-                    match_page.goto(m["page_url"], wait_until="domcontentloaded", timeout=25000)
-                    match_page.wait_for_timeout(3000)
-                except Exception as e:
-                    logs.append(f"[MATCH {idx_m}] Errore apertura {m['title']}: {type(e).__name__}")
-                    match_page.close()
+                    logs.append(f"[EVENTO {idx_m}] Errore apertura {title}: {type(e).__name__}")
+                    ev_page.close()
                     continue
 
-                target_page = match_page
-                for pop in popups_opened:
+                all_btns = ev_page.locator("button, a, div, span").all()
+                visible_channels = []
+                it_buttons = []
+
+                for el in all_btns:
                     try:
-                        pop.wait_for_load_state("domcontentloaded", timeout=10000)
-                        if pop.url.startswith("http") and not AD_DOMAINS_REGEX.search(pop.url):
-                            target_page = pop
-                            logs.append(f"[MATCH {idx_m}] Seguita scheda popup player -> {pop.url}")
-                            break
+                        if not el.is_visible(timeout=150):
+                            continue
+                        txt = clean(el.inner_text(timeout=150))
+                        if not (2 <= len(txt) <= 22):
+                            continue
+                        if re.search(r"\b(?:DZ|DAZN|SKY|ESPN|MOVISTAR|RAI|EUROSPORT|TYR|TNT|BT|BEIN|CANAL)\b", txt, re.I):
+                            if txt not in visible_channels:
+                                visible_channels.append(txt)
+                        if ITALIAN_BTN_REGEX.match(txt):
+                            it_buttons.append((el, txt))
+                    except Exception:
+                        continue
+
+                if idx_m <= 12 or it_buttons:
+                    logs.append(
+                        f"[EVENTO {idx_m}] {title} | canali={visible_channels} | italiani={[b[1] for b in it_buttons]}"
+                    )
+
+                for el, btn_label in it_buttons:
+                    before_count = len(captured_m3u8)
+                    try:
+                        el.click(timeout=1500)
+                        ev_page.wait_for_timeout(3000)
                     except Exception:
                         pass
 
-                found = inspect_player_page(
-                    target_page, m["title"], target_page.url, logos_map, epg_map, seen_streams, logs, idx_m
-                )
-                results.extend(found)
-
-                for pop in popups_opened:
+                    new_streams = captured_m3u8[before_count:] or captured_m3u8
                     try:
-                        pop.close()
+                        for m_s in STREAM_URL_REGEX.finditer(ev_page.content()):
+                            if m_s.group(0) not in new_streams:
+                                new_streams.append(m_s.group(0))
                     except Exception:
                         pass
-                try:
-                    match_page.close()
-                except Exception:
-                    pass
+
+                    ch_label, logo_url, tvg_id = resolve_meta(btn_label, logos_map, epg_map)
+                    for s_url in dict.fromkeys(new_streams):
+                        if s_url in seen_streams:
+                            continue
+                        seen_streams.add(s_url)
+                        full_title = clean(f"[IT] {title} ({ch_label})")
+                        results.append({
+                            "name": full_title,
+                            "url": s_url,
+                            "logo": logo_url,
+                            "tvg_id": tvg_id,
+                            "channel": ch_label,
+                            "referer": ev_url,
+                        })
+
+                ev_page.close()
 
             browser.close()
     except Exception:
