@@ -1,3 +1,4 @@
+import os
 import re
 import time
 import traceback
@@ -163,52 +164,23 @@ def extract_ascii_tokens(blob: bytes) -> list[str]:
     return [m.group(0).decode("utf-8", errors="ignore") for m in re.finditer(rb"[a-zA-Z0-9._:/-]{2,}", blob)]
 
 
-def build_context(browser, logs: list[str]):
+def build_context(browser):
     ctx = browser.new_context(
         locale="it-IT",
         timezone_id="Europe/Rome",
         user_agent=USER_AGENT,
         viewport={"width": 1366, "height": 768},
+        screen={"width": 1366, "height": 768},
         ignore_https_errors=True,
-        extra_http_headers={
-            "sec-ch-ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
-            "sec-ch-ua-mobile": "?0",
-            "sec-ch-ua-platform": '"Windows"',
-        },
     )
-    # Neutralizza disable-devtool (type = 6: HeadlessChrome / DevTools detection) e window.close()
     ctx.add_init_script("""
         Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
         Object.defineProperty(navigator, 'languages', {get: () => ['it-IT', 'it', 'en-US', 'en']});
         Object.defineProperty(navigator, 'plugins', {get: () => [1, 2, 3, 4, 5]});
-        if (navigator.userAgentData) {
-            Object.defineProperty(navigator, 'userAgentData', {
-                get: () => ({
-                    brands: [
-                        {brand: 'Google Chrome', version: '131'},
-                        {brand: 'Chromium', version: '131'},
-                        {brand: 'Not_A Brand', version: '24'}
-                    ],
-                    mobile: false,
-                    platform: 'Windows'
-                })
-            });
-        }
         window.chrome = { runtime: {}, loadTimes: () => {}, csi: () => {} };
-        window.close = () => { console.warn('[STEALTH] window.close() bloccato'); };
-        window.open = (u) => { console.warn('[STEALTH] window.open() intercettato: ' + u); return window; };
-        Object.defineProperty(window, 'DisableDevtool', {
-            configurable: false,
-            get: () => function() {},
-            set: () => {}
-        });
+        window.close = () => {};
     """)
-    ctx.route(
-        AD_DOMAINS_REGEX,
-        lambda r: r.abort(),
-    )
-    # Blocca anche la navigazione verso about:blank usata da disable-devtool per chiudere la pagina
-    ctx.route("about:blank", lambda r: r.abort())
+    ctx.route(AD_DOMAINS_REGEX, lambda r: r.abort())
     return ctx
 
 
@@ -220,23 +192,24 @@ def main():
     results = []
     seen_streams = set()
 
-    logs.append(f"[{ts()}] [INIT] Avvio scansione FCTV (anti-disable-devtool attivo)")
+    has_display = bool(os.environ.get("DISPLAY"))
+    use_headless = not has_display
+    logs.append(f"[{ts()}] [INIT] Avvio scansione FCTV (DISPLAY={os.environ.get('DISPLAY', 'NONE')}, headless={use_headless})")
     logos_map, epg_map = load_epg_and_logos(logs)
 
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(
-                headless=True,
+                headless=use_headless,
                 args=[
                     "--no-sandbox",
                     "--disable-dev-shm-usage",
-                    "--disable-gpu",
                     "--disable-blink-features=AutomationControlled",
-                    "--user-agent=" + USER_AGENT,
+                    "--window-size=1366,768",
                 ],
             )
-            logs.append(f"[{ts()}] [BROWSER] Avviato Chromium {browser.version}")
-            context = build_context(browser, logs)
+            logs.append(f"[{ts()}] [BROWSER] Avviato Chromium {browser.version} (headless={use_headless})")
+            context = build_context(browser)
 
             captured_event_urls = []
             seen_ev_urls = set()
@@ -282,7 +255,7 @@ def main():
                             try:
                                 b = resp.body()
                                 logs.append(f"[{ts()}] [HOME:API] {resp.status} ({len(b)} B) -> {u}")
-                                if "/api/match/live" in u and resp.status == 200 and len(b) > 50:
+                                if "/api/match/" in u and resp.status == 200 and len(b) > 50:
                                     live_api_payloads.append((u, b))
                                 for tok in extract_ascii_tokens(b):
                                     if ".html" in tok and tok.startswith("http"):
@@ -295,7 +268,7 @@ def main():
 
                     home_page.on("response", on_home_resp)
                     home_page.goto(h_url, wait_until="domcontentloaded", timeout=25000)
-                    home_page.wait_for_timeout(6000)
+                    home_page.wait_for_timeout(6500)
 
                     if home_page.is_closed():
                         logs.append(f"[{ts()}] [HOME] Pagina chiusa su {h_url}")
@@ -315,7 +288,6 @@ def main():
                     except Exception:
                         pass
 
-            # Analizza eventuali payload /api/match/live già catturati in home
             for api_u, raw_b in live_api_payloads:
                 toks = extract_ascii_tokens(raw_b)
                 it_toks = sorted(set(t for t in toks if ITALIAN_TOKEN_REGEX.search(t)))
@@ -359,7 +331,6 @@ def main():
                             clicked_rows.add(row_key)
                             node.click(timeout=1500)
                             home_page.wait_for_timeout(1500)
-                            # Se ha navigato sulla stessa scheda invece di aprire popup
                             cur = home_page.url
                             if ".html" in cur and cur not in seen_ev_urls:
                                 seen_ev_urls.add(cur)
