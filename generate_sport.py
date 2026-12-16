@@ -1,6 +1,7 @@
 from datetime import date, datetime, timedelta
 import re
 import urllib.request
+from urllib.parse import quote
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
@@ -126,11 +127,93 @@ STOPWORDS = {
     "lega", "femminile", "maschile", "round", "turno", "finale", "ottavi",
 }
 
+_BADGE_CACHE: dict[str, str] = {}
+
+NOISE_PREFIXES_REGEX = re.compile(
+    r"^(?:calcio|basket|volley(?:\s+femminile|\s+maschile)?|snooker|tennis|golf|f1|motogp|nba|nhl|nfl)\s+",
+    re.I,
+)
+
+COMPETITION_TAIL_REGEX = re.compile(
+    r"\s*(?:\([^)]*\)|–\s*diretta\b.*|campionato\s+primavera.*|serie\s+[abci].*|coppa\s+italia.*|champions\s+league.*|europa\s+league.*|conference\s+league.*|eurocup.*|eurolega.*|saudi\s+league.*|ottavi\s+di\s+finale.*|quarti\s+di\s+finale.*|semifinale.*|finale.*)$",
+    re.I,
+)
+
+TEAM_SUFFIX_CLEAN_REGEX = re.compile(
+    r"\b(?:fc|cf|ac|as|ss|us|ssd|bc|kk|hc|sc|u19|u21|u23|w|women|femminile)\b",
+    re.I,
+)
+
 
 def http_get_bytes(url: str, headers: dict | None = None, timeout: int = 18) -> bytes:
     req = urllib.request.Request(url, headers=headers or HTTP_HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
+
+
+def clean_team_name(raw_team: str) -> str:
+    t = str(raw_team or "").strip()
+    t = re.sub(r"^\d{1,2}[:.]\d{2}\s+", "", t)
+    t = COMPETITION_TAIL_REGEX.sub("", t).strip()
+    t = TEAM_SUFFIX_CLEAN_REGEX.sub(" ", t)
+    t = re.sub(r"\s+", " ", t).strip(" -–|/.,:")
+    return t
+
+
+def extract_teams(event_title: str) -> tuple[str, str] | None:
+    txt = str(event_title or "").strip()
+    txt = re.sub(r"^\d{1,2}[:.]\d{2}\s+", "", txt)
+    txt = NOISE_PREFIXES_REGEX.sub("", txt)
+    txt = COMPETITION_TAIL_REGEX.sub("", txt).strip()
+
+    parts = re.split(r"\s+(?:vs\.?|v|x|@)\s+|\s+[-–]\s+", txt, maxsplit=1, flags=re.I)
+    if len(parts) != 2:
+        return None
+
+    team_a = clean_team_name(parts[0])
+    team_b = clean_team_name(parts[1])
+    if len(team_a) < 2 or len(team_b) < 2:
+        return None
+    return team_a, team_b
+
+
+def fetch_team_badge_url(team_name: str, timeout: int = 8) -> str:
+    key = team_name.lower().strip()
+    if not key:
+        return ""
+    if key in _BADGE_CACHE:
+        return _BADGE_CACHE[key]
+
+    url = f"https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t={quote(team_name)}"
+    try:
+        raw = http_get_bytes(url, timeout=timeout).decode("utf-8", errors="ignore")
+        import json as _json
+        data = _json.loads(raw) or {}
+        teams = data.get("teams") or []
+        for item in teams:
+            badge = (item.get("strBadge") or item.get("strTeamBadge") or "").strip()
+            if badge.startswith("http"):
+                _BADGE_CACHE[key] = badge
+                return badge
+    except Exception:
+        pass
+
+    _BADGE_CACHE[key] = ""
+    return ""
+
+
+def get_event_logo(event_title: str, fallback_logo: str = "") -> str:
+    teams = extract_teams(event_title)
+    if not teams:
+        return fallback_logo
+
+    team_a, team_b = teams
+    for team in (team_a, team_b):
+        badge = fetch_team_badge_url(team)
+        if badge:
+            return badge
+
+    return fallback_logo
 
 
 def fetch_text(url: str) -> str:
@@ -406,7 +489,6 @@ def to_initials(lang_raw: str) -> str:
 
 
 def parse_link_end_code(url: str) -> tuple[str, str]:
-    # Estrae il finale del link (es. .../channels/hd/hd7.php -> folder="HD", link_end="HD7")
     mp = re.search(r"/channels/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)\.php(?:\?.*)?$", url, re.I)
     if mp:
         return mp.group(1).upper(), mp.group(2).upper()
@@ -438,7 +520,6 @@ def main():
     for line in lines:
         up = line.upper()
 
-        # Cambio giorno: azzera e rilegge la legenda specifica di quel giorno
         if up in DAYS_MAP:
             target_wd = DAYS_MAP[up]
             diff = (target_wd - base_date_rome.weekday()) % 7
@@ -449,7 +530,6 @@ def main():
             day_lang_map = {}
             continue
 
-        # Riga legenda del giorno corrente (es. "HD7 ITALIAN" o "HD8 ITALIAN")
         m_leg = re.match(r"^([A-Z]{2,5}\d{1,2})\s+([A-Z &/]+)$", up)
         if m_leg:
             code_k = m_leg.group(1).strip()
@@ -484,7 +564,8 @@ def main():
             if not broadcaster:
                 broadcaster = "Sky Sport Uno" if ("volley" in event.lower() or "basket" in event.lower()) else "DAZN 1"
 
-            logo_url, tvg_id = resolve_channel_meta(broadcaster, logos_map, epg_map)
+            channel_logo, tvg_id = resolve_channel_meta(broadcaster, logos_map, epg_map)
+            logo_url = get_event_logo(event, fallback_logo=channel_logo)
             broadcaster_label = broadcaster.upper()
             date_str = ev_date_rome.strftime("%d/%m/%Y")
 
