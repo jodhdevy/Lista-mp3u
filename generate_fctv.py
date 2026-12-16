@@ -1,5 +1,3 @@
-import base64
-import json
 import os
 import re
 import time
@@ -162,29 +160,59 @@ def resolve_meta(btn_label: str, logos_map: dict, epg_map: dict) -> tuple[str, s
     return ch_name, logo, tvg_id
 
 
+def read_varint(buf: bytes, pos: int) -> tuple[int, int]:
+    val = 0
+    shift = 0
+    while pos < len(buf):
+        b = buf[pos]
+        pos += 1
+        val |= (b & 0x7F) << shift
+        if not (b & 0x80):
+            return val, pos
+        shift += 7
+    return val, pos
+
+
+def extract_proto_strings(buf: bytes, min_len: int = 3) -> list[str]:
+    """Estrae tutte le stringhe UTF-8 leggibili da un payload Protobuf."""
+    out = []
+    pos = 0
+    n = len(buf)
+    while pos < n:
+        try:
+            tag, next_pos = read_varint(buf, pos)
+            wire = tag & 0x07
+            if wire == 0:  # varint
+                _, pos = read_varint(buf, next_pos)
+            elif wire == 1:  # 64-bit
+                pos = next_pos + 8
+            elif wire == 2:  # length-delimited
+                length, start = read_varint(buf, next_pos)
+                end = start + length
+                if length > 0 and end <= n:
+                    chunk = buf[start:end]
+                    try:
+                        s = chunk.decode("utf-8")
+                        if len(s) >= min_len and all(c.isprintable() or c in " \t" for c in s):
+                            out.append(s.strip())
+                        else:
+                            out.extend(extract_proto_strings(chunk, min_len))
+                    except UnicodeDecodeError:
+                        out.extend(extract_proto_strings(chunk, min_len))
+                    pos = end
+                else:
+                    pos = next_pos + 1
+            elif wire == 5:  # 32-bit
+                pos = next_pos + 4
+            else:
+                pos += 1
+        except Exception:
+            pos += 1
+    return out
+
+
 def extract_ascii_tokens(blob: bytes) -> list[str]:
     return [m.group(0).decode("utf-8", errors="ignore") for m in re.finditer(rb"[a-zA-Z0-9._:/-]{2,}", blob)]
-
-
-def inspect_api_payload(raw_b: bytes) -> str:
-    txt = raw_b.decode("utf-8", errors="replace").strip()
-    preview = short(txt, 380)
-    try:
-        obj = json.loads(txt)
-        if isinstance(obj, dict):
-            keys = list(obj.keys())
-            data_val = obj.get("data")
-            if isinstance(data_val, str) and len(data_val) > 40:
-                try:
-                    dec = base64.b64decode(data_val + "===")
-                    dec_txt = dec.decode("utf-8", errors="replace")
-                    return f"JSON keys={keys} | data(b64->{len(dec)}B)={short(dec_txt, 320)}"
-                except Exception:
-                    return f"JSON keys={keys} | data(str,{len(data_val)})={short(data_val, 320)}"
-            return f"JSON keys={keys} | preview={preview}"
-    except Exception:
-        pass
-    return f"RAW({len(raw_b)}B)={preview}"
 
 
 def build_context(browser, logs: list[str]):
@@ -218,7 +246,6 @@ def build_context(browser, logs: list[str]):
     def handle_route(route):
         url = route.request.url
         if url.startswith("about:blank"):
-            logs.append(f"[{ts()}] [BLOCK-ABOUT-BLANK] Bloccato redirect su about:blank!")
             route.abort()
             return
         if AD_DOMAINS_REGEX.search(url):
@@ -277,216 +304,53 @@ def main():
             seen_ev_urls = set()
             live_api_payloads = []
 
-            opened = False
-            home_page = None
             for h_url in HOME_URLS:
                 logs.append(f"[{ts()}] [HOME] Apertura {h_url} ...")
+                home_page = context.new_page()
                 try:
-                    home_page = context.new_page()
-
                     def on_home_resp(resp):
                         u = resp.url
-                        if "/api/" in u:
+                        if "/api/match/live" in u and resp.status == 200:
                             try:
                                 b = resp.body()
-                                logs.append(f"[{ts()}] [HOME:API] {resp.status} ({len(b)} B) -> {u}")
-                                if "/api/match/" in u and resp.status == 200 and len(b) > 50:
+                                logs.append(f"[{ts()}] [HOME:API-LIVE] {resp.status} ({len(b)} B) -> {u}")
+                                if len(b) > 200:
                                     live_api_payloads.append((u, b))
-                                for tok in extract_ascii_tokens(b):
-                                    if ".html" in tok and tok.startswith("http"):
-                                        if tok not in seen_ev_urls:
-                                            seen_ev_urls.add(tok)
-                                            captured_event_urls.append(tok)
-                                            logs.append(f"[{ts()}] [HOME:API-URL] Trovato link partita: {tok}")
                             except Exception as e:
                                 logs.append(f"[{ts()}] [HOME:API-ERR] {u}: {type(e).__name__}")
 
                     home_page.on("response", on_home_resp)
                     home_page.goto(h_url, wait_until="domcontentloaded", timeout=25000)
-                    home_page.wait_for_timeout(6500)
-
-                    if home_page.is_closed():
-                        logs.append(f"[{ts()}] [HOME] Pagina chiusa su {h_url}")
-                        continue
-
-                    title = home_page.title()
-                    cur_u = home_page.url
-                    logs.append(f"[{ts()}] [HOME:OK] url={cur_u} | title='{title}' | live_api={len(live_api_payloads)}")
-                    if cur_u.startswith("http") and cur_u != "about:blank":
-                        opened = True
-                        break
+                    home_page.wait_for_timeout(5500)
                 except Exception as e:
-                    logs.append(f"[{ts()}] [HOME:EXC] {h_url}: {type(e).__name__}: {short(e, 200)}")
+                    logs.append(f"[{ts()}] [HOME:EXC] {h_url}: {type(e).__name__}: {short(e, 180)}")
+                finally:
                     try:
-                        if home_page and not home_page.is_closed():
+                        if not home_page.is_closed():
                             home_page.close()
                     except Exception:
                         pass
+                if live_api_payloads:
+                    break
 
             for api_u, raw_b in live_api_payloads:
-                logs.append(f"[{ts()}] [API-LIVE-INSPECT] {api_u} -> {inspect_api_payload(raw_b)}")
-
-            if opened and home_page and not home_page.is_closed():
-                try:
-                    hrefs = home_page.eval_on_selector_all("a[href]", "els => els.map(e => e.href)")
-                    logs.append(f"[{ts()}] [HOME:LINKS] Totale <a href>={len(hrefs)} | Primi 15: {hrefs[:15]}")
-                    for h in hrefs:
-                        if isinstance(h, str) and ".html" in h and h.startswith("http") and not AD_DOMAINS_REGEX.search(h):
-                            if h not in seen_ev_urls:
-                                seen_ev_urls.add(h)
-                                captured_event_urls.append(h)
-                except Exception as e:
-                    logs.append(f"[{ts()}] [HOME:LINKS-ERR] {type(e).__name__}: {e}")
-
-                clicked_rows = set()
-                for scroll_step in range(14):
-                    if home_page.is_closed():
-                        break
-                    vs_nodes = home_page.locator("text=/^VS$/i").all()
-                    logs.append(
-                        f"[{ts()}] [SCROLL {scroll_step}] 'VS' visibili={len(vs_nodes)} "
-                        f"| URL partite={len(captured_event_urls)}"
-                    )
-                    for n_i, node in enumerate(vs_nodes):
-                        try:
-                            if not node.is_visible(timeout=150):
-                                continue
-                            box = node.bounding_box()
-                            if not box:
-                                continue
-                            row_key = round(box["y"] / 25) + scroll_step * 100
-                            if row_key in clicked_rows:
-                                continue
-                            clicked_rows.add(row_key)
-                            node.click(timeout=1500)
-                            home_page.wait_for_timeout(1500)
-                            cur = home_page.url
-                            if ".html" in cur and cur not in seen_ev_urls:
-                                seen_ev_urls.add(cur)
-                                captured_event_urls.append(cur)
-                                logs.append(f"[{ts()}] [NAV-MATCH] Catturato URL partita: {cur}")
-                                home_page.go_back(wait_until="domcontentloaded", timeout=15000)
-                                home_page.wait_for_timeout(2000)
-                        except Exception:
-                            continue
-
-                    home_page.mouse.wheel(0, 750)
-                    home_page.wait_for_timeout(1200)
-                    if len(captured_event_urls) >= 45:
-                        break
-
-                try:
-                    if not home_page.is_closed():
-                        home_page.close()
-                except Exception:
-                    pass
-
-            logs.append(f"[{ts()}] [TOTALE] URL partite reali raccolti: {len(captured_event_urls)}")
-            for u_i, u_val in enumerate(captured_event_urls, 1):
-                logs.append(f"    #{u_i}: {u_val}")
-
-            for idx_m, ev_url in enumerate(captured_event_urls[:50], 1):
-                ev_page = context.new_page()
-                captured_m3u8 = []
-                api_tokens = []
-
-                def on_ev_req(req, b_m3u=captured_m3u8):
-                    if STREAM_URL_REGEX.search(req.url):
-                        b_m3u.append(req.url)
-
-                def on_ev_resp(resp, b_tok=api_tokens, b_m3u=captured_m3u8):
-                    if "/api/" in resp.url and resp.status == 200:
-                        try:
-                            toks = extract_ascii_tokens(resp.body())
-                            b_tok.extend(toks)
-                            for t in toks:
-                                if STREAM_URL_REGEX.search(t):
-                                    b_m3u.append(t)
-                        except Exception:
-                            pass
-
-                ev_page.on("request", on_ev_req)
-                ev_page.on("response", on_ev_resp)
-
-                try:
-                    ev_page.goto(ev_url, wait_until="domcontentloaded", timeout=25000)
-                    ev_page.wait_for_timeout(4500)
-                except Exception as e:
-                    logs.append(f"[{ts()}] [EVENTO {idx_m}] Errore apertura {ev_url}: {type(e).__name__}")
-                    try:
-                        if not ev_page.is_closed():
-                            ev_page.close()
-                    except Exception:
-                        pass
-                    continue
-
-                if ev_page.is_closed():
-                    continue
-
-                slug_part = ev_url.split("/")[-1].split(".")[0]
-                slug_part = re.sub(r"-\d+$", "", slug_part)
-                match_title = clean(slug_part.replace("-", " ").title())
-                try:
-                    dom_t = clean(ev_page.title())
-                    if dom_t and "FCTV" not in dom_t.upper() and len(dom_t) > 4:
-                        match_title = dom_t.split("|")[0].strip()
-                except Exception:
-                    pass
-
-                visible_channels = []
-                it_buttons = []
-                for el in ev_page.locator("button, a, div, span").all():
-                    try:
-                        if not el.is_visible(timeout=120):
-                            continue
-                        txt = clean(el.inner_text(timeout=120))
-                        if not (2 <= len(txt) <= 22):
-                            continue
-                        if re.search(r"\b(?:DZ|DAZN|SKY|ESPN|MOVISTAR|RAI|ITALIA\s*1|MEDIASET\s*1|CANALE\s*5|EUROSPORT|TYR|TNT|BT|BEIN|CANAL)\b", txt, re.I):
-                            if txt not in visible_channels:
-                                visible_channels.append(txt)
-                        if ITALIAN_BTN_REGEX.match(txt):
-                            it_buttons.append((el, txt))
-                    except Exception:
-                        continue
-
-                api_it_hits = sorted(set(t for t in api_tokens if ITALIAN_TOKEN_REGEX.search(t)))
-
+                strings = extract_proto_strings(raw_b, min_len=3)
+                slugs = [s for s in strings if "-vs-" in s.lower()]
+                matches_txt = [s for s in strings if " vs " in s.lower()]
+                it_hits = sorted(set(s for s in strings if ITALIAN_TOKEN_REGEX.search(s)))
                 logs.append(
-                    f"[{ts()}] [EVENTO {idx_m}] '{match_title}' | dom_canali={visible_channels} "
-                    f"| dom_it={[b[1] for b in it_buttons]} | api_it={api_it_hits[:8]} | m3u8={len(captured_m3u8)}"
+                    f"[{ts()}] [PROTOBUF] Estratte {len(strings)} stringhe | "
+                    f"partite_vs={len(matches_txt)} | slugs={len(slugs)} | it_hits={it_hits[:10]}"
                 )
+                logs.append(f"[{ts()}] [PROTOBUF:SAMPLE-VS] {matches_txt[:15]}")
+                logs.append(f"[{ts()}] [PROTOBUF:SAMPLE-SLUGS] {slugs[:15]}")
+                for sl in dict.fromkeys(slugs):
+                    # Conserva gli slug unici trovati nel protobuf
+                    if sl not in seen_ev_urls:
+                        seen_ev_urls.add(sl)
+                        captured_event_urls.append(sl)
 
-                for el, btn_label in it_buttons:
-                    before = len(captured_m3u8)
-                    try:
-                        el.click(timeout=1500)
-                        ev_page.wait_for_timeout(3500)
-                    except Exception:
-                        pass
-
-                    new_streams = captured_m3u8[before:] or captured_m3u8
-                    ch_label, logo_url, tvg_id = resolve_meta(btn_label, logos_map, epg_map)
-                    for s_url in dict.fromkeys(new_streams):
-                        if s_url in seen_streams:
-                            continue
-                        seen_streams.add(s_url)
-                        full_title = clean(f"[IT] {match_title} ({ch_label})")
-                        results.append({
-                            "name": full_title,
-                            "url": s_url,
-                            "logo": logo_url,
-                            "tvg_id": tvg_id,
-                            "channel": ch_label,
-                            "referer": ev_url,
-                        })
-
-                try:
-                    if not ev_page.is_closed():
-                        ev_page.close()
-                except Exception:
-                    pass
-
+            logs.append(f"[{ts()}] [TOTALE] Slug partite estratti da Protobuf: {len(captured_event_urls)}")
             browser.close()
     except Exception:
         errors.append(traceback.format_exc())
