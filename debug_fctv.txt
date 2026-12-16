@@ -1,15 +1,9 @@
-ORA SCANSIONE (IT): 2026-12-16 21:40
+ORA SCANSIONE (IT): 2026-12-16 21:49
 LIVE ITALIANE TROVATE: 0
 --- LOG DETTAGLIATO ---
-[HOME] Apertura https://www.fctv33go.me/it ...
-[DOM-POPUP] url=about:blank | title= | anchors=0 | text=
-[DOM-HOME] url=about:blank | title= | anchors=0 | text=
-[HOME] Apertura https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/ ...
-[NET-POPUP] 200 (37402 B) [application/json] -> https://apis-data10.tcpwe138stya.ru/api/common/params
-[NET-HOME] 200 (37402 B) [application/json] -> https://apis-data10.tcpwe138stya.ru/api/common/params
-[DOM-POPUP] url=about:blank | title= | anchors=0 | text=
-[DOM-HOME] url=about:blank | title= | anchors=0 | text=
-[PROTO] Eventi ricostruiti da slug '-vs-': 0
-[PROTO] Eventi ricostruiti da slug '-vs-': 0
-[TOTALE] Eventi unici da scansionare: 0
+[HOME] Apertura https://fctv33go.me/ ...
+[HOME] Errore su https://fctv33go.me/: TargetClosedError
+[HOME] Apertura https://www.fctv33go.me/ ...
+[HOME] Errore su https://www.fctv33go.me/: TargetClosedError
+[TOTALE] URL partite reali raccolti: 0
 --- EVENTI ESTRATTI ---
