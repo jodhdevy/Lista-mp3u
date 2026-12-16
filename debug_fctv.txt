@@ -1,17 +1,45 @@
-ORA SCANSIONE (IT): 2026-12-16 23:00:07 (durata: 14.78s)
+ORA SCANSIONE (IT): 2026-12-16 23:26:55 (durata: 178.0s)
 LIVE ITALIANE TROVATE: 0
 --- LOG DETTAGLIATO ---
-[23:00:07.618] [INIT] Avvio scansione FCTV (DISPLAY=:99, headless=False)
-[23:00:07.900] [EPG] SKIP https://www.open-epg.com/files/italy1.xml: HTTPError
-[23:00:08.192] [EPG] SKIP https://www.open-epg.com/files/italy2.xml: HTTPError
-[23:00:08.505] [EPG] SKIP https://www.open-epg.com/files/italy3.xml: HTTPError
-[23:00:08.780] [EPG] SKIP https://www.open-epg.com/files/italy4.xml: HTTPError
-[23:00:09.579] [BROWSER] Avviato Chromium 160.0.8195.19 (headless=False)
-[23:00:09.602] [HOME] Apertura https://www.fctv33go.me/it ...
-[23:00:15.977] [HOME] Apertura https://www.fctv33go.me/ ...
-[23:00:17.908] [HOME:API-LIVE] 200 (28860 B) -> https://apis-data-defra10.tcpwe138stya.ru/sfverg2252f2d6d874310d64df3a4468450067a/api/match/live?sportType=0&language=8&stream=true
-[23:00:21.982] [PROTOBUF] Estratte 602 stringhe | partite_vs=50 | slugs=50 | it_hits=[]
-[23:00:21.982] [PROTOBUF:SAMPLE-VS] ['España vs Países Bajos', 'KINES IBAIZABAL GDKO vs SEGLE XXI', 'HORBISA SPIRIT AUSARTA BARAKALDO vs TGN BASQUET A', 'World Darts Championship vs Day 6 Session 2', 'Pinerolo Women vs Roma Women', 'Napoli vs Fiorentina', 'AS Roma Women vs Real Madrid Women', 'Bayern Munchen Women vs Barcelona Women', 'Inter Milan Women vs Arsenal Women', "HB Koge 's Women vs SL Benfica Women", 'Oud Heverlee Leuven Women vs Chelsea FC Women', 'Manchester City Women vs Austria Wien Women', 'OL Lyonnes Women vs BK Hacken Women', 'Paris Saint Germain Women vs Juventus Women', 'Servette Women vs Paris FC Women']
-[23:00:21.982] [PROTOBUF:SAMPLE-SLUGS] ['espaa-vs-pases-bajos', 'kines-ibaizabal-gdko-vs-segle-xxi', 'horbisa-spirit-ausarta-barakaldo-vs-tgn-basquet-a', 'world-darts-championship-vs-day-6-session-2', 'pinerolo-women-vs-roma-women', 'napoli-vs-fiorentina', 'as-roma-women-vs-real-madrid-women', 'bayern-munchen-women-vs-barcelona-women', 'inter-milan-women-vs-arsenal-women', 'hb-koge-s-women-vs-sl-benfica-women', 'oud-heverlee-leuven-women-vs-chelsea-fc-women', 'manchester-city-women-vs-austria-wien-women', 'ol-lyonnes-women-vs-bk-hacken-women', 'paris-saint-germain-women-vs-juventus-women', 'servette-women-vs-paris-fc-women']
-[23:00:21.982] [TOTALE] Slug partite estratti da Protobuf: 50
+[23:26:55.536] [INIT] Avvio scansione FCTV (DISPLAY=:99, headless=False)
+[23:26:56.033] [EPG] SKIP https://www.open-epg.com/files/italy1.xml: HTTPError
+[23:26:56.540] [EPG] SKIP https://www.open-epg.com/files/italy2.xml: HTTPError
+[23:26:57.035] [EPG] SKIP https://www.open-epg.com/files/italy3.xml: HTTPError
+[23:26:57.522] [EPG] SKIP https://www.open-epg.com/files/italy4.xml: HTTPError
+[23:26:58.040] [BROWSER] Avviato Chromium 160.0.8195.19 (headless=False)
+[23:26:58.057] [HOME] Apertura https://www.fctv33go.me/it ...
+[23:27:04.386] [HOME:API-LIVE] 200 (23182 B) -> https://apis-data-defra10.tcpwe138stya.ru/sfverg235836431e4eb2a96d4e7b5506acfc8f2/api/match/live?sportType=0&language=8&stream=true
+[23:27:04.754] [PROTO-TREE] Record partita strutturati trovati: 49
+    RECORD #1: [(20, 'str', 'espaa-vs-pases-bajos'), (21, 'str', 'hockey-hierba-fih-pro-league-masculina')]
+    RECORD #2: [(20, 'str', 'kines-ibaizabal-gdko-vs-segle-xxi'), (21, 'str', 'lf-2-2026-27')]
+    RECORD #3: [(20, 'str', 'horbisa-spirit-ausarta-barakaldo-vs-tgn-basquet-a'), (21, 'str', 'lf-2-2026-27')]
+    RECORD #4: [(20, 'str', 'world-darts-championship-vs-day-6-session-2'), (21, 'str', 'paddy-power-world-darts-championship')]
+    RECORD #5: [(20, 'str', 'manresa-cbf-a-vs-geieg-pacisa'), (21, 'str', 'lf-2-2026-27')]
+    RECORD #6: [(20, 'str', 'kingston-ontario--day-2-vs-draw-6'), (21, 'str', 'grand-slam-of-curling')]
+[23:27:04.754] [CANDIDATE-URLS] Costruiti 48 URL partita
+[23:27:10.831] [EVENTO 1] 'espaa-vs-pases-bajos' | final_url=about:blank | apis=['200:common/bs/home?sportType=0', '200:common/params', '200:match/live?sportType=0&language=8&stream=true', '200:match/count'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:27:17.615] [EVENTO 2] 'kines-ibaizabal-gdko-vs-segle-xxi' | final_url=about:blank | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:common/params', '200:common/bs/home?sportType=0'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:27:24.250] [EVENTO 3] 'horbisa-spirit-ausarta-barakaldo-vs-tgn-basquet-a' | final_url=about:blank | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:common/params', '200:common/bs/home?sportType=0'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:27:30.827] [EVENTO 4] 'world-darts-championship-vs-day-6-session-2' | final_url=about:blank | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:common/params', '200:common/bs/home?sportType=0'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:27:37.539] [EVENTO 5] 'manresa-cbf-a-vs-geieg-pacisa' | final_url=about:blank | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:common/params', '200:common/bs/home?sportType=0'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:27:44.005] [EVENTO 6] 'kingston-ontario--day-2-vs-draw-6' | final_url=about:blank | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:match/live?sportType=0&language=8&stream=true', '200:match/count'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:27:50.580] [EVENTO 7] 'sporting-cp-vs-atletico-clube-purtugal' | final_url=about:blank | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:common/params', '200:common/bs/home?sportType=0'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:27:56.987] [EVENTO 8] 'radford-women-vs-chattanooga-women' | final_url=about:blank | apis=['200:common/params'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:28:03.570] [EVENTO 9] 'university-of-georgia-vs-west-georgia' | final_url=about:blank | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:common/params', '200:common/bs/home?sportType=0'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:28:10.157] [EVENTO 10] 'massachusetts-lowell-river-hawks-vs-fisher-college' | final_url=about:blank | apis=['200:common/params', '200:common/params', '200:common/bs/home?sportType=0', '200:match/live?sportType=0&language=8&stream=true'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:28:16.725] [EVENTO 11] 'demoor-vs-arlovski-press-conference' | final_url=about:blank | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:common/params', '200:common/bs/home?sportType=0'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:28:23.353] [EVENTO 12] 'palmeiras-sp-women-vs-ferroviaria-sp-women' | final_url=about:blank | apis=['200:common/params', '200:common/params', '200:common/bs/home?sportType=0', '200:match/live?sportType=0&language=8&stream=true'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:28:29.935] [EVENTO 13] 'boston-celtics-vs-washington-wizards' | final_url=about:blank | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:common/params', '200:common/bs/home?sportType=0'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:28:36.466] [EVENTO 14] 'charlotte-hornets-vs-los-angeles-clippers' | final_url=about:blank | apis=['200:common/params', '200:common/params', '200:common/bs/home?sportType=0', '200:match/live?sportType=0&language=8&stream=true'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:28:43.056] [EVENTO 15] 'detroit-pistons-vs-phoenix-suns' | final_url=about:blank | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:match/live?sportType=0&language=8&stream=true', '200:common/params'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:28:49.631] [EVENTO 16] 'indiana-pacers-vs-golden-state-warriors' | final_url=about:blank | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:common/params', '200:common/bs/home?sportType=0'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:28:56.198] [EVENTO 17] 'orlando-magic-vs-cleveland-cavaliers' | final_url=about:blank | apis=['200:common/params', '200:common/params', '200:common/bs/home?sportType=0', '200:match/live?sportType=0&language=8&stream=true'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:29:02.697] [EVENTO 18] 'south-florida-vs-alabama' | final_url=about:blank | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:common/params', '200:common/bs/home?sportType=0'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:29:11.050] [EVENTO 19] 'uconn-vs-creighton' | final_url=https://www.fctv33go.me/it | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:common/params', '200:match/live?sportType=0&language=8&stream=true'] | dom_canali=[] | dom_it=['Italiano', 'Italiano'] | m3u8=0
+[23:29:20.600] [EVENTO 20] 'eisa-vs-strings' | final_url=about:blank | apis=['200:common/params', '200:common/params', '200:common/bs/home?sportType=0', '200:match/live?sportType=0&language=8&stream=true'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:29:27.204] [EVENTO 21] 'atletico-bucaramanga-vs-independiente-santa-fe' | final_url=about:blank | apis=['200:common/params', '200:common/params', '200:common/bs/home?sportType=0', '200:match/live?sportType=0&language=8&stream=true'] | dom_canali=[] | dom_it=[] | m3u8=1
+[23:29:33.782] [EVENTO 22] 'brooklyn-nets-vs-dallas-mavericks' | final_url=about:blank | apis=['200:common/params', '200:common/bs/home?sportType=0', '200:common/params', '200:common/bs/home?sportType=0'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:29:40.292] [EVENTO 23] 'toronto-raptors-vs-san-antonio-spurs' | final_url=about:blank | apis=['200:common/params', '200:common/params', '200:common/bs/home?sportType=0', '200:match/live?sportType=0&language=8&stream=true'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:29:46.846] [EVENTO 24] 'valdivia-vs-colegio-los-leones' | final_url=about:blank | apis=['200:common/bs/home?sportType=0', '200:common/params', '200:common/bs/home?sportType=0', '200:match/live?sportType=0&language=8&stream=true'] | dom_canali=[] | dom_it=[] | m3u8=0
+[23:29:53.417] [EVENTO 25] 'australia-vs-new-zealand' | final_url=about:blank | apis=['200:common/params', '200:common/params', '200:common/bs/home?sportType=0', '200:match/live?sportType=0&language=8&stream=true'] | dom_canali=[] | dom_it=[] | m3u8=0
 --- EVENTI ESTRATTI ---
