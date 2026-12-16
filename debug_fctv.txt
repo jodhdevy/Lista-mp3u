@@ -1,20 +1,26 @@
-ORA SCANSIONE (IT): 2026-12-16 22:35:28 (durata: 4.38s)
+ORA SCANSIONE (IT): 2026-12-16 22:43:33 (durata: 18.28s)
 LIVE ITALIANE TROVATE: 0
 --- LOG DETTAGLIATO ---
-[22:35:28.568] [INIT] Avvio scansione FCTV (DISPLAY=:99, headless=False)
-[22:35:28.969] [EPG] SKIP https://www.open-epg.com/files/italy1.xml: HTTPError
-[22:35:29.350] [EPG] SKIP https://www.open-epg.com/files/italy2.xml: HTTPError
-[22:35:29.700] [EPG] SKIP https://www.open-epg.com/files/italy3.xml: HTTPError
-[22:35:30.111] [EPG] SKIP https://www.open-epg.com/files/italy4.xml: HTTPError
-[22:35:30.628] [BROWSER] Avviato Chromium 160.0.8195.19 (headless=False)
-[22:35:30.646] [HOME] Apertura https://www.fctv33go.me/it ...
-[22:35:31.416] [JS-PATCH] Neutralizzato disable-devtool in 02da5b3dd14.js
-[22:35:31.441] [JS-PATCH] Neutralizzato disable-devtool in 89d967a0392.js
-[22:35:31.779] [HOME:EXC] https://www.fctv33go.me/it: TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed
-[22:35:31.779] [HOME] Apertura https://www.fctv33go.me/ ...
-[22:35:32.056] [JS-PATCH] Neutralizzato disable-devtool in 89d967a0392.js
-[22:35:32.103] [JS-PATCH] Neutralizzato disable-devtool in 02da5b3dd14.js
-[22:35:32.356] [HOME:API] 200 (37402 B) -> https://apis-data10.tcpwe138stya.ru/api/common/params
-[22:35:32.868] [HOME:EXC] https://www.fctv33go.me/: TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed
-[22:35:32.868] [TOTALE] URL partite reali raccolti: 0
+[22:43:33.219] [INIT] Avvio scansione FCTV (DISPLAY=:99, headless=False)
+[22:43:33.709] [EPG] SKIP https://www.open-epg.com/files/italy1.xml: HTTPError
+[22:43:34.192] [EPG] SKIP https://www.open-epg.com/files/italy2.xml: HTTPError
+[22:43:34.680] [EPG] SKIP https://www.open-epg.com/files/italy3.xml: HTTPError
+[22:43:35.173] [EPG] SKIP https://www.open-epg.com/files/italy4.xml: HTTPError
+[22:43:36.082] [BROWSER] Avviato Chromium 160.0.8195.19 (headless=False)
+[22:43:36.093] [HOME] Apertura https://www.fctv33go.me/it ...
+[22:43:37.521] [HOME:API] 200 (37402 B) -> https://apis-data10.tcpwe138stya.ru/api/common/params
+[22:43:37.803] [HOME:API] 200 (132 B) -> https://apis-data-defra10.tcpwe138stya.ru/api/common/bs/home?sportType=0
+[22:43:42.635] [HOME:API] 200 (29624 B) -> https://apis-data-defra10.tcpwe138stya.ru/sfverg4206704e758cff0b750c5a653480308b6/api/match/live?sportType=0&language=8&stream=true
+[22:43:43.611] [HOME:OK] url=about:blank | title='' | live_api=1
+[22:43:43.611] [HOME] Apertura https://www.fctv33go.me/ ...
+[22:43:44.604] [HOME:API-ERR] https://apis-data-defra10.tcpwe138stya.ru/api/common/params: Error
+[22:43:44.928] [HOME:API] 200 (132 B) -> https://apis-data-defra10.tcpwe138stya.ru/api/common/bs/home?sportType=0
+[22:43:44.928] [HOME:API] 200 (37402 B) -> https://apis-data-defra10.tcpwe138stya.ru/api/common/params
+[22:43:45.368] [HOME:API] 200 (29538 B) -> https://apis-data-defra10.tcpwe138stya.ru/sfvergebaecdb37c166bd17fcb694a589a3ad48/api/match/live?sportType=0&language=8&stream=true
+[22:43:45.387] [HOME:API] 200 (115 B) -> https://apis-data-defra10.tcpwe138stya.ru/sfverg8a490926f0e1f536d71af6a75602a35d3/api/match/count
+[22:43:51.353] [HOME:OK] url=about:blank | title='' | live_api=3
+[22:43:51.355] [API-LIVE-DUMP] https://apis-data-defra10.tcpwe138stya.ru/sfverg4206704e758cff0b750c5a653480308b6/api/match/live?sportType=0&language=8&stream=true | bytes=29624 | tokens=1280 | it_hits=[] | html_hits=[]
+[22:43:51.356] [API-LIVE-DUMP] https://apis-data-defra10.tcpwe138stya.ru/sfvergebaecdb37c166bd17fcb694a589a3ad48/api/match/live?sportType=0&language=8&stream=true | bytes=29538 | tokens=1274 | it_hits=[] | html_hits=[]
+[22:43:51.356] [API-LIVE-DUMP] https://apis-data-defra10.tcpwe138stya.ru/sfverg8a490926f0e1f536d71af6a75602a35d3/api/match/count | bytes=115 | tokens=1 | it_hits=[] | html_hits=[]
+[22:43:51.356] [TOTALE] URL partite reali raccolti: 0
 --- EVENTI ESTRATTI ---
