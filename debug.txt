@@ -1,37 +1,91 @@
-ORA SCANSIONE (IT): 2026-12-16 17:19
-CANALI ITALIANI UNICI ESTRATTI: 371 | LOGHI IN DIZIONARIO: 34
-TOTALE GREZZO LETTO: 371 | DOPPIONI RIMOSSI: 0
-EVENTI SPORTIVI RILEVATI OGGI: 44 | ABBINATI A VAVOO: 23 (con logo: 23)
+ORA SCANSIONE (IT): 2026-12-16 18:45
+CANALI ITALIANI UNICI ESTRATTI: 335 | LOGHI IN DIZIONARIO: 34
+TOTALE GREZZO LETTO: 670 | DOPPIONI RIMOSSI: 335
+EVENTI SPORTIVI RILEVATI OGGI: 44 | ABBINATI A VAVOO: 26 (con logo: 26)
 --- FONTI PALINSESTO SPORT ---
 [OA SPORT] 'Sport in tv oggi (mercoledì 16 dicembre): orari e programma. Dove vedere gli eventi in streaming' -> HTTP 200 (eventi=30)
 [SUPERSCOMMESSE] HTTP 403 (eventi=0)
 [GOAL.COM IT] HTTP 200 (eventi=14)
 --- EVENTI LIVE VAVOO (OGGI) ---
   - 11:00 Lecce-Como (Campionato Primavera) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
-  - 13:30 Freccette Paddy Power World Darts Championship: primo turno (sessione pomeridiana) – Diretta streaming su DAZN. (DAZN 4 - 6) [LOGO OK] -> https://geil.to/live/play/2599051149
+  - 13:30 Freccette Paddy Power World Darts Championship: primo turno (sessione pomeridiana) – Diretta streaming su DAZN. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
   - 14:00 Cesena-Inter (Campionato Primavera) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
-  - 14:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione del pomeriggio) – Diretta tv su Eurosport1 HD fino alle 18:00; in streaming su Discovery+ HBO Max e su DAZN. (DAZN 4 - 6) [LOGO OK] -> https://geil.to/live/play/2599051149
+  - 14:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione del pomeriggio) – Diretta tv su Eurosport1 HD fino alle 18:00; in streaming su Discovery+ HBO Max e su DAZN. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 14:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione del pomeriggio) – Diretta tv su Eurosport1 HD fino alle 18:00; in streaming su Discovery+ HBO Max e su DAZN. (EUROSPORT 1 - 6) [LOGO OK] -> https://geil.to/live/play/3481346857
   - 14:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione del pomeriggio) – Diretta tv su Eurosport1 HD fino alle 18:00; in streaming su Discovery+ HBO Max e su DAZN. (EUROSPORT 1 - 7) [LOGO OK] -> https://geil.to/live/play/3448075317
   - 16:00 Atalanta-Juventus (Campionato Primavera) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
-  - 17:00 Calcio Coppa Intercontinentale 2026: finale Paris Saint-Germain vs Mamelodi Sundowns – Diretta streaming su DAZN. (DAZN 4 - 6) [LOGO OK] -> https://geil.to/live/play/2599051149
+  - 17:00 Calcio Coppa Intercontinentale 2026: finale Paris Saint-Germain vs Mamelodi Sundowns – Diretta streaming su DAZN. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 17:30 Basket EuroCup 2026-2027: Türk Telekom Ankara vs Reyer Venezia – Diretta tv su Sky Sport Arena (204); in streaming su NOW. (SKY SPORT ARENA - 6) [LOGO OK] -> https://geil.to/live/play/3007400791
   - 17:30 Basket EuroCup 2026-2027: Türk Telekom Ankara vs Reyer Venezia – Diretta tv su Sky Sport Arena (204); in streaming su NOW. (SKY SPORT ARENA - 7) [LOGO OK] -> https://geil.to/live/play/2555960713
-  - 17:30 Curling Grand Slam of Curling KIOTI Players’ Cup a Kingston (Canada): girone draw 5 – Diretta streaming su DAZN e su Rock Channel. (DAZN 4 - 6) [LOGO OK] -> https://geil.to/live/play/2599051149
+  - 17:30 Curling Grand Slam of Curling KIOTI Players’ Cup a Kingston (Canada): girone draw 5 – Diretta streaming su DAZN e su Rock Channel. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
   - 18:00 Milan-Parma (Campionato Primavera) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
-  - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano – Diretta tv su Sky Sport Uno (201) Sky Sport Max (206); in streaming su DAZN e su NOW. (DAZN 4 - 6) [LOGO OK] -> https://geil.to/live/play/2599051149
+  - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano – Diretta tv su Sky Sport Uno (201) Sky Sport Max (206); in streaming su DAZN e su NOW. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
   - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano – Diretta tv su Sky Sport Uno (201) Sky Sport Max (206); in streaming su DAZN e su NOW. (SKY SPORT UNO - 7) [LOGO OK] -> https://geil.to/live/play/3192996672
   - 18:30 Al Fayha-Al Nassr (Saudi League) (SPORT ITALIA - 7) [LOGO OK] -> https://geil.to/live/play/2881739927
   - 19:00 Basket EuroCup 2026-2027: Chemnitz vs Aquila Trento – Diretta tv su Sky Sport 251; in streaming su NOW. (SKY SPORT CALCIO - 7) [LOGO OK] -> https://geil.to/live/play/449990998
-  - 19:00 Calcio Copa del Rey (sedicesimi di finale): Castellón vs Albacete – Diretta streaming su DAZN. (DAZN 4 - 6) [LOGO OK] -> https://geil.to/live/play/2599051149
-  - 19:15 Hockey su ghiaccio win2day ICE Hockey League: Olimpija Ljubljana vs Milano – Diretta streaming su DAZN e su SportEurope.TV. (DAZN 4 - 6) [LOGO OK] -> https://geil.to/live/play/2599051149
-  - 20:00 Freccette Paddy Power World Darts Championship: primo turno (sessione serale) – Diretta streaming su DAZN. (DAZN 4 - 6) [LOGO OK] -> https://geil.to/live/play/2599051149
+  - 19:00 Calcio Copa del Rey (sedicesimi di finale): Castellón vs Albacete – Diretta streaming su DAZN. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 19:15 Hockey su ghiaccio win2day ICE Hockey League: Olimpija Ljubljana vs Milano – Diretta streaming su DAZN e su SportEurope.TV. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 20:00 Freccette Paddy Power World Darts Championship: primo turno (sessione serale) – Diretta streaming su DAZN. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 20:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione serale) – Diretta tv su Eurosport1 HD fino alle 00:00; in streaming su Discovery+ HBO Max e su DAZN. (EUROSPORT 1 - 6) [LOGO OK] -> https://geil.to/live/play/3481346857
   - 20:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione serale) – Diretta tv su Eurosport1 HD fino alle 00:00; in streaming su Discovery+ HBO Max e su DAZN. (EUROSPORT 1 - 7) [LOGO OK] -> https://geil.to/live/play/3448075317
   - 20:15 Basket Eurolega 2026-2027: Panathinaikos vs Crvena Zvezda – Diretta tv su Sky Sport 252; in streaming su NOW. (SKY SPORT CALCIO - 7) [LOGO OK] -> https://geil.to/live/play/449990998
   - 20:30 Volley femminile Champions League 2026-2027: Novara vs Dresda – Diretta tv su Sky Sport Uno (201) e Sky Sport Max (206); in streaming su DAZN e su NOW. (SKY SPORT UNO - 7) [LOGO OK] -> https://geil.to/live/play/3192996672
-  - 20:30 Volley Mondiale per Club FIVB maschile a Katowice (girone B): Perugia vs Al Ahly – Diretta streaming su DAZN e su VBTV. (DAZN 4 - 6) [LOGO OK] -> https://geil.to/live/play/2599051149
-  - 21:00 Calcio Copa del Rey (sedicesimi di finale): Arosa vs Atlético Madrid – Diretta streaming su DAZN. (DAZN 4 - 6) [LOGO OK] -> https://geil.to/live/play/2599051149
-  - 21:30 Curling Grand Slam of Curling KIOTI Players’ Cup a Kingston (Canada): girone draw 6 – Diretta streaming su DAZN e su Rock Channel. (DAZN 4 - 6) [LOGO OK] -> https://geil.to/live/play/2599051149
+  - 20:30 Volley Mondiale per Club FIVB maschile a Katowice (girone B): Perugia vs Al Ahly – Diretta streaming su DAZN e su VBTV. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 21:00 Calcio Copa del Rey (sedicesimi di finale): Arosa vs Atlético Madrid – Diretta streaming su DAZN. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
+  - 21:30 Curling Grand Slam of Curling KIOTI Players’ Cup a Kingston (Canada): girone draw 6 – Diretta streaming su DAZN e su Rock Channel. (DAZN 3 - 6) [LOGO OK] -> https://geil.to/live/play/684360605
 --- ENDPOINT ---
-[200] (+300 nuovi, 0 doppioni, totale=300, nextCursor=300) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
-[200] (+71 nuovi, 0 doppioni, totale=371, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
+[FETCH] (+300 nuovi, 0 doppioni, totale=300, nextCursor=300) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
+[200] (+0 nuovi, 300 doppioni, totale=300, nextCursor=300) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
+[CURSOR=300] (+35 nuovi, 0 doppioni, totale=335, nextCursor=None) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
+[200] (+0 nuovi, 35 doppioni, totale=335, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
 --- DOPPIONI RIMOSSI (primi 50) ---
-Nessun doppione trovato
+[200] SKY CINEMA ACTION (7) -> https://geil.to/live/play/1144128726
+[200] SKY SPORT CALCIO (7) -> https://geil.to/live/play/449990998
+[200] SKY SPORT 24 [LIVE DURING EVENTS ONLY] (7) -> https://geil.to/live/play/3445562519
+[200] CANALE 5 (7) -> https://geil.to/live/play/1101559666
+[200] SKY SPORT ARENA (7) -> https://geil.to/live/play/2555960713
+[200] SKY SPORT UNO (7) -> https://geil.to/live/play/3192996672
+[200] SKY CINEMA UNO (7) -> https://geil.to/live/play/1759625738
+[200] SKY CINEMA DUE (7) -> https://geil.to/live/play/2330574729
+[200] SKY UNO (7) -> https://geil.to/live/play/322024849
+[200] EUROSPORT 1 (7) -> https://geil.to/live/play/3448075317
+[200] SKY CINEMA COMEDY (7) -> https://geil.to/live/play/3131104474
+[200] SKY CINEMA FAMILY (7) -> https://geil.to/live/play/3216516117
+[200] SKY CINEMA SUSPENSE (7) -> https://geil.to/live/play/3060043751
+[200] SKY PRIMAFILA 1 (7) -> https://geil.to/live/play/1492183364
+[200] SKY PRIMAFILA 10 (7) -> https://geil.to/live/play/2268489342
+[200] SKY CINEMA COLLECTION (7) -> https://geil.to/live/play/3525837057
+[200] SKY SPORT FOOTBALL [LIVE DURING EVENTS ONLY] (7) -> https://geil.to/live/play/1989309231
+[200] SKY CINEMA UNO +24 (7) -> https://geil.to/live/play/1699876530
+[200] DISCOVERY CHANNEL (6) -> https://geil.to/live/play/1955739367
+[200] SKY SPORTS 24 (7) -> https://geil.to/live/play/3493607131
+[200] SKY PRIMAFILA 9 (7) -> https://geil.to/live/play/1753260677
+[200] SKY SPORT MOTOGP (7) -> https://geil.to/live/play/2090703806
+[200] SKY TG 24 (7) -> https://geil.to/live/play/318057128
+[200] SKY PRIMAFILA 2 (7) -> https://geil.to/live/play/525374356
+[200] SKY PRIMAFILA 8 (7) -> https://geil.to/live/play/1440779061
+[200] SKY ARTE (7) -> https://geil.to/live/play/1902695925
+[200] SKY ATLANTIC (7) -> https://geil.to/live/play/1482866609
+[200] SKY UNO+ (6) -> https://geil.to/live/play/2083332887
+[200] SKY PRIMAFILA 7 (7) -> https://geil.to/live/play/3618643172
+[200] 27 TWENTY SEVEN (7) -> https://geil.to/live/play/608774683
+[200] SKY CINEMA ROMANCE (7) -> https://geil.to/live/play/1281264885
+[200] RAI MOVIE (7) -> https://geil.to/live/play/1925964148
+[200] SKY SPORT SERIE A (6) -> https://geil.to/live/play/2077387085
+[200] SKY SPORTS F1 (7) -> https://geil.to/live/play/2289038972
+[200] EUROSPORT 2 (7) -> https://geil.to/live/play/2317684453
+[200] SKY SPORT F1 (6) -> https://geil.to/live/play/4246774056
+[200] SKY PRIMAFILA PREMIERE 02 (7) -> https://geil.to/live/play/991484828
+[200] DMAX (7) -> https://geil.to/live/play/3803638765
+[200] BOING (7) -> https://geil.to/live/play/3022771961
+[200] LA 7 CINEMA (7) -> https://geil.to/live/play/1128388142
+[200] RETE 4 (7) -> https://geil.to/live/play/2235732004
+[200] RAI NEWS 24 (7) -> https://geil.to/live/play/2239645272
+[200] RSI LA 1 (7) -> https://geil.to/live/play/2290395046
+[200] CARTOON NETWORK (7) -> https://geil.to/live/play/1289777017
+[200] RAI 2 (7) -> https://geil.to/live/play/246253359
+[200] SKY PRIMAFILA 3 (7) -> https://geil.to/live/play/573618724
+[200] RAI (7) -> https://geil.to/live/play/3582607806
+[200] SPORT ITALIA SOLO CALCIO [LIVE DURING EVENTS ONLY] (7) -> https://geil.to/live/play/830949486
+[200] RAI 4 (7) -> https://geil.to/live/play/2179822223
+[200] RAI SPORT [LIVE DURING EVENTS ONLY] (7) -> https://geil.to/live/play/551730224
