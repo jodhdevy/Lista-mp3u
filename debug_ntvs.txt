@@ -53,7 +53,7 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 19:30 - Champions League Women : Novara W vs. Dresdner SC W [PHOENIX - Source 2 (Sky Sport Uno IT)] -> https://ntvs.cx/watch/phoenix/dlhd-114533332513babd09cb7ef4609f130c?source=1
   [OK] 19:30 - LEN Champions League : Pro Recco vs. Radnicki [PHOENIX - Source 1 (Sky Sport Arena Italy)] -> https://ntvs.cx/watch/phoenix/dlhd-0a71c57ec77e572ceffc9c3c7a705421?source=0
   [OK] 20:00 - Coppa Italia : Napoli vs. Fiorentina [PHOENIX - Source 1 (Italia 1)] -> https://ntvs.cx/watch/phoenix/dlhd-253b0fa45a4b1ff686c8853838190c53?source=0
-[RAPTOR] Eventi raccolti: 70 | Rilevanti IT: 11
+[RAPTOR] Eventi raccolti: 74 | Rilevanti IT: 11
   [OK] 20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)] -> https://ntvs.cx/watch/raptor/ppv-33815?source=0
   [OK] 20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 2 (ATALANTAVSMJLLBYAIF-1)] -> https://ntvs.cx/watch/raptor/ppv-33815?source=1
   [OK] 17:30 - Frosinone vs. Lazio [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33802?source=0
@@ -76,8 +76,8 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 17:00 - Genoa vs. Udinese [RAPTOR - Source 2 (GENOAVSUDINESE-1)] -> https://ntvs.cx/watch/raptor/ppv-33810?source=1
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=0
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=1
-[FALCON] Eventi raccolti: 58 | Rilevanti IT: 4
-[TITAN] Eventi raccolti: 103 | Rilevanti IT: 26
+[FALCON] Eventi raccolti: 67 | Rilevanti IT: 4
+[TITAN] Eventi raccolti: 104 | Rilevanti IT: 26
   [OK] 16:30 - Türk Telekom BK vs. Reyer Venezia Mestre [TITAN - Source 2 (Teledeporte FHD)] -> https://ntvs.cx/watch/titan/titan-2588522?source=1
   [OK] 19:30 - Novara W vs. Dresdner SC W [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:novaraw-dresdnerscw
   [OK] 19:00 - Fortitudo Bologna vs. Pesaro [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:fortitudobologna-pesaro
