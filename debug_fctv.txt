@@ -1,18 +1,16 @@
-ORA SCANSIONE (IT): 2026-12-16 22:10:00 (durata: 4.51s)
+ORA SCANSIONE (IT): 2026-12-16 22:17:46 (durata: 4.1s)
 LIVE ITALIANE TROVATE: 0
 --- LOG DETTAGLIATO ---
-[22:10:00.961] [INIT] Avvio scansione FCTV (anti-disable-devtool attivo)
-[22:10:01.410] [EPG] SKIP https://www.open-epg.com/files/italy1.xml: HTTPError
-[22:10:01.871] [EPG] SKIP https://www.open-epg.com/files/italy2.xml: HTTPError
-[22:10:02.329] [EPG] SKIP https://www.open-epg.com/files/italy3.xml: HTTPError
-[22:10:02.819] [EPG] SKIP https://www.open-epg.com/files/italy4.xml: HTTPError
-[22:10:03.206] [BROWSER] Avviato Chromium 160.0.8195.19
-[22:10:03.220] [HOME] Apertura https://www.fctv33go.me/it ...
-[22:10:04.270] [HOME:API] 200 (37402 B) -> https://apis-data10.tcpwe138stya.ru/api/common/params
-[22:10:04.341] [HOME:EXC] https://www.fctv33go.me/it: TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed
-[22:10:04.341] [HOME] Apertura https://www.fctv33go.me/ ...
-[22:10:05.276] [HOME:CONSOLE:error] Failed to load resource: net::ERR_FAILED
-[22:10:05.363] [HOME:API] 200 (37402 B) -> https://apis-data-defra10.tcpwe138stya.ru/api/common/params
-[22:10:05.431] [HOME:EXC] https://www.fctv33go.me/: TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed
-[22:10:05.431] [TOTALE] URL partite reali raccolti: 0
+[22:17:46.590] [INIT] Avvio scansione FCTV (DISPLAY=NONE, headless=True)
+[22:17:47.014] [EPG] SKIP https://www.open-epg.com/files/italy1.xml: HTTPError
+[22:17:47.409] [EPG] SKIP https://www.open-epg.com/files/italy2.xml: HTTPError
+[22:17:47.790] [EPG] SKIP https://www.open-epg.com/files/italy3.xml: HTTPError
+[22:17:48.137] [EPG] SKIP https://www.open-epg.com/files/italy4.xml: HTTPError
+[22:17:48.475] [BROWSER] Avviato Chromium 160.0.8195.19 (headless=True)
+[22:17:48.486] [HOME] Apertura https://www.fctv33go.me/it ...
+[22:17:49.581] [HOME:EXC] https://www.fctv33go.me/it: TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed
+[22:17:49.581] [HOME] Apertura https://www.fctv33go.me/ ...
+[22:17:50.194] [HOME:API] 200 (37402 B) -> https://apis-data10.tcpwe138stya.ru/api/common/params
+[22:17:50.652] [HOME:EXC] https://www.fctv33go.me/: TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed
+[22:17:50.652] [TOTALE] URL partite reali raccolti: 0
 --- EVENTI ESTRATTI ---
