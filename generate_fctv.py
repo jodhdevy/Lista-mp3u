@@ -3,13 +3,13 @@ import traceback
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
 ENTRY_URLS = [
-    "https://www.fctv33go.me/it",
     "https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/",
+    "https://www.fctv33go.me/it",
 ]
 FALLBACK_PLAYER_ORIGIN = "https://nadia05bp.hjhf42ballooni4myqoterm.sbs"
 
@@ -148,44 +148,48 @@ def extract_ascii_tokens(blob: bytes) -> list[str]:
     return [m.group(0).decode("utf-8", errors="ignore") for m in re.finditer(rb"[a-zA-Z0-9._:/-]{2,}", blob)]
 
 
+def infer_sport_from_comp(comp_slug: str) -> str:
+    c = comp_slug.lower()
+    if "basketball" in c or "nba" in c or "euroleague" in c or "acb" in c:
+        return "basketball"
+    if "tennis" in c or "atp" in c or "wta" in c or "challenger" in c:
+        return "tennis"
+    if "ice-hockey" in c or "nhl" in c or "khl" in c or "hockey" in c:
+        return "ice-hockey"
+    if "volleyball" in c:
+        return "volleyball"
+    if "handball" in c:
+        return "handball"
+    if "snooker" in c:
+        return "snooker"
+    return "football"
+
+
 def build_matches_from_blob(blob: bytes, player_origin: str, logs: list[str]) -> list[dict]:
     tokens = extract_ascii_tokens(blob)
-    logs.append(f"[PROTO] Token estratti dal payload ({len(blob)} bytes): {len(tokens)}")
-    logs.append(f"[PROTO] Primi 45 token: {tokens[:45]}")
-
-    sports = {
-        "football", "soccer", "basketball", "tennis", "volleyball", "handball",
-        "ice-hockey", "baseball", "american-football", "motorsport",
-        "boxing", "mma", "snooker", "table-tennis",
-    }
-
     matches = []
     seen = set()
+
     for i, tok in enumerate(tokens):
-        if tok in sports:
-            window = tokens[i + 1: i + 8]
-            comp_slug = next((w for w in window if re.fullmatch(r"[a-z0-9-]+-\d+", w)), "")
-            match_slug = next(
-                (
-                    w for w in window
-                    if w != comp_slug
-                    and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)+", w)
-                    and not w.endswith((".png", ".jpg", ".jpeg", ".svg", ".webp"))
-                ),
-                "",
-            )
-            if comp_slug and match_slug:
-                ev_url = f"{player_origin}/it/{tok}/{comp_slug}/{match_slug}.html?icg=SVQ"
+        # Nel payload gli eventi hanno <match_slug> (es. olimpija-vs-rossoblu) seguito da <comp_slug>
+        if re.fullmatch(r"[a-z0-9-]+-vs-[a-z0-9-]+", tok):
+            comp_slug = ""
+            if i + 1 < len(tokens) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)+", tokens[i + 1]):
+                if not tokens[i + 1].endswith((".png", ".jpg", ".jpeg", ".svg", ".webp")):
+                    comp_slug = tokens[i + 1]
+            if comp_slug:
+                sport = infer_sport_from_comp(comp_slug)
+                ev_url = f"{player_origin}/it/{sport}/{comp_slug}/{tok}.html?icg=SVQ"
                 if ev_url not in seen:
                     seen.add(ev_url)
                     matches.append({
-                        "sport": tok,
-                        "title": match_slug.replace("-", " ").title(),
+                        "sport": sport,
+                        "title": tok.replace("-", " ").title(),
                         "url": ev_url,
                     })
 
-    logs.append(f"[PROTO] Eventi live ricostruiti su {player_origin}: {len(matches)}")
-    for m in matches[:12]:
+    logs.append(f"[PROTO] Eventi ricostruiti da slug '-vs-': {len(matches)}")
+    for m in matches[:10]:
         logs.append(f"  * [{m['sport']}] {m['title']} -> {m['url']}")
     return matches
 
@@ -225,49 +229,51 @@ def main():
 
             player_origin = FALLBACK_PLAYER_ORIGIN
             live_blobs = []
+            dom_matches = []
 
             def attach_api_listener(pg, label="HOME"):
                 def on_resp(resp):
                     u = resp.url
-                    if "/api/" in u:
+                    if "/api/" in u and resp.status == 200:
                         try:
-                            b = resp.body() if resp.status == 200 else b""
-                            logs.append(f"[NET-{label}] {resp.status} ({len(b)} B) -> {u}")
+                            b = resp.body()
                             if ("/api/match/live" in u or "/match/" in u) and len(b) > 800:
+                                logs.append(f"[NET-{label}] {resp.status} ({len(b)} B) -> {u}")
                                 live_blobs.append(b)
                         except Exception:
                             pass
 
                 pg.on("response", on_resp)
 
-            def on_popup_page(new_pg):
-                attach_api_listener(new_pg, "POPUP")
-                try:
-                    new_pg.wait_for_load_state("domcontentloaded", timeout=8000)
-                    u = new_pg.url
-                    if u.startswith("http") and "fctv33go" not in u and not AD_DOMAINS_REGEX.search(u):
-                        pu = urlparse(u)
-                        nonlocal player_origin
-                        player_origin = f"{pu.scheme}://{pu.netloc}"
-                        logs.append(f"[POPUP] Dominio lungo attivo: {player_origin}")
-                except Exception:
-                    pass
-
-            context.on("page", on_popup_page)
-
             for entry in ENTRY_URLS:
-                if live_blobs:
-                    break
                 page = context.new_page()
                 attach_api_listener(page, "HOME")
                 logs.append(f"[HOME] Apertura {entry} ...")
                 try:
                     page.goto(entry, wait_until="domcontentloaded", timeout=25000)
-                    page.wait_for_timeout(5000)
+                    page.wait_for_timeout(5500)
                     if page.url.startswith("http") and "fctv33go" not in page.url and page.url != "about:blank":
                         pu = urlparse(page.url)
                         player_origin = f"{pu.scheme}://{pu.netloc}"
-                        logs.append(f"[HOME] Dominio lungo attivo: {player_origin}")
+
+                    # Estrai i link reali degli eventi direttamente dal DOM renderizzato
+                    hrefs = page.evaluate("""() => {
+                        return Array.from(document.querySelectorAll('a[href]')).map(a => ({
+                            href: a.href,
+                            text: (a.innerText || '').trim()
+                        }));
+                    }""")
+                    for item in hrefs:
+                        h = item.get("href", "")
+                        if ".html" in h and any(
+                            sp in h for sp in ["/football/", "/basketball/", "/tennis/", "/ice-hockey/", "/volleyball/", "/handball/", "/motorsport/", "/snooker/"]
+                        ):
+                            slug = h.split("/")[-1].split(".")[0]
+                            title = clean(item.get("text")) or slug.replace("-", " ").title()
+                            dom_matches.append({"sport": "live", "title": title, "url": h})
+                    logs.append(f"[DOM] Link eventi trovati nella pagina: {len(dom_matches)}")
+                    for dm in dom_matches[:10]:
+                        logs.append(f"  > {dm['title']} -> {dm['url']}")
                 except Exception as e:
                     logs.append(f"[HOME] Nota su {entry}: {type(e).__name__}")
                 finally:
@@ -276,11 +282,14 @@ def main():
                     except Exception:
                         pass
 
-            matches = []
-            for b in live_blobs:
-                matches.extend(build_matches_from_blob(b, player_origin, logs))
+                if dom_matches or live_blobs:
+                    break
 
-            # Deduplica eventi per URL
+            matches = list(dom_matches)
+            if not matches:
+                for b in live_blobs:
+                    matches.extend(build_matches_from_blob(b, player_origin, logs))
+
             unique_matches = []
             seen_ev = set()
             for m in matches:
@@ -288,7 +297,9 @@ def main():
                     seen_ev.add(m["url"])
                     unique_matches.append(m)
 
-            for idx_m, m in enumerate(unique_matches[:45], 1):
+            logs.append(f"[TOTALE] Eventi unici da scansionare: {len(unique_matches)}")
+
+            for idx_m, m in enumerate(unique_matches[:50], 1):
                 ev_page = context.new_page()
                 captured_m3u8 = []
                 api_tokens = []
@@ -339,7 +350,7 @@ def main():
 
                 api_it_hits = sorted(set(t for t in api_tokens if ITALIAN_TOKEN_REGEX.search(t)))
 
-                if idx_m <= 10 or it_buttons or api_it_hits:
+                if idx_m <= 12 or it_buttons or api_it_hits:
                     logs.append(
                         f"[EVENTO {idx_m}] {m['title']} | url={ev_page.url} "
                         f"| dom_canali={visible_channels} | dom_it={[b[1] for b in it_buttons]} "
