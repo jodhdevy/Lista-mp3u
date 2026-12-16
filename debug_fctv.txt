@@ -1,19 +1,20 @@
-ORA SCANSIONE (IT): 2026-12-16 22:27:50 (durata: 4.55s)
+ORA SCANSIONE (IT): 2026-12-16 22:35:28 (durata: 4.38s)
 LIVE ITALIANE TROVATE: 0
 --- LOG DETTAGLIATO ---
-[22:27:50.885] [INIT] Avvio scansione FCTV (DISPLAY=:99, headless=False)
-[22:27:51.234] [EPG] SKIP https://www.open-epg.com/files/italy1.xml: HTTPError
-[22:27:51.591] [EPG] SKIP https://www.open-epg.com/files/italy2.xml: HTTPError
-[22:27:51.929] [EPG] SKIP https://www.open-epg.com/files/italy3.xml: HTTPError
-[22:27:52.273] [EPG] SKIP https://www.open-epg.com/files/italy4.xml: HTTPError
-[22:27:53.013] [BROWSER] Avviato Chromium 160.0.8195.19 (headless=False)
-[22:27:53.029] [HOME] Apertura https://www.fctv33go.me/it ...
-[22:27:54.158] [HOME:EXC] https://www.fctv33go.me/it: TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed
-[22:27:54.158] [HOME] Apertura https://www.fctv33go.me/ ...
-[22:27:54.696] [HOME:API] 200 (37402 B) -> https://apis-data10.tcpwe138stya.ru/api/common/params
-[22:27:55.056] [HOME:CONSOLE:error] Failed to load resource: net::ERR_FAILED
-[22:27:55.332] [HOME:CONSOLE:warning] You don't have permission to use DEVTOOL!【type = 6】
-[22:27:55.332] [HOME:CONSOLE:warning] dd detect, type: 6
-[22:27:55.335] [HOME:EXC] https://www.fctv33go.me/: TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed
-[22:27:55.335] [TOTALE] URL partite reali raccolti: 0
+[22:35:28.568] [INIT] Avvio scansione FCTV (DISPLAY=:99, headless=False)
+[22:35:28.969] [EPG] SKIP https://www.open-epg.com/files/italy1.xml: HTTPError
+[22:35:29.350] [EPG] SKIP https://www.open-epg.com/files/italy2.xml: HTTPError
+[22:35:29.700] [EPG] SKIP https://www.open-epg.com/files/italy3.xml: HTTPError
+[22:35:30.111] [EPG] SKIP https://www.open-epg.com/files/italy4.xml: HTTPError
+[22:35:30.628] [BROWSER] Avviato Chromium 160.0.8195.19 (headless=False)
+[22:35:30.646] [HOME] Apertura https://www.fctv33go.me/it ...
+[22:35:31.416] [JS-PATCH] Neutralizzato disable-devtool in 02da5b3dd14.js
+[22:35:31.441] [JS-PATCH] Neutralizzato disable-devtool in 89d967a0392.js
+[22:35:31.779] [HOME:EXC] https://www.fctv33go.me/it: TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed
+[22:35:31.779] [HOME] Apertura https://www.fctv33go.me/ ...
+[22:35:32.056] [JS-PATCH] Neutralizzato disable-devtool in 89d967a0392.js
+[22:35:32.103] [JS-PATCH] Neutralizzato disable-devtool in 02da5b3dd14.js
+[22:35:32.356] [HOME:API] 200 (37402 B) -> https://apis-data10.tcpwe138stya.ru/api/common/params
+[22:35:32.868] [HOME:EXC] https://www.fctv33go.me/: TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed
+[22:35:32.868] [TOTALE] URL partite reali raccolti: 0
 --- EVENTI ESTRATTI ---
