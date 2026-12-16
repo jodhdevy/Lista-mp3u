@@ -1,8 +1,6 @@
 #EXTM3U
 #EXTINF:-1 tvg-name="19:00 - Serie A2 : Fortitudo Bologna vs. Pesaro [PHOENIX - Source 1 (Rai Sport 1 IT)]" group-title="NTVS Live",19:00 - Serie A2 : Fortitudo Bologna vs. Pesaro [PHOENIX - Source 1 (Rai Sport 1 IT)]
 https://ntvs.cx/watch/phoenix/dlhd-f8e799ce863a31b541e226d8038b21b9?source=0
-#EXTINF:-1 tvg-name="19:30 - Eurocup : Maxima Roma vs. Tenerife [PHOENIX - Source 1]" group-title="NTVS Live",19:30 - Eurocup : Maxima Roma vs. Tenerife [PHOENIX - Source 1]
-https://ntvs.cx/watch/phoenix/dlhd-31002767500416b21c6c798bf8f42ac1
 #EXTINF:-1 tvg-name="17:00 - Champions League Women : Rzeszow W vs. Conegliano W [PHOENIX - Source 3 (Sky Sport Max IT)]" group-title="NTVS Live",17:00 - Champions League Women : Rzeszow W vs. Conegliano W [PHOENIX - Source 3 (Sky Sport Max IT)]
 https://ntvs.cx/watch/phoenix/dlhd-1c9d3ca47e4eb397d1c72d4178a95fa9?source=2
 #EXTINF:-1 tvg-name="17:00 - Champions League Women : Rzeszow W vs. Conegliano W [PHOENIX - Source 4 (Sky Sport Uno IT)]" group-title="NTVS Live",17:00 - Champions League Women : Rzeszow W vs. Conegliano W [PHOENIX - Source 4 (Sky Sport Uno IT)]
@@ -73,8 +71,8 @@ https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:maximaroma-tenerife
 https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:novaraw-dresdnerscw
 #EXTINF:-1 tvg-name="20:00 - Inter Milan vs. Lazio [TITAN - Source 1]" group-title="NTVS Live",20:00 - Inter Milan vs. Lazio [TITAN - Source 1]
 https://ntvs.cx/watch/titan/titan-2612849
-#EXTINF:-1 tvg-name="16:30 - Türk Telekom BK vs. Reyer Venezia Mestre [TITAN - Source 2 (Teledeporte FHD)]" group-title="NTVS Live",16:30 - Türk Telekom BK vs. Reyer Venezia Mestre [TITAN - Source 2 (Teledeporte FHD)]
-https://ntvs.cx/watch/titan/titan-2588522?source=1
+#EXTINF:-1 tvg-name="16:30 - Türk Telekom BK vs. Reyer Venezia Mestre [TITAN - Source 3 (Teledeporte FHD)]" group-title="NTVS Live",16:30 - Türk Telekom BK vs. Reyer Venezia Mestre [TITAN - Source 3 (Teledeporte FHD)]
+https://ntvs.cx/watch/titan/titan-2588522?source=2
 #EXTINF:-1 tvg-name="18:00 - Niners Chemnitz vs. Trento [TITAN - Source 1]" group-title="NTVS Live",18:00 - Niners Chemnitz vs. Trento [TITAN - Source 1]
 https://ntvs.cx/watch/titan/titan-2588532
 #EXTINF:-1 tvg-name="19:30 - Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1]" group-title="NTVS Live",19:30 - Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1]

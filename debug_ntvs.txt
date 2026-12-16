@@ -1,5 +1,5 @@
 CANALI 24/7 TROVATI: 38
-EVENTI LIVE TROVATI: 52
+EVENTI LIVE TROVATI: 51
 
 --- LOG ESTRAZIONE ---
 DOMINIO ATTIVO: https://ntvs.cx (principale)
@@ -47,7 +47,6 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
 [LIVE 4 SERVER] Scansione eventi:
 [PHOENIX] Eventi raccolti: 212 | Rilevanti IT: 26
   [OK] 19:00 - Serie A2 : Fortitudo Bologna vs. Pesaro [PHOENIX - Source 1 (Rai Sport 1 IT)] -> https://ntvs.cx/watch/phoenix/dlhd-f8e799ce863a31b541e226d8038b21b9?source=0
-  [OK] 19:30 - Eurocup : Maxima Roma vs. Tenerife [PHOENIX - Source 1] -> https://ntvs.cx/watch/phoenix/dlhd-31002767500416b21c6c798bf8f42ac1
   [OK] 17:00 - Champions League Women : Rzeszow W vs. Conegliano W [PHOENIX - Source 3 (Sky Sport Max IT)] -> https://ntvs.cx/watch/phoenix/dlhd-1c9d3ca47e4eb397d1c72d4178a95fa9?source=2
   [OK] 17:00 - Champions League Women : Rzeszow W vs. Conegliano W [PHOENIX - Source 4 (Sky Sport Uno IT)] -> https://ntvs.cx/watch/phoenix/dlhd-1c9d3ca47e4eb397d1c72d4178a95fa9?source=3
   [OK] 19:30 - Champions League Women : Novara W vs. Dresdner SC W [PHOENIX - Source 1 (Sky Sport Max Italy)] -> https://ntvs.cx/watch/phoenix/dlhd-114533332513babd09cb7ef4609f130c?source=0
@@ -77,8 +76,8 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 17:00 - Genoa vs. Udinese [RAPTOR - Source 2 (GENOAVSUDINESE-1)] -> https://ntvs.cx/watch/raptor/ppv-33810?source=1
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 1 (SERIEA)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=0
   [OK] 19:45 - Atalanta vs. Napoli [RAPTOR - Source 2 (ATALANTAVSNAPOLI-1)] -> https://ntvs.cx/watch/raptor/ppv-33811?source=1
-[FALCON] Eventi raccolti: 62 | Rilevanti IT: 5
-[TITAN] Eventi raccolti: 130 | Rilevanti IT: 27
+[FALCON] Eventi raccolti: 60 | Rilevanti IT: 5
+[TITAN] Eventi raccolti: 126 | Rilevanti IT: 27
   [OK] Napoli vs. Fiorentina [TITAN - Source 10 (MBC Action)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:napoli-fiorentina?source=9
   [OK] PSG W vs. Juventus W [TITAN - Source 1 (VIP beIN SPORTS 4 FHD)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:psgw-juventusw?source=0
   [OK] Roma W vs. Real Madrid W [TITAN - Source 1 (VIP beIN SPORTS 6 FHD)] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:romaw-realmadridw?source=0
@@ -86,7 +85,7 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] Maxima Roma vs. Tenerife [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:maximaroma-tenerife
   [OK] Novara W vs. Dresdner SC W [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-daddy:2026-12-16:novaraw-dresdnerscw
   [OK] 20:00 - Inter Milan vs. Lazio [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2612849
-  [OK] 16:30 - Türk Telekom BK vs. Reyer Venezia Mestre [TITAN - Source 2 (Teledeporte FHD)] -> https://ntvs.cx/watch/titan/titan-2588522?source=1
+  [OK] 16:30 - Türk Telekom BK vs. Reyer Venezia Mestre [TITAN - Source 3 (Teledeporte FHD)] -> https://ntvs.cx/watch/titan/titan-2588522?source=2
   [OK] 18:00 - Niners Chemnitz vs. Trento [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588532
   [OK] 19:30 - Maxima Roma vs. CB 1939 Canarias [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588527
   [OK] 17:00 - Tofaş SK vs. Napoli Basket [TITAN - Source 1] -> https://ntvs.cx/watch/titan/titan-2588542
