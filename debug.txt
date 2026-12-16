@@ -1,7 +1,11 @@
-CANALI ITALIANI UNICI ESTRATTI: 456
-TOTALE GREZZO LETTO: 456 | DOPPIONI RIMOSSI: 0
+ORA SCANSIONE (IT): 2026-12-16 07:21
+CANALI ITALIANI UNICI ESTRATTI: 452
+TOTALE GREZZO LETTO: 452 | DOPPIONI RIMOSSI: 0
+EVENTI SPORTIVI RILEVATI OGGI: 0 | ABBINATI A VAVOO: 0
+--- EVENTI LIVE VAVOO (OGGI) ---
+  Nessun evento sportivo abbinato
 --- ENDPOINT ---
 [200] (+300 nuovi, 0 doppioni, totale=300, nextCursor=300) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
-[200] (+156 nuovi, 0 doppioni, totale=456, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
+[200] (+152 nuovi, 0 doppioni, totale=452, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
 --- DOPPIONI RIMOSSI (primi 50) ---
 Nessun doppione trovato
