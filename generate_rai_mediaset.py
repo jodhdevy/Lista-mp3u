@@ -1,17 +1,29 @@
-import re
 import json
-import traceback
+import os
+import re
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-EASYPROXY_BASE = "https://easy.jodh.it"
-EASYPROXY_PASS = "Param1997@"
+EASYPROXY_BASE = os.environ.get("EASYPROXY_URL", "https://easy.jodh.it").rstrip("/")
+EASYPROXY_PWD = os.environ.get("EASYPROXY_PASSWORD", "")
 
 OUTPUT_FILE = "rai_mediaset.m3u"
 DEBUG_FILE = "debug_rai_mediaset.txt"
+ROME_TZ = ZoneInfo("Europe/Rome")
+
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    " (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
+HEADERS = {
+    "User-Agent": USER_AGENT,
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
+}
 
 OPEN_EPG_URLS = [
     "https://www.open-epg.com/files/italy1.xml",
@@ -20,271 +32,409 @@ OPEN_EPG_URLS = [
     "https://www.open-epg.com/files/italy4.xml",
 ]
 
-ROME_TZ = ZoneInfo("Europe/Rome")
-
-USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-    " (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-)
-
-HTTP_HEADERS = {
-    "User-Agent": USER_AGENT,
-    "Accept-Language": "it-IT,it;q=0.9",
-}
-
-# (Nome Canale, JSON RaiPlay, Fallback Relinker Ufficiale 1080p, Logo Fallback, EPG Fallback)
+# Canali RaiPlay (in chiaro, 1080p con output=62)
 RAI_CHANNELS = [
-    (
-        "Rai 1",
-        "https://www.raiplay.it/dirette/rai1.json",
-        "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=16&forceUserAgent=rainet/4.0.5",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-1-it.png",
-        "Rai1.it",
-    ),
-    (
-        "Rai 2",
-        "https://www.raiplay.it/dirette/rai2.json",
-        "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=16&forceUserAgent=rainet/4.0.5",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-2-it.png",
-        "Rai2.it",
-    ),
-    (
-        "Rai 3",
-        "https://www.raiplay.it/dirette/rai3.json",
-        "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=16&forceUserAgent=rainet/4.0.5",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-3-it.png",
-        "Rai3.it",
-    ),
-    (
-        "Rai 4",
-        "https://www.raiplay.it/dirette/rai4.json",
-        "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966&output=16&forceUserAgent=rainet/4.0.5",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-4-it.png",
-        "Rai4.it",
-    ),
-    (
-        "Rai 5",
-        "https://www.raiplay.it/dirette/rai5.json",
-        "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=395276&output=16&forceUserAgent=rainet/4.0.5",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-5-it.png",
-        "Rai5.it",
-    ),
-    (
-        "Rai Movie",
-        "https://www.raiplay.it/dirette/raimovie.json",
-        "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747002&output=16&forceUserAgent=rainet/4.0.5",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-movie-it.png",
-        "RaiMovie.it",
-    ),
-    (
-        "Rai Premium",
-        "https://www.raiplay.it/dirette/raipremium.json",
-        "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746992&output=16&forceUserAgent=rainet/4.0.5",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-premium-it.png",
-        "RaiPremium.it",
-    ),
-    (
-        "Rai Gulp",
-        "https://www.raiplay.it/dirette/raigulp.json",
-        "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746953&output=16&forceUserAgent=rainet/4.0.5",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-gulp-it.png",
-        "RaiGulp.it",
-    ),
-    (
-        "Rai Yoyo",
-        "https://www.raiplay.it/dirette/raiyoyo.json",
-        "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746899&output=16&forceUserAgent=rainet/4.0.5",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-yoyo-it.png",
-        "RaiYoyo.it",
-    ),
-    (
-        "Rai News 24",
-        "https://www.raiplay.it/dirette/rainews24.json",
-        "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=1&output=16&forceUserAgent=rainet/4.0.5",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-news-24-it.png",
-        "RaiNews24.it",
-    ),
-    (
-        "Rai Storia",
-        "https://www.raiplay.it/dirette/raistoria.json",
-        "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746990&output=16&forceUserAgent=rainet/4.0.5",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-storia-it.png",
-        "RaiStoria.it",
-    ),
-    (
-        "Rai Scuola",
-        "https://www.raiplay.it/dirette/raiscuola.json",
-        "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747011&output=16&forceUserAgent=rainet/4.0.5",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-scuola-it.png",
-        "RaiScuola.it",
-    ),
-    (
-        "Rai Sport",
-        "https://www.raiplay.it/dirette/raisport.json",
-        "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=16&forceUserAgent=rainet/4.0.5",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-sport-it.png",
-        "RaiSport.it",
-    ),
+    {
+        "name": "Rai 1",
+        "json_url": "https://www.raiplay.it/dirette/rai1.json",
+        "relinker": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=62",
+        "epg": "Rai1.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-1-it.png",
+    },
+    {
+        "name": "Rai 2",
+        "json_url": "https://www.raiplay.it/dirette/rai2.json",
+        "relinker": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=62",
+        "epg": "Rai2.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-2-it.png",
+    },
+    {
+        "name": "Rai 3",
+        "json_url": "https://www.raiplay.it/dirette/rai3.json",
+        "relinker": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=62",
+        "epg": "Rai3.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-3-it.png",
+    },
+    {
+        "name": "Rai 4",
+        "json_url": "https://www.raiplay.it/dirette/rai4.json",
+        "relinker": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966&output=62",
+        "epg": "Rai4.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-4-it.png",
+    },
+    {
+        "name": "Rai 5",
+        "json_url": "https://www.raiplay.it/dirette/rai5.json",
+        "relinker": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=395276&output=62",
+        "epg": "Rai5.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-5-it.png",
+    },
+    {
+        "name": "Rai Movie",
+        "json_url": "https://www.raiplay.it/dirette/raimovie.json",
+        "relinker": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747002&output=62",
+        "epg": "RaiMovie.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-movie-it.png",
+    },
+    {
+        "name": "Rai Premium",
+        "json_url": "https://www.raiplay.it/dirette/raipremium.json",
+        "relinker": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746992&output=62",
+        "epg": "RaiPremium.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-premium-it.png",
+    },
+    {
+        "name": "Rai Gulp",
+        "json_url": "https://www.raiplay.it/dirette/raigulp.json",
+        "relinker": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746953&output=62",
+        "epg": "RaiGulp.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-gulp-it.png",
+    },
+    {
+        "name": "Rai Yoyo",
+        "json_url": "https://www.raiplay.it/dirette/raiyoyo.json",
+        "relinker": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746899&output=62",
+        "epg": "RaiYoyo.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-yoyo-it.png",
+    },
+    {
+        "name": "Rai News 24",
+        "json_url": "https://www.raiplay.it/dirette/rainews24.json",
+        "relinker": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=1&output=62",
+        "epg": "RaiNews24.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-news-24-it.png",
+    },
+    {
+        "name": "Rai Storia",
+        "json_url": "https://www.raiplay.it/dirette/raistoria.json",
+        "relinker": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746990&output=62",
+        "epg": "RaiStoria.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-storia-it.png",
+    },
+    {
+        "name": "Rai Scuola",
+        "json_url": "https://www.raiplay.it/dirette/raiscuola.json",
+        "relinker": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747011&output=62",
+        "epg": "RaiScuola.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-scuola-it.png",
+    },
+    {
+        "name": "Rai Sport",
+        "json_url": "https://www.raiplay.it/dirette/raisport.json",
+        "relinker": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=62",
+        "epg": "RaiSport.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-sport-it.png",
+    },
 ]
 
-# Flussi Mediaset in chiaro (non Widevine)
-MEDIASET_FTA_CHANNELS = [
-    (
-        "TgCom24",
-        "https://live02-seg.msf.cdn.mediaset.net/live/ch-kf/kf-clr-01.isml/index.m3u8",
-        "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/tgcom24-it.png",
-        "TgCom24.it",
-    ),
+# Canali Mediaset Infinity (callSign ufficiali thePlatform Mediaset)
+MEDIASET_CHANNELS = [
+    {
+        "name": "Canale 5",
+        "call_sign": "C5",
+        "epg": "Canale5.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/canale-5-it.png",
+    },
+    {
+        "name": "Italia 1",
+        "call_sign": "I1",
+        "epg": "Italia1.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/italia-1-it.png",
+    },
+    {
+        "name": "Rete 4",
+        "call_sign": "R4",
+        "epg": "Rete4.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rete-4-it.png",
+    },
+    {
+        "name": "20 Mediaset",
+        "call_sign": "LB",
+        "epg": "20Mediaset.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/20-mediaset-it.png",
+    },
+    {
+        "name": "Iris",
+        "call_sign": "KI",
+        "epg": "Iris.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/iris-it.png",
+    },
+    {
+        "name": "La5",
+        "call_sign": "KA",
+        "epg": "La5.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/la5-it.png",
+    },
+    {
+        "name": "Cine34",
+        "call_sign": "B6",
+        "epg": "Cine34.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/cine34-it.png",
+    },
+    {
+        "name": "Focus",
+        "call_sign": "FU",
+        "epg": "Focus.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/focus-it.png",
+    },
+    {
+        "name": "Top Crime",
+        "call_sign": "LT",
+        "epg": "TopCrime.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/top-crime-it.png",
+    },
+    {
+        "name": "Italia 2",
+        "call_sign": "I2",
+        "epg": "Italia2.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/italia-2-it.png",
+    },
+    {
+        "name": "Mediaset Extra",
+        "call_sign": "KQ",
+        "epg": "MediasetExtra.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/mediaset-extra-it.png",
+    },
+    {
+        "name": "TgCom24",
+        "call_sign": "KF",
+        "epg": "TgCom24.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/tgcom24-it.png",
+    },
+    {
+        "name": "Boing",
+        "call_sign": "KB",
+        "epg": "Boing.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/boing-it.png",
+    },
+    {
+        "name": "Cartoonito",
+        "call_sign": "LA",
+        "epg": "Cartoonito.it",
+        "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/cartoonito-it.png",
+    },
 ]
 
 
-def wrap_easyproxy(stream_url: str, referer: str) -> str:
-    """Costruisce URL HLS proxato tramite easy.jodh.it."""
-    params = {
-        "api_password": EASYPROXY_PASS,
-        "d": stream_url,
-        "h_User-Agent": USER_AGENT,
-        "h_Referer": referer,
-    }
-    return f"{EASYPROXY_BASE.rstrip('/')}/proxy/hls/manifest.m3u8?{urllib.parse.urlencode(params)}"
+def http_get(url: str, extra_headers: dict | None = None, timeout: int = 12) -> str:
+    hdrs = dict(HEADERS)
+    if extra_headers:
+        hdrs.update(extra_headers)
+    req = urllib.request.Request(url, headers=hdrs)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
 
 
-def normalize_key(name: str) -> str:
-    txt = re.sub(r"[^a-z0-9]+", " ", str(name or "").lower()).strip()
-    txt = re.sub(r"\brai\s*uno\b", "rai 1", txt)
-    txt = re.sub(r"\brai\s*due\b", "rai 2", txt)
-    txt = re.sub(r"\brai\s*tre\b", "rai 3", txt)
+def normalize_channel_key(name: str) -> str:
+    txt = str(name or "").lower()
+    txt = re.sub(r"\[[^\]]*\]|\([^\)]*\)", " ", txt)
+    txt = re.sub(r"[^a-z0-9]+", " ", txt).strip()
     drop = {"it", "ita", "italy", "italia", "hd", "fhd", "uhd", "4k", "sd", "tv"}
     return " ".join(t for t in txt.split() if t not in drop)
 
 
-def load_epg_and_logos() -> tuple[dict, dict]:
-    logos, epg_ids = {}, {}
-    for xml_url in OPEN_EPG_URLS:
+def load_open_epg() -> tuple[dict, dict]:
+    logos = {}
+    epg_ids = {}
+    for url in OPEN_EPG_URLS:
         try:
-            req = urllib.request.Request(xml_url, headers=HTTP_HEADERS)
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                root = ET.fromstring(resp.read())
-            for ch_el in root.findall(".//channel"):
-                ch_id = (ch_el.get("id") or "").strip()
-                icon_el = ch_el.find("icon")
-                src = (icon_el.get("src") or "").strip() if icon_el is not None else ""
-                for disp_el in ch_el.findall("display-name"):
-                    k = normalize_key(disp_el.text or "")
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                raw = resp.read()
+            root = ET.fromstring(raw)
+            for ch in root.findall(".//channel"):
+                cid = (ch.get("id") or "").strip()
+                icon = ch.find("icon")
+                src = (icon.get("src") or "").strip() if icon is not None else ""
+                for d in ch.findall("display-name"):
+                    k = normalize_channel_key(d.text or "")
                     if not k:
                         continue
                     if src.startswith("http"):
                         logos[k] = src
-                    if ch_id and k not in epg_ids:
-                        epg_ids[k] = ch_id
+                    if cid and k not in epg_ids:
+                        epg_ids[k] = cid
         except Exception:
             pass
     return logos, epg_ids
 
 
-def fetch_rai_relinker_from_json(json_url: str) -> str:
-    """Legge il JSON ufficiale RaiPlay e ricava l'URL relinker aggiornato."""
+def wrap_easyproxy(stream_url: str, referer: str = "", origin: str = "", user_agent: str = USER_AGENT) -> str:
+    params = [("d", stream_url)]
+    if EASYPROXY_PWD:
+        params.append(("api_password", EASYPROXY_PWD))
+    if user_agent:
+        params.append(("h_User-Agent", user_agent))
+    if referer:
+        params.append(("h_Referer", referer))
+    if origin:
+        params.append(("h_Origin", origin))
+    return f"{EASYPROXY_BASE}/proxy/manifest.m3u8?{urllib.parse.urlencode(params)}"
+
+
+def resolve_rai_url(ch: dict) -> tuple[str, str]:
     try:
-        hdrs = dict(HTTP_HEADERS)
-        hdrs["Referer"] = "https://www.raiplay.it/"
-        req = urllib.request.Request(json_url, headers=hdrs)
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            data = json.loads(resp.read().decode("utf-8", errors="ignore"))
-        video = data.get("video") or {}
-        content_url = (video.get("content_url") or "").strip()
-        if content_url.startswith("http"):
-            if "output=" not in content_url:
-                sep = "&" if "?" in content_url else "?"
-                content_url = f"{content_url}{sep}output=16"
-            return content_url
+        raw = http_get(ch["json_url"], extra_headers={"Referer": "https://www.raiplay.it/"})
+        data = json.loads(raw)
+        video_url = ((data.get("video") or {}).get("content_url") or "").strip()
+        if video_url.startswith("http"):
+            # Forza output=62 (1080p) sul relinker Rai
+            if "relinkerServlet.htm" in video_url:
+                if "output=" in video_url:
+                    video_url = re.sub(r"output=\d+", "output=62", video_url)
+                else:
+                    sep = "&" if "?" in video_url else "?"
+                    video_url = f"{video_url}{sep}output=62"
+            return video_url, "JSON_API_1080P"
     except Exception:
         pass
-    return ""
+    return ch["relinker"], "RELINKER_1080P"
 
 
-def check_easyproxy_stream(proxied_url: str) -> str:
-    """Verifica rapidamente che easy.jodh.it risponda con un manifest HLS valido."""
+def fetch_mediaset_feeds() -> dict[str, list[str]]:
+    """Recupera dal feed pubblico Mediaset Infinity gli URL SMIL/streaming per ogni callSign."""
+    feed_urls = [
+        "https://feed.entertainment.tv.theplatform.eu/f/PR1GhC/mediaset-prod-all-stations?form=json",
+        "https://feed.entertainment.tv.theplatform.eu/f/PR1GhC/mediaset-prod-ext-stations?form=json",
+    ]
+    by_callsign: dict[str, list[str]] = {}
+    for f_url in feed_urls:
+        try:
+            raw = http_get(
+                f_url,
+                extra_headers={
+                    "Origin": "https://mediasetinfinity.mediaset.it",
+                    "Referer": "https://mediasetinfinity.mediaset.it/",
+                },
+            )
+            data = json.loads(raw)
+            for entry in data.get("entries") or []:
+                cs = (entry.get("mediasetstation$callSign") or entry.get("callSign") or "").strip().upper()
+                if not cs:
+                    continue
+                urls = by_callsign.setdefault(cs, [])
+                for media in entry.get("media") or []:
+                    for content in media.get("content") or []:
+                        u = (content.get("url") or "").strip()
+                        if u.startswith("http") and u not in urls:
+                            urls.append(u)
+                # Fallback URL directo sul feed
+                tuning = entry.get("mediasetstation$tuningUrl") or ""
+                if tuning.startswith("http") and tuning not in urls:
+                    urls.append(tuning)
+        except Exception:
+            pass
+    return by_callsign
+
+
+def resolve_mediaset_stream(candidate_urls: list[str], call_sign: str) -> tuple[str, str]:
+    """Risolve il SMIL/selector thePlatform in un URL HLS/DASH reale."""
+    # Fallback diretto sul pattern CDN Mediaset se il SMIL richiede auth
+    cs_low = call_sign.lower()
+    fallback_candidates = list(candidate_urls) + [
+        f"https://live02-seg.msf.cdn.mediaset.net/live/ch-{cs_low}/{cs_low}-clr-01.isml/index.m3u8",
+        f"https://live02-seg.msf.cdn.mediaset.net/live/ch-{cs_low}/{cs_low}-clr-01.isml/manifest.mpd",
+    ]
+
+    for u in fallback_candidates:
+        if "theplatform.eu" in u:
+            try:
+                sep = "&" if "?" in u else "?"
+                smil_url = f"{u}{sep}formats=m3u,mpeg4&format=SMIL"
+                smil = http_get(
+                    smil_url,
+                    extra_headers={
+                        "Origin": "https://mediasetinfinity.mediaset.it",
+                        "Referer": "https://mediasetinfinity.mediaset.it/",
+                    },
+                )
+                m = re.search(r'<video[^>]+src="([^"]+)"', smil, re.I)
+                if m:
+                    resolved = m.group(1).replace("&amp;", "&")
+                    if resolved.startswith("http") and "error" not in resolved.lower():
+                        return resolved, "SMIL_RESOLVED"
+            except Exception:
+                continue
+        elif u.startswith("http"):
+            return u, "CDN_URL"
+
+    return fallback_candidates[-1], "FALLBACK_CDN"
+
+
+def verify_proxy(proxied_url: str) -> tuple[bool, str]:
     try:
-        req = urllib.request.Request(proxied_url, headers=HTTP_HEADERS)
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            body = resp.read(4096).decode("utf-8", errors="ignore")
+        body = http_get(proxied_url, timeout=14)
         if "#EXTM3U" in body:
             res = re.findall(r"RESOLUTION=(\d+x\d+)", body)
-            if res:
-                best = max(res, key=lambda r: int(r.split("x")[0]) * int(r.split("x")[1]))
-                return f"OK ({best})"
-            return "OK (HLS)"
-        return f"RISPOSTA_NON_M3U"
+            best = max(res, key=lambda r: int(r.split("x")[0])) if res else "OK"
+            return True, f"OK ({best})"
+        if "<MPD" in body:
+            return True, "OK (DASH MPD)"
+        return False, "NO_MANIFEST"
     except Exception as e:
-        return f"ERR ({type(e).__name__})"
+        return False, f"ERR ({type(e).__name__})"
 
 
 def main():
     now_rome = datetime.now(ROME_TZ)
-    logos_map, epg_map = load_epg_and_logos()
+    logos_epg, ids_epg = load_open_epg()
+    mediaset_feeds = fetch_mediaset_feeds()
 
-    entries = []
-    debug_lines = [
+    lines = ["#EXTM3U"]
+    debug = [
         f"SCANSIONE RAI + MEDIASET VIA EASYPROXY ({EASYPROXY_BASE}): {now_rome.strftime('%Y-%m-%d %H:%M')}",
-        f"Open-EPG caricati: {len(epg_map)} canali",
+        f"Open-EPG caricati: {len(ids_epg)} canali | Feed Mediaset trovati: {len(mediaset_feeds)} callSign",
+        "",
         "--- RAIPLAY (1080p via EasyProxy) ---",
     ]
 
-    try:
-        for ch_name, json_url, fallback_relinker, fallback_logo, fallback_epg in RAI_CHANNELS:
-            raw_url = fetch_rai_relinker_from_json(json_url) or fallback_relinker
-            source_type = "JSON_API" if raw_url != fallback_relinker else "RELINKER_FALLBACK"
-            proxied_url = wrap_easyproxy(raw_url, "https://www.raiplay.it/")
-            status = check_easyproxy_stream(proxied_url)
-
-            k = normalize_key(ch_name)
-            logo = logos_map.get(k, fallback_logo)
-            tvg_id = epg_map.get(k, fallback_epg)
-
-            debug_lines.append(f"  - {ch_name}: {status} [{source_type}] | EPG: {tvg_id} -> {raw_url}")
-            entries.append({
-                "group": "RaiPlay HD",
-                "name": ch_name,
-                "url": proxied_url,
-                "logo": logo,
-                "tvg_id": tvg_id,
-            })
-
-        debug_lines.append("--- MEDIASET FTA (via EasyProxy) ---")
-        for ch_name, raw_url, fallback_logo, fallback_epg in MEDIASET_FTA_CHANNELS:
-            proxied_url = wrap_easyproxy(raw_url, "https://mediasetinfinity.mediaset.it/")
-            status = check_easyproxy_stream(proxied_url)
-
-            k = normalize_key(ch_name)
-            logo = logos_map.get(k, fallback_logo)
-            tvg_id = epg_map.get(k, fallback_epg)
-
-            debug_lines.append(f"  - {ch_name}: {status} | EPG: {tvg_id} -> {raw_url}")
-            entries.append({
-                "group": "Mediaset HD",
-                "name": ch_name,
-                "url": proxied_url,
-                "logo": logo,
-                "tvg_id": tvg_id,
-            })
-
-    except Exception:
-        debug_lines.append("--- ERRORE ---")
-        debug_lines.append(traceback.format_exc())
-
-    out = ["#EXTM3U"]
-    for item in entries:
-        out.append(
-            f'#EXTINF:-1 tvg-id="{item["tvg_id"]}" tvg-name="{item["name"]}" '
-            f'tvg-logo="{item["logo"]}" group-title="{item["group"]}",{item["name"]}'
+    # 1. RaiPlay
+    for ch in RAI_CHANNELS:
+        key = normalize_channel_key(ch["name"])
+        logo = logos_epg.get(key) or ch["logo"]
+        tvg_id = ids_epg.get(key) or ch["epg"]
+        raw_url, source = resolve_rai_url(ch)
+        proxied = wrap_easyproxy(
+            raw_url,
+            referer="https://www.raiplay.it/",
+            origin="https://www.raiplay.it",
+            user_agent="rainet/4.0.5" if "forceUserAgent" in raw_url else USER_AGENT,
         )
-        out.append(item["url"])
+        ok, status = verify_proxy(proxied)
+        debug.append(f"  - {ch['name']}: {status} [{source}] | EPG: {tvg_id} -> {raw_url}")
+        if ok:
+            lines.append(
+                f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{ch["name"]}" tvg-logo="{logo}" group-title="RaiPlay HD",{ch["name"]}'
+            )
+            lines.append(proxied)
+
+    # 2. Mediaset Infinity
+    debug.append("")
+    debug.append("--- MEDIASET INFINITY (via EasyProxy) ---")
+    for ch in MEDIASET_CHANNELS:
+        key = normalize_channel_key(ch["name"])
+        logo = logos_epg.get(key) or ch["logo"]
+        tvg_id = ids_epg.get(key) or ch["epg"]
+        cs = ch["call_sign"]
+        raw_url, source = resolve_mediaset_stream(mediaset_feeds.get(cs, []), cs)
+        proxied = wrap_easyproxy(
+            raw_url,
+            referer="https://mediasetinfinity.mediaset.it/",
+            origin="https://mediasetinfinity.mediaset.it",
+        )
+        ok, status = verify_proxy(proxied)
+        debug.append(f"  - {ch['name']} [{cs}]: {status} [{source}] | EPG: {tvg_id} -> {raw_url}")
+        if ok:
+            lines.append(
+                f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{ch["name"]}" tvg-logo="{logo}" group-title="Mediaset HD",{ch["name"]}'
+            )
+            lines.append(proxied)
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        f.write("\n".join(out) + "\n")
+        f.write("\n".join(lines) + "\n")
 
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
-        f.write("\n".join(debug_lines) + "\n")
+        f.write("\n".join(debug) + "\n")
 
 
 if __name__ == "__main__":
