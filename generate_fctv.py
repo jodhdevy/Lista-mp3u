@@ -3,13 +3,13 @@ import traceback
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
 ENTRY_URLS = [
-    "https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/",
     "https://www.fctv33go.me/it",
+    "https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/",
 ]
 FALLBACK_PLAYER_ORIGIN = "https://nadia05bp.hjhf42ballooni4myqoterm.sbs"
 
@@ -171,7 +171,6 @@ def build_matches_from_blob(blob: bytes, player_origin: str, logs: list[str]) ->
     seen = set()
 
     for i, tok in enumerate(tokens):
-        # Nel payload gli eventi hanno <match_slug> (es. olimpija-vs-rossoblu) seguito da <comp_slug>
         if re.fullmatch(r"[a-z0-9-]+-vs-[a-z0-9-]+", tok):
             comp_slug = ""
             if i + 1 < len(tokens) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)+", tokens[i + 1]):
@@ -231,6 +230,27 @@ def main():
             live_blobs = []
             dom_matches = []
 
+            def collect_dom_links(pg, label: str):
+                try:
+                    hrefs = pg.evaluate("""() => {
+                        return Array.from(document.querySelectorAll('a[href]')).map(a => ({
+                            href: a.href,
+                            text: (a.innerText || '').trim()
+                        }));
+                    }""")
+                    for item in hrefs:
+                        h = item.get("href", "")
+                        if ".html" in h and any(
+                            sp in h for sp in ["/football/", "/basketball/", "/tennis/", "/ice-hockey/", "/volleyball/", "/handball/", "/motorsport/", "/snooker/"]
+                        ):
+                            slug = h.split("/")[-1].split(".")[0]
+                            title = clean(item.get("text")) or slug.replace("-", " ").title()
+                            dom_matches.append({"sport": "live", "title": title, "url": h})
+                    if dom_matches:
+                        logs.append(f"[DOM-{label}] Link eventi trovati: {len(dom_matches)}")
+                except Exception:
+                    pass
+
             def attach_api_listener(pg, label="HOME"):
                 def on_resp(resp):
                     u = resp.url
@@ -245,35 +265,36 @@ def main():
 
                 pg.on("response", on_resp)
 
+            def on_popup_page(new_pg):
+                attach_api_listener(new_pg, "POPUP")
+                try:
+                    new_pg.wait_for_load_state("domcontentloaded", timeout=8000)
+                    new_pg.wait_for_timeout(4500)
+                    u = new_pg.url
+                    if u.startswith("http") and "fctv33go" not in u and not AD_DOMAINS_REGEX.search(u):
+                        pu = urlparse(u)
+                        nonlocal player_origin
+                        player_origin = f"{pu.scheme}://{pu.netloc}"
+                        logs.append(f"[POPUP] Dominio lungo attivo: {player_origin}")
+                    collect_dom_links(new_pg, "POPUP")
+                except Exception:
+                    pass
+
+            context.on("page", on_popup_page)
+
             for entry in ENTRY_URLS:
+                if dom_matches or live_blobs:
+                    break
                 page = context.new_page()
                 attach_api_listener(page, "HOME")
                 logs.append(f"[HOME] Apertura {entry} ...")
                 try:
                     page.goto(entry, wait_until="domcontentloaded", timeout=25000)
-                    page.wait_for_timeout(5500)
+                    page.wait_for_timeout(6000)
                     if page.url.startswith("http") and "fctv33go" not in page.url and page.url != "about:blank":
                         pu = urlparse(page.url)
                         player_origin = f"{pu.scheme}://{pu.netloc}"
-
-                    # Estrai i link reali degli eventi direttamente dal DOM renderizzato
-                    hrefs = page.evaluate("""() => {
-                        return Array.from(document.querySelectorAll('a[href]')).map(a => ({
-                            href: a.href,
-                            text: (a.innerText || '').trim()
-                        }));
-                    }""")
-                    for item in hrefs:
-                        h = item.get("href", "")
-                        if ".html" in h and any(
-                            sp in h for sp in ["/football/", "/basketball/", "/tennis/", "/ice-hockey/", "/volleyball/", "/handball/", "/motorsport/", "/snooker/"]
-                        ):
-                            slug = h.split("/")[-1].split(".")[0]
-                            title = clean(item.get("text")) or slug.replace("-", " ").title()
-                            dom_matches.append({"sport": "live", "title": title, "url": h})
-                    logs.append(f"[DOM] Link eventi trovati nella pagina: {len(dom_matches)}")
-                    for dm in dom_matches[:10]:
-                        logs.append(f"  > {dm['title']} -> {dm['url']}")
+                    collect_dom_links(page, "HOME")
                 except Exception as e:
                     logs.append(f"[HOME] Nota su {entry}: {type(e).__name__}")
                 finally:
@@ -282,13 +303,9 @@ def main():
                     except Exception:
                         pass
 
-                if dom_matches or live_blobs:
-                    break
-
             matches = list(dom_matches)
-            if not matches:
-                for b in live_blobs:
-                    matches.extend(build_matches_from_blob(b, player_origin, logs))
+            for b in live_blobs:
+                matches.extend(build_matches_from_blob(b, player_origin, logs))
 
             unique_matches = []
             seen_ev = set()
