@@ -7,9 +7,11 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
-MAIN_SITE = "https://www.fctv33go.me/it"
+ENTRY_URLS = [
+    "https://www.fctv33go.me/it",
+    "https://nadia05bp.hjhf42ballooni4myqoterm.sbs/it/",
+]
 FALLBACK_PLAYER_ORIGIN = "https://nadia05bp.hjhf42ballooni4myqoterm.sbs"
-API_BASE = "https://apis-data-defra10.tcpwe138stya.ru"
 
 OUTPUT_FILE = "fctv.m3u"
 DEBUG_FILE = "debug_fctv.txt"
@@ -28,14 +30,6 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
     " (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
-
-API_HEADERS = {
-    "User-Agent": USER_AGENT,
-    "Accept": "*/*",
-    "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
-    "Origin": FALLBACK_PLAYER_ORIGIN,
-    "Referer": f"{FALLBACK_PLAYER_ORIGIN}/it/",
-}
 
 DEFAULT_LOGOS = {
     "sky sport uno": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png",
@@ -198,50 +192,7 @@ def parse_protobuf_strings(blob: bytes) -> list[str]:
     return out
 
 
-def fetch_bytes(url: str) -> bytes:
-    req = urllib.request.Request(url, headers=API_HEADERS)
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return resp.read()
-
-
-def discover_matches_from_api(logs: list[str], player_origin: str) -> list[dict]:
-    home_blob = fetch_bytes(f"{API_BASE}/api/common/bs/home?sportType=0")
-    # Nei payload Protobuf gli hash sono codificati come g<32-hex> (es. gee0c3d032e6b80af7274e3bbb9fde2ae7)
-    raw_hashes = [m.group(1).decode("ascii") for m in re.finditer(rb"g([0-9a-f]{32})", home_blob)]
-    if not raw_hashes:
-        raw_hashes = [m.group(0).decode("ascii") for m in re.finditer(rb"[0-9a-f]{32}", home_blob)]
-    hashes = list(dict.fromkeys(raw_hashes))
-    logs.append(f"[API] Home bytes={len(home_blob)} | Hash sessione trovati: {hashes}")
-
-    if not hashes:
-        logs.append(f"[API] Snippet home grezzo: {home_blob[:200]!r}")
-        return []
-
-    live_blob = None
-    used_hash = ""
-    for h in hashes:
-        try:
-            candidate = fetch_bytes(f"{API_BASE}/sfverg{h}/api/match/live?sportType=0&language=8&stream=true")
-            if len(candidate) > 100 and b"Success" in candidate[:40]:
-                live_blob = candidate
-                used_hash = h
-                break
-        except Exception as e:
-            logs.append(f"[API] Hash {h} scartato: {type(e).__name__}")
-            continue
-
-    if not live_blob:
-        logs.append("[API] Nessun hash valido per /api/match/live")
-        return []
-
-    strings = parse_protobuf_strings(live_blob)
-    if len(strings) < 10:
-        # Fallback regex ASCII direttamente sui byte se il Protobuf ha campi non annidati
-        strings = [m.group(0).decode("utf-8", errors="ignore") for m in re.finditer(rb"[a-zA-Z0-9._:/-]{3,}", live_blob)]
-
-    logs.append(f"[API] /sfverg{used_hash}/api/match/live -> {len(live_blob)} bytes, {len(strings)} token estratti")
-    logs.append(f"[API] Primi 30 token: {strings[:30]}")
-
+def extract_matches_from_blobs(blobs: list[bytes], player_origin: str, logs: list[str]) -> list[dict]:
     matches = []
     seen = set()
     sports = {
@@ -249,23 +200,30 @@ def discover_matches_from_api(logs: list[str], player_origin: str) -> list[dict]
         "ice-hockey", "baseball", "american-football", "motorsport",
         "boxing", "mma", "snooker", "table-tennis",
     }
-    for idx, tok in enumerate(strings):
-        if tok in sports and idx + 2 < len(strings):
-            comp_slug = strings[idx + 1]
-            match_slug = strings[idx + 2]
-            if re.fullmatch(r"[a-z0-9-]+-\d+", comp_slug) and re.fullmatch(r"[a-z0-9-]+", match_slug):
-                page_url = f"{player_origin}/it/{tok}/{comp_slug}/{match_slug}.html?icg=SVQ"
-                if page_url not in seen:
-                    seen.add(page_url)
-                    title = match_slug.replace("-", " ").title()
-                    matches.append({
-                        "sport": tok,
-                        "competition": comp_slug,
-                        "title": title,
-                        "page_url": page_url,
-                    })
 
-    logs.append(f"[API] Partite live ricostruite su {player_origin}: {len(matches)}")
+    for blob in blobs:
+        strings = parse_protobuf_strings(blob)
+        if len(strings) < 10:
+            strings = [m.group(0).decode("utf-8", errors="ignore") for m in re.finditer(rb"[a-zA-Z0-9._:/-]{3,}", blob)]
+        logs.append(f"[PROTO] Analisi blob {len(blob)} bytes -> {len(strings)} token (sample: {strings[:20]})")
+
+        for idx, tok in enumerate(strings):
+            if tok in sports and idx + 2 < len(strings):
+                comp_slug = strings[idx + 1]
+                match_slug = strings[idx + 2]
+                if re.fullmatch(r"[a-z0-9-]+-\d+", comp_slug) and re.fullmatch(r"[a-z0-9-]+", match_slug):
+                    page_url = f"{player_origin}/it/{tok}/{comp_slug}/{match_slug}.html?icg=SVQ"
+                    if page_url not in seen:
+                        seen.add(page_url)
+                        title = match_slug.replace("-", " ").title()
+                        matches.append({
+                            "sport": tok,
+                            "competition": comp_slug,
+                            "title": title,
+                            "page_url": page_url,
+                        })
+
+    logs.append(f"[PROTO] Totale partite live ricostruite su {player_origin}: {len(matches)}")
     return matches
 
 
@@ -375,40 +333,63 @@ def main():
             context.route(AD_DOMAINS_REGEX, lambda r: r.abort())
 
             player_origin = FALLBACK_PLAYER_ORIGIN
-            home_page = context.new_page()
+            captured_live_blobs = []
 
-            def on_popup_created(popup):
+            def attach_listeners(pg):
+                def on_resp(resp):
+                    u = resp.url
+                    if "/api/match/live" in u and resp.status == 200:
+                        try:
+                            body = resp.body()
+                            if len(body) > 200:
+                                captured_live_blobs.append(body)
+                                logs.append(f"[NET] Catturato /api/match/live ({len(body)} bytes) da {u}")
+                        except Exception:
+                            pass
+
+                pg.on("response", on_resp)
+
+            def on_new_page(new_pg):
+                attach_listeners(new_pg)
                 try:
-                    popup.wait_for_load_state("domcontentloaded", timeout=10000)
-                    u = popup.url
-                    if ".html" in u or "/it/" in u:
-                        parsed = urlparse(u)
-                        if parsed.scheme and parsed.netloc:
-                            nonlocal player_origin
-                            player_origin = f"{parsed.scheme}://{parsed.netloc}"
-                            logs.append(f"[POPUP] Rilevato dominio lungo attivo: {player_origin}")
+                    new_pg.wait_for_load_state("domcontentloaded", timeout=10000)
+                    u = new_pg.url
+                    if u.startswith("http") and "fctv33go" not in u and not AD_DOMAINS_REGEX.search(u):
+                        pu = urlparse(u)
+                        nonlocal player_origin
+                        player_origin = f"{pu.scheme}://{pu.netloc}"
+                        logs.append(f"[POPUP] Rilevato dominio lungo attivo: {player_origin}")
                 except Exception:
                     pass
 
-            context.on("page", on_popup_created)
+            context.on("page", on_new_page)
 
-            try:
-                home_page.goto(MAIN_SITE, wait_until="domcontentloaded", timeout=25000)
-                home_page.wait_for_timeout(3000)
-                if home_page.url.startswith("http") and "fctv33go" not in home_page.url:
-                    pu = urlparse(home_page.url)
-                    player_origin = f"{pu.scheme}://{pu.netloc}"
-                    logs.append(f"[REDIRECT] Dominio lungo attivo da redirect: {player_origin}")
-            except Exception as e:
-                logs.append(f"[HOME] Nota apertura {MAIN_SITE}: {type(e).__name__}")
-            finally:
+            # 1. Apre gli entry URL nel browser per far scattare la chiamata firmata /api/match/live
+            for entry in ENTRY_URLS:
+                if captured_live_blobs:
+                    break
+                pg = context.new_page()
+                attach_listeners(pg)
                 try:
-                    home_page.close()
-                except Exception:
-                    pass
+                    logs.append(f"[ENTRY] Apertura {entry} ...")
+                    pg.goto(entry, wait_until="domcontentloaded", timeout=25000)
+                    pg.wait_for_timeout(5000)
+                    if pg.url.startswith("http") and "fctv33go" not in pg.url and pg.url != "about:blank":
+                        pu = urlparse(pg.url)
+                        player_origin = f"{pu.scheme}://{pu.netloc}"
+                        logs.append(f"[ENTRY] Dominio lungo attivo: {player_origin}")
+                except Exception as e:
+                    logs.append(f"[ENTRY] Nota su {entry}: {type(e).__name__}")
+                finally:
+                    try:
+                        pg.close()
+                    except Exception:
+                        pass
 
-            matches = discover_matches_from_api(logs, player_origin)
+            # 2. Ricostruisce gli URL delle partite dal payload binario catturato
+            matches = extract_matches_from_blobs(captured_live_blobs, player_origin, logs)
 
+            # 3. Apre ciascun match, segue eventuali popup verso il player e clicca DZ IT / canali italiani
             for idx_m, m in enumerate(matches[:50], 1):
                 match_page = context.new_page()
                 popups_opened = []
