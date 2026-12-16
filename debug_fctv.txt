@@ -1,5 +1,10 @@
-ORA SCANSIONE (IT): 2026-12-16 19:27
+ORA SCANSIONE (IT): 2026-12-16 19:37
 LIVE ITALIANE TROVATE: 0
 --- LOG ---
-Home URL finale: about:blank | Eventi candidati trovati: 0 | Payload intercettati: 1
 --- EVENTI ESTRATTI ---
+--- ERRORI ---
+Traceback (most recent call last):
+  File "/home/runner/work/Lista-mp3u/Lista-mp3u/generate_fctv.py", line 254, in main
+    raise RuntimeError("Nessun mirror FCTV raggiungibile")
+RuntimeError: Nessun mirror FCTV raggiungibile
+
