@@ -33,8 +33,8 @@ API_HEADERS = {
     "User-Agent": USER_AGENT,
     "Accept": "*/*",
     "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
-    "Origin": MAIN_SITE.rstrip("/it"),
-    "Referer": MAIN_SITE,
+    "Origin": FALLBACK_PLAYER_ORIGIN,
+    "Referer": f"{FALLBACK_PLAYER_ORIGIN}/it/",
 }
 
 DEFAULT_LOGOS = {
@@ -206,11 +206,15 @@ def fetch_bytes(url: str) -> bytes:
 
 def discover_matches_from_api(logs: list[str], player_origin: str) -> list[dict]:
     home_blob = fetch_bytes(f"{API_BASE}/api/common/bs/home?sportType=0")
-    home_strings = parse_protobuf_strings(home_blob)
-    hashes = [s for s in home_strings if re.fullmatch(r"[0-9a-f]{32}", s)]
-    logs.append(f"[API] Hash sessione trovati: {hashes}")
+    # Nei payload Protobuf gli hash sono codificati come g<32-hex> (es. gee0c3d032e6b80af7274e3bbb9fde2ae7)
+    raw_hashes = [m.group(1).decode("ascii") for m in re.finditer(rb"g([0-9a-f]{32})", home_blob)]
+    if not raw_hashes:
+        raw_hashes = [m.group(0).decode("ascii") for m in re.finditer(rb"[0-9a-f]{32}", home_blob)]
+    hashes = list(dict.fromkeys(raw_hashes))
+    logs.append(f"[API] Home bytes={len(home_blob)} | Hash sessione trovati: {hashes}")
 
     if not hashes:
+        logs.append(f"[API] Snippet home grezzo: {home_blob[:200]!r}")
         return []
 
     live_blob = None
@@ -222,7 +226,8 @@ def discover_matches_from_api(logs: list[str], player_origin: str) -> list[dict]
                 live_blob = candidate
                 used_hash = h
                 break
-        except Exception:
+        except Exception as e:
+            logs.append(f"[API] Hash {h} scartato: {type(e).__name__}")
             continue
 
     if not live_blob:
@@ -230,12 +235,17 @@ def discover_matches_from_api(logs: list[str], player_origin: str) -> list[dict]
         return []
 
     strings = parse_protobuf_strings(live_blob)
-    logs.append(f"[API] /sfverg{used_hash}/api/match/live -> {len(live_blob)} bytes, {len(strings)} stringhe estratte")
+    if len(strings) < 10:
+        # Fallback regex ASCII direttamente sui byte se il Protobuf ha campi non annidati
+        strings = [m.group(0).decode("utf-8", errors="ignore") for m in re.finditer(rb"[a-zA-Z0-9._:/-]{3,}", live_blob)]
+
+    logs.append(f"[API] /sfverg{used_hash}/api/match/live -> {len(live_blob)} bytes, {len(strings)} token estratti")
+    logs.append(f"[API] Primi 30 token: {strings[:30]}")
 
     matches = []
     seen = set()
     sports = {
-        "football", "basketball", "tennis", "volleyball", "handball",
+        "football", "soccer", "basketball", "tennis", "volleyball", "handball",
         "ice-hockey", "baseball", "american-football", "motorsport",
         "boxing", "mma", "snooker", "table-tennis",
     }
@@ -260,7 +270,6 @@ def discover_matches_from_api(logs: list[str], player_origin: str) -> list[dict]
 
 
 def inspect_player_page(player_page, title: str, ref_url: str, logos_map: dict, epg_map: dict, seen_streams: set, logs: list[str], idx_m: int) -> list[dict]:
-    """Scansiona la scheda/popup del player sul dominio lungo, clicca DZ IT / canali italiani e cattura l'm3u8."""
     extracted = []
     captured_m3u8 = []
 
@@ -359,14 +368,12 @@ def main():
                 viewport={"width": 1280, "height": 900},
                 ignore_https_errors=True,
             )
-            # Mantiene attivo window.open così i popup verso il dominio lungo si aprono regolarmente
             context.add_init_script("""
                 Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
                 window.chrome = { runtime: {} };
             """)
             context.route(AD_DOMAINS_REGEX, lambda r: r.abort())
 
-            # 1. Rileva dinamicamente il dominio lungo attivo aprendo fctv33go.me o catturando il popup
             player_origin = FALLBACK_PLAYER_ORIGIN
             home_page = context.new_page()
 
@@ -400,10 +407,8 @@ def main():
                 except Exception:
                     pass
 
-            # 2. Ricostruisce i match live dall'API Protobuf usando il dominio lungo attivo
             matches = discover_matches_from_api(logs, player_origin)
 
-            # 3. Apre ciascun match e gestisce eventuali ulteriori popup/nuove schede del player
             for idx_m, m in enumerate(matches[:50], 1):
                 match_page = context.new_page()
                 popups_opened = []
@@ -417,7 +422,6 @@ def main():
                     match_page.close()
                     continue
 
-                # Se si è aperto un popup verso la vera pagina player, ispeziona il popup; altrimenti la pagina stessa
                 target_page = match_page
                 for pop in popups_opened:
                     try:
