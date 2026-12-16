@@ -51,7 +51,7 @@ jobs:
           set +e
           for script in generate_m3u.py generate_sport.py generate_fctv.py generate_rai_mediaset.py generate_ntvs.py generate_dlhd.py generate_iptvweb.py generate_pluto.py generate_freeshot.py; do
             echo "=== Avvio $script ==="
-            python "$script" || echo "ERRORE in $script"
+            xvfb-run -a python "$script" || echo "ERRORE in $script"
           done
 
       - name: Aggiorna loghi (dlhd.m3u e italia.m3u) e unisci Lista.m3u
