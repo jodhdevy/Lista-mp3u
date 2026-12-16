@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
 HOME_URLS = [
-    "https://fctv33go.me/",
+    "https://www.fctv33go.me/it",
     "https://www.fctv33go.me/",
 ]
 
@@ -113,7 +113,7 @@ def load_epg_and_logos(logs: list[str]) -> tuple[dict, dict]:
     for xml_url in OPEN_EPG_URLS:
         try:
             req = urllib.request.Request(xml_url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=12) as resp:
+            with urllib.request.urlopen(req, timeout=10) as resp:
                 raw_xml = resp.read()
             root = ET.fromstring(raw_xml)
             cnt = 0
@@ -132,7 +132,7 @@ def load_epg_and_logos(logs: list[str]) -> tuple[dict, dict]:
                         cnt += 1
             logs.append(f"[{ts()}] [EPG] OK {xml_url} (+{cnt} canali)")
         except Exception as e:
-            logs.append(f"[{ts()}] [EPG] ERR {xml_url}: {type(e).__name__}: {e}")
+            logs.append(f"[{ts()}] [EPG] SKIP {xml_url}: {type(e).__name__}")
     return logos, epg_ids
 
 
@@ -163,27 +163,6 @@ def extract_ascii_tokens(blob: bytes) -> list[str]:
     return [m.group(0).decode("utf-8", errors="ignore") for m in re.finditer(rb"[a-zA-Z0-9._:/-]{2,}", blob)]
 
 
-def attach_page_telemetry(page, tag: str, logs: list[str], capture_net: bool = True):
-    page.on("close", lambda: logs.append(f"[{ts()}] [{tag}:EVENT] Pagina CHIUSA (url={page.url})"))
-    page.on("crash", lambda: logs.append(f"[{ts()}] [{tag}:EVENT] Pagina CRASHATA (url={page.url})"))
-    page.on("pageerror", lambda err: logs.append(f"[{ts()}] [{tag}:JS-ERR] {short(err, 300)}"))
-    page.on(
-        "console",
-        lambda msg: logs.append(f"[{ts()}] [{tag}:CONSOLE:{msg.type}] {short(msg.text, 250)}")
-        if msg.type in ("error", "warning")
-        else None,
-    )
-    if capture_net:
-        page.on(
-            "requestfailed",
-            lambda req: logs.append(
-                f"[{ts()}] [{tag}:REQ-FAIL] {req.resource_type} {req.url} -> {req.failure}"
-            )
-            if not AD_DOMAINS_REGEX.search(req.url)
-            else None,
-        )
-
-
 def build_context(browser, logs: list[str]):
     ctx = browser.new_context(
         locale="it-IT",
@@ -191,18 +170,45 @@ def build_context(browser, logs: list[str]):
         user_agent=USER_AGENT,
         viewport={"width": 1366, "height": 768},
         ignore_https_errors=True,
+        extra_http_headers={
+            "sec-ch-ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": '"Windows"',
+        },
     )
+    # Neutralizza disable-devtool (type = 6: HeadlessChrome / DevTools detection) e window.close()
     ctx.add_init_script("""
         Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
         Object.defineProperty(navigator, 'languages', {get: () => ['it-IT', 'it', 'en-US', 'en']});
         Object.defineProperty(navigator, 'plugins', {get: () => [1, 2, 3, 4, 5]});
-        window.chrome = { runtime: {} };
-        window.close = () => { console.warn('[BLOCKED] window.close() intercettato'); };
+        if (navigator.userAgentData) {
+            Object.defineProperty(navigator, 'userAgentData', {
+                get: () => ({
+                    brands: [
+                        {brand: 'Google Chrome', version: '131'},
+                        {brand: 'Chromium', version: '131'},
+                        {brand: 'Not_A Brand', version: '24'}
+                    ],
+                    mobile: false,
+                    platform: 'Windows'
+                })
+            });
+        }
+        window.chrome = { runtime: {}, loadTimes: () => {}, csi: () => {} };
+        window.close = () => { console.warn('[STEALTH] window.close() bloccato'); };
+        window.open = (u) => { console.warn('[STEALTH] window.open() intercettato: ' + u); return window; };
+        Object.defineProperty(window, 'DisableDevtool', {
+            configurable: false,
+            get: () => function() {},
+            set: () => {}
+        });
     """)
     ctx.route(
         AD_DOMAINS_REGEX,
-        lambda r: (logs.append(f"[{ts()}] [AD-BLOCK] Bloccato {r.request.url[:110]}"), r.abort()),
+        lambda r: r.abort(),
     )
+    # Blocca anche la navigazione verso about:blank usata da disable-devtool per chiudere la pagina
+    ctx.route("about:blank", lambda r: r.abort())
     return ctx
 
 
@@ -214,12 +220,11 @@ def main():
     results = []
     seen_streams = set()
 
-    logs.append(f"[{ts()}] [INIT] Avvio scansione FCTV (UA={USER_AGENT})")
+    logs.append(f"[{ts()}] [INIT] Avvio scansione FCTV (anti-disable-devtool attivo)")
     logos_map, epg_map = load_epg_and_logos(logs)
 
     try:
         with sync_playwright() as p:
-            logs.append(f"[{ts()}] [BROWSER] Avvio Chromium headless...")
             browser = p.chromium.launch(
                 headless=True,
                 args=[
@@ -227,30 +232,28 @@ def main():
                     "--disable-dev-shm-usage",
                     "--disable-gpu",
                     "--disable-blink-features=AutomationControlled",
-                    "--disable-features=IsolateOrigins,site-per-process",
+                    "--user-agent=" + USER_AGENT,
                 ],
             )
-            logs.append(f"[{ts()}] [BROWSER] Versione Chromium: {browser.version}")
+            logs.append(f"[{ts()}] [BROWSER] Avviato Chromium {browser.version}")
             context = build_context(browser, logs)
 
             captured_event_urls = []
             seen_ev_urls = set()
+            live_api_payloads = []
 
             def on_new_page(new_pg):
-                logs.append(f"[{ts()}] [POPUP] Nuova scheda rilevata (url iniziale={new_pg.url})")
-                attach_page_telemetry(new_pg, "POPUP", logs, capture_net=False)
                 try:
-                    new_pg.wait_for_load_state("domcontentloaded", timeout=8000)
-                    new_pg.wait_for_timeout(1200)
+                    new_pg.wait_for_load_state("domcontentloaded", timeout=7000)
+                    new_pg.wait_for_timeout(1000)
                     u = new_pg.url
-                    logs.append(f"[{ts()}] [POPUP] URL dopo load: {u}")
                     if u.startswith("http") and ".html" in u and not AD_DOMAINS_REGEX.search(u):
                         if u not in seen_ev_urls:
                             seen_ev_urls.add(u)
                             captured_event_urls.append(u)
                             logs.append(f"[{ts()}] [POPUP-MATCH] Catturato URL partita: {u}")
-                except Exception as e:
-                    logs.append(f"[{ts()}] [POPUP] Eccezione: {type(e).__name__}: {short(e, 200)}")
+                except Exception:
+                    pass
                 finally:
                     try:
                         if not new_pg.is_closed():
@@ -263,38 +266,24 @@ def main():
             opened = False
             home_page = None
             for h_url in HOME_URLS:
-                logs.append(f"[{ts()}] [HOME] Tentativo apertura {h_url} (browser.is_connected={browser.is_connected()})")
+                logs.append(f"[{ts()}] [HOME] Apertura {h_url} ...")
                 try:
-                    if not browser.is_connected():
-                        logs.append(f"[{ts()}] [BROWSER] Riconnessione/riavvio Chromium...")
-                        browser = p.chromium.launch(
-                            headless=True,
-                            args=[
-                                "--no-sandbox",
-                                "--disable-dev-shm-usage",
-                                "--disable-gpu",
-                                "--disable-blink-features=AutomationControlled",
-                            ],
-                        )
-                        context = build_context(browser, logs)
-                        context.on("page", on_new_page)
-
                     home_page = context.new_page()
-                    attach_page_telemetry(home_page, "HOME", logs, capture_net=True)
+                    home_page.on(
+                        "console",
+                        lambda msg: logs.append(f"[{ts()}] [HOME:CONSOLE:{msg.type}] {short(msg.text, 200)}")
+                        if msg.type in ("error", "warning")
+                        else None,
+                    )
 
                     def on_home_resp(resp):
                         u = resp.url
-                        rt = resp.request.resource_type
-                        ct = resp.headers.get("content-type", "")
-                        if rt in ("document", "xhr", "fetch") or "/api/" in u:
+                        if "/api/" in u:
                             try:
                                 b = resp.body()
-                                preview = ""
-                                if "json" in ct or "text" in ct or "/api/" in u:
-                                    preview = f" | body={short(b.decode('utf-8', errors='replace'), 220)}"
-                                logs.append(
-                                    f"[{ts()}] [HOME:NET] {resp.status} [{rt}] ({len(b)} B) ct={ct} -> {u}{preview}"
-                                )
+                                logs.append(f"[{ts()}] [HOME:API] {resp.status} ({len(b)} B) -> {u}")
+                                if "/api/match/live" in u and resp.status == 200 and len(b) > 50:
+                                    live_api_payloads.append((u, b))
                                 for tok in extract_ascii_tokens(b):
                                     if ".html" in tok and tok.startswith("http"):
                                         if tok not in seen_ev_urls:
@@ -302,91 +291,60 @@ def main():
                                             captured_event_urls.append(tok)
                                             logs.append(f"[{ts()}] [HOME:API-URL] Trovato link partita: {tok}")
                             except Exception as e:
-                                logs.append(f"[{ts()}] [HOME:NET] {resp.status} [{rt}] -> {u} (body err: {type(e).__name__})")
+                                logs.append(f"[{ts()}] [HOME:API-ERR] {u}: {type(e).__name__}")
 
                     home_page.on("response", on_home_resp)
-
-                    nav_resp = home_page.goto(h_url, wait_until="commit", timeout=25000)
-                    logs.append(
-                        f"[{ts()}] [HOME] goto(commit) status={nav_resp.status if nav_resp else 'None'} "
-                        f"url={home_page.url} is_closed={home_page.is_closed()}"
-                    )
-                    home_page.wait_for_timeout(6500)
+                    home_page.goto(h_url, wait_until="domcontentloaded", timeout=25000)
+                    home_page.wait_for_timeout(6000)
 
                     if home_page.is_closed():
-                        logs.append(f"[{ts()}] [HOME] Pagina risultata chiusa dopo attesa su {h_url}")
+                        logs.append(f"[{ts()}] [HOME] Pagina chiusa su {h_url}")
                         continue
 
                     title = home_page.title()
                     cur_u = home_page.url
-                    dom_stats = home_page.evaluate("""() => ({
-                        readyState: document.readyState,
-                        aCount: document.querySelectorAll('a').length,
-                        btnCount: document.querySelectorAll('button').length,
-                        iframeCount: document.querySelectorAll('iframe').length,
-                        bodyLen: (document.body && document.body.innerText) ? document.body.innerText.length : 0,
-                        textSample: (document.body && document.body.innerText) ? document.body.innerText.slice(0, 500) : '',
-                        htmlSample: document.documentElement ? document.documentElement.outerHTML.slice(0, 600) : ''
-                    })""")
-                    logs.append(
-                        f"[{ts()}] [HOME:DOM] url={cur_u} | title='{title}' | ready={dom_stats['readyState']} "
-                        f"| a={dom_stats['aCount']} btn={dom_stats['btnCount']} iframe={dom_stats['iframeCount']} "
-                        f"textLen={dom_stats['bodyLen']}"
-                    )
-                    logs.append(f"[{ts()}] [HOME:TEXT] {short(dom_stats['textSample'], 500)}")
-                    logs.append(f"[{ts()}] [HOME:HTML] {short(dom_stats['htmlSample'], 600)}")
-
+                    logs.append(f"[{ts()}] [HOME:OK] url={cur_u} | title='{title}' | live_api={len(live_api_payloads)}")
                     if cur_u.startswith("http") and cur_u != "about:blank":
                         opened = True
                         break
                 except Exception as e:
-                    logs.append(f"[{ts()}] [HOME:EXC] Errore su {h_url}: {type(e).__name__}: {e}")
-                    logs.append(traceback.format_exc().strip())
+                    logs.append(f"[{ts()}] [HOME:EXC] {h_url}: {type(e).__name__}: {short(e, 200)}")
                     try:
                         if home_page and not home_page.is_closed():
                             home_page.close()
                     except Exception:
                         pass
 
+            # Analizza eventuali payload /api/match/live già catturati in home
+            for api_u, raw_b in live_api_payloads:
+                toks = extract_ascii_tokens(raw_b)
+                it_toks = sorted(set(t for t in toks if ITALIAN_TOKEN_REGEX.search(t)))
+                html_toks = sorted(set(t for t in toks if ".html" in t))
+                logs.append(
+                    f"[{ts()}] [API-LIVE-DUMP] {api_u} | bytes={len(raw_b)} | tokens={len(toks)} "
+                    f"| it_hits={it_toks[:15]} | html_hits={html_toks[:10]}"
+                )
+
             if opened and home_page and not home_page.is_closed():
                 try:
-                    lang_btn = home_page.locator("text=/English|Español|Português|Français|Deutsch/i").first
-                    if lang_btn.is_visible(timeout=1200):
-                        lbl_before = clean(lang_btn.inner_text())
-                        lang_btn.click(timeout=1500)
-                        home_page.wait_for_timeout(1000)
-                        it_opt = home_page.locator("text=/^Italiano$/i").first
-                        if it_opt.is_visible(timeout=1200):
-                            it_opt.click(timeout=1500)
-                            home_page.wait_for_timeout(2000)
-                            logs.append(f"[{ts()}] [HOME:LANG] Cambiata lingua da '{lbl_before}' a 'Italiano'")
-                        else:
-                            logs.append(f"[{ts()}] [HOME:LANG] Menu aperto ('{lbl_before}') ma opzione 'Italiano' non visibile")
-                    else:
-                        logs.append(f"[{ts()}] [HOME:LANG] Pulsante lingua non trovato/non visibile")
-                except Exception as e:
-                    logs.append(f"[{ts()}] [HOME:LANG] Errore cambio lingua: {type(e).__name__}: {short(e, 180)}")
-
-                try:
                     hrefs = home_page.eval_on_selector_all("a[href]", "els => els.map(e => e.href)")
-                    logs.append(f"[{ts()}] [HOME:LINKS] Totale <a href> trovati: {len(hrefs)} | Primi 15: {hrefs[:15]}")
+                    logs.append(f"[{ts()}] [HOME:LINKS] Totale <a href>={len(hrefs)} | Primi 15: {hrefs[:15]}")
                     for h in hrefs:
                         if isinstance(h, str) and ".html" in h and h.startswith("http") and not AD_DOMAINS_REGEX.search(h):
                             if h not in seen_ev_urls:
                                 seen_ev_urls.add(h)
                                 captured_event_urls.append(h)
                 except Exception as e:
-                    logs.append(f"[{ts()}] [HOME:LINKS] Errore estrazione href: {type(e).__name__}: {e}")
+                    logs.append(f"[{ts()}] [HOME:LINKS-ERR] {type(e).__name__}: {e}")
 
                 clicked_rows = set()
                 for scroll_step in range(14):
                     if home_page.is_closed():
-                        logs.append(f"[{ts()}] [SCROLL {scroll_step}] Interrotto: home_page chiusa")
                         break
                     vs_nodes = home_page.locator("text=/^VS$/i").all()
                     logs.append(
-                        f"[{ts()}] [SCROLL {scroll_step}] Elementi 'VS' visibili: {len(vs_nodes)} "
-                        f"| URL partite finora: {len(captured_event_urls)}"
+                        f"[{ts()}] [SCROLL {scroll_step}] 'VS' visibili={len(vs_nodes)} "
+                        f"| URL partite={len(captured_event_urls)}"
                     )
                     for n_i, node in enumerate(vs_nodes):
                         try:
@@ -399,13 +357,17 @@ def main():
                             if row_key in clicked_rows:
                                 continue
                             clicked_rows.add(row_key)
-                            logs.append(
-                                f"[{ts()}] [CLICK-VS] step={scroll_step} idx={n_i} pos=({int(box['x'])},{int(box['y'])})"
-                            )
                             node.click(timeout=1500)
                             home_page.wait_for_timeout(1500)
-                        except Exception as e:
-                            logs.append(f"[{ts()}] [CLICK-VS:ERR] step={scroll_step} idx={n_i}: {type(e).__name__}: {short(e, 150)}")
+                            # Se ha navigato sulla stessa scheda invece di aprire popup
+                            cur = home_page.url
+                            if ".html" in cur and cur not in seen_ev_urls:
+                                seen_ev_urls.add(cur)
+                                captured_event_urls.append(cur)
+                                logs.append(f"[{ts()}] [NAV-MATCH] Catturato URL partita: {cur}")
+                                home_page.go_back(wait_until="domcontentloaded", timeout=15000)
+                                home_page.wait_for_timeout(2000)
+                        except Exception:
                             continue
 
                     home_page.mouse.wheel(0, 750)
@@ -425,18 +387,12 @@ def main():
 
             for idx_m, ev_url in enumerate(captured_event_urls[:50], 1):
                 ev_page = context.new_page()
-                attach_page_telemetry(ev_page, f"EV{idx_m}", logs, capture_net=False)
                 captured_m3u8 = []
                 api_tokens = []
-                all_media_candidates = []
 
-                def on_ev_req(req, b_m3u=captured_m3u8, b_cand=all_media_candidates):
-                    u = req.url
-                    if STREAM_URL_REGEX.search(u):
-                        b_m3u.append(u)
-                    if any(k in u.lower() for k in ("m3u8", "mpd", "stream", "live", "hls", "playlist", "chunk", "token")):
-                        if not AD_DOMAINS_REGEX.search(u) and u not in b_cand:
-                            b_cand.append(u)
+                def on_ev_req(req, b_m3u=captured_m3u8):
+                    if STREAM_URL_REGEX.search(req.url):
+                        b_m3u.append(req.url)
 
                 def on_ev_resp(resp, b_tok=api_tokens, b_m3u=captured_m3u8):
                     if "/api/" in resp.url and resp.status == 200:
@@ -456,7 +412,7 @@ def main():
                     ev_page.goto(ev_url, wait_until="domcontentloaded", timeout=25000)
                     ev_page.wait_for_timeout(4500)
                 except Exception as e:
-                    logs.append(f"[{ts()}] [EVENTO {idx_m}] Errore apertura {ev_url}: {type(e).__name__}: {short(e, 180)}")
+                    logs.append(f"[{ts()}] [EVENTO {idx_m}] Errore apertura {ev_url}: {type(e).__name__}")
                     try:
                         if not ev_page.is_closed():
                             ev_page.close()
@@ -465,7 +421,6 @@ def main():
                     continue
 
                 if ev_page.is_closed():
-                    logs.append(f"[{ts()}] [EVENTO {idx_m}] Scheda chiusa dal sito su {ev_url}")
                     continue
 
                 slug_part = ev_url.split("/")[-1].split(".")[0]
@@ -478,12 +433,6 @@ def main():
                 except Exception:
                     pass
 
-                iframes = []
-                try:
-                    iframes = ev_page.eval_on_selector_all("iframe", "els => els.map(e => e.src)")
-                except Exception:
-                    pass
-
                 visible_channels = []
                 it_buttons = []
                 for el in ev_page.locator("button, a, div, span").all():
@@ -493,7 +442,7 @@ def main():
                         txt = clean(el.inner_text(timeout=120))
                         if not (2 <= len(txt) <= 22):
                             continue
-                        if re.search(r"\b(?:DZ|DAZN|SKY|ESPN|MOVISTAR|RAI|ITALIA\s*1|MEDIASET\s*1|CANALE\s*5|EUROSPORT|TYR|TNT|BT|BEIN|CANAL|IT|ITA)\b", txt, re.I):
+                        if re.search(r"\b(?:DZ|DAZN|SKY|ESPN|MOVISTAR|RAI|ITALIA\s*1|MEDIASET\s*1|CANALE\s*5|EUROSPORT|TYR|TNT|BT|BEIN|CANAL)\b", txt, re.I):
                             if txt not in visible_channels:
                                 visible_channels.append(txt)
                         if ITALIAN_BTN_REGEX.match(txt):
@@ -504,32 +453,19 @@ def main():
                 api_it_hits = sorted(set(t for t in api_tokens if ITALIAN_TOKEN_REGEX.search(t)))
 
                 logs.append(
-                    f"[{ts()}] [EVENTO {idx_m}] '{match_title}' | url={ev_url} "
-                    f"| dom_canali={visible_channels} | dom_it={[b[1] for b in it_buttons]} "
-                    f"| api_it={api_it_hits[:8]} | iframes={iframes} | m3u8={len(captured_m3u8)}"
+                    f"[{ts()}] [EVENTO {idx_m}] '{match_title}' | dom_canali={visible_channels} "
+                    f"| dom_it={[b[1] for b in it_buttons]} | api_it={api_it_hits[:8]} | m3u8={len(captured_m3u8)}"
                 )
 
                 for el, btn_label in it_buttons:
                     before = len(captured_m3u8)
                     try:
-                        logs.append(f"[{ts()}] [EVENTO {idx_m}:CLICK-IT] Click su '{btn_label}'...")
                         el.click(timeout=1500)
                         ev_page.wait_for_timeout(3500)
-                    except Exception as e:
-                        logs.append(f"[{ts()}] [EVENTO {idx_m}:CLICK-ERR] '{btn_label}': {type(e).__name__}: {short(e, 160)}")
-
-                    iframes_after = []
-                    try:
-                        iframes_after = ev_page.eval_on_selector_all("iframe", "els => els.map(e => e.src)")
                     except Exception:
                         pass
 
                     new_streams = captured_m3u8[before:] or captured_m3u8
-                    logs.append(
-                        f"[{ts()}] [EVENTO {idx_m}:POST-CLICK] '{btn_label}' -> nuovi_m3u8={len(new_streams)} "
-                        f"| candidati_media={all_media_candidates[:6]} | iframes_after={iframes_after}"
-                    )
-
                     ch_label, logo_url, tvg_id = resolve_meta(btn_label, logos_map, epg_map)
                     for s_url in dict.fromkeys(new_streams):
                         if s_url in seen_streams:
