@@ -45,7 +45,7 @@ DOMINIO ATTIVO: https://ntvs.cx (principale)
   [OK] 24/7 Sky UNO Italy -> https://ntvs.cx/channel/phoenix/881
 
 [LIVE 4 SERVER] Scansione eventi:
-[PHOENIX] Eventi raccolti: 211 | Rilevanti IT: 26
+[PHOENIX] Eventi raccolti: 212 | Rilevanti IT: 26
   [OK] 19:00 - Serie A2 : Fortitudo Bologna vs. Pesaro [PHOENIX - Source 1 (Rai Sport 1 IT)] -> https://ntvs.cx/watch/phoenix/dlhd-f8e799ce863a31b541e226d8038b21b9?source=0
   [OK] 17:00 - Champions League Women : Rzeszow W vs. Conegliano W [PHOENIX - Source 3 (Sky Sport Max IT)] -> https://ntvs.cx/watch/phoenix/dlhd-1c9d3ca47e4eb397d1c72d4178a95fa9?source=2
   [OK] 17:00 - Champions League Women : Rzeszow W vs. Conegliano W [PHOENIX - Source 4 (Sky Sport Uno IT)] -> https://ntvs.cx/watch/phoenix/dlhd-1c9d3ca47e4eb397d1c72d4178a95fa9?source=3
