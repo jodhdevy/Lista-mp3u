@@ -1,4 +1,6 @@
 #EXTM3U
+#EXTINF:-1 tvg-name="19:00 - Serie A2 : Fortitudo Bologna vs. Pesaro [PHOENIX - Source 1 (Rai Sport 1 IT)]" group-title="NTVS Live",19:00 - Serie A2 : Fortitudo Bologna vs. Pesaro [PHOENIX - Source 1 (Rai Sport 1 IT)]
+https://ntvs.cx/watch/phoenix/dlhd-f8e799ce863a31b541e226d8038b21b9?source=0
 #EXTINF:-1 tvg-name="17:00 - Champions League Women : Rzeszow W vs. Conegliano W [PHOENIX - Source 3 (Sky Sport Max IT)]" group-title="NTVS Live",17:00 - Champions League Women : Rzeszow W vs. Conegliano W [PHOENIX - Source 3 (Sky Sport Max IT)]
 https://ntvs.cx/watch/phoenix/dlhd-1c9d3ca47e4eb397d1c72d4178a95fa9?source=2
 #EXTINF:-1 tvg-name="17:00 - Champions League Women : Rzeszow W vs. Conegliano W [PHOENIX - Source 4 (Sky Sport Uno IT)]" group-title="NTVS Live",17:00 - Champions League Women : Rzeszow W vs. Conegliano W [PHOENIX - Source 4 (Sky Sport Uno IT)]
@@ -9,10 +11,6 @@ https://ntvs.cx/watch/phoenix/dlhd-114533332513babd09cb7ef4609f130c?source=0
 https://ntvs.cx/watch/phoenix/dlhd-114533332513babd09cb7ef4609f130c?source=1
 #EXTINF:-1 tvg-name="19:30 - LEN Champions League : Pro Recco vs. Radnicki [PHOENIX - Source 1 (Sky Sport Arena Italy)]" group-title="NTVS Live",19:30 - LEN Champions League : Pro Recco vs. Radnicki [PHOENIX - Source 1 (Sky Sport Arena Italy)]
 https://ntvs.cx/watch/phoenix/dlhd-0a71c57ec77e572ceffc9c3c7a705421?source=0
-#EXTINF:-1 tvg-name="19:00 - Serie A2 : Fortitudo Bologna vs. Pesaro [PHOENIX - Source 1 (Rai Sport 1 IT)]" group-title="NTVS Live",19:00 - Serie A2 : Fortitudo Bologna vs. Pesaro [PHOENIX - Source 1 (Rai Sport 1 IT)]
-https://ntvs.cx/watch/phoenix/dlhd-f8e799ce863a31b541e226d8038b21b9?source=0
-#EXTINF:-1 tvg-name="20:00 - Coppa Italia : Bologna vs. Palermo [PHOENIX - Source 3 (Italia 1 Italy)]" group-title="NTVS Live",20:00 - Coppa Italia : Bologna vs. Palermo [PHOENIX - Source 3 (Italia 1 Italy)]
-https://ntvs.cx/watch/phoenix/dlhd-127b21d485dcfb9da2fcfcf8cdff66fd?source=2
 #EXTINF:-1 tvg-name="20:00 - Coppa Italia : Napoli vs. Fiorentina [PHOENIX - Source 1 (Italia 1)]" group-title="NTVS Live",20:00 - Coppa Italia : Napoli vs. Fiorentina [PHOENIX - Source 1 (Italia 1)]
 https://ntvs.cx/watch/phoenix/dlhd-253b0fa45a4b1ff686c8853838190c53?source=0
 #EXTINF:-1 tvg-name="20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)]" group-title="NTVS Live",20:00 - Atalanta vs. Mjällby AIF [RAPTOR - Source 1 (CONFERENCELEAGUE)]
