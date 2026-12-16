@@ -62,11 +62,6 @@ ITALIAN_BTN_REGEX = re.compile(
     re.I,
 )
 
-ITALIAN_TOKEN_REGEX = re.compile(
-    r"\b(?:dz\s*it|dazn|sky\s*sport|rai\s*sport|rai\s*[123]|italia\s*1|mediaset\s*1|canale\s*5|eurosport\s*[12]\s*it|sportitalia)\b",
-    re.I,
-)
-
 STREAM_URL_REGEX = re.compile(r"https?://[^\s\"'<>]+?\.(?:m3u8|mpd|ts)(?:\?[^\s\"'<>]*)?", re.I)
 
 AD_DOMAINS_REGEX = re.compile(
@@ -174,7 +169,6 @@ def read_varint(buf: bytes, pos: int) -> tuple[int, int]:
 
 
 def decode_proto_tree(buf: bytes, depth: int = 0):
-    """Decodifica ricorsivamente i campi Protobuf (field_num -> valori/stringhe/submessaggi)."""
     fields = []
     pos = 0
     n = len(buf)
@@ -222,7 +216,6 @@ def decode_proto_tree(buf: bytes, depth: int = 0):
 
 
 def find_match_records(node, out: list):
-    """Cerca tutti i sottomessaggi Protobuf che rappresentano una partita."""
     if not isinstance(node, list):
         return
     strs = [v for _, t, v in node if t == "str"]
@@ -238,7 +231,7 @@ def extract_ascii_tokens(blob: bytes) -> list[str]:
     return [m.group(0).decode("utf-8", errors="ignore") for m in re.finditer(rb"[a-zA-Z0-9._:/-]{2,}", blob)]
 
 
-def build_context(browser, logs: list[str]):
+def build_context(browser):
     ctx = browser.new_context(
         locale="it-IT",
         timezone_id="Europe/Rome",
@@ -321,7 +314,7 @@ def main():
                 ],
             )
             logs.append(f"[{ts()}] [BROWSER] Avviato Chromium {browser.version} (headless={use_headless})")
-            context = build_context(browser, logs)
+            context = build_context(browser)
 
             live_api_payloads = []
             for h_url in HOME_URLS:
@@ -363,7 +356,6 @@ def main():
                     summary = [(fn, t, (v if t != "msg" else f"msg({len(v)})")) for fn, t, v in rec]
                     logs.append(f"    RECORD #{r_i}: {summary}")
 
-            # Costruisci gli URL completi delle pagine partita e testali
             candidate_urls = []
             for rec in match_records:
                 ints = [v for fn, t, v in rec if t == "int" and v > 1000]
@@ -378,4 +370,133 @@ def main():
 
             logs.append(f"[{ts()}] [CANDIDATE-URLS] Costruiti {len(candidate_urls)} URL partita")
 
-            for idx_m, (match_title, ev_url)
+            for idx_m, (match_title, ev_url) in enumerate(candidate_urls[:25], 1):
+                ev_page = context.new_page()
+                captured_m3u8 = []
+                ev_apis = []
+
+                def on_ev_req(req, b_m3u=captured_m3u8):
+                    if STREAM_URL_REGEX.search(req.url):
+                        b_m3u.append(req.url)
+
+                def on_ev_resp(resp, b_api=ev_apis, b_m3u=captured_m3u8):
+                    if "/api/" in resp.url:
+                        b_api.append(f"{resp.status}:{resp.url.split('/api/')[-1][:60]}")
+                        if resp.status == 200:
+                            try:
+                                for t in extract_ascii_tokens(resp.body()):
+                                    if STREAM_URL_REGEX.search(t):
+                                        b_m3u.append(t)
+                            except Exception:
+                                pass
+
+                ev_page.on("request", on_ev_req)
+                ev_page.on("response", on_ev_resp)
+
+                try:
+                    ev_page.goto(ev_url, wait_until="domcontentloaded", timeout=20000)
+                    ev_page.wait_for_timeout(4500)
+                except Exception as e:
+                    logs.append(f"[{ts()}] [EVENTO {idx_m}] Errore {ev_url}: {type(e).__name__}")
+                    try:
+                        if not ev_page.is_closed():
+                            ev_page.close()
+                    except Exception:
+                        pass
+                    continue
+
+                if ev_page.is_closed():
+                    continue
+
+                cur_ev_url = ev_page.url
+                visible_channels = []
+                it_buttons = []
+                for el in ev_page.locator("button, a, div, span").all():
+                    try:
+                        if not el.is_visible(timeout=100):
+                            continue
+                        txt = clean(el.inner_text(timeout=100))
+                        if not (2 <= len(txt) <= 22):
+                            continue
+                        if re.search(r"\b(?:DZ|DAZN|SKY|ESPN|MOVISTAR|RAI|ITALIA\s*1|MEDIASET\s*1|CANALE\s*5|EUROSPORT|TYR|TNT|BT|BEIN|CANAL)\b", txt, re.I):
+                            if txt not in visible_channels:
+                                visible_channels.append(txt)
+                        if ITALIAN_BTN_REGEX.match(txt):
+                            it_buttons.append((el, txt))
+                    except Exception:
+                        continue
+
+                logs.append(
+                    f"[{ts()}] [EVENTO {idx_m}] '{match_title}' | final_url={cur_ev_url} "
+                    f"| apis={ev_apis[:4]} | dom_canali={visible_channels} | dom_it={[b[1] for b in it_buttons]} | m3u8={len(captured_m3u8)}"
+                )
+
+                for el, btn_label in it_buttons:
+                    before = len(captured_m3u8)
+                    try:
+                        el.click(timeout=1500)
+                        ev_page.wait_for_timeout(3500)
+                    except Exception:
+                        pass
+
+                    new_streams = captured_m3u8[before:] or captured_m3u8
+                    ch_label, logo_url, tvg_id = resolve_meta(btn_label, logos_map, epg_map)
+                    for s_url in dict.fromkeys(new_streams):
+                        if s_url in seen_streams:
+                            continue
+                        seen_streams.add(s_url)
+                        full_title = clean(f"[IT] {match_title} ({ch_label})")
+                        results.append({
+                            "name": full_title,
+                            "url": s_url,
+                            "logo": logo_url,
+                            "tvg_id": tvg_id,
+                            "channel": ch_label,
+                            "referer": ev_url,
+                        })
+
+                try:
+                    if not ev_page.is_closed():
+                        ev_page.close()
+                except Exception:
+                    pass
+
+            browser.close()
+    except Exception:
+        errors.append(traceback.format_exc())
+
+    elapsed = round(time.monotonic() - t0, 2)
+    date_header = now_rome.strftime("%d/%m/%Y")
+    out = [
+        "#EXTM3U",
+        f'#EXTINF:-1 tvg-name="══════ FCTV LIVE IT ({date_header}) ══════" group-title="{GROUP_NAME}",══════ FCTV LIVE IT ({date_header}) ══════',
+        "http://127.0.0.1/intestazione_fctv.m3u8",
+    ]
+    for item in results:
+        out.append(
+            f'#EXTINF:-1 tvg-id="{item["tvg_id"]}" tvg-name="{item["name"]}" tvg-logo="{item["logo"]}" group-title="{GROUP_NAME}",{item["name"]}'
+        )
+        out.append(f'#EXTVLCOPT:http-user-agent={USER_AGENT}')
+        out.append(f'#EXTVLCOPT:http-referrer={item["referer"]}')
+        out.append(item["url"])
+
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
+
+    dbg = [
+        f"ORA SCANSIONE (IT): {now_rome.strftime('%Y-%m-%d %H:%M:%S')} (durata: {elapsed}s)",
+        f"LIVE ITALIANE TROVATE: {len(results)}",
+        "--- LOG DETTAGLIATO ---",
+        *logs,
+        "--- EVENTI ESTRATTI ---",
+        *[f"  - {r['name']} | Canale: {r['channel']} | EPG: {r['tvg_id'] or 'NO'} -> {r['url']}" for r in results],
+    ]
+    if errors:
+        dbg += ["--- ERRORI FATALI ---", *errors]
+
+    with open(DEBUG_FILE, "w", encoding="utf-8") as f:
+        f.write("\n".join(dbg) + "\n")
+
+
+if __name__ == "__main__":
+    main()
