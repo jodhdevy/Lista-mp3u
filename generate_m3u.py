@@ -41,6 +41,36 @@ HTTP_HEADERS = {
     "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
 }
 
+TEAM_ALIASES = {
+    "bayern monaco": "Bayern Munich",
+    "borussia dortmund": "Borussia Dortmund",
+    "stella rossa": "Red Star Belgrade",
+    "barcellona": "Barcelona",
+    "siviglia": "Sevilla",
+    "atletico madrid": "Atletico Madrid",
+    "psg": "Paris Saint-Germain",
+    "paris saint germain": "Paris Saint-Germain",
+    "olympique marsiglia": "Marseille",
+    "marsiglia": "Marseille",
+    "lione": "Lyon",
+    "nizza": "Nice",
+    "monaco": "AS Monaco",
+    "stoccarda": "Stuttgart",
+    "francoforte": "Eintracht Frankfurt",
+    "eintracht francoforte": "Eintracht Frankfurt",
+    "lipsia": "RB Leipzig",
+    "colonia": "FC Koln",
+    "basilea": "Basel",
+    "bruges": "Club Brugge",
+    "anversa": "Royal Antwerp",
+    "stella rossa belgrado": "Red Star Belgrade",
+    "dinamo zagabria": "Dinamo Zagreb",
+    "sporting lisbona": "Sporting CP",
+    "juve": "Juventus",
+    "inter": "Inter Milan",
+    "milan": "AC Milan",
+}
+
 DEFAULT_LOGOS = {
     "sky sport uno": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png",
     "sky sport calcio": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png",
@@ -193,17 +223,34 @@ def fetch_team_badge_url(team_name: str, timeout: int = 8) -> str:
     if key in _BADGE_CACHE:
         return _BADGE_CACHE[key]
 
-    url = f"https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t={quote(team_name)}"
+    query_name = TEAM_ALIASES.get(key, team_name)
+    url = f"https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t={quote(query_name)}"
     try:
         r = requests.get(url, headers=HTTP_HEADERS, timeout=timeout)
         if r.status_code == 200:
             data = r.json() or {}
             teams = data.get("teams") or []
-            for item in teams:
-                badge = (item.get("strBadge") or item.get("strTeamBadge") or "").strip()
-                if badge.startswith("http"):
-                    _BADGE_CACHE[key] = badge
-                    return badge
+
+            def _score_team(item: dict) -> tuple:
+                sport = (item.get("strSport") or "").lower()
+                gender = (item.get("strGender") or "").lower()
+                country = (item.get("strCountry") or "").lower()
+                name = (item.get("strTeam") or "").lower()
+                is_soccer = 1 if sport == "soccer" else 0
+                is_male = 1 if gender == "male" else 0
+                is_italy = 1 if country == "italy" else 0
+                exact_match = 1 if name == query_name.lower() else 0
+                return (is_soccer, is_male, is_italy, exact_match)
+
+            valid = [
+                item for item in teams
+                if (item.get("strBadge") or item.get("strTeamBadge") or "").strip().startswith("http")
+            ]
+            if valid:
+                valid.sort(key=_score_team, reverse=True)
+                badge = (valid[0].get("strBadge") or valid[0].get("strTeamBadge") or "").strip()
+                _BADGE_CACHE[key] = badge
+                return badge
     except Exception:
         pass
 
