@@ -1,73 +1,71 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="freeshot-1" tvg-name="Home" tvg-logo="" group-title="Freeshot Italia",Home
-https://freeshot.live
-#EXTINF:-1 tvg-id="freeshot-2" tvg-name="ITALIA 2 TV" tvg-logo="https://freeshot.live/upload/source/ITALIA-2-TV-logo.png" group-title="Freeshot Italia",ITALIA 2 TV
-https://freeshot.live/live-tv/italia-2-tv/785
-#EXTINF:-1 tvg-id="freeshot-3" tvg-name="Bike Channel" tvg-logo="https://freeshot.live/upload/source/BikeChannel-logo.png" group-title="Freeshot Italia",Bike Channel
-https://freeshot.live/live-tv/bike-channel/784
-#EXTINF:-1 tvg-id="freeshot-4" tvg-name="Inter TV" tvg-logo="https://freeshot.live/upload/source/InterTV-logo.png" group-title="Freeshot Italia",Inter TV
-https://freeshot.live/live-tv/inter-tv/775
-#EXTINF:-1 tvg-id="freeshot-5" tvg-name="EUROSPORT 2 IT" tvg-logo="https://freeshot.live/upload/source/Eurosport_2_logo.png" group-title="Freeshot Italia",EUROSPORT 2 IT
-https://freeshot.live/live-tv/eurosport-2-it/764
-#EXTINF:-1 tvg-id="freeshot-6" tvg-name="EUROSPORT 1 IT" tvg-logo="https://freeshot.live/upload/source/Eurosport_1_logo.png" group-title="Freeshot Italia",EUROSPORT 1 IT
-https://freeshot.live/live-tv/eurosport-1-it/763
-#EXTINF:-1 tvg-id="freeshot-7" tvg-name="Sky Sport Legend IT" tvg-logo="https://freeshot.live/upload/source/Sky-Sport-Legend-logo.png" group-title="Freeshot Italia",Sky Sport Legend IT
-https://freeshot.live/live-tv/sky-sport-legend-it/742
-#EXTINF:-1 tvg-id="freeshot-8" tvg-name="Milan TV" tvg-logo="https://freeshot.live/upload/source/Milan-TV-logo.png" group-title="Freeshot Italia",Milan TV
-https://freeshot.live/live-tv/milan-tv/721
-#EXTINF:-1 tvg-id="freeshot-9" tvg-name="Sky Sport Max IT" tvg-logo="https://freeshot.live/upload/source/Sky-Sport-Max-logo.png" group-title="Freeshot Italia",Sky Sport Max IT
-https://freeshot.live/live-tv/sky-sport-max-it/715
-#EXTINF:-1 tvg-id="freeshot-10" tvg-name="Sky Sport Mix IT" tvg-logo="https://freeshot.live/upload/source/Sky-Sport-Mix-logo.png" group-title="Freeshot Italia",Sky Sport Mix IT
-https://freeshot.live/live-tv/sky-sport-mix-it/700
-#EXTINF:-1 tvg-id="freeshot-11" tvg-name="LA7d" tvg-logo="https://freeshot.live/upload/source/LA7d-logo.png" group-title="Freeshot Italia",LA7d
-https://freeshot.live/live-tv/la7d/643
-#EXTINF:-1 tvg-id="freeshot-12" tvg-name="La7" tvg-logo="https://freeshot.live/upload/source/la7-logo.png" group-title="Freeshot Italia",La7
-https://freeshot.live/live-tv/la7/642
-#EXTINF:-1 tvg-id="freeshot-13" tvg-name="SoloCalcio" tvg-logo="https://freeshot.live/upload/source/Sportitalia-logo.png" group-title="Freeshot Italia",SoloCalcio
-https://freeshot.live/live-tv/solocalcio/630
-#EXTINF:-1 tvg-id="freeshot-14" tvg-name="Sportitalia" tvg-logo="https://freeshot.live/upload/source/Sportitalia-logo.png" group-title="Freeshot Italia",Sportitalia
-https://freeshot.live/live-tv/sportitalia/501
-#EXTINF:-1 tvg-id="freeshot-15" tvg-name="Sky Sport Basket IT" tvg-logo="https://freeshot.live/upload/source/sky-sport-basket-logo.png" group-title="Freeshot Italia",Sky Sport Basket IT
-https://freeshot.live/live-tv/sky-sport-basket-it/493
-#EXTINF:-1 tvg-id="freeshot-16" tvg-name="Rai News 24" tvg-logo="https://freeshot.live/upload/source/RaiNews24-logo.png" group-title="Freeshot Italia",Rai News 24
-https://freeshot.live/live-tv/rai-news-24/459
-#EXTINF:-1 tvg-id="freeshot-17" tvg-name="Euronews IT" tvg-logo="https://freeshot.live/upload/source/Euronews-logo.png" group-title="Freeshot Italia",Euronews IT
+#EXTINF:-1 tvg-id="freeshot-1" tvg-name="ITALIA 2 TV" tvg-logo="https://freeshot.live/upload/source/ITALIA-2-TV-logo.png" group-title="Freeshot Italia",ITALIA 2 TV
+https://freeshot.live/embed/ITALIA2TV.php
+#EXTINF:-1 tvg-id="freeshot-2" tvg-name="Bike Channel" tvg-logo="https://freeshot.live/upload/source/BikeChannel-logo.png" group-title="Freeshot Italia",Bike Channel
+https://freeshot.live/embed/BikeIT.php
+#EXTINF:-1 tvg-id="freeshot-3" tvg-name="Inter TV" tvg-logo="https://freeshot.live/upload/source/InterTV-logo.png" group-title="Freeshot Italia",Inter TV
+https://cdn.hdm1.net/InterTV/index.m3u8?token=SW50ZXJUVnxub19jaGVja19pcHwxNzk3NTUxNjky.15f03b5ea53806fcc2edc655639db0b0727f71ec610826364f1e58b09afd3426
+#EXTINF:-1 tvg-id="freeshot-4" tvg-name="EUROSPORT 2 IT" tvg-logo="https://freeshot.live/upload/source/Eurosport_2_logo.png" group-title="Freeshot Italia",EUROSPORT 2 IT
+https://cdn.hdm1.net/euro2it/index.m3u8?token=ZXVybzJpdHxub19jaGVja19pcHwxNzk3NTUxNjk1.39faff6abeab2c05a8af1a5c096035d768e0f17173d0aea469f155fbf25904ca
+#EXTINF:-1 tvg-id="freeshot-5" tvg-name="EUROSPORT 1 IT" tvg-logo="https://freeshot.live/upload/source/Eurosport_1_logo.png" group-title="Freeshot Italia",EUROSPORT 1 IT
+https://cdn.hdm1.net/euro1it/index.m3u8?token=ZXVybzFpdHxub19jaGVja19pcHwxNzk3NTUxNjk4.638b934518c3ed648af4cbd9ef9c318bf4e11f00118fe68abf9deb2fa63fbe83
+#EXTINF:-1 tvg-id="freeshot-6" tvg-name="Sky Sport Legend IT" tvg-logo="https://freeshot.live/upload/source/Sky-Sport-Legend-logo.png" group-title="Freeshot Italia",Sky Sport Legend IT
+https://freeshot.live/embed/SkySportLegendIT.php
+#EXTINF:-1 tvg-id="freeshot-7" tvg-name="Milan TV" tvg-logo="https://freeshot.live/upload/source/Milan-TV-logo.png" group-title="Freeshot Italia",Milan TV
+https://cdn.hdm1.net/MilanTV/index.m3u8?token=TWlsYW5UVnxub19jaGVja19pcHwxNzk3NTUxNzA1.9c05036122091babb3fcd2983dbac457665e113517d615ae2cb4678a77b1aca2
+#EXTINF:-1 tvg-id="freeshot-8" tvg-name="Sky Sport Max IT" tvg-logo="https://freeshot.live/upload/source/Sky-Sport-Max-logo.png" group-title="Freeshot Italia",Sky Sport Max IT
+https://freeshot.live/embed/SkySportMaxIT.php
+#EXTINF:-1 tvg-id="freeshot-9" tvg-name="Sky Sport Mix IT" tvg-logo="https://freeshot.live/upload/source/Sky-Sport-Mix-logo.png" group-title="Freeshot Italia",Sky Sport Mix IT
+https://freeshot.live/embed/SkySportMixIT.php
+#EXTINF:-1 tvg-id="freeshot-10" tvg-name="LA7d" tvg-logo="https://freeshot.live/upload/source/LA7d-logo.png" group-title="Freeshot Italia",LA7d
+https://freeshot.live/embed/LA7d.php
+#EXTINF:-1 tvg-id="freeshot-11" tvg-name="La7" tvg-logo="https://freeshot.live/upload/source/la7-logo.png" group-title="Freeshot Italia",La7
+https://cdn.hdm1.net/LA7/index.m3u8?token=TEE3fG5vX2NoZWNrX2lwfDE3OTc1NTE3MTg=.68d038f5426b4e6addc96e7eb17f8101484412a97df3027e22a8bbd69153583b
+#EXTINF:-1 tvg-id="freeshot-12" tvg-name="SoloCalcio" tvg-logo="https://freeshot.live/upload/source/Sportitalia-logo.png" group-title="Freeshot Italia",SoloCalcio
+https://cdn.hdm1.net/SoloCalcio/index.m3u8?token=U29sb0NhbGNpb3xub19jaGVja19pcHwxNzk3NTUxNzIy.e28bd37a99c16e80aa95508e8cf8fa5f770371e04fa559d28cdf97cf913ea551
+#EXTINF:-1 tvg-id="freeshot-13" tvg-name="Sportitalia" tvg-logo="https://freeshot.live/upload/source/Sportitalia-logo.png" group-title="Freeshot Italia",Sportitalia
+https://cdn.hdm1.net/Sportitalia/index.m3u8?token=U3BvcnRpdGFsaWF8bm9fY2hlY2tfaXB8MTc5NzU1MTcyNQ==.e1eb03a9131555452c564f481aa43589c9f7aad84e2462869f0d16ebdb9fe1f6
+#EXTINF:-1 tvg-id="freeshot-14" tvg-name="Sky Sport Basket IT" tvg-logo="https://freeshot.live/upload/source/sky-sport-basket-logo.png" group-title="Freeshot Italia",Sky Sport Basket IT
+https://freeshot.live/embed/SkySportNBAIT.php
+#EXTINF:-1 tvg-id="freeshot-15" tvg-name="Rai News 24" tvg-logo="https://freeshot.live/upload/source/RaiNews24-logo.png" group-title="Freeshot Italia",Rai News 24
+https://cdn.hdm1.net/RaiNews24/index.m3u8?token=UmFpTmV3czI0fG5vX2NoZWNrX2lwfDE3OTc1NTE3MzI=.e1ae42e39f6e3b8feb67cafdd2bdd0d25086a7b4ab08749826526414b119d521
+#EXTINF:-1 tvg-id="freeshot-16" tvg-name="Euronews IT" tvg-logo="https://freeshot.live/upload/source/Euronews-logo.png" group-title="Freeshot Italia",Euronews IT
 https://freeshot.live/live-tv/euronews-it/428
-#EXTINF:-1 tvg-id="freeshot-18" tvg-name="FM Italia TV" tvg-logo="https://freeshot.live/upload/source/RadioItaliaTV-logo.png" group-title="Freeshot Italia",FM Italia TV
-https://freeshot.live/live-tv/fm-italia-tv/423
-#EXTINF:-1 tvg-id="freeshot-19" tvg-name="SuperTennis" tvg-logo="https://freeshot.live/upload/source/SuperTennis-logo.png" group-title="Freeshot Italia",SuperTennis
-https://freeshot.live/live-tv/supertennis/385
-#EXTINF:-1 tvg-id="freeshot-20" tvg-name="Sky Sports Arena IT" tvg-logo="https://freeshot.live/upload/source/Sky_Sport_Arena-Logo.png" group-title="Freeshot Italia",Sky Sports Arena IT
-https://freeshot.live/live-tv/sky-sports-arena-it/384
-#EXTINF:-1 tvg-id="freeshot-21" tvg-name="Sky Sport 24 IT" tvg-logo="https://freeshot.live/upload/source/SkySport24-logo.png" group-title="Freeshot Italia",Sky Sport 24 IT
-https://freeshot.live/live-tv/sky-sport-24-it/383
-#EXTINF:-1 tvg-id="freeshot-22" tvg-name="Sky Sport Calcio IT" tvg-logo="https://freeshot.live/upload/source/SkySportCalcio-logo.png" group-title="Freeshot Italia",Sky Sport Calcio IT
-https://freeshot.live/live-tv/sky-sport-calcio-it/382
-#EXTINF:-1 tvg-id="freeshot-23" tvg-name="Rai Sport + HD" tvg-logo="https://freeshot.live/upload/source/Rais_Sort1-logo.png" group-title="Freeshot Italia",Rai Sport + HD
-https://freeshot.live/live-tv/rai-sport-hd/380
-#EXTINF:-1 tvg-id="freeshot-24" tvg-name="Zona DAZN IT" tvg-logo="https://freeshot.live/upload/source/ZonaDAZN-logo.png" group-title="Freeshot Italia",Zona DAZN IT
-https://freeshot.live/live-tv/zona-dazn-it/351
-#EXTINF:-1 tvg-id="freeshot-25" tvg-name="Sky Sport Moto GP IT" tvg-logo="https://freeshot.live/upload/source/sky_sport_motogp_logo.png" group-title="Freeshot Italia",Sky Sport Moto GP IT
-https://freeshot.live/live-tv/sky-sport-moto-gp-it/350
-#EXTINF:-1 tvg-id="freeshot-26" tvg-name="Rai Italia IT" tvg-logo="https://freeshot.live/upload/source/RaiItalia-logo.png" group-title="Freeshot Italia",Rai Italia IT
-https://freeshot.live/live-tv/rai-italia-it/349
-#EXTINF:-1 tvg-id="freeshot-27" tvg-name="Sky Sport Golf IT" tvg-logo="https://freeshot.live/upload/source/SkySportGolfIT-logo.png" group-title="Freeshot Italia",Sky Sport Golf IT
-https://freeshot.live/live-tv/sky-sport-golf-it/346
-#EXTINF:-1 tvg-id="freeshot-28" tvg-name="Mediaset Extra IT" tvg-logo="https://freeshot.live/upload/source/MediasetExtra-logo.png" group-title="Freeshot Italia",Mediaset Extra IT
-https://freeshot.live/live-tv/mediaset-extra-it/321
-#EXTINF:-1 tvg-id="freeshot-29" tvg-name="Sky Sport Tennis IT" tvg-logo="https://freeshot.live/upload/source/Sky-sport-tennis.png" group-title="Freeshot Italia",Sky Sport Tennis IT
-https://freeshot.live/live-tv/sky-sport-tennis-it/318
-#EXTINF:-1 tvg-id="freeshot-30" tvg-name="Canale 5" tvg-logo="https://freeshot.live/upload/source/Canale-5-logo.png" group-title="Freeshot Italia",Canale 5
-https://freeshot.live/live-tv/canale-5/209
-#EXTINF:-1 tvg-id="freeshot-31" tvg-name="Rai 4" tvg-logo="https://freeshot.live/upload/source/Rai-4-logo.png" group-title="Freeshot Italia",Rai 4
-https://freeshot.live/live-tv/rai-4/208
-#EXTINF:-1 tvg-id="freeshot-32" tvg-name="Rai 3" tvg-logo="https://freeshot.live/upload/source/Rai-3-logo.png" group-title="Freeshot Italia",Rai 3
-https://freeshot.live/live-tv/rai-3/207
-#EXTINF:-1 tvg-id="freeshot-33" tvg-name="Rai 2" tvg-logo="https://freeshot.live/upload/source/Rai-2-logo.png" group-title="Freeshot Italia",Rai 2
-https://freeshot.live/live-tv/rai-2/206
-#EXTINF:-1 tvg-id="freeshot-34" tvg-name="Rai 1" tvg-logo="https://freeshot.live/upload/source/Rai-1-logo.png" group-title="Freeshot Italia",Rai 1
-https://freeshot.live/live-tv/rai-1/205
-#EXTINF:-1 tvg-id="freeshot-35" tvg-name="Sky Sport F1 IT" tvg-logo="https://freeshot.live/upload/source/sky-sport-F1-logo.png" group-title="Freeshot Italia",Sky Sport F1 IT
-https://freeshot.live/live-tv/sky-sport-f1-it/27
-#EXTINF:-1 tvg-id="freeshot-36" tvg-name="Sky Sport Uno IT" tvg-logo="https://freeshot.live/upload/source/sky-sport-uno-logo.png" group-title="Freeshot Italia",Sky Sport Uno IT
-https://freeshot.live/live-tv/sky-sport-uno-it/26
+#EXTINF:-1 tvg-id="freeshot-17" tvg-name="FM Italia TV" tvg-logo="https://freeshot.live/upload/source/RadioItaliaTV-logo.png" group-title="Freeshot Italia",FM Italia TV
+https://stream1.xdevel.com/video0s975817-1182/stream/playlist.m3u8
+#EXTINF:-1 tvg-id="freeshot-18" tvg-name="SuperTennis" tvg-logo="https://freeshot.live/upload/source/SuperTennis-logo.png" group-title="Freeshot Italia",SuperTennis
+https://cdn.hdm1.net/Supertennis/index.m3u8?token=U3VwZXJ0ZW5uaXN8bm9fY2hlY2tfaXB8MTc5NzU1MTc0Mg==.34faae5dfee332daf34b522a480bc6ab5d29c6bb8665c04ded38e8b233d57821
+#EXTINF:-1 tvg-id="freeshot-19" tvg-name="Sky Sports Arena IT" tvg-logo="https://freeshot.live/upload/source/Sky_Sport_Arena-Logo.png" group-title="Freeshot Italia",Sky Sports Arena IT
+https://cdn.hdm1.net/SkySportArenaIT/index.m3u8?token=U2t5U3BvcnRBcmVuYUlUfG5vX2NoZWNrX2lwfDE3OTc1NTE3NDU=.6217c689197d0a7de947b31cbed459ba714977e976f7b8daac5503ad2facf77f
+#EXTINF:-1 tvg-id="freeshot-20" tvg-name="Sky Sport 24 IT" tvg-logo="https://freeshot.live/upload/source/SkySport24-logo.png" group-title="Freeshot Italia",Sky Sport 24 IT
+https://cdn.hdm1.net/SkySport24IT/index.m3u8?token=U2t5U3BvcnQyNElUfG5vX2NoZWNrX2lwfDE3OTc1NTE3NDk=.f0e9a9f90c16d282ee0bc969d8a02ff13187eefeae6330ae5f6a6ec829315daa
+#EXTINF:-1 tvg-id="freeshot-21" tvg-name="Sky Sport Calcio IT" tvg-logo="https://freeshot.live/upload/source/SkySportCalcio-logo.png" group-title="Freeshot Italia",Sky Sport Calcio IT
+https://cdn.hdm1.net/SkySportCalcioIT/index.m3u8?token=U2t5U3BvcnRDYWxjaW9JVHxub19jaGVja19pcHwxNzk3NTUxNzUy.6253a0d1af739d753438885ae4e1733e51673384fb10e33f60b16dc88af37f2f
+#EXTINF:-1 tvg-id="freeshot-22" tvg-name="Rai Sport + HD" tvg-logo="https://freeshot.live/upload/source/Rais_Sort1-logo.png" group-title="Freeshot Italia",Rai Sport + HD
+https://cdn.hdm1.net/RAISportIT/index.m3u8?token=UkFJU3BvcnRJVHxub19jaGVja19pcHwxNzk3NTUxNzU1.c0e85b578e79e6b6c5171de900adc4a8816546716807bae8e16650fd3febb493
+#EXTINF:-1 tvg-id="freeshot-23" tvg-name="Zona DAZN IT" tvg-logo="https://freeshot.live/upload/source/ZonaDAZN-logo.png" group-title="Freeshot Italia",Zona DAZN IT
+https://cdn.hdm1.net/ZonaDAZN/index.m3u8?token=Wm9uYURBWk58bm9fY2hlY2tfaXB8MTc5NzU1MTc1OQ==.066e9c9a6fd79e457c3c6a290b9df653293705f1f97a8b8b50130fc6e0fee019
+#EXTINF:-1 tvg-id="freeshot-24" tvg-name="Sky Sport Moto GP IT" tvg-logo="https://freeshot.live/upload/source/sky_sport_motogp_logo.png" group-title="Freeshot Italia",Sky Sport Moto GP IT
+https://cdn.hdm1.net/SkySportMotoGPIT/index.m3u8?token=U2t5U3BvcnRNb3RvR1BJVHxub19jaGVja19pcHwxNzk3NTUxNzYy.0866c433272a39040b93e933e965473959ea668f3c50a8a2e049ee2ee54997c0
+#EXTINF:-1 tvg-id="freeshot-25" tvg-name="Rai Italia IT" tvg-logo="https://freeshot.live/upload/source/RaiItalia-logo.png" group-title="Freeshot Italia",Rai Italia IT
+https://freeshot.live/embed/RaiItalia.php
+#EXTINF:-1 tvg-id="freeshot-26" tvg-name="Sky Sport Golf IT" tvg-logo="https://freeshot.live/upload/source/SkySportGolfIT-logo.png" group-title="Freeshot Italia",Sky Sport Golf IT
+https://cdn.hdm1.net/SkySportGolfIT/index.m3u8?token=U2t5U3BvcnRHb2xmSVR8bm9fY2hlY2tfaXB8MTc5NzU1MTc2OQ==.1dccb12fbeb80c1f746dc50eb1c06cd661200a2c33fe59af939aa1490afeaa1e
+#EXTINF:-1 tvg-id="freeshot-27" tvg-name="Mediaset Extra IT" tvg-logo="https://freeshot.live/upload/source/MediasetExtra-logo.png" group-title="Freeshot Italia",Mediaset Extra IT
+https://cdn.hdm1.net/MediasetExtra/index.m3u8?token=TWVkaWFzZXRFeHRyYXxub19jaGVja19pcHwxNzk3NTUxNzcy.ec340beb17fb95d0b35747e5be7736b34f35306fc50f7be372e57adbe1e7bf51
+#EXTINF:-1 tvg-id="freeshot-28" tvg-name="Sky Sport Tennis IT" tvg-logo="https://freeshot.live/upload/source/Sky-sport-tennis.png" group-title="Freeshot Italia",Sky Sport Tennis IT
+https://cdn.hdm1.net/SkySportTennisIT/index.m3u8?token=U2t5U3BvcnRUZW5uaXNJVHxub19jaGVja19pcHwxNzk3NTUxNzc2.e94792c9744d7d570ab96f2008fbce0618ebf287bb16ffa55e46fee421439c31
+#EXTINF:-1 tvg-id="freeshot-29" tvg-name="Canale 5" tvg-logo="https://freeshot.live/upload/source/Canale-5-logo.png" group-title="Freeshot Italia",Canale 5
+https://cdn.hdm1.net/Canale5/index.m3u8?token=Q2FuYWxlNXxub19jaGVja19pcHwxNzk3NTUxNzc5.e86a75fb7d496c0c27a089979e2ecca02d34a1e14e9b00327d2243895b307b3d
+#EXTINF:-1 tvg-id="freeshot-30" tvg-name="Rai 4" tvg-logo="https://freeshot.live/upload/source/Rai-4-logo.png" group-title="Freeshot Italia",Rai 4
+https://cdn.hdm1.net/Rai-4/index.m3u8?token=UmFpLTR8bm9fY2hlY2tfaXB8MTc5NzU1MTc4Mg==.99fb62d1a94f112d0bece982d13a736e9b8d9a11572f3166adab1d9c9f2d7d40
+#EXTINF:-1 tvg-id="freeshot-31" tvg-name="Rai 3" tvg-logo="https://freeshot.live/upload/source/Rai-3-logo.png" group-title="Freeshot Italia",Rai 3
+https://cdn.hdm1.net/Rai-3/index.m3u8?token=UmFpLTN8bm9fY2hlY2tfaXB8MTc5NzU1MTc4Ng==.f65809c84f2a3c1252dc02a9f3d3d2dc5d562ed5889a18291d210681b439bd4c
+#EXTINF:-1 tvg-id="freeshot-32" tvg-name="Rai 2" tvg-logo="https://freeshot.live/upload/source/Rai-2-logo.png" group-title="Freeshot Italia",Rai 2
+https://cdn.hdm1.net/Rai-2/index.m3u8?token=UmFpLTJ8bm9fY2hlY2tfaXB8MTc5NzU1MTc4OQ==.d4949e9abb89fe6349011baeb225f96fc4a53b737cc439795fdbf1fbffa0e86c
+#EXTINF:-1 tvg-id="freeshot-33" tvg-name="Rai 1" tvg-logo="https://freeshot.live/upload/source/Rai-1-logo.png" group-title="Freeshot Italia",Rai 1
+https://cdn.hdm1.net/Rai-1/index.m3u8?token=UmFpLTF8bm9fY2hlY2tfaXB8MTc5NzU1MTc5Mg==.141a4b047715ecfb288cd40a888e9d462188536abf18ecd3596565865b4223e7
+#EXTINF:-1 tvg-id="freeshot-34" tvg-name="Sky Sport F1 IT" tvg-logo="https://freeshot.live/upload/source/sky-sport-F1-logo.png" group-title="Freeshot Italia",Sky Sport F1 IT
+https://cdn.hdm1.net/SkySportF1IT/index.m3u8?token=U2t5U3BvcnRGMUlUfG5vX2NoZWNrX2lwfDE3OTc1NTE3OTY=.0037085b91b41e8487dbe154534b7e7aa8390ae41d0f39d78112896684c3eb89
+#EXTINF:-1 tvg-id="freeshot-35" tvg-name="Sky Sport Uno IT" tvg-logo="https://freeshot.live/upload/source/sky-sport-uno-logo.png" group-title="Freeshot Italia",Sky Sport Uno IT
+https://cdn.hdm1.net/SkySportUnoIT/index.m3u8?token=U2t5U3BvcnRVbm9JVHxub19jaGVja19pcHwxNzk3NTUxNzk5.d180ee1942a7e8c682381f6531a17199d6466f5c2165cac2c63f1d2fc1ff97f6
