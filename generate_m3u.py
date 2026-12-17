@@ -27,13 +27,7 @@ SUPERSCOMMESSE_URL = "https://www.superscommesse.it/notizie/calcio_in_tv_oggi___
 GOAL_IT_URL = "https://www.goal.com/it/notizie/guida-tv-dove-vedere-tutto-il-calcio-in-diretta-e-streaming/1674frahvw8qt1nojf0cwjwlzr"
 TVZOOM_URL = "https://www.tvzoom.it/partite-oggi-in-tv/"
 DIGITAL_NEWS_SKY_URL = "https://www.digital-news.it/news/sky-italia/"
-
-DIRETTA_SECTIONS = [
-    ("Diretta.it Calcio", "https://www.diretta.it/", "Soccer"),
-    ("Diretta.it Volley", "https://www.diretta.it/volley/", "Volleyball"),
-    ("Diretta.it Basket", "https://www.diretta.it/basket/", "Basketball"),
-]
-DIRETTA_MAX_DETAIL_LOOKUPS = 12
+DIRETTA_PROGRAMMA_URL = "https://www.diretta.it/programma/"
 
 EXTRA_SPORT_SOURCES = [
     ("TVZoom", TVZOOM_URL),
@@ -383,6 +377,16 @@ CHANNEL_EXTRACT_REGEX = re.compile(
     re.I,
 )
 
+BROADCAST_TAIL_REGEX = re.compile(
+    r"\s*(?:\b(?:sky\s+sport(?:\s+(?:uno|calcio|max|arena|f1|motogp|tennis|nba|basket|golf|24|mix|collection|action|football|serie\s+a|25\d|now(?:\s+di\s+norma)?))?|zona\s+dazn|dazn\s*\d*|eurosport\s*\d*|rai\s+sport|rai\s*[123]|canale\s*5|italia\s*[12]|rete\s*4|tv8|nove|cielo|supertennis|sportitalia|solo\s*calcio)\b.*)$",
+    re.I,
+)
+
+NON_MATCH_EVENT_REGEX = re.compile(
+    r"\b(?:simulcast|diretta\s+gol|championships?|world\s+cup|round\s+\d+|day\s+\d+|part\s+(?:one|two|\d+)|trials?|slopestyle|giant\s+slalom|downhill|elite\s+race|cross\s+country|open\b)\b",
+    re.I,
+)
+
 ITALIAN_MONTHS = {
     "gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4,
     "maggio": 5, "giugno": 6, "luglio": 7, "agosto": 8,
@@ -435,6 +439,16 @@ def _strip_emoji_and_accents(text: str) -> str:
     txt = str(text or "")
     txt = re.sub(r"[\U0001F1E6-\U0001F1FF\U0001F300-\U0001FAFF\u2600-\u27BF]+", " ", txt)
     txt = unicodedata.normalize("NFKD", txt).encode("ascii", "ignore").decode("ascii")
+    return txt
+
+
+def strip_broadcast_tail(text: str) -> str:
+    txt = re.sub(r"\s+", " ", str(text or "")).strip()
+    while txt:
+        cleaned = BROADCAST_TAIL_REGEX.sub("", txt).strip(" -–|/.,:")
+        if cleaned == txt or not cleaned:
+            break
+        txt = cleaned
     return txt
 
 
@@ -539,6 +553,7 @@ def clean_team_name(raw_team: str) -> str:
     if ":" in t:
         t = t.split(":")[-1]
     t = re.sub(r"\([^)]*\)", " ", t)
+    t = strip_broadcast_tail(t)
     t = re.sub(
         r"\b(?:fc|cf|ac|as|ss|us|ssd|bc|kk|hc|sc|u19|u21|u23|w|women|femminile|calcio|basket|volley)\b",
         " ",
@@ -557,15 +572,28 @@ def extract_teams(event_title: str) -> tuple[str, str] | None:
         if re.search(r"\b(?:vs\.?|v|x|@)\b|[-–]", after_colon, re.I):
             txt = after_colon
     txt = re.sub(r"\([^)]*\)", " ", txt)
-    txt = re.sub(r"\s*–\s*diretta\b.*$", "", txt, flags=re.I).strip()
+    txt = re.sub(r"\s*–\s*diretta\b.*$", "", txt, flags=re.I)
+    txt = strip_broadcast_tail(txt).strip()
 
-    parts = re.split(r"\s+(?:vs\.?|v|x|@)\s+|\s*[-–]\s*", txt, maxsplit=1, flags=re.I)
+    if NON_MATCH_EVENT_REGEX.search(txt) and not re.search(r"\b(?:vs\.?|v|x|@)\b", txt, re.I):
+        return None
+
+    explicit_vs = re.split(r"\s+(?:vs\.?|v|x|@)\s+", txt, maxsplit=1, flags=re.I)
+    if len(explicit_vs) == 2:
+        parts = explicit_vs
+    elif not NON_MATCH_EVENT_REGEX.search(txt):
+        parts = re.split(r"\s*[-–]\s*", txt, maxsplit=1)
+    else:
+        return None
+
     if len(parts) != 2:
         return None
 
     team_a = clean_team_name(parts[0])
     team_b = clean_team_name(parts[1])
     if len(team_a) < 2 or len(team_b) < 2:
+        return None
+    if NON_MATCH_EVENT_REGEX.search(team_a) or NON_MATCH_EVENT_REGEX.search(team_b):
         return None
     return team_a, team_b
 
@@ -1038,6 +1066,7 @@ def sanitize_event_text(val: str) -> str:
     txt = re.sub(r"\(?\bID\s*:?\s*\d+\)?", "", str(val or ""), flags=re.I)
     txt = re.sub(r"^(?:LIVE\s*[•|\-:]?\s*|[▼▶►▾▸>•\-]\s+)+", "", txt, flags=re.I)
     txt = STREAM_META_TAIL_REGEX.sub("", txt)
+    txt = strip_broadcast_tail(txt)
     return clean(txt)
 
 
@@ -1277,149 +1306,101 @@ def fetch_html_with_fallback(url: str, browser=None, use_browser_fallback: bool 
     return status, ""
 
 
-def _extract_diretta_tv_from_detail_html(html: str) -> list[str]:
-    if not html:
-        return []
-    soup = BeautifulSoup(html, "html.parser")
-    text_lines = [clean(line) for line in soup.get_text("\n").splitlines() if clean(line)]
-    for idx, line in enumerate(text_lines):
-        if re.fullmatch(r"canale\s+tv", line, re.I):
-            chunk = " ".join(text_lines[idx + 1 : idx + 5])
-            chs = extract_tv_channels(chunk)
-            if chs:
-                return chs
-    full_txt = " ".join(text_lines)
-    m = re.search(r"\bcanale\s+tv\b\s*(.+?)(?:\b arbitro\b|\b stadio\b|\b forma\b|\b classifiche\b|$)", full_txt, re.I)
-    if m:
-        return extract_tv_channels(m.group(1))
-    return []
-
-
-def fetch_diretta_section_events(
-    source_name: str,
-    section_url: str,
-    sport_label: str,
+def fetch_diretta_programma_events(
     now_rome: datetime,
     schedule_logs: list,
     browser=None,
 ) -> list:
     events = []
     if browser is None:
-        schedule_logs.append(f"[{source_name.upper()}] Browser non disponibile (eventi=0)")
+        schedule_logs.append("[DIRETTA.IT PROGRAMMA] Browser non disponibile (eventi=0)")
         return events
 
-    detail_urls_checked = 0
     pg = None
-    d_page = None
     try:
         pg = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
-        resp = pg.goto(section_url, wait_until="domcontentloaded", timeout=15000)
-        pg.wait_for_timeout(2000)
+        resp = pg.goto(DIRETTA_PROGRAMMA_URL, wait_until="domcontentloaded", timeout=18000)
+        pg.wait_for_timeout(2200)
         st = resp.status if resp else 200
 
-        cards = pg.evaluate("""() => {
+        for _ in range(3):
+            pg.evaluate("window.scrollBy(0, document.body.scrollHeight * 0.45)")
+            pg.wait_for_timeout(700)
+
+        blocks = pg.evaluate("""() => {
             const out = [];
-            const rows = document.querySelectorAll('[class*="event__match"], a[href*="/partita/"], a[href*="/risultati/"]');
-            for (const el of rows) {
-                const txt = (el.innerText || '').trim();
-                const href = el.getAttribute('href') || el.querySelector('a')?.getAttribute('href') || '';
-                if (txt) out.push({ txt, href });
+            const sels = [
+                '[class*="event__match"]',
+                '[class*="tv__"]',
+                '[class*="broadcast"]',
+                'tr',
+                'li',
+                'a[href*="/partita/"]'
+            ];
+            const seen = new Set();
+            for (const sel of sels) {
+                for (const el of document.querySelectorAll(sel)) {
+                    const txt = (el.innerText || '').trim();
+                    if (!txt || txt.length > 260) continue;
+                    const key = txt.replace(/\\s+/g, ' ');
+                    if (seen.has(key)) continue;
+                    seen.add(key);
+                    out.push(txt);
+                }
             }
             return out;
         }""")
 
         seen_pairs = set()
-        candidate_items = []
-
-        for item in cards or []:
-            raw_txt = item.get("txt") or ""
-            lines = [clean(x) for x in raw_txt.splitlines() if clean(x)]
-            if len(lines) < 2:
+        for raw_txt in blocks or []:
+            lines = [clean(x) for x in str(raw_txt).splitlines() if clean(x)]
+            joined = clean(" ".join(lines))
+            if not joined or detect_heading_day_status(joined, now_rome) == "other":
                 continue
 
-            time_str = ""
-            team_lines = []
-            for ln in lines:
-                if not time_str and re.match(r"^\d{1,2}[:.]\d{2}$", ln):
-                    time_str = ln
+            chs = extract_tv_channels(joined)
+            if not chs:
+                continue
+
+            time_match = re.search(r"\b(\d{1,2}[:.]\d{2})\b", joined)
+            dt_rome, hhmm = parse_rome_time(time_match.group(1), now_rome) if time_match else (None, "")
+
+            ev_part = re.sub(r"^\d{1,2}[:.]\d{2}\s*", "", joined)
+            ev_part = CHANNEL_EXTRACT_REGEX.sub(" ", ev_part)
+            ev_part = re.sub(
+                r"\b(?:diretta\s*(?:tv|streaming)?|su|canale\s*tv|live|oggi|stasera)\b",
+                " ",
+                ev_part,
+                flags=re.I,
+            )
+            ev_part = sanitize_event_text(ev_part)
+            ev_part = re.sub(r"\s+", " ", ev_part).strip(" -–|/.,:()")
+
+            if len(ev_part) < 4:
+                continue
+
+            for ch in chs:
+                dedup_k = (hhmm, re.sub(r"[^a-z0-9]+", " ", ev_part.lower()).strip(), normalize_channel_key(ch))
+                if dedup_k in seen_pairs:
                     continue
-                if re.fullmatch(r"(?:preview|live|finale|postp\.?|rinv\.?|set\s*\d+|\d+)", ln, re.I):
-                    continue
-                if len(ln) >= 2 and not re.match(r"^\d{1,3}$", ln):
-                    team_lines.append(ln)
+                seen_pairs.add(dedup_k)
+                events.append({
+                    "time": hhmm,
+                    "dt": dt_rome,
+                    "title": ev_part,
+                    "channel": ch,
+                    "source": "Diretta.it Programma",
+                })
 
-            if len(team_lines) < 2:
-                continue
-
-            t_a = clean_team_name(team_lines[0])
-            t_b = clean_team_name(team_lines[1])
-            if not t_a or not t_b or t_a.lower() == t_b.lower():
-                continue
-
-            dt_rome, hhmm = parse_rome_time(time_str, now_rome) if time_str else (None, "")
-            ev_title = clean(f"{t_a}-{t_b}")
-            dedup_k = (hhmm, re.sub(r"[^a-z0-9]+", " ", ev_title.lower()).strip())
-            if dedup_k in seen_pairs:
-                continue
-            seen_pairs.add(dedup_k)
-
-            href = item.get("href") or ""
-            full_href = urljoin(section_url, href) if href else ""
-            candidate_items.append({
-                "time": hhmm,
-                "dt": dt_rome,
-                "title": ev_title,
-                "href": full_href,
-                "raw_txt": " ".join(lines),
-            })
-
-        for cand in candidate_items:
-            direct_chs = extract_tv_channels(cand["raw_txt"])
-            if direct_chs:
-                for ch in direct_chs:
-                    events.append({
-                        "time": cand["time"],
-                        "dt": cand["dt"],
-                        "title": cand["title"],
-                        "channel": ch,
-                        "source": source_name,
-                        "sport": sport_label,
-                    })
-                continue
-
-            if cand["href"] and detail_urls_checked < DIRETTA_MAX_DETAIL_LOOKUPS:
-                detail_urls_checked += 1
-                try:
-                    if d_page is None:
-                        d_page = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
-                    d_page.goto(cand["href"], wait_until="domcontentloaded", timeout=10000)
-                    d_page.wait_for_timeout(900)
-                    d_html = d_page.content()
-                    tv_chs = _extract_diretta_tv_from_detail_html(d_html)
-                    for ch in tv_chs:
-                        events.append({
-                            "time": cand["time"],
-                            "dt": cand["dt"],
-                            "title": cand["title"],
-                            "channel": ch,
-                            "source": source_name,
-                            "sport": sport_label,
-                        })
-                except Exception:
-                    pass
-
-        schedule_logs.append(
-            f"[{source_name.upper()}] HTTP {st} (schede={len(candidate_items)}, dettaglio={detail_urls_checked}, eventi_tv={len(events)})"
-        )
+        schedule_logs.append(f"[DIRETTA.IT PROGRAMMA] HTTP {st} (eventi={len(events)})")
     except Exception as e:
-        schedule_logs.append(f"[{source_name.upper()}] ERRORE: {e}")
+        schedule_logs.append(f"[DIRETTA.IT PROGRAMMA] ERRORE: {e}")
     finally:
-        for page_obj in (d_page, pg):
-            if page_obj is not None:
-                try:
-                    page_obj.close()
-                except Exception:
-                    pass
+        if pg is not None:
+            try:
+                pg.close()
+            except Exception:
+                pass
 
     return events
 
@@ -1627,9 +1608,8 @@ def fetch_today_sports_events(now_rome: datetime, schedule_logs: list, browser=N
         log_step(f"Palinsesto: {src_name}")
         events.extend(fetch_extra_sport_source(src_name, src_url, now_rome, schedule_logs, browser=browser))
 
-    for dir_name, dir_url, dir_sport in DIRETTA_SECTIONS:
-        log_step(f"Palinsesto: {dir_name}")
-        events.extend(fetch_diretta_section_events(dir_name, dir_url, dir_sport, now_rome, schedule_logs, browser=browser))
+    log_step("Palinsesto: Diretta.it Programma")
+    events.extend(fetch_diretta_programma_events(now_rome, schedule_logs, browser=browser))
 
     deduped = []
     seen_ev = set()
