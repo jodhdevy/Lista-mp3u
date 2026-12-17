@@ -561,7 +561,6 @@ def _build_team_query_variants(team_name: str) -> list[str]:
         _add(TEAM_ALIASES[low])
     _add(base)
 
-    # Variante 2: rimuove parole generiche di città o categoria
     stripped = re.sub(
         r"\b(?:citta|city|united|club|sporting|basket|volley|calcio|atene|belgrado|lisbona|monaco|milano|roma|torino|venezia)\b",
         " ",
@@ -570,7 +569,6 @@ def _build_team_query_variants(team_name: str) -> list[str]:
     )
     _add(stripped)
 
-    # Variante 3: prima parola significativa se il nome ha più parole
     words = [w for w in re.sub(r"[^A-Za-z0-9 ]", " ", base).split() if len(w) >= 3]
     if len(words) >= 2:
         _add(words[0])
@@ -626,7 +624,6 @@ def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeou
 
     variants = _build_team_query_variants(team_name)
 
-    # Tentativo 1 & 2: varianti del nome con lo sport preferito
     for idx, q_name in enumerate(variants[:2]):
         badge = _search_sportsdb_once(q_name, preferred_sport=preferred_sport, timeout=timeout)
         if badge:
@@ -635,7 +632,6 @@ def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeou
         if idx == 0 and len(variants) > 1:
             time.sleep(0.35)
 
-    # Tentativo 3: variante aggiuntiva o ricerca libera senza vincolo stretto di sport
     fallback_queries = variants[2:] if len(variants) > 2 else variants[:1]
     for q_name in fallback_queries:
         badge = _search_sportsdb_once(q_name, preferred_sport="", timeout=timeout)
@@ -977,7 +973,10 @@ def get_event_logo(event_title: str, channel_name: str = "", time_str: str = "",
         public_url = f"{REPO_RAW_BASE}/{filename}"
 
         if os.path.exists(local_path):
-            _LAST_BADGE_META[filename] = f"CACHE:{team_a}={_BADGE_CACHE.get(f'{theme[\"sport\"].lower()}::{team_a.lower()}', 'cached')}, {team_b}={_BADGE_CACHE.get(f'{theme[\"sport\"].lower()}::{team_b.lower()}', 'cached')}"
+            sp_key = theme["sport"].lower()
+            meta_a = _BADGE_CACHE.get(f"{sp_key}::{team_a.lower()}", "cached")
+            meta_b = _BADGE_CACHE.get(f"{sp_key}::{team_b.lower()}", "cached")
+            _LAST_BADGE_META[filename] = f"CACHE:{team_a}={meta_a}, {team_b}={meta_b}"
             return public_url
 
         badge_a = fetch_team_badge_url(team_a, preferred_sport=theme["sport"])
