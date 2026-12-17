@@ -44,7 +44,8 @@ HTTP_HEADERS = {
 TEAM_ALIASES = {
     "bayern monaco": "Bayern Munich",
     "borussia dortmund": "Borussia Dortmund",
-    "stella rossa": "Red Star Belgrade",
+    "stella rossa": "Crvena Zvezda",
+    "stella rossa belgrado": "Crvena Zvezda",
     "barcellona": "Barcelona",
     "siviglia": "Sevilla",
     "atletico madrid": "Atletico Madrid",
@@ -63,12 +64,60 @@ TEAM_ALIASES = {
     "basilea": "Basel",
     "bruges": "Club Brugge",
     "anversa": "Royal Antwerp",
-    "stella rossa belgrado": "Red Star Belgrade",
     "dinamo zagabria": "Dinamo Zagreb",
     "sporting lisbona": "Sporting CP",
     "juve": "Juventus",
     "inter": "Inter Milan",
     "milan": "AC Milan",
+    "aquila trento": "Dolomiti Energia Trento",
+    "trento": "Dolomiti Energia Trento",
+    "olimpia milano": "Olimpia Milano",
+    "virtus bologna": "Virtus Bologna",
+}
+
+COMPETITION_THEMES = {
+    "euroleague": {
+        "title": "EuroLeague",
+        "season": "2026-2027",
+        "top_color": (255, 110, 0),
+        "bottom_color": (190, 12, 24),
+        "sport": "Basketball",
+    },
+    "eurocup": {
+        "title": "BKT EuroCup",
+        "season": "2026-2027",
+        "top_color": (0, 130, 230),
+        "bottom_color": (12, 24, 150),
+        "sport": "Basketball",
+    },
+    "serie a": {
+        "title": "Serie A",
+        "season": "2026-2027",
+        "top_color": (0, 120, 215),
+        "bottom_color": (10, 35, 95),
+        "sport": "Soccer",
+    },
+    "champions": {
+        "title": "Champions League",
+        "season": "2026-2027",
+        "top_color": (14, 30, 110),
+        "bottom_color": (4, 8, 45),
+        "sport": "Soccer",
+    },
+    "europa league": {
+        "title": "Europa League",
+        "season": "2026-2027",
+        "top_color": (240, 100, 0),
+        "bottom_color": (25, 25, 25),
+        "sport": "Soccer",
+    },
+    "nba": {
+        "title": "NBA",
+        "season": "2026-2027",
+        "top_color": (29, 66, 138),
+        "bottom_color": (200, 16, 46),
+        "sport": "Basketball",
+    },
 }
 
 DEFAULT_LOGOS = {
@@ -179,6 +228,46 @@ def _strip_emoji_and_accents(text: str) -> str:
     return txt
 
 
+def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
+    low = f"{event_title} {channel_name}".lower()
+    for key, theme in COMPETITION_THEMES.items():
+        if key in low:
+            return theme
+
+    if any(w in low for w in ("basket", "lba", "eurolega", "fiba", "nba")):
+        return {
+            "title": "Basket Live",
+            "season": "2026-2027",
+            "top_color": (235, 95, 10),
+            "bottom_color": (130, 20, 25),
+            "sport": "Basketball",
+        }
+    if any(w in low for w in ("volley", "superlega", "pallavolo")):
+        return {
+            "title": "Volley Live",
+            "season": "2026-2027",
+            "top_color": (0, 140, 160),
+            "bottom_color": (10, 40, 90),
+            "sport": "Volleyball",
+        }
+    if any(w in low for w in ("hockey", "nhl")):
+        return {
+            "title": "Hockey Live",
+            "season": "2026-2027",
+            "top_color": (30, 60, 110),
+            "bottom_color": (10, 15, 35),
+            "sport": "Ice Hockey",
+        }
+
+    return {
+        "title": "LIVE SPORT",
+        "season": "2026-2027",
+        "top_color": (22, 65, 140),
+        "bottom_color": (12, 18, 38),
+        "sport": "Soccer",
+    }
+
+
 def clean_team_name(raw_team: str) -> str:
     t = _strip_emoji_and_accents(raw_team)
     t = re.sub(r"^\d{1,2}[:.]\d{2}\s+", "", t)
@@ -216,14 +305,14 @@ def extract_teams(event_title: str) -> tuple[str, str] | None:
     return team_a, team_b
 
 
-def fetch_team_badge_url(team_name: str, timeout: int = 8) -> str:
-    key = team_name.lower().strip()
-    if not key:
+def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeout: int = 8) -> str:
+    key = f"{preferred_sport.lower()}::{team_name.lower().strip()}"
+    if not team_name.strip():
         return ""
     if key in _BADGE_CACHE:
         return _BADGE_CACHE[key]
 
-    query_name = TEAM_ALIASES.get(key, team_name)
+    query_name = TEAM_ALIASES.get(team_name.lower().strip(), team_name)
     url = f"https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t={quote(query_name)}"
     try:
         r = requests.get(url, headers=HTTP_HEADERS, timeout=timeout)
@@ -236,11 +325,11 @@ def fetch_team_badge_url(team_name: str, timeout: int = 8) -> str:
                 gender = (item.get("strGender") or "").lower()
                 country = (item.get("strCountry") or "").lower()
                 name = (item.get("strTeam") or "").lower()
-                is_soccer = 1 if sport == "soccer" else 0
+                is_pref_sport = 1 if sport == preferred_sport.lower() else 0
                 is_male = 1 if gender == "male" else 0
                 is_italy = 1 if country == "italy" else 0
                 exact_match = 1 if name == query_name.lower() else 0
-                return (is_soccer, is_male, is_italy, exact_match)
+                return (is_pref_sport, is_male, is_italy, exact_match)
 
             valid = [
                 item for item in teams
@@ -262,7 +351,7 @@ def _slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
-def _download_badge_image(url: str, size: int = 220) -> Image.Image | None:
+def _download_badge_image(url: str, size: int = 185) -> Image.Image | None:
     try:
         r = requests.get(url, headers=HTTP_HEADERS, timeout=10)
         if r.status_code != 200 or not r.content:
@@ -274,28 +363,57 @@ def _download_badge_image(url: str, size: int = 220) -> Image.Image | None:
         return None
 
 
-def _build_vs_image(img_a: Image.Image, img_b: Image.Image, out_path: str) -> bool:
+def _load_font(size: int):
+    for path in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    ):
+        if os.path.exists(path):
+            try:
+                return ImageFont.truetype(path, size)
+            except Exception:
+                pass
+    return ImageFont.load_default()
+
+
+def _build_poster_image(img_a: Image.Image, img_b: Image.Image, theme: dict, out_path: str) -> bool:
     try:
-        w, h = 640, 360
-        canvas = Image.new("RGBA", (w, h), (18, 22, 32, 255))
+        w, h = 500, 750
+        canvas = Image.new("RGBA", (w, h), (0, 0, 0, 255))
         draw = ImageDraw.Draw(canvas)
 
-        xa = (250 - img_a.width) // 2 + 20
-        ya = (h - img_a.height) // 2
+        top_c = theme["top_color"]
+        bot_c = theme["bottom_color"]
+        for y in range(h):
+            ratio = y / float(h - 1)
+            r = int(top_c[0] * (1 - ratio) + bot_c[0] * ratio)
+            g = int(top_c[1] * (1 - ratio) + bot_c[1] * ratio)
+            b = int(top_c[2] * (1 - ratio) + bot_c[2] * ratio)
+            draw.line([(0, y), (w, y)], fill=(r, g, b, 255))
+
+        font_title = _load_font(46)
+        font_season = _load_font(30)
+
+        title_txt = theme["title"]
+        season_txt = theme["season"]
+
+        tb = draw.textbbox((0, 0), title_txt, font=font_title)
+        tw, th = tb[2] - tb[0], tb[3] - tb[1]
+        draw.text(((w - tw) // 2, 165), title_txt, fill=(255, 255, 255, 255), font=font_title)
+
+        sb = draw.textbbox((0, 0), season_txt, font=font_season)
+        sw, sh = sb[2] - sb[0], sb[3] - sb[1]
+        draw.text(((w - sw) // 2, 165 + th + 20), season_txt, fill=(240, 240, 240, 235), font=font_season)
+
+        # Due stemmi affiancati in basso (stile poster Jellyfin)
+        center_y = 515
+        xa = (w // 2 - img_a.width) // 2 + 12
+        ya = center_y - img_a.height // 2
         canvas.paste(img_a, (xa, ya), img_a)
 
-        xb = w - 270 + (250 - img_b.width) // 2
-        yb = (h - img_b.height) // 2
+        xb = (w // 2) + (w // 2 - img_b.width) // 2 - 12
+        yb = center_y - img_b.height // 2
         canvas.paste(img_b, (xb, yb), img_b)
-
-        try:
-            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 52)
-        except Exception:
-            font = ImageFont.load_default()
-
-        bbox = draw.textbbox((0, 0), "VS", font=font)
-        tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        draw.text(((w - tw) // 2, (h - th) // 2 - 4), "VS", fill=(255, 255, 255, 255), font=font)
 
         os.makedirs(LOGOS_DIR, exist_ok=True)
         canvas.save(out_path, "PNG")
@@ -304,26 +422,27 @@ def _build_vs_image(img_a: Image.Image, img_b: Image.Image, out_path: str) -> bo
         return False
 
 
-def get_event_logo(event_title: str, fallback_logo: str = "") -> str:
+def get_event_logo(event_title: str, channel_name: str = "", fallback_logo: str = "") -> str:
     teams = extract_teams(event_title)
     if not teams:
         return fallback_logo
 
+    theme = detect_theme_and_sport(event_title, channel_name)
     team_a, team_b = teams
-    filename = f"{_slug(team_a)}_vs_{_slug(team_b)}.png"
+    filename = f"{_slug(theme['title'])}_{_slug(team_a)}_vs_{_slug(team_b)}.png"
     local_path = os.path.join(LOGOS_DIR, filename)
     public_url = f"{REPO_RAW_BASE}/{filename}"
 
     if os.path.exists(local_path):
         return public_url
 
-    badge_a = fetch_team_badge_url(team_a)
-    badge_b = fetch_team_badge_url(team_b)
+    badge_a = fetch_team_badge_url(team_a, preferred_sport=theme["sport"])
+    badge_b = fetch_team_badge_url(team_b, preferred_sport=theme["sport"])
 
     if badge_a and badge_b:
         img_a = _download_badge_image(badge_a)
         img_b = _download_badge_image(badge_b)
-        if img_a and img_b and _build_vs_image(img_a, img_b, local_path):
+        if img_a and img_b and _build_poster_image(img_a, img_b, theme, local_path):
             return public_url
 
     return badge_a or badge_b or fallback_logo
@@ -1034,7 +1153,7 @@ def main():
             seen_live_slots.add(slot_key)
 
             channel_logo = find_channel_logo(vch["name"], logos_map, vch["logo"])
-            logo_url = get_event_logo(ev["title"], fallback_logo=channel_logo)
+            logo_url = get_event_logo(ev["title"], channel_name=vch["name"], fallback_logo=channel_logo)
 
             dt = ev.get("dt")
             sort_key = (dt.hour + 24 if dt.hour < 3 else dt.hour, dt.minute, label.lower()) if dt else (99, 99, label.lower())
