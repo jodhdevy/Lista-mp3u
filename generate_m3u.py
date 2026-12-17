@@ -54,7 +54,7 @@ DIRETTA_EXTRA_SPORT_PATHS = [
     "/freccette/",
 ]
 
-MAX_DIRETTA_DETAIL_PAGES = 45
+MAX_DIRETTA_DETAIL_PAGES = 30
 
 EXTRA_SPORT_SOURCES = [
     ("TVZoom", TVZOOM_URL),
@@ -1317,6 +1317,26 @@ def extract_tv_channels(raw_text: str) -> list[str]:
     return found
 
 
+def _extract_diretta_tv_section_text(full_text: str) -> str:
+    """
+    Estrae il testo vicino all'intestazione CANALE TV su Diretta.it senza click su STREAM.
+    """
+    txt = str(full_text or "")
+    if not txt.strip():
+        return ""
+    m = re.search(r"\bCANALE\s+TV\b", txt, re.I)
+    if not m:
+        return ""
+    sub = txt[m.start(): m.start() + 1400]
+    sub = re.split(
+        r"\b(?:INFORMAZIONI\s+PARTITA|INFORMAZIONI|CLASSIFICA|FORMAZIONI?|QUOTE|PRECEDENTI|ULTIME\s+PARTITE)\b",
+        sub,
+        maxsplit=1,
+        flags=re.I,
+    )[0]
+    return sub
+
+
 def fetch_html_with_fallback(url: str, browser=None, use_browser_fallback: bool = True) -> tuple[int, str]:
     try:
         r = requests.get(url, headers=HTTP_HEADERS, timeout=8)
@@ -1368,7 +1388,7 @@ def fetch_diretta_events_and_tv(
 ) -> list:
     """
     Usa Diretta.it per raccogliere dettagli evento (sport, competizione, orario, squadre/atleti)
-    ed emittenti TV ("dove trasmette"), senza cercare stream.
+    ed emittenti TV leggendo direttamente il riquadro CANALE TV (senza cliccare STREAM).
     """
     events = []
     if browser is None:
@@ -1394,27 +1414,33 @@ def fetch_diretta_events_and_tv(
                 st = resp.status if resp else 200
                 if idx == 0:
                     _dismiss_diretta_consent(pg)
-                pg.wait_for_timeout(1300)
+                pg.wait_for_timeout(1200)
                 visited_pages += 1
 
                 if st >= 400:
                     continue
 
+                # Scorre per caricare i match presenti nella vista sport
+                for _ in range(3):
+                    pg.evaluate("window.scrollBy(0, 750)")
+                    pg.wait_for_timeout(350)
+                pg.evaluate("window.scrollTo(0, 0)")
+
                 raw_links = pg.evaluate("""() => {
                     const out = [];
                     const seen = new Set();
+                    const ignoreRe = /\\/(?:classifiche|risultati|calendario|squadre|giocatori|news|pronostici|sport-in-tv|cookie|privacy|termini)\\b/i;
                     for (const a of document.querySelectorAll('a[href]')) {
-                        const href = a.getAttribute('href') || '';
-                        if (
-                            !href.includes('/partita/') &&
-                            !href.includes('/gara/') &&
-                            !href.includes('/evento/') &&
-                            !href.includes('/match/')
-                        ) continue;
+                        const href = (a.getAttribute('href') || '').trim();
+                        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:')) continue;
+                        if (ignoreRe.test(href)) continue;
+                        const row = a.closest('[class*="event__match"], [class*="match"], tr, li') || a;
+                        const txt = (row.innerText || a.innerText || '').trim();
+                        const hasTime = /\\b\\d{1,2}[:.]\\d{2}\\b/.test(txt);
+                        const hasMatchSlug = /\\/(?:partita|gara|evento|match)\\b/i.test(href) || (href.includes('mid=') || href.includes('#'));
+                        if (!hasTime && !hasMatchSlug) continue;
                         if (seen.has(href)) continue;
                         seen.add(href);
-                        const row = a.closest('[class*="event__match"], [class*="match"], tr, li, div') || a;
-                        const txt = (row.innerText || a.innerText || '').trim();
                         out.push({ href, txt });
                     }
                     return out;
@@ -1422,7 +1448,7 @@ def fetch_diretta_events_and_tv(
 
                 for item in raw_links or []:
                     full_url = urljoin(page_url, item.get("href") or "")
-                    if not full_url or full_url in seen_urls:
+                    if not full_url or full_url in seen_urls or full_url.rstrip("/") == DIRETTA_BASE_URL.rstrip("/"):
                         continue
                     seen_urls.add(full_url)
 
@@ -1438,7 +1464,7 @@ def fetch_diretta_events_and_tv(
                         dt_rome, hhmm = parse_rome_time(m_time.group(1), now_rome)
 
                     title_cand = re.sub(r"^\d{1,2}[:.]\d{2}\s*", "", joined)
-                    title_cand = re.sub(r"\b(?:rinv\.?|annull\.?|finita|ft|live)\b", " ", title_cand, flags=re.I)
+                    title_cand = re.sub(r"\b(?:rinv\.?|annull\.?|finita|ft|live|stream)\b", " ", title_cand, flags=re.I)
                     title_cand = sanitize_event_text(title_cand)
                     if len(title_cand) < 4:
                         parts_l = [l for l in lines if not re.match(r"^\d{1,2}[:.]\d{2}$", l) and len(l) >= 3]
@@ -1479,45 +1505,25 @@ def fetch_diretta_events_and_tv(
                 resp = pg.goto(cand["url"], wait_until="domcontentloaded", timeout=12000)
                 if resp and resp.status >= 400:
                     continue
-                pg.wait_for_timeout(1000)
-
-                # Prova a aprire eventuali blocchi/schede relative a TV / dove trasmette / copertura
-                try:
-                    tv_tab = pg.locator("text=/dove\\s+trasmette|canali\\s*tv|copertura\\s*tv|\\btv\\b/i").first
-                    if tv_tab.is_visible(timeout=450):
-                        tv_tab.click(timeout=800)
-                        pg.wait_for_timeout(350)
-                except Exception:
-                    pass
+                pg.wait_for_timeout(900)
 
                 detail_info = pg.evaluate("""() => {
-                    const textChunks = [];
-                    const sels = [
-                        '[class*="tv"]',
-                        '[class*="broadcast"]',
-                        '[class*="channel"]',
-                        '[class*="detail"]',
-                        '[class*="info"]',
-                        'section',
-                        'main'
-                    ];
-                    for (const sel of sels) {
-                        for (const el of document.querySelectorAll(sel)) {
-                            const t = (el.innerText || '').trim();
-                            if (t && t.length <= 3500) textChunks.push(t);
-                        }
-                    }
                     const h1 = (document.querySelector('h1')?.innerText || '').trim();
                     const bread = Array.from(document.querySelectorAll('[class*="breadcrumb"] a, nav a'))
                         .map(a => (a.innerText || '').trim())
                         .filter(Boolean)
                         .slice(-3)
                         .join(' / ');
-                    return { h1, bread, body: textChunks.join('\\n') };
+                    const bodyText = document.body ? (document.body.innerText || '') : '';
+                    return { h1, bread, bodyText };
                 }""") or {}
 
-                body_txt = detail_info.get("body") or ""
-                chs = extract_tv_channels(body_txt)
+                body_txt = detail_info.get("bodyText") or ""
+                tv_section_txt = _extract_diretta_tv_section_text(body_txt)
+                if not tv_section_txt:
+                    continue
+
+                chs = extract_tv_channels(tv_section_txt)
                 if not chs:
                     continue
 
@@ -1566,7 +1572,7 @@ def fetch_diretta_events_and_tv(
 
 def fetch_oasport_events(now_rome: datetime, schedule_logs: list, browser=None) -> list:
     events = []
-    status, xml_text = fetch_html_with_fallback(OASPORT_RSS_URL, browser=browser, use_browser_fallback=True)
+    status, xml_text = fetch_html_with_fallback(OASPORT_RSS_URL, browser=browser, use_browser_fallback=False)
     if not xml_text:
         schedule_logs.append(f"[OA SPORT] {OASPORT_RSS_URL} -> HTTP {status} (eventi=0)")
         return events
@@ -1587,14 +1593,13 @@ def fetch_oasport_events(now_rome: datetime, schedule_logs: list, browser=None) 
                 break
 
         if not article_html and article_link:
-            _, article_html = fetch_html_with_fallback(article_link, browser=browser, use_browser_fallback=True)
+            _, article_html = fetch_html_with_fallback(article_link, browser=browser, use_browser_fallback=False)
 
         if not article_html:
             schedule_logs.append("[OA SPORT] Nessun articolo 'Sport in tv oggi' nel feed (eventi=0)")
             return events
 
         soup = BeautifulSoup(article_html, "html.parser")
-        # Estrae anche da righe tabella e blocchi di testo con orario + canale
         for tr in soup.find_all("tr"):
             cols = [clean(c.get_text(" ", strip=True)) for c in tr.find_all(["td", "th"]) if clean(c.get_text(" ", strip=True))]
             if len(cols) >= 2 and detect_heading_day_status(" ".join(cols), now_rome) != "other":
@@ -1653,7 +1658,7 @@ def parse_italian_article_schedule(html: str, source_name: str, now_rome: dateti
     soup = BeautifulSoup(html, "html.parser")
     current_day_status = "today"
 
-    for tag in soup.find_all(["h1", "h2", "h3", "h4", "tr", "li", "p", "div"]):
+    for tag in soup.find_all(["h1", "h2", "h3", "h4", "tr", "li", "p"]):
         if tag.name in ("h1", "h2", "h3", "h4"):
             day_st = detect_heading_day_status(clean(tag.get_text(" ", strip=True)), now_rome)
             if day_st in ("today", "other"):
@@ -1693,19 +1698,17 @@ def parse_italian_article_schedule(html: str, source_name: str, now_rome: dateti
         else:
             if tag.find_parent(["table", "ul", "ol"]):
                 continue
-            if tag.name == "div" and tag.find(["p", "li", "tr", "h1", "h2", "h3", "h4"]):
-                continue
             txt = clean(tag.get_text(" ", strip=True))
             if not txt:
                 continue
-            m = re.match(r"^(?:.*?\b)?(\d{1,2}[:.]\d{2})\s*[-–:]?\s*(.+)$", txt)
+            m = re.match(r"^(\d{1,2}[:.]\d{2})\s*[-–:]?\s*(.+)$", txt)
             if not m:
                 line_day_st = detect_heading_day_status(txt, now_rome)
                 if line_day_st in ("today", "other") and len(txt) <= 80:
                     current_day_status = line_day_st
                 continue
 
-            if current_day_status == "other" or len(txt) < 10 or len(txt) > 300:
+            if current_day_status == "other" or len(txt) < 10 or len(txt) > 220:
                 continue
 
             dt_rome, hhmm = parse_rome_time(m.group(1), now_rome)
@@ -1731,7 +1734,7 @@ def parse_italian_article_schedule(html: str, source_name: str, now_rome: dateti
 
 
 def fetch_extra_sport_source(source_name: str, base_url: str, now_rome: datetime, schedule_logs: list, browser=None) -> list:
-    status, html = fetch_html_with_fallback(base_url, browser=browser, use_browser_fallback=True)
+    status, html = fetch_html_with_fallback(base_url, browser=browser, use_browser_fallback=False)
     if not html:
         schedule_logs.append(f"[{source_name.upper()}] HTTP {status} (eventi=0)")
         return []
@@ -1751,7 +1754,7 @@ def fetch_extra_sport_source(source_name: str, base_url: str, now_rome: datetime
                 continue
             if any(k in txt.lower() for k in today_keywords) and detect_heading_day_status(txt, now_rome) != "other":
                 art_url = urljoin(base_url, href)
-                st_art, html_art = fetch_html_with_fallback(art_url, browser=browser, use_browser_fallback=True)
+                st_art, html_art = fetch_html_with_fallback(art_url, browser=browser, use_browser_fallback=False)
                 if html_art:
                     art_events = parse_italian_article_schedule(html_art, source_name, now_rome)
                     if art_events:
@@ -1775,7 +1778,7 @@ def fetch_today_sports_events(
     events.extend(fetch_oasport_events(now_rome, schedule_logs, browser=browser))
 
     log_step("Palinsesto: Superscommesse")
-    st_sc, html_sc = fetch_html_with_fallback(SUPERSCOMMESSE_URL, browser=browser, use_browser_fallback=True)
+    st_sc, html_sc = fetch_html_with_fallback(SUPERSCOMMESSE_URL, browser=browser, use_browser_fallback=False)
     if html_sc:
         sc_events = parse_italian_article_schedule(html_sc, "Superscommesse", now_rome)
         events.extend(sc_events)
@@ -1784,7 +1787,7 @@ def fetch_today_sports_events(
         schedule_logs.append(f"[SUPERSCOMMESSE] HTTP {st_sc} (eventi=0)")
 
     log_step("Palinsesto: Goal.com IT")
-    st_goal, html_goal = fetch_html_with_fallback(GOAL_IT_URL, browser=browser, use_browser_fallback=True)
+    st_goal, html_goal = fetch_html_with_fallback(GOAL_IT_URL, browser=browser, use_browser_fallback=False)
     if html_goal:
         goal_events = parse_italian_article_schedule(html_goal, "Goal.com IT", now_rome)
         events.extend(goal_events)
