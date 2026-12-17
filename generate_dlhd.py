@@ -12,8 +12,9 @@ import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from playwright.sync_api import sync_playwright
 
-EMBED_DOMAIN = "https://thedaddy.li"
+EMBED_DOMAIN = "https://dlstreams.pk"
 SCRAPE_MIRRORS = [
+    "https://dlstreams.pk",
     "https://thedaddy.li",
     "https://dlhd.pk",
     "https://dlhd.st",
@@ -1133,7 +1134,7 @@ def main():
             page.on("response", on_response)
 
             def collect_dom_schedule_italian():
-                items = page.evaluate("""() => {
+                items = page.evaluate(r"""() => {
                     const out = [];
                     const timeRe = /\b\d{1,2}:\d{2}\b/;
                     const pureTimeRe = /^\d{1,2}:\d{2}$/;
@@ -1256,7 +1257,7 @@ def main():
                         })
 
             def collect_dom_247():
-                items = page.evaluate("""() => {
+                items = page.evaluate(r"""() => {
                     const out = [];
                     document.querySelectorAll('a[href], [data-id], [data-channel], [data-stream]').forEach(el => {
                         if (el.closest('nav, header, footer')) return;
@@ -1393,7 +1394,7 @@ def main():
     sport_m3u_entries = load_sport_m3u_live_entries(SPORT_M3U_FILE)
 
     lines = ["#EXTM3U"]
-    base = EMBED_DOMAIN.rstrip("/")
+    base = (used_mirror if used_mirror != "Nessuno" else EMBED_DOMAIN).rstrip("/")
     main_variant_label, main_variant_folder = PLAYER_VARIANTS[0]
 
     for ch_id, label, ev_logo, _ in sorted(italian_live_entries, key=lambda x: x[1].lower()):
