@@ -193,7 +193,7 @@ def fetch_team_badge_url(team_name: str, timeout: int = 8) -> str:
     if key in _BADGE_CACHE:
         return _BADGE_CACHE[key]
 
-    url = f"https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t={quote(team_name)}"
+    url = f"https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t={quote(team_name)}"
     try:
         r = requests.get(url, headers=HTTP_HEADERS, timeout=timeout)
         if r.status_code == 200:
