@@ -24,6 +24,9 @@ DEBUG_FILE = "debug.txt"
 # False = genera voci separate per ciascun canale abbinato alla stessa partita
 GROUP_SAME_MATCH_IN_ONE_ENTRY = False
 
+# Numero massimo di stream generati per singolo evento sportivo live
+MAX_STREAMS_PER_EVENT = 4
+
 OASPORT_RSS_URL = "https://www.oasport.it/tag/sport-in-tv-oggi/feed/"
 SUPERSCOMMESSE_URL = "https://www.superscommesse.it/notizie/calcio_in_tv_oggi___le_partite_in_diretta_stasera-2323.html"
 GOAL_IT_URL = "https://www.goal.com/it/notizie/guida-tv-dove-vedere-tutto-il-calcio-in-diretta-e-streaming/1674frahvw8qt1nojf0cwjwlzr"
@@ -484,7 +487,7 @@ def is_valid_event_title(title: str) -> bool:
     t = re.sub(r"\s+", " ", str(title or "")).strip()
     if len(t) < 4 or len(t) > 95:
         return False
-    if "—" in t or " – " in t and len(t) > 65:
+    if "—" in t or (" – " in t and len(t) > 65):
         return False
     if re.search(r"[.;!?]{2,}|[.!?]\s+[A-ZÀ-Ú]", t):
         return False
@@ -1339,9 +1342,6 @@ def extract_tv_channels(raw_text: str) -> list[str]:
 
 
 def _extract_diretta_tv_section_text(full_text: str) -> str:
-    """
-    Estrae il testo vicino all'intestazione CANALE TV su Diretta.it senza click su STREAM.
-    """
     txt = str(full_text or "")
     if not txt.strip():
         return ""
@@ -1408,10 +1408,6 @@ def fetch_diretta_events_and_tv(
     browser=None,
     vavoo_lookup: dict | None = None,
 ) -> list:
-    """
-    Usa Diretta.it per raccogliere dettagli evento (sport, competizione, orario, squadre/atleti)
-    ed emittenti TV leggendo direttamente il riquadro CANALE TV (senza cliccare STREAM).
-    """
     events = []
     if browser is None:
         schedule_logs.append("[DIRETTA.IT TV & DETTAGLI] Browser non disponibile (eventi=0)")
@@ -1840,28 +1836,28 @@ def match_vavoo_channels(tv_channel: str, vavoo_lookup: dict) -> list:
     if not key:
         return []
     if key in vavoo_lookup:
-        return vavoo_lookup[key][:4]
+        return vavoo_lookup[key][:MAX_STREAMS_PER_EVENT]
 
     if re.match(r"^sky sport 25\d$", key):
         out = []
         for fb in ("sky sport calcio", "sky sport uno", "sky sport arena"):
             if fb in vavoo_lookup:
                 out.extend(vavoo_lookup[fb][:2])
-        return out[:4]
+        return out[:MAX_STREAMS_PER_EVENT]
 
     if key.startswith("dazn"):
         out = []
         for exact_fb in ("dazn 1", "dazn", "dazn 2"):
             if exact_fb in vavoo_lookup:
                 out.extend(vavoo_lookup[exact_fb][:2])
-        return out[:4]
+        return out[:MAX_STREAMS_PER_EVENT]
 
     if key in ("sky sport", "now tv", "sky go italia", "sky sport 4k"):
         out = []
         for fb in ("sky sport uno", "sky sport calcio", "sky sport 24"):
             if fb in vavoo_lookup:
                 out.extend(vavoo_lookup[fb][:2])
-        return out[:4]
+        return out[:MAX_STREAMS_PER_EVENT]
 
     return []
 
@@ -2138,6 +2134,7 @@ def main():
     log_step(f"Eventi sportivi oggi: {len(today_events)}. Generazione picon e file {OUTPUT_FILE}...")
     vavoo_lookup = build_vavoo_lookup(unique)
     live_sport_entries, seen_live_slots, grouped_matches = [], set(), {}
+    event_stream_counts: dict[tuple[str, str], int] = {}
 
     for ev in today_events:
         matched_channels = match_vavoo_channels(ev["channel"], vavoo_lookup)
@@ -2154,10 +2151,11 @@ def main():
         else:
             norm_ev_key = re.sub(r"[^a-z0-9]+", " ", _strip_emoji_and_accents(ev["title"]).lower()).strip()
 
+        ev_quota_key = (ev["time"], norm_ev_key)
+
         if GROUP_SAME_MATCH_IN_ONE_ENTRY:
-            match_key = (ev["time"], norm_ev_key)
             entry = grouped_matches.setdefault(
-                match_key,
+                ev_quota_key,
                 {
                     "sort_key": (*base_sort, ev["title"].lower()),
                     "time": ev["time"],
@@ -2170,18 +2168,23 @@ def main():
                 },
             )
             for vch in matched_channels:
+                if len(entry["channels"]) >= MAX_STREAMS_PER_EVENT:
+                    break
                 ch_disp = format_channel_inside_parens(vch["name"])
                 if ch_disp and ch_disp.lower() not in entry["seen_ch"]:
                     entry["seen_ch"].add(ch_disp.lower())
                     entry["channels"].append(ch_disp)
         else:
             for vch in matched_channels:
+                if event_stream_counts.get(ev_quota_key, 0) >= MAX_STREAMS_PER_EVENT:
+                    break
                 ch_disp = format_channel_inside_parens(vch["name"])
                 label = clean(f"{time_prefix}{ev['title']} ({ch_disp})")
                 slot_key = (ev["time"], norm_ev_key, vch["url"].lower())
                 if slot_key in seen_live_slots:
                     continue
                 seen_live_slots.add(slot_key)
+                event_stream_counts[ev_quota_key] = event_stream_counts.get(ev_quota_key, 0) + 1
 
                 channel_logo = find_channel_logo(vch["name"], logos_map, vch["logo"])
                 logo_url = get_event_logo(
@@ -2204,7 +2207,7 @@ def main():
 
     if GROUP_SAME_MATCH_IN_ONE_ENTRY:
         for item in grouped_matches.values():
-            ch_list_str = " / ".join(item["channels"])
+            ch_list_str = " / ".join(item["channels"][:MAX_STREAMS_PER_EVENT])
             t_pref = f"{item['time']} " if item["time"] else ""
             label = clean(f"{t_pref}{item['title']} ({ch_list_str})")
             logo_url = get_event_logo(
