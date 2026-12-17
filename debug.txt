@@ -1,7 +1,7 @@
-ORA SCANSIONE (IT): 2026-12-17 21:25
-CANALI ITALIANI UNICI ESTRATTI: 380 | LOGHI IN DIZIONARIO: 34
-TOTALE GREZZO LETTO: 760 | DOPPIONI RIMOSSI: 380
-EVENTI SPORTIVI RILEVATI OGGI: 227 | ABBINATI: 190 (backup aggiunti: 0, con logo: 190)
+ORA SCANSIONE (IT): 2026-12-17 21:33
+CANALI ITALIANI UNICI ESTRATTI: 376 | LOGHI IN DIZIONARIO: 34
+TOTALE GREZZO LETTO: 752 | DOPPIONI RIMOSSI: 376
+EVENTI SPORTIVI RILEVATI OGGI: 227 | ABBINATI: 189 (backup aggiunti: 0, con logo: 189)
 --- FONTI PALINSESTO SPORT ---
 [OA SPORT] 'Sport in tv oggi (giovedì 17 dicembre): orari e programma. Dove vedere gli eventi in streaming' -> HTTP 200 (eventi=55)
 [SUPERSCOMMESSE] HTTP 403 (eventi=0)
@@ -67,7 +67,6 @@ EVENTI SPORTIVI RILEVATI OGGI: 227 | ABBINATI: 190 (backup aggiunti: 0, con logo
   - [Calcio Live] 15:00 Sunderland-Crystal Palace (Premier League) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sunderland_vs_crystal_palace.png] (CACHE:Sunderland=cached, Crystal Palace=cached) -> https://geil.to/live/play/2555960713
   - [Calcio Live] 15:00 Sunderland-Crystal Palace (Premier League) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sunderland_vs_crystal_palace.png] (CACHE:Sunderland=cached, Crystal Palace=cached) -> https://geil.to/live/play/449990998
   - [Calcio Live] 15:00 Sunderland-Crystal Palace (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sunderland_vs_crystal_palace.png] (CACHE:Sunderland=cached, Crystal Palace=cached) -> https://geil.to/live/play/3192996672
-  - [Calcio Live] 16:00 Bournemouth-Coventry (Premier League) (Sky Sport Max) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_bournemouth_vs_coventry.png] (Bournemouth:badge | Coventry:badge) -> https://geil.to/live/play/2066326916
   - [Calcio Live] 16:00 Leeds-Fulham (Premier League) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_leeds_vs_fulham.png] (CACHE:Leeds=cached, Fulham=cached) -> https://geil.to/live/play/2555960713
   - [Calcio Live] 16:00 Leeds-Fulham (Premier League) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_leeds_vs_fulham.png] (CACHE:Leeds=cached, Fulham=cached) -> https://geil.to/live/play/449990998
   - [Calcio Live] 16:00 Leeds-Fulham (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_leeds_vs_fulham.png] (CACHE:Leeds=cached, Fulham=cached) -> https://geil.to/live/play/3192996672
@@ -205,56 +204,56 @@ EVENTI SPORTIVI RILEVATI OGGI: 227 | ABBINATI: 190 (backup aggiunti: 0, con logo
 --- ENDPOINT ---
 [FETCH] (+300 nuovi, 0 doppioni, totale=300, nextCursor=300) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
 [200] (+0 nuovi, 300 doppioni, totale=300, nextCursor=300) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
-[CURSOR=300] (+80 nuovi, 0 doppioni, totale=380, nextCursor=None) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
-[200] (+0 nuovi, 80 doppioni, totale=380, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
+[CURSOR=300] (+76 nuovi, 0 doppioni, totale=376, nextCursor=None) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
+[200] (+0 nuovi, 76 doppioni, totale=376, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
 --- DOPPIONI RIMOSSI (primi 50) ---
 [200] Sky Sport Uno -> https://geil.to/live/play/3192996672
 [200] SKY Uno -> https://geil.to/live/play/322024849
 [200] SKY Cinema Action -> https://geil.to/live/play/1144128726
 [200] Sky Sport Calcio -> https://geil.to/live/play/449990998
-[200] SKY Cinema Collection -> https://geil.to/live/play/3525837057
 [200] SKY Cinema Uno -> https://geil.to/live/play/1759625738
-[200] SKY Cinema Uno +24 -> https://geil.to/live/play/1699876530
 [200] SKY Cinema Family -> https://geil.to/live/play/3216516117
-[200] Sky Sport 24 -> https://geil.to/live/play/3445562519
+[200] SKY Cinema Uno +24 -> https://geil.to/live/play/1699876530
 [200] Sky Sport Football -> https://geil.to/live/play/1989309231
+[200] Sky Sport 24 -> https://geil.to/live/play/3445562519
+[200] SKY Cinema Collection -> https://geil.to/live/play/3525837057
 [200] Sky Sport Arena -> https://geil.to/live/play/2555960713
 [200] SKY Primafila 1 -> https://geil.to/live/play/1492183364
-[200] SKY Cinema Due -> https://geil.to/live/play/2330574729
 [200] SKY Cinema Comedy -> https://geil.to/live/play/3131104474
+[200] SKY Cinema Due -> https://geil.to/live/play/2330574729
 [200] SKY Cinema Romance -> https://geil.to/live/play/1281264885
-[200] Sky Sport 24 -> https://geil.to/live/play/3493607131
-[200] Eurosport 1 -> https://geil.to/live/play/3448075317
 [200] Canale 5 -> https://geil.to/live/play/1101559666
+[200] Sky Sport 24 -> https://geil.to/live/play/3493607131
 [200] SKY Atlantic -> https://geil.to/live/play/1482866609
-[200] 27 Twenty Seven -> https://geil.to/live/play/608774683
 [200] SKY Primafila 10 -> https://geil.to/live/play/2268489342
-[200] Sky Sport Tennis -> https://geil.to/live/play/78546677
 [200] SKY Cinema Suspense -> https://geil.to/live/play/3060043751
-[200] Sky Sport F1 -> https://geil.to/live/play/2289038972
-[200] Rai 2 -> https://geil.to/live/play/246253359
-[200] SKY Arte -> https://geil.to/live/play/1902695925
-[200] SKY Primafila 2 -> https://geil.to/live/play/525374356
-[200] Sky Sport Serie A -> https://geil.to/live/play/2077387085
-[200] SKY Super Tennis -> https://geil.to/live/play/558282118
-[200] SKY Primafila 9 -> https://geil.to/live/play/1753260677
-[200] Sky Sport Max -> https://geil.to/live/play/2066326916
-[200] SKY Primafila 3 -> https://geil.to/live/play/573618724
-[200] SKY Primafila Premiere 02 -> https://geil.to/live/play/991484828
-[200] RSI LA 1 -> https://geil.to/live/play/2290395046
 [200] Rai 1 -> https://geil.to/live/play/1225653759
-[200] Sky Sport F1 -> https://geil.to/live/play/4246774056
-[200] History -> https://geil.to/live/play/2134724757
-[200] Focus -> https://geil.to/live/play/2982550433
-[200] Rai 3 -> https://geil.to/live/play/869117599
-[200] SKY Primafila 4 -> https://geil.to/live/play/2416993844
+[200] Rai 2 -> https://geil.to/live/play/246253359
+[200] 27 Twenty Seven -> https://geil.to/live/play/608774683
+[200] Sky Sport F1 -> https://geil.to/live/play/2289038972
 [200] Sky Sport MotoGP -> https://geil.to/live/play/2090703806
-[200] Sky Sport NBA -> https://geil.to/live/play/326825326
+[200] Eurosport 1 -> https://geil.to/live/play/3448075317
+[200] SKY Primafila 9 -> https://geil.to/live/play/1753260677
+[200] SKY Primafila 2 -> https://geil.to/live/play/525374356
+[200] SKY Arte -> https://geil.to/live/play/1902695925
+[200] RSI LA 2 -> https://geil.to/live/play/3590183307
+[200] SKY Primafila 4 -> https://geil.to/live/play/2416993844
+[200] SKY Super Tennis -> https://geil.to/live/play/558282118
+[200] RSI LA 1 -> https://geil.to/live/play/2290395046
+[200] Sky Sport Tennis -> https://geil.to/live/play/78546677
+[200] SKY Primafila 3 -> https://geil.to/live/play/573618724
+[200] History -> https://geil.to/live/play/2134724757
+[200] SKY Primafila Premiere 02 -> https://geil.to/live/play/991484828
 [200] Cartoon Network -> https://geil.to/live/play/1289777017
-[200] RAI Movie -> https://geil.to/live/play/2835672487
-[200] LA7 -> https://geil.to/live/play/2143522071
-[200] SKY Primafila 5 -> https://geil.to/live/play/2909818756
-[200] Discovery Dmax -> https://geil.to/live/play/3710269273
-[200] SKY Primafila 12 -> https://geil.to/live/play/2221901869
+[200] Sky Sport NBA -> https://geil.to/live/play/326825326
+[200] Boing -> https://geil.to/live/play/3022771961
+[200] Rai 3 -> https://geil.to/live/play/869117599
+[200] Focus -> https://geil.to/live/play/2982550433
+[200] Sport -> https://geil.to/live/play/830949486
+[200] SKY Tg 24 -> https://geil.to/live/play/318057128
 [200] RAI -> https://geil.to/live/play/3582607806
+[200] LA7 -> https://geil.to/live/play/2143522071
+[200] Dmax -> https://geil.to/live/play/3803638765
+[200] SKY Primafila 5 -> https://geil.to/live/play/2909818756
+[200] Pesca E Caccia -> https://geil.to/live/play/3124512993
 [200] Mediaset Extra -> https://geil.to/live/play/3752182478
