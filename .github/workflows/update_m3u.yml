@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'generate_*.py'
+      - 'scrape_italia_pages.py'
       - 'update_logos.py'
       - '.github/workflows/update_m3u.yml'
   schedule:
