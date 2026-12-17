@@ -1,11 +1,16 @@
 from datetime import date, datetime, timedelta
+import io
+import os
 import re
+import unicodedata
 import urllib.request
 from urllib.parse import quote
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
+from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
+import requests
 
 TARGET_URL = "https://sportsonline.st/"
 OUTPUT_FILE = "sport.m3u"
@@ -23,6 +28,9 @@ OPEN_EPG_URLS = [
     "https://www.open-epg.com/files/italy3.xml",
     "https://www.open-epg.com/files/italy4.xml",
 ]
+
+LOGOS_DIR = "logos_eventi"
+REPO_RAW_BASE = "https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi"
 
 ROME_TZ = ZoneInfo("Europe/Rome")
 SOURCE_TZ = ZoneInfo("Europe/London")
@@ -129,42 +137,39 @@ STOPWORDS = {
 
 _BADGE_CACHE: dict[str, str] = {}
 
-NOISE_PREFIXES_REGEX = re.compile(
-    r"^(?:calcio|basket|volley(?:\s+femminile|\s+maschile)?|snooker|tennis|golf|f1|motogp|nba|nhl|nfl)\s+",
-    re.I,
-)
 
-COMPETITION_TAIL_REGEX = re.compile(
-    r"\s*(?:\([^)]*\)|–\s*diretta\b.*|campionato\s+primavera.*|serie\s+[abci].*|coppa\s+italia.*|champions\s+league.*|europa\s+league.*|conference\s+league.*|eurocup.*|eurolega.*|saudi\s+league.*|ottavi\s+di\s+finale.*|quarti\s+di\s+finale.*|semifinale.*|finale.*)$",
-    re.I,
-)
-
-TEAM_SUFFIX_CLEAN_REGEX = re.compile(
-    r"\b(?:fc|cf|ac|as|ss|us|ssd|bc|kk|hc|sc|u19|u21|u23|w|women|femminile)\b",
-    re.I,
-)
-
-
-def http_get_bytes(url: str, headers: dict | None = None, timeout: int = 18) -> bytes:
-    req = urllib.request.Request(url, headers=headers or HTTP_HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+def _strip_emoji_and_accents(text: str) -> str:
+    txt = str(text or "")
+    txt = re.sub(r"[\U0001F1E6-\U0001F1FF\U0001F300-\U0001FAFF\u2600-\u27BF]+", " ", txt)
+    txt = unicodedata.normalize("NFKD", txt).encode("ascii", "ignore").decode("ascii")
+    return txt
 
 
 def clean_team_name(raw_team: str) -> str:
-    t = str(raw_team or "").strip()
+    t = _strip_emoji_and_accents(raw_team)
     t = re.sub(r"^\d{1,2}[:.]\d{2}\s+", "", t)
-    t = COMPETITION_TAIL_REGEX.sub("", t).strip()
-    t = TEAM_SUFFIX_CLEAN_REGEX.sub(" ", t)
+    if ":" in t:
+        t = t.split(":")[-1]
+    t = re.sub(r"\([^)]*\)", " ", t)
+    t = re.sub(
+        r"\b(?:fc|cf|ac|as|ss|us|ssd|bc|kk|hc|sc|u19|u21|u23|w|women|femminile|calcio|basket|volley)\b",
+        " ",
+        t,
+        flags=re.I,
+    )
     t = re.sub(r"\s+", " ", t).strip(" -–|/.,:")
     return t
 
 
 def extract_teams(event_title: str) -> tuple[str, str] | None:
-    txt = str(event_title or "").strip()
+    txt = _strip_emoji_and_accents(event_title)
     txt = re.sub(r"^\d{1,2}[:.]\d{2}\s+", "", txt)
-    txt = NOISE_PREFIXES_REGEX.sub("", txt)
-    txt = COMPETITION_TAIL_REGEX.sub("", txt).strip()
+    if ":" in txt:
+        after_colon = txt.split(":")[-1].strip()
+        if re.search(r"\b(?:vs\.?|v|x|@)\b|\s+[-–]\s+", after_colon, re.I):
+            txt = after_colon
+    txt = re.sub(r"\([^)]*\)", " ", txt)
+    txt = re.sub(r"\s*–\s*diretta\b.*$", "", txt, flags=re.I).strip()
 
     parts = re.split(r"\s+(?:vs\.?|v|x|@)\s+|\s+[-–]\s+", txt, maxsplit=1, flags=re.I)
     if len(parts) != 2:
@@ -186,20 +191,66 @@ def fetch_team_badge_url(team_name: str, timeout: int = 8) -> str:
 
     url = f"https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t={quote(team_name)}"
     try:
-        raw = http_get_bytes(url, timeout=timeout).decode("utf-8", errors="ignore")
-        import json as _json
-        data = _json.loads(raw) or {}
-        teams = data.get("teams") or []
-        for item in teams:
-            badge = (item.get("strBadge") or item.get("strTeamBadge") or "").strip()
-            if badge.startswith("http"):
-                _BADGE_CACHE[key] = badge
-                return badge
+        r = requests.get(url, headers=HTTP_HEADERS, timeout=timeout)
+        if r.status_code == 200:
+            data = r.json() or {}
+            teams = data.get("teams") or []
+            for item in teams:
+                badge = (item.get("strBadge") or item.get("strTeamBadge") or "").strip()
+                if badge.startswith("http"):
+                    _BADGE_CACHE[key] = badge
+                    return badge
     except Exception:
         pass
 
     _BADGE_CACHE[key] = ""
     return ""
+
+
+def _slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+
+
+def _download_badge_image(url: str, size: int = 220) -> Image.Image | None:
+    try:
+        r = requests.get(url, headers=HTTP_HEADERS, timeout=10)
+        if r.status_code != 200 or not r.content:
+            return None
+        img = Image.open(io.BytesIO(r.content)).convert("RGBA")
+        img.thumbnail((size, size), Image.Resampling.LANCZOS)
+        return img
+    except Exception:
+        return None
+
+
+def _build_vs_image(img_a: Image.Image, img_b: Image.Image, out_path: str) -> bool:
+    try:
+        w, h = 640, 360
+        canvas = Image.new("RGBA", (w, h), (18, 22, 32, 255))
+        draw = ImageDraw.Draw(canvas)
+
+        xa = (250 - img_a.width) // 2 + 20
+        ya = (h - img_a.height) // 2
+        canvas.paste(img_a, (xa, ya), img_a)
+
+        xb = w - 270 + (250 - img_b.width) // 2
+        yb = (h - img_b.height) // 2
+        canvas.paste(img_b, (xb, yb), img_b)
+
+        try:
+            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 52)
+        except Exception:
+            font = ImageFont.load_default()
+
+        bbox = draw.textbbox((0, 0), "VS", font=font)
+        tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+        draw.text(((w - tw) // 2, (h - th) // 2 - 4), "VS", fill=(255, 255, 255, 255), font=font)
+
+        os.makedirs(LOGOS_DIR, exist_ok=True)
+        canvas.save(out_path, "PNG")
+        return True
+    except Exception:
+        return False
 
 
 def get_event_logo(event_title: str, fallback_logo: str = "") -> str:
@@ -208,12 +259,29 @@ def get_event_logo(event_title: str, fallback_logo: str = "") -> str:
         return fallback_logo
 
     team_a, team_b = teams
-    for team in (team_a, team_b):
-        badge = fetch_team_badge_url(team)
-        if badge:
-            return badge
+    filename = f"{_slug(team_a)}_vs_{_slug(team_b)}.png"
+    local_path = os.path.join(LOGOS_DIR, filename)
+    public_url = f"{REPO_RAW_BASE}/{filename}"
 
-    return fallback_logo
+    if os.path.exists(local_path):
+        return public_url
+
+    badge_a = fetch_team_badge_url(team_a)
+    badge_b = fetch_team_badge_url(team_b)
+
+    if badge_a and badge_b:
+        img_a = _download_badge_image(badge_a)
+        img_b = _download_badge_image(badge_b)
+        if img_a and img_b and _build_vs_image(img_a, img_b, local_path):
+            return public_url
+
+    return badge_a or badge_b or fallback_logo
+
+
+def http_get_bytes(url: str, headers: dict | None = None, timeout: int = 18) -> bytes:
+    req = urllib.request.Request(url, headers=headers or HTTP_HEADERS)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read()
 
 
 def fetch_text(url: str) -> str:
@@ -606,7 +674,7 @@ def main():
         f"DATA ITALIA: {now_rome.strftime('%Y-%m-%d %H:%M')} | EVENTI LETTI: {total_parsed} | IT RILEVATI: {total_it_found} | EVENTI FINALI: {len(channels)} | CON LOGO: {with_logo} | CON EPG: {with_epg}",
         "--- DETTAGLIO EVENTI IT ---",
     ] + [
-        f"  - {c['name']} | Data IT: {c['date_str']} | Canale: {c['broadcaster']} | EPG: {c['tvg_id'] or 'NO'} | Logo: {'OK' if c['logo'] else 'NO'}"
+        f"  - {c['name']} | Data IT: {c['date_str']} | Canale: {c['broadcaster']} | EPG: {c['tvg_id'] or 'NO'} | Logo: {c['logo'] or 'NO'}"
         for c in channels
     ]
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
