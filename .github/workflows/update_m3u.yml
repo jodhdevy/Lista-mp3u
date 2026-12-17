@@ -17,7 +17,7 @@ on:
       forza_commit:
         description: 'Forza il commit anche se i canali non sono cambiati'
         required: false
-        default: true
+        default: false
         type: boolean
 
 concurrency:
@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: true
-          fetch-depth: 0
+          fetch-depth: 2
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -43,7 +43,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install playwright requests beautifulsoup4
+          pip install playwright requests beautifulsoup4 pillow
           playwright install --with-deps chromium
 
       - name: Run Scripts
@@ -54,22 +54,38 @@ jobs:
             python "$script" || echo "ERRORE in $script"
           done
 
-      - name: Aggiorna loghi (dlhd.m3u e italia.m3u) e unisci Lista.m3u
-        run: python update_logos.py
+      - name: Aggiorna loghi e unisci Lista.m3u
+        run: |
+          if [ -f update_logos.py ]; then
+            python update_logos.py
+          fi
+
+      - name: Controllo integrità liste
+        run: |
+          for f in italia.m3u sport.m3u dlhd.m3u Lista.m3u; do
+            if [ -f "$f" ]; then
+              lines=$(wc -l < "$f")
+              echo "$f: $lines righe"
+              if [ "$lines" -lt 5 ]; then
+                echo "ATTENZIONE: $f sembra vuoto o incompleto, ripristino da HEAD se presente"
+                git checkout -- "$f" 2>/dev/null || true
+              fi
+            fi
+          done
 
       - name: Commit and push
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add *.m3u *.txt
+          git add -A '*.m3u' 'debug*.txt' 'logos_eventi/*.png'
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}" --autostash || true
           if ! git diff --staged --quiet; then
             git commit -m "Update liste - $(date '+%Y-%m-%d %H:%M:%S')"
-            git pull --rebase --autostash origin ${GITHUB_REF_NAME}
-            git push origin HEAD:${GITHUB_REF_NAME}
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           elif [ "${{ inputs.forza_commit }}" = "true" ]; then
             git commit --allow-empty -m "Forza update liste - $(date '+%Y-%m-%d %H:%M:%S')"
-            git pull --rebase --autostash origin ${GITHUB_REF_NAME}
-            git push origin HEAD:${GITHUB_REF_NAME}
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           else
             echo "Nessuna modifica da committare"
           fi
