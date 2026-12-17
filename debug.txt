@@ -1,36 +1,38 @@
-ORA SCANSIONE (IT): 2026-12-17 01:45
-CANALI ITALIANI UNICI ESTRATTI: 361 | LOGHI IN DIZIONARIO: 34
-TOTALE GREZZO LETTO: 361 | DOPPIONI RIMOSSI: 0
-EVENTI SPORTIVI RILEVATI OGGI: 45 | ABBINATI A VAVOO: 22 (con logo: 22)
+ORA SCANSIONE (IT): 2026-12-17 01:54
+CANALI ITALIANI UNICI ESTRATTI: 355 | LOGHI IN DIZIONARIO: 34
+TOTALE GREZZO LETTO: 355 | DOPPIONI RIMOSSI: 0
+EVENTI SPORTIVI RILEVATI OGGI: 45 | ABBINATI A VAVOO: 24 (con logo: 23)
 --- FONTI PALINSESTO SPORT ---
 [OA SPORT] 'Sport in tv oggi (mercoledì 16 dicembre): orari e programma. Dove vedere gli eventi in streaming' -> HTTP 200 (eventi=30)
 [SUPERSCOMMESSE] HTTP 403 (eventi=0)
 [GOAL.COM IT] HTTP 200 (eventi=15)
 --- EVENTI LIVE VAVOO (OGGI) ---
-  - 13:30 Freccette Paddy Power World Darts Championship: primo turno (sessione pomeridiana) (DAZN 3) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png] -> https://geil.to/live/play/684360605
-  - 14:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione del pomeriggio) (DAZN 3) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png] -> https://geil.to/live/play/684360605
+  - 13:30 Freccette Paddy Power World Darts Championship: primo turno (sessione pomeridiana) (DAZN 4) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png] -> https://geil.to/live/play/2599051149
+  - 14:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione del pomeriggio) (DAZN 4) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png] -> https://geil.to/live/play/2599051149
   - 14:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione del pomeriggio) (Eurosport 1) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png] -> https://geil.to/live/play/3448075317
-  - 17:00 Calcio Coppa Intercontinentale 2026: finale Paris Saint-Germain vs Mamelodi Sundowns (DAZN 3) [LOGO: https://r2.thesportsdb.com/images/media/team/badge/u3md311784744590.png] -> https://geil.to/live/play/684360605
+  - 17:00 Calcio Coppa Intercontinentale 2026: finale Paris Saint-Germain vs Mamelodi Sundowns (DAZN 4) [LOGO: https://r2.thesportsdb.com/images/media/team/badge/u3md311784744590.png] -> https://geil.to/live/play/2599051149
   - 17:30 Basket EuroCup 2026-2027: Türk Telekom Ankara vs Reyer Venezia (Sky Sport Arena) [LOGO: https://r2.thesportsdb.com/images/media/team/badge/ca5p4s1757703921.png] -> https://geil.to/live/play/2555960713
-  - 17:30 Curling Grand Slam of Curling KIOTI Players’ Cup a Kingston (Canada): girone draw 5 (DAZN 3) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png] -> https://geil.to/live/play/684360605
-  - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano (DAZN 3) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/uefa_champions_league_rzeszow_vs_conegliano.png] -> https://geil.to/live/play/684360605
-  - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/uefa_champions_league_rzeszow_vs_conegliano.png] -> https://geil.to/live/play/3192996672
+  - 17:30 Curling Grand Slam of Curling KIOTI Players’ Cup a Kingston (Canada): girone draw 5 (DAZN 4) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png] -> https://geil.to/live/play/2599051149
+  - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano (DAZN 4) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/volley_champions_league_rzeszow_vs_conegliano.png] -> https://geil.to/live/play/2599051149
+  - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano (Sky Sport Max) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/volley_champions_league_rzeszow_vs_conegliano.png] -> https://geil.to/live/play/2066326916
+  - 18:00 Volley femminile Champions League 2026-2027: Rzeszów vs Conegliano (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/volley_champions_league_rzeszow_vs_conegliano.png] -> https://geil.to/live/play/3192996672
   - 19:00 Basket EuroCup 2026-2027: Chemnitz vs Aquila Trento (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/bkt_eurocup_chemnitz_vs_aquila_trento.png] -> https://geil.to/live/play/449990998
-  - 19:00 Calcio Copa del Rey (sedicesimi di finale): Castellón vs Albacete (DAZN 3) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/basket_live_castellon_vs_albacete.png] -> https://geil.to/live/play/684360605
-  - 19:15 Hockey su ghiaccio win2day ICE Hockey League: Olimpija Ljubljana vs Milano (DAZN 3) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/hockey_live_olimpija_ljubljana_vs_milano.png] -> https://geil.to/live/play/684360605
-  - 20:00 Freccette Paddy Power World Darts Championship: primo turno (sessione serale) (DAZN 3) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png] -> https://geil.to/live/play/684360605
+  - 19:00 Calcio Copa del Rey (sedicesimi di finale): Castellón vs Albacete (DAZN 4) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/copa_del_rey_castellon_vs_albacete.png] -> https://geil.to/live/play/2599051149
+  - 19:15 Hockey su ghiaccio win2day ICE Hockey League: Olimpija Ljubljana vs Milano (DAZN 4) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/hockey_live_olimpija_ljubljana_vs_milano.png] -> https://geil.to/live/play/2599051149
+  - 20:00 Freccette Paddy Power World Darts Championship: primo turno (sessione serale) (DAZN 4) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png] -> https://geil.to/live/play/2599051149
   - 20:00 Snooker Scottish Open 2026 ad Edimburgo: secondo turno (sessione serale) (Eurosport 1) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png] -> https://geil.to/live/play/3448075317
-  - 20:15 Basket Eurolega 2026-2027: Panathinaikos vs Crvena Zvezda (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/basket_live_panathinaikos_vs_crvena_zvezda.png] -> https://geil.to/live/play/449990998
-  - 20:30 Volley femminile Champions League 2026-2027: Novara vs Dresda (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png] -> https://geil.to/live/play/3192996672
-  - 20:30 Volley Mondiale per Club FIVB maschile a Katowice (girone B): Perugia vs Al Ahly (DAZN 3) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/volley_live_perugia_vs_al_ahly.png] -> https://geil.to/live/play/684360605
-  - 21:00 Calcio Copa del Rey (sedicesimi di finale): Arosa vs Atlético Madrid (DAZN 3) [LOGO: https://r2.thesportsdb.com/images/media/team/badge/8uq1771697090245.png] -> https://geil.to/live/play/684360605
-  - 21:00 Calcio Coppa Italia 2026-2027 (ottavi di finale): Napoli vs Fiorentina (Italia 1) [LOGO: https://r2.thesportsdb.com/images/media/team/badge/hc8nhu1656098030.png] -> https://geil.to/live/play/663536394
-  - 21:00 Calcio Coppa Italia 2026-2027 (ottavi di finale): Napoli vs Fiorentina (Italia 1) [LOGO: https://r2.thesportsdb.com/images/media/team/badge/hc8nhu1656098030.png] -> https://geil.to/live/play/633342961
-  - 21:00 Diretta Gol Conference League (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png] -> https://geil.to/live/play/3192996672
+  - 20:15 Basket Eurolega 2026-2027: Panathinaikos vs Crvena Zvezda (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/euroleague_panathinaikos_vs_crvena_zvezda.png] -> https://geil.to/live/play/449990998
+  - 20:30 Volley femminile Champions League 2026-2027: Novara vs Dresda (Sky Sport Max) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/volley_champions_league_novara_vs_dresda.png] -> https://geil.to/live/play/2066326916
+  - 20:30 Volley femminile Champions League 2026-2027: Novara vs Dresda (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/volley_champions_league_novara_vs_dresda.png] -> https://geil.to/live/play/3192996672
+  - 20:30 Volley Mondiale per Club FIVB maschile a Katowice (girone B): Perugia vs Al Ahly (DAZN 4) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/volley_live_perugia_vs_al_ahly.png] -> https://geil.to/live/play/2599051149
+  - 21:00 Atalanta-Mjallby (Conference League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png] -> https://geil.to/live/play/3192996672
+  - 21:00 Calcio Copa del Rey (sedicesimi di finale): Arosa vs Atlético Madrid (DAZN 4) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png] -> https://geil.to/live/play/2599051149
+  - 21:00 Calcio Coppa Italia 2026-2027 (ottavi di finale): Napoli vs Fiorentina (Italia 1) [LOGO: NO] -> https://geil.to/live/play/633342961
+  - 21:00 Diretta Gol Conference League (Sky Sport) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png] -> https://geil.to/live/play/924661659
   - 21:00 Panathinaikos-Brighton (Conference League) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png] -> https://geil.to/live/play/449990998
-  - 21:30 Curling Grand Slam of Curling KIOTI Players’ Cup a Kingston (Canada): girone draw 6 (DAZN 3) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png] -> https://geil.to/live/play/684360605
+  - 21:30 Curling Grand Slam of Curling KIOTI Players’ Cup a Kingston (Canada): girone draw 6 (DAZN 4) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png] -> https://geil.to/live/play/2599051149
 --- ENDPOINT ---
 [200] (+300 nuovi, 0 doppioni, totale=300, nextCursor=300) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
-[200] (+61 nuovi, 0 doppioni, totale=361, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
+[200] (+55 nuovi, 0 doppioni, totale=355, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
 --- DOPPIONI RIMOSSI (primi 50) ---
 Nessun doppione trovato
