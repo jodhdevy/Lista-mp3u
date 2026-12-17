@@ -1,6 +1,6 @@
-ORA SCANSIONE (IT): 2026-12-17 18:28
-CANALI ITALIANI UNICI ESTRATTI: 381 | LOGHI IN DIZIONARIO: 34
-TOTALE GREZZO LETTO: 762 | DOPPIONI RIMOSSI: 381
+ORA SCANSIONE (IT): 2026-12-17 18:58
+CANALI ITALIANI UNICI ESTRATTI: 346 | LOGHI IN DIZIONARIO: 34
+TOTALE GREZZO LETTO: 692 | DOPPIONI RIMOSSI: 346
 EVENTI SPORTIVI RILEVATI OGGI: 32 | ABBINATI A VAVOO: 27 (con logo: 27)
 --- FONTI PALINSESTO SPORT ---
 [OA SPORT] 'Sport in tv oggi (giovedì 17 dicembre): orari e programma. Dove vedere gli eventi in streaming' -> HTTP 200 (eventi=0)
@@ -8,90 +8,88 @@ EVENTI SPORTIVI RILEVATI OGGI: 32 | ABBINATI A VAVOO: 27 (con logo: 27)
 [GOAL.COM IT] HTTP 200 (eventi=15)
 [TVZOOM] HTTP 200 (eventi=17)
 [DIGITAL-NEWS] HTTP 200 (eventi=0)
-[DIRETTA.IT CALCIO] HTTP 200 (schede=57, dettaglio=12, eventi_tv=0)
-[DIRETTA.IT VOLLEY] HTTP 200 (schede=35, dettaglio=12, eventi_tv=0)
-[DIRETTA.IT BASKET] HTTP 200 (schede=55, dettaglio=12, eventi_tv=0)
+[DIRETTA.IT PROGRAMMA] HTTP 200 (eventi=0)
 --- EVENTI LIVE VAVOO (OGGI) ---
   - 19:00 Andorra-Tenerife (Coppa del Re) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_andorra_vs_tenerife.png] (CACHE:Andorra=cached, Tenerife=cached) -> https://geil.to/live/play/363506221
   - 19:00 Cadice-Sporting Gijon (Coppa del Re) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cadice_vs_sporting_gijon.png] (CACHE:Cadice=cached, Sporting Gijon=cached) -> https://geil.to/live/play/363506221
-  - 21:00 Ajax vs Getafe Sky Sport NOW di norma (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_ajax_vs_getafe_sky_sport_now_di_norma.png] (CACHE:Ajax=cached, Getafe Sky Sport NOW di norma=cached) -> https://geil.to/live/play/3192996672
+  - 21:00 Ajax vs Getafe (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_ajax_vs_getafe.png] (CACHE:Ajax=cached, Getafe=cached) -> https://geil.to/live/play/3192996672
   - 21:00 Ajax-Getafe (Conference League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_ajax_vs_getafe.png] (CACHE:Ajax=cached, Getafe=cached) -> https://geil.to/live/play/3192996672
-  - 21:00 Atalanta vs Mjällby Sky Sport (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_mjallby_sky_sport.png] (CACHE:Atalanta=cached, Mjallby Sky Sport=cached) -> https://geil.to/live/play/3192996672
+  - 21:00 Atalanta vs Mjällby (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_mjallby.png] (CACHE:Atalanta=cached, Mjallby=cached) -> https://geil.to/live/play/3192996672
   - 21:00 Atalanta-Mjallby (Conference League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_mjallby.png] (CACHE:Atalanta=cached, Mjallby=cached) -> https://geil.to/live/play/3192996672
-  - 21:00 Borac Banja Luka vs Riga Sky Sport (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_borac_banja_luka_vs_riga_sky_sport.png] (Borac Banja Luka:badge | Riga Sky Sport:badge) -> https://geil.to/live/play/3192996672
-  - 21:00 Crvena Zvezda vs Trabzonspor Sky Sport (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_crvena_zvezda_vs_trabzonspor_sky_sport.png] (Crvena Zvezda:badge | Trabzonspor Sky Sport:badge) -> https://geil.to/live/play/3192996672
-  - 21:00 CSKA Sofia vs Thun Sky Sport (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cska_sofia_vs_thun_sky_sport.png] (CSKA Sofia:badge | Thun Sky Sport:badge) -> https://geil.to/live/play/3192996672
+  - 21:00 Borac Banja Luka vs Riga (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_borac_banja_luka_vs_riga.png] (Borac Banja Luka:badge | Riga:badge) -> https://geil.to/live/play/3192996672
+  - 21:00 Crvena Zvezda vs Trabzonspor (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_crvena_zvezda_vs_trabzonspor.png] (Crvena Zvezda:badge | Trabzonspor:badge) -> https://geil.to/live/play/3192996672
+  - 21:00 CSKA Sofia vs Thun (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cska_sofia_vs_thun.png] (CSKA Sofia:badge | Thun:badge) -> https://geil.to/live/play/3192996672
   - 21:00 Diretta Gol Conference League (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_conference_league_21_00.png] (SINGLE_EVENT:Conference League) -> https://geil.to/live/play/3192996672
-  - 21:00 Gent vs Brann Sky Sport (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_gent_vs_brann_sky_sport.png] (Gent:badge | Brann Sky Sport:monogram) -> https://geil.to/live/play/3192996672
+  - 21:00 Gent vs Brann (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_gent_vs_brann.png] (Gent:monogram | Brann:monogram) -> https://geil.to/live/play/3192996672
   - 21:00 Granada-Athletic (Coppa del Re) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_granada_vs_athletic.png] (CACHE:Granada=cached, Athletic=cached) -> https://geil.to/live/play/363506221
-  - 21:00 Inter Club d'Escaldes vs AGF Sky Sport NOW di norma (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_inter_club_d_escaldes_vs_agf_sky_sport_now_di_norma.png] (CACHE:Inter Club d'Escaldes=cached, AGF Sky Sport NOW di norma=cached) -> https://geil.to/live/play/3192996672
-  - 21:00 Jablonec vs Iberia 1999 Sky Sport (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_jablonec_vs_iberia_1999_sky_sport.png] (Jablonec:monogram | Iberia 1999 Sky Sport:badge) -> https://geil.to/live/play/3192996672
-  - 21:00 Kauno Žalgiris vs SC Freiburg Sky Sport (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_kauno_zalgiris_vs_freiburg_sky_sport.png] (Kauno Zalgiris:badge | Freiburg Sky Sport:monogram) -> https://geil.to/live/play/3192996672
-  - 21:00 Lugano vs Sint-Truiden Sky Sport NOW di norma (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lugano_vs_sint_truiden_sky_sport_now_di_norma.png] (CACHE:Lugano=cached, Sint-Truiden Sky Sport NOW di norma=cached) -> https://geil.to/live/play/3192996672
+  - 21:00 Inter Club d'Escaldes vs AGF (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_inter_club_d_escaldes_vs_agf.png] (Inter Club d'Escaldes:monogram | AGF:monogram) -> https://geil.to/live/play/3192996672
+  - 21:00 Jablonec vs Iberia 1999 (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_jablonec_vs_iberia_1999.png] (Jablonec:monogram | Iberia 1999:monogram) -> https://geil.to/live/play/3192996672
+  - 21:00 Kauno Žalgiris vs SC Freiburg (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_kauno_zalgiris_vs_freiburg.png] (Kauno Zalgiris:monogram | Freiburg:monogram) -> https://geil.to/live/play/3192996672
+  - 21:00 Lugano vs Sint-Truiden (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lugano_vs_sint_truiden.png] (CACHE:Lugano=cached, Sint-Truiden=cached) -> https://geil.to/live/play/3192996672
   - 21:00 Lugano-St. Truiden (Conference League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lugano_vs_st_truiden.png] (CACHE:Lugano=cached, St. Truiden=cached) -> https://geil.to/live/play/3192996672
-  - 21:00 Midtjylland vs Hajduk Split Sky Sport (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_midtjylland_vs_hajduk_split_sky_sport.png] (Midtjylland:badge | Hajduk Split Sky Sport:monogram) -> https://geil.to/live/play/3192996672
-  - 21:00 Monaco vs Lincoln Red Imps Sky Sport (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monaco_vs_lincoln_red_imps_sky_sport.png] (CACHE:Monaco=cached, Lincoln Red Imps Sky Sport=cached) -> https://geil.to/live/play/3192996672
+  - 21:00 Midtjylland vs Hajduk Split (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_midtjylland_vs_hajduk_split.png] (Midtjylland:badge | Hajduk Split:badge) -> https://geil.to/live/play/3192996672
+  - 21:00 Monaco vs Lincoln Red Imps (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monaco_vs_lincoln_red_imps.png] (CACHE:Monaco=cached, Lincoln Red Imps=cached) -> https://geil.to/live/play/3192996672
   - 21:00 Monaco-Lincoln Red Imps (Conference League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monaco_vs_lincoln_red_imps.png] (CACHE:Monaco=cached, Lincoln Red Imps=cached) -> https://geil.to/live/play/3192996672
-  - 21:00 Nordsjælland vs KuPS Sky Sport NOW di norma (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_nordsjlland_vs_kups_sky_sport_now_di_norma.png] (CACHE:Nordsjlland=cached, KuPS Sky Sport NOW di norma=cached) -> https://geil.to/live/play/3192996672
-  - 21:00 Pafos FC vs Hearts Sky Sport NOW di norma (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_pafos_vs_hearts_sky_sport_now_di_norma.png] (CACHE:Pafos=cached, Hearts Sky Sport NOW di norma=cached) -> https://geil.to/live/play/3192996672
+  - 21:00 Nordsjælland vs KuPS (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_nordsjlland_vs_kups.png] (Nordsjlland:monogram | KuPS:monogram) -> https://geil.to/live/play/3192996672
+  - 21:00 Pafos FC vs Hearts (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_pafos_vs_hearts.png] (Pafos:monogram | Hearts:monogram) -> https://geil.to/live/play/3192996672
   - 21:00 Panathinaikos-Brighton (Conference League) (Sky Sport Calcio / Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_panathinaikos_vs_brighton.png] (CACHE:Panathinaikos=cached, Brighton=cached) -> https://geil.to/live/play/449990998
   - 21:00 Real Avila-Real Madrid (Coppa del Re) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_real_avila_vs_real_madrid.png] (CACHE:Real Avila=cached, Real Madrid=cached) -> https://geil.to/live/play/363506221
-  - 21:00 Sporting Braga vs Egnatia Rrogozhinë Sky Sport NOW di norma (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sporting_braga_vs_egnatia_rrogozhine_sky_sport_now_di_norma.png] (CACHE:Sporting Braga=cached, Egnatia Rrogozhine Sky Sport NOW di norma=cached) -> https://geil.to/live/play/3192996672
-  - 21:00 Twente vs Kairat Sky Sport NOW di norma (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_twente_vs_kairat_sky_sport_now_di_norma.png] (CACHE:Twente=cached, Kairat Sky Sport NOW di norma=cached) -> https://geil.to/live/play/3192996672
-  - 21:00 Universitatea Craiova vs København Sky Sport NOW di norma (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_universitatea_craiova_vs_kbenhavn_sky_sport_now_di_norma.png] (CACHE:Universitatea Craiova=cached, Kbenhavn Sky Sport NOW di norma=cached) -> https://geil.to/live/play/3192996672
+  - 21:00 Sporting Braga vs Egnatia Rrogozhinë (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sporting_braga_vs_egnatia_rrogozhine.png] (Sporting Braga:monogram | Egnatia Rrogozhine:monogram) -> https://geil.to/live/play/3192996672
+  - 21:00 Twente vs Kairat (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_twente_vs_kairat.png] (Twente:badge | Kairat:badge) -> https://geil.to/live/play/3192996672
+  - 21:00 Universitatea Craiova vs København (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_universitatea_craiova_vs_kbenhavn.png] (Universitatea Craiova:monogram | Kbenhavn:monogram) -> https://geil.to/live/play/3192996672
 --- ENDPOINT ---
 [FETCH] (+300 nuovi, 0 doppioni, totale=300, nextCursor=300) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
 [200] (+0 nuovi, 300 doppioni, totale=300, nextCursor=300) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
-[CURSOR=300] (+81 nuovi, 0 doppioni, totale=381, nextCursor=None) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
-[200] (+0 nuovi, 81 doppioni, totale=381, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
+[CURSOR=300] (+46 nuovi, 0 doppioni, totale=346, nextCursor=None) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
+[200] (+0 nuovi, 46 doppioni, totale=346, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
 --- DOPPIONI RIMOSSI (primi 50) ---
 [200] SKY Cinema Action -> https://geil.to/live/play/1144128726
-[200] SKY Cinema Comedy -> https://geil.to/live/play/3131104474
-[200] SKY Cinema Uno -> https://geil.to/live/play/1759625738
 [200] Sky Sport Calcio -> https://geil.to/live/play/449990998
-[200] SKY Cinema Uno +24 -> https://geil.to/live/play/1699876530
-[200] SKY Cinema Collection -> https://geil.to/live/play/3525837057
-[200] Sky Sport Uno -> https://geil.to/live/play/3192996672
-[200] Sky Sport 24 -> https://geil.to/live/play/3445562519
-[200] SKY Cinema Due -> https://geil.to/live/play/2330574729
 [200] SKY Uno -> https://geil.to/live/play/322024849
-[200] SKY Cinema Suspense -> https://geil.to/live/play/3060043751
 [200] SKY Cinema Family -> https://geil.to/live/play/3216516117
-[200] SKY Primafila 1 -> https://geil.to/live/play/1492183364
+[200] Sky Sport 24 -> https://geil.to/live/play/3445562519
+[200] SKY Cinema Comedy -> https://geil.to/live/play/3131104474
+[200] Sky Sport Uno -> https://geil.to/live/play/3192996672
+[200] SKY Cinema Uno -> https://geil.to/live/play/1759625738
+[200] SKY Cinema Due -> https://geil.to/live/play/2330574729
+[200] SKY Cinema Uno +24 -> https://geil.to/live/play/1699876530
+[200] SKY Cinema Suspense -> https://geil.to/live/play/3060043751
+[200] SKY Cinema Collection -> https://geil.to/live/play/3525837057
 [200] Sky Sport Arena -> https://geil.to/live/play/2555960713
-[200] 27 Twenty Seven -> https://geil.to/live/play/608774683
-[200] SKY Cinema Romance -> https://geil.to/live/play/1281264885
 [200] Sky Sport 24 -> https://geil.to/live/play/3493607131
-[200] SKY Primafila 10 -> https://geil.to/live/play/2268489342
-[200] SKY Primafila 2 -> https://geil.to/live/play/525374356
-[200] SKY Primafila 3 -> https://geil.to/live/play/573618724
-[200] Rai 1 -> https://geil.to/live/play/1225653759
-[200] SKY Atlantic -> https://geil.to/live/play/1482866609
-[200] Eurosport 1 -> https://geil.to/live/play/3448075317
-[200] Sky Sport F1 -> https://geil.to/live/play/2289038972
-[200] SKY Primafila 5 -> https://geil.to/live/play/2909818756
-[200] Sky Sport Serie A -> https://geil.to/live/play/2077387085
-[200] Sky Sport Tennis -> https://geil.to/live/play/78546677
+[200] 27 Twenty Seven -> https://geil.to/live/play/608774683
+[200] SKY Sport Moto Gp -> https://geil.to/live/play/3036316886
 [200] Canale 5 -> https://geil.to/live/play/1101559666
-[200] SKY Tg 24 -> https://geil.to/live/play/318057128
-[200] RSI LA 2 -> https://geil.to/live/play/3475299702
-[200] Discovery Channel -> https://geil.to/live/play/3554841914
-[200] History -> https://geil.to/live/play/2134724757
+[200] Sky Sport NBA -> https://geil.to/live/play/2711959620
+[200] Eurosport 1 -> https://geil.to/live/play/3448075317
+[200] SKY Primafila 1 -> https://geil.to/live/play/1492183364
+[200] Sky Sport F1 -> https://geil.to/live/play/2289038972
+[200] SKY Cinema Romance -> https://geil.to/live/play/1281264885
 [200] Sky Sport Football -> https://geil.to/live/play/1989309231
-[200] Rai 3 -> https://geil.to/live/play/1324733956
-[200] Discovery Nove -> https://geil.to/live/play/1574591400
-[200] Cartoon Network -> https://geil.to/live/play/1289777017
-[200] SKY Arte -> https://geil.to/live/play/1902695925
-[200] SKY Super Tennis -> https://geil.to/live/play/558282118
+[200] SKY Tg 24 -> https://geil.to/live/play/318057128
+[200] SKY Atlantic -> https://geil.to/live/play/1482866609
+[200] Eurosport 2 -> https://geil.to/live/play/2283887097
+[200] SKY Primafila 3 -> https://geil.to/live/play/153693434
+[200] Italia 1 -> https://geil.to/live/play/663536394
+[200] Rai 1 -> https://geil.to/live/play/1225653759
+[200] SKY Primafila 2 -> https://geil.to/live/play/525374356
 [200] SKY Primafila 6 -> https://geil.to/live/play/3939513684
-[200] 12 Tv Parma -> https://geil.to/live/play/631792369
-[200] SKY Primafila 7 -> https://geil.to/live/play/3618643172
-[200] Sky Sport MotoGP -> https://geil.to/live/play/2090703806
-[200] Eurosport 2 -> https://geil.to/live/play/2317684453
-[200] SKY Primafila Premiere 02 -> https://geil.to/live/play/991484828
-[200] Nat Geo -> https://geil.to/live/play/1735702308
-[200] SKY Primafila 9 -> https://geil.to/live/play/1753260677
+[200] SKY Primafila 10 -> https://geil.to/live/play/2268489342
+[200] Sky Sport Serie A -> https://geil.to/live/play/2077387085
+[200] Discovery -> https://geil.to/live/play/1574591400
+[200] SKY Super Tennis -> https://geil.to/live/play/558282118
+[200] RSI LA 2 -> https://geil.to/live/play/3590183307
+[200] Rai 2 -> https://geil.to/live/play/246253359
+[200] SKY Primafila 5 -> https://geil.to/live/play/2909818756
+[200] History -> https://geil.to/live/play/2134724757
+[200] Discovery Channel -> https://geil.to/live/play/3554841914
+[200] Sky Sport Tennis -> https://geil.to/live/play/78546677
 [200] Dmax -> https://geil.to/live/play/3803638765
-[200] Rai Sport -> https://geil.to/live/play/551730224
+[200] SKY Arte -> https://geil.to/live/play/1902695925
+[200] 12 Tv Parma -> https://geil.to/live/play/631792369
+[200] DAZN 3 -> https://geil.to/live/play/684360605
+[200] RSI LA 1 -> https://geil.to/live/play/2290395046
 [200] SKY Primafila 4 -> https://geil.to/live/play/2416993844
-[200] Discovery Science -> https://geil.to/live/play/3088028964
+[200] RAI Movie -> https://geil.to/live/play/2835672487
+[200] SKY Cinema Stories -> https://geil.to/live/play/2451443049
+[200] Rai Sport -> https://geil.to/live/play/551730224
