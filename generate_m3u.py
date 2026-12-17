@@ -5,14 +5,17 @@ import re
 import time
 import traceback
 import unicodedata
+import warnings
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import requests
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from playwright.sync_api import sync_playwright
+
+warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 TARGET_URL = "https://geil.to/#/channels"
 OUTPUT_FILE = "italia.m3u"
@@ -30,7 +33,7 @@ DIRETTA_SECTIONS = [
     ("Diretta.it Volley", "https://www.diretta.it/volley/", "Volleyball"),
     ("Diretta.it Basket", "https://www.diretta.it/basket/", "Basketball"),
 ]
-DIRETTA_MAX_DETAIL_LOOKUPS = 18
+DIRETTA_MAX_DETAIL_LOOKUPS = 12
 
 EXTRA_SPORT_SOURCES = [
     ("TVZoom", TVZOOM_URL),
@@ -423,6 +426,11 @@ _BADGE_CACHE: dict[str, str] = {}
 _LAST_BADGE_META: dict[str, str] = {}
 
 
+def log_step(msg: str):
+    ts = datetime.now(ROME_TZ).strftime("%H:%M:%S")
+    print(f"[{ts}] {msg}", flush=True)
+
+
 def _strip_emoji_and_accents(text: str) -> str:
     txt = str(text or "")
     txt = re.sub(r"[\U0001F1E6-\U0001F1FF\U0001F300-\U0001FAFF\u2600-\u27BF]+", " ", txt)
@@ -592,13 +600,13 @@ def _build_team_query_variants(team_name: str) -> list[str]:
     return variants[:3]
 
 
-def _search_sportsdb_once(query_name: str, preferred_sport: str = "", timeout: int = 8) -> str:
+def _search_sportsdb_once(query_name: str, preferred_sport: str = "", timeout: int = 5) -> str:
     url = f"https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t={quote(query_name)}"
-    for attempt in range(3):
+    for attempt in range(2):
         try:
             r = requests.get(url, headers=HTTP_HEADERS, timeout=timeout)
             if r.status_code in (429, 500, 502, 503, 504):
-                time.sleep(0.4 * (attempt + 1))
+                time.sleep(0.25 * (attempt + 1))
                 continue
             if r.status_code != 200:
                 return ""
@@ -625,12 +633,12 @@ def _search_sportsdb_once(query_name: str, preferred_sport: str = "", timeout: i
                 return (valid[0].get("strBadge") or valid[0].get("strTeamBadge") or "").strip()
             return ""
         except Exception:
-            if attempt < 2:
-                time.sleep(0.4 * (attempt + 1))
+            if attempt < 1:
+                time.sleep(0.25 * (attempt + 1))
     return ""
 
 
-def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeout: int = 8) -> str:
+def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeout: int = 5) -> str:
     key = f"{preferred_sport.lower()}::{team_name.lower().strip()}"
     if not team_name.strip():
         return ""
@@ -639,13 +647,11 @@ def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeou
 
     variants = _build_team_query_variants(team_name)
 
-    for idx, q_name in enumerate(variants[:2]):
+    for q_name in variants[:2]:
         badge = _search_sportsdb_once(q_name, preferred_sport=preferred_sport, timeout=timeout)
         if badge:
             _BADGE_CACHE[key] = badge
             return badge
-        if idx == 0 and len(variants) > 1:
-            time.sleep(0.35)
 
     fallback_queries = variants[2:] if len(variants) > 2 else variants[:1]
     for q_name in fallback_queries:
@@ -665,11 +671,11 @@ def _slug(name: str) -> str:
 def _download_badge_image(url: str, size: int = 460) -> Image.Image | None:
     if not url:
         return None
-    for attempt in range(3):
+    for attempt in range(2):
         try:
-            r = requests.get(url, headers=HTTP_HEADERS, timeout=10)
+            r = requests.get(url, headers=HTTP_HEADERS, timeout=6)
             if r.status_code in (429, 500, 502, 503, 504):
-                time.sleep(0.4 * (attempt + 1))
+                time.sleep(0.25 * (attempt + 1))
                 continue
             if r.status_code != 200 or not r.content:
                 return None
@@ -680,8 +686,8 @@ def _download_badge_image(url: str, size: int = 460) -> Image.Image | None:
             img.thumbnail((size, size), Image.Resampling.LANCZOS)
             return img
         except Exception:
-            if attempt < 2:
-                time.sleep(0.4 * (attempt + 1))
+            if attempt < 1:
+                time.sleep(0.25 * (attempt + 1))
     return None
 
 
@@ -1133,7 +1139,7 @@ def load_logos_map() -> dict:
 
     for xml_url in OPEN_EPG_URLS:
         try:
-            r = requests.get(xml_url, headers=HTTP_HEADERS, timeout=15)
+            r = requests.get(xml_url, headers=HTTP_HEADERS, timeout=8)
             if r.status_code != 200 or not r.content:
                 continue
             root = ET.fromstring(r.content)
@@ -1240,27 +1246,33 @@ def extract_tv_channels(raw_text: str) -> list[str]:
     return found
 
 
-def fetch_html_with_fallback(url: str, browser=None) -> tuple[int, str]:
+def fetch_html_with_fallback(url: str, browser=None, use_browser_fallback: bool = True) -> tuple[int, str]:
     try:
-        r = requests.get(url, headers=HTTP_HEADERS, timeout=20)
+        r = requests.get(url, headers=HTTP_HEADERS, timeout=8)
         if r.status_code == 200 and r.text:
             return 200, r.text
         status = r.status_code
     except Exception:
         status = 0
 
-    if browser is not None:
+    if use_browser_fallback and browser is not None:
+        pg = None
         try:
             pg = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
-            resp = pg.goto(url, wait_until="domcontentloaded", timeout=25000)
-            pg.wait_for_timeout(2000)
+            resp = pg.goto(url, wait_until="domcontentloaded", timeout=12000)
+            pg.wait_for_timeout(1200)
             html = pg.content()
             st = resp.status if resp else 200
-            pg.close()
             if st < 400 and html:
                 return st, html
         except Exception:
             pass
+        finally:
+            if pg is not None:
+                try:
+                    pg.close()
+                except Exception:
+                    pass
 
     return status, ""
 
@@ -1297,10 +1309,12 @@ def fetch_diretta_section_events(
         return events
 
     detail_urls_checked = 0
+    pg = None
+    d_page = None
     try:
         pg = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
-        resp = pg.goto(section_url, wait_until="domcontentloaded", timeout=30000)
-        pg.wait_for_timeout(3500)
+        resp = pg.goto(section_url, wait_until="domcontentloaded", timeout=15000)
+        pg.wait_for_timeout(2000)
         st = resp.status if resp else 200
 
         cards = pg.evaluate("""() => {
@@ -1376,11 +1390,11 @@ def fetch_diretta_section_events(
             if cand["href"] and detail_urls_checked < DIRETTA_MAX_DETAIL_LOOKUPS:
                 detail_urls_checked += 1
                 try:
-                    d_page = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
-                    d_page.goto(cand["href"], wait_until="domcontentloaded", timeout=20000)
-                    d_page.wait_for_timeout(1800)
+                    if d_page is None:
+                        d_page = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
+                    d_page.goto(cand["href"], wait_until="domcontentloaded", timeout=10000)
+                    d_page.wait_for_timeout(900)
                     d_html = d_page.content()
-                    d_page.close()
                     tv_chs = _extract_diretta_tv_from_detail_html(d_html)
                     for ch in tv_chs:
                         events.append({
@@ -1394,19 +1408,25 @@ def fetch_diretta_section_events(
                 except Exception:
                     pass
 
-        pg.close()
         schedule_logs.append(
             f"[{source_name.upper()}] HTTP {st} (schede={len(candidate_items)}, dettaglio={detail_urls_checked}, eventi_tv={len(events)})"
         )
     except Exception as e:
         schedule_logs.append(f"[{source_name.upper()}] ERRORE: {e}")
+    finally:
+        for page_obj in (d_page, pg):
+            if page_obj is not None:
+                try:
+                    page_obj.close()
+                except Exception:
+                    pass
 
     return events
 
 
 def fetch_oasport_events(now_rome: datetime, schedule_logs: list, browser=None) -> list:
     events = []
-    status, xml_text = fetch_html_with_fallback(OASPORT_RSS_URL, browser=browser)
+    status, xml_text = fetch_html_with_fallback(OASPORT_RSS_URL, browser=browser, use_browser_fallback=False)
     if not xml_text:
         schedule_logs.append(f"[OA SPORT] {OASPORT_RSS_URL} -> HTTP {status} (eventi=0)")
         return events
@@ -1547,7 +1567,7 @@ def parse_italian_article_schedule(html: str, source_name: str, now_rome: dateti
 
 
 def fetch_extra_sport_source(source_name: str, base_url: str, now_rome: datetime, schedule_logs: list, browser=None) -> list:
-    status, html = fetch_html_with_fallback(base_url, browser=browser)
+    status, html = fetch_html_with_fallback(base_url, browser=browser, use_browser_fallback=False)
     if not html:
         schedule_logs.append(f"[{source_name.upper()}] HTTP {status} (eventi=0)")
         return []
@@ -1560,14 +1580,14 @@ def fetch_extra_sport_source(source_name: str, base_url: str, now_rome: datetime
     try:
         soup = BeautifulSoup(html, "html.parser")
         today_keywords = ("oggi", "stasera", "diretta", "palinsesto", "guida tv", "programma")
-        for a in soup.find_all("a", href=True):
+        for a in soup.find_all("a", href=True)[:25]:
             txt = clean(a.get_text(" ", strip=True))
             href = a["href"].strip()
             if not href or href.startswith("#") or "javascript:" in href.lower():
                 continue
             if any(k in txt.lower() for k in today_keywords) and detect_heading_day_status(txt, now_rome) != "other":
                 art_url = urljoin(base_url, href)
-                st_art, html_art = fetch_html_with_fallback(art_url, browser=browser)
+                st_art, html_art = fetch_html_with_fallback(art_url, browser=browser, use_browser_fallback=False)
                 if html_art:
                     art_events = parse_italian_article_schedule(html_art, source_name, now_rome)
                     if art_events:
@@ -1582,9 +1602,11 @@ def fetch_extra_sport_source(source_name: str, base_url: str, now_rome: datetime
 
 def fetch_today_sports_events(now_rome: datetime, schedule_logs: list, browser=None) -> list:
     events = []
+    log_step("Palinsesto: OA Sport")
     events.extend(fetch_oasport_events(now_rome, schedule_logs, browser=browser))
 
-    st_sc, html_sc = fetch_html_with_fallback(SUPERSCOMMESSE_URL, browser=browser)
+    log_step("Palinsesto: Superscommesse")
+    st_sc, html_sc = fetch_html_with_fallback(SUPERSCOMMESSE_URL, browser=browser, use_browser_fallback=False)
     if html_sc:
         sc_events = parse_italian_article_schedule(html_sc, "Superscommesse", now_rome)
         events.extend(sc_events)
@@ -1592,7 +1614,8 @@ def fetch_today_sports_events(now_rome: datetime, schedule_logs: list, browser=N
     else:
         schedule_logs.append(f"[SUPERSCOMMESSE] HTTP {st_sc} (eventi=0)")
 
-    st_goal, html_goal = fetch_html_with_fallback(GOAL_IT_URL, browser=browser)
+    log_step("Palinsesto: Goal.com IT")
+    st_goal, html_goal = fetch_html_with_fallback(GOAL_IT_URL, browser=browser, use_browser_fallback=False)
     if html_goal:
         goal_events = parse_italian_article_schedule(html_goal, "Goal.com IT", now_rome)
         events.extend(goal_events)
@@ -1601,9 +1624,11 @@ def fetch_today_sports_events(now_rome: datetime, schedule_logs: list, browser=N
         schedule_logs.append(f"[GOAL.COM IT] HTTP {st_goal} (eventi=0)")
 
     for src_name, src_url in EXTRA_SPORT_SOURCES:
+        log_step(f"Palinsesto: {src_name}")
         events.extend(fetch_extra_sport_source(src_name, src_url, now_rome, schedule_logs, browser=browser))
 
     for dir_name, dir_url, dir_sport in DIRETTA_SECTIONS:
+        log_step(f"Palinsesto: {dir_name}")
         events.extend(fetch_diretta_section_events(dir_name, dir_url, dir_sport, now_rome, schedule_logs, browser=browser))
 
     deduped = []
@@ -1755,7 +1780,9 @@ def main():
     no_more_data = False
     today_events = []
 
+    log_step("Caricamento loghi EPG...")
     logos_map = load_logos_map()
+    log_step(f"Loghi caricati: {len(logos_map)}")
 
     def add_channels(batch: list, source_tag: str) -> tuple[int, int]:
         nonlocal raw_count
@@ -1820,13 +1847,16 @@ def main():
         else:
             no_more_data = True
 
+    browser = None
     try:
         with sync_playwright() as p:
+            log_step("Avvio Chromium Playwright...")
             browser = p.chromium.launch(
                 headless=True,
                 args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-blink-features=AutomationControlled"],
             )
             page = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
+            page.set_default_timeout(15000)
 
             def on_resp(res):
                 if is_it_url(res.url):
@@ -1838,19 +1868,20 @@ def main():
                         errors.append(f"JSON parse: {e}")
 
             page.on("response", on_resp)
-            page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=45000)
-            page.wait_for_timeout(4000)
+            log_step(f"Apertura {TARGET_URL}...")
+            page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=25000)
+            page.wait_for_timeout(2000)
 
             selects = page.locator("select")
             for i in range(selects.count()):
                 sel = selects.nth(i)
                 if "Italy" in sel.inner_text():
                     sel.select_option(label="Italy")
-                    page.wait_for_timeout(3000)
+                    page.wait_for_timeout(1500)
                     break
 
             idle_scrolls = 0
-            for _ in range(30):
+            for _ in range(14):
                 if no_more_data or (api_total is not None and len(unique) >= api_total):
                     break
                 before_scroll = len(unique)
@@ -1868,11 +1899,11 @@ def main():
                     return bottomReached;
                 }""")
                 page.keyboard.press("End")
-                page.wait_for_timeout(1200)
+                page.wait_for_timeout(700)
 
                 if len(unique) == before_scroll:
                     idle_scrolls += 1
-                    if at_bottom and idle_scrolls >= 2:
+                    if at_bottom or idle_scrolls >= 2:
                         break
                 else:
                     idle_scrolls = 0
@@ -1887,7 +1918,7 @@ def main():
                     process_payload("FETCH", base_url, raw)
 
             steps = 0
-            while pending_cursors and not no_more_data and steps < 30:
+            while pending_cursors and not no_more_data and steps < 15:
                 if api_total is not None and len(unique) >= api_total:
                     break
                 cur = pending_cursors.pop(0)
@@ -1903,11 +1934,18 @@ def main():
                     break
                 process_payload(f"CURSOR={cur}", next_url, raw)
 
+            log_step(f"Canali Vavoo raccolti: {len(unique)}. Avvio raccolta palinsesti sportivi...")
             today_events = fetch_today_sports_events(now_rome, schedule_logs, browser=browser)
-            browser.close()
     except Exception:
         errors.append(traceback.format_exc())
+    finally:
+        if browser is not None:
+            try:
+                browser.close()
+            except Exception:
+                pass
 
+    log_step(f"Eventi sportivi oggi: {len(today_events)}. Generazione picon e file {OUTPUT_FILE}...")
     vavoo_lookup = build_vavoo_lookup(unique)
     live_sport_entries, seen_live_slots, grouped_matches = [], set(), {}
 
@@ -2025,6 +2063,7 @@ def main():
 
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
         f.write(nl.join(dbg) + nl)
+    log_step("Completato.")
 
 
 if __name__ == "__main__":
