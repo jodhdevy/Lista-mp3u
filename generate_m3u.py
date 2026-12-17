@@ -54,7 +54,7 @@ DIRETTA_EXTRA_SPORT_PATHS = [
     "/freccette/",
 ]
 
-MAX_DIRETTA_DETAIL_PAGES = 30
+MAX_DIRETTA_DETAIL_PAGES = 15
 
 EXTRA_SPORT_SOURCES = [
     ("TVZoom", TVZOOM_URL),
@@ -418,6 +418,11 @@ NON_MATCH_EVENT_REGEX = re.compile(
     re.I,
 )
 
+PROSE_START_REGEX = re.compile(
+    r"^(?:e|ed|ma|per|che|dove|quando|se|con|tra|fra|mentre|inoltre|quindi|cosi|così|cioè|cioe|anche|oppure|ovvero|dopo|prima|durante|spesso|solitamente|infatti|pertanto|tuttavia|nonostante|soprattutto|specie|chi|cui|il\s+quale|la\s+quale|i\s+quali|le\s+quali|un|uno|una|del|della|dei|degli|delle|nel|nella|nei|negli|nelle|sul|sulla|sui|sugli|sulle|al|alla|ai|agli|alle|dal|dalla|dai|dagli|dalle)\b",
+    re.I,
+)
+
 ITALIAN_MONTHS = {
     "gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4,
     "maggio": 5, "giugno": 6, "luglio": 7, "agosto": 8,
@@ -473,6 +478,22 @@ def _strip_emoji_and_accents(text: str) -> str:
     txt = re.sub(r"[\U0001F1E6-\U0001F1FF\U0001F300-\U0001FAFF\u2600-\u27BF]+", " ", txt)
     txt = unicodedata.normalize("NFKD", txt).encode("ascii", "ignore").decode("ascii")
     return txt
+
+
+def is_valid_event_title(title: str) -> bool:
+    t = re.sub(r"\s+", " ", str(title or "")).strip()
+    if len(t) < 4 or len(t) > 95:
+        return False
+    if "—" in t or " – " in t and len(t) > 65:
+        return False
+    if re.search(r"[.;!?]{2,}|[.!?]\s+[A-ZÀ-Ú]", t):
+        return False
+    if PROSE_START_REGEX.match(t) and not extract_teams(t):
+        return False
+    words = t.split()
+    if len(words) > 14 and not extract_teams(t):
+        return False
+    return True
 
 
 def strip_broadcast_tail(text: str) -> str:
@@ -1471,7 +1492,7 @@ def fetch_diretta_events_and_tv(
                         parts_l = [l for l in lines if not re.match(r"^\d{1,2}[:.]\d{2}$", l) and len(l) >= 3]
                         title_cand = sanitize_event_text(" - ".join(parts_l[:2]))
 
-                    if len(title_cand) < 4:
+                    if not is_valid_event_title(title_cand):
                         continue
 
                     teams = extract_teams(title_cand)
@@ -1480,7 +1501,7 @@ def fetch_diretta_events_and_tv(
                         priority += 2
                         if dt_rome and 17 <= dt_rome.hour <= 23:
                             priority += 2
-                    if path in DIRETTA_EXTRA_SPORT_PATHS:
+                    if path in DIRETTA_MAIN_SPORT_PATHS:
                         priority += 1
                     if teams:
                         priority += 2
@@ -1540,10 +1561,12 @@ def fetch_diretta_events_and_tv(
                 bread_txt = clean(detail_info.get("bread") or "")
                 h1_txt = sanitize_event_text(detail_info.get("h1") or "")
                 enriched_title = cand["title"]
-                if h1_txt and len(h1_txt) >= 5 and ("-" in h1_txt or "vs" in h1_txt.lower() or len(enriched_title) < 6):
+                if h1_txt and is_valid_event_title(h1_txt) and ("-" in h1_txt or "vs" in h1_txt.lower() or len(enriched_title) < 6):
                     enriched_title = h1_txt
                 if bread_txt and bread_txt.lower() not in enriched_title.lower() and len(bread_txt) <= 45:
-                    enriched_title = f"{enriched_title} ({bread_txt})"
+                    cand_with_bread = f"{enriched_title} ({bread_txt})"
+                    if is_valid_event_title(cand_with_bread):
+                        enriched_title = cand_with_bread
 
                 matched_tv_details += 1
                 for ch in chs:
@@ -1609,7 +1632,7 @@ def _extract_events_from_text_and_tables(html: str, source_name: str, now_rome: 
             match_candidates = [c for c in other_cols if not extract_tv_channels(c)]
             raw_title = match_candidates[0] if match_candidates else BROADCAST_TAIL_REGEX.sub("", joined_other)
             ev_title = sanitize_event_text(raw_title)
-            if ev_title and len(ev_title) >= 3:
+            if is_valid_event_title(ev_title):
                 for ch in chs:
                     events.append({
                         "time": hhmm, "dt": dt_rome, "title": ev_title,
@@ -1626,7 +1649,7 @@ def _extract_events_from_text_and_tables(html: str, source_name: str, now_rome: 
                 current_day_status = line_day_st
                 continue
 
-            if current_day_status == "other" or len(txt) < 8 or len(txt) > 350:
+            if current_day_status == "other" or len(txt) < 8 or len(txt) > 260:
                 continue
 
             m_time = re.search(r"\b(\d{1,2}[:.]\d{2})\b", txt)
@@ -1654,7 +1677,7 @@ def _extract_events_from_text_and_tables(html: str, source_name: str, now_rome: 
                 )[0]
                 ev_title = sanitize_event_text(ev_title)
 
-            if ev_title and len(ev_title) >= 3:
+            if is_valid_event_title(ev_title):
                 for ch in channels:
                     events.append({
                         "time": hhmm, "dt": dt_rome, "title": ev_title,
@@ -1785,6 +1808,8 @@ def fetch_today_sports_events(
     deduped = []
     seen_ev = set()
     for ev in events:
+        if not is_valid_event_title(ev["title"]):
+            continue
         teams = extract_teams(ev["title"])
         if teams:
             t_pair = tuple(sorted([normalize_team_key(teams[0]), normalize_team_key(teams[1])]))
