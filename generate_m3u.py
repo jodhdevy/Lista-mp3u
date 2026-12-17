@@ -2,6 +2,7 @@ import io
 import json
 import os
 import re
+import time
 import traceback
 import unicodedata
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urlsplit, urlunsplit
@@ -404,6 +405,7 @@ BRACKET_SUFFIX_REGEX = re.compile(r"\s*\[[^\]]*\]\s*")
 STREAM_META_TAIL_REGEX = re.compile(r"\s*[–-]\s*diretta\b.*$", re.I)
 
 _BADGE_CACHE: dict[str, str] = {}
+_LAST_BADGE_META: dict[str, str] = {}
 
 
 def _strip_emoji_and_accents(text: str) -> str:
@@ -545,18 +547,48 @@ def extract_teams(event_title: str) -> tuple[str, str] | None:
     return team_a, team_b
 
 
-def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeout: int = 8) -> str:
-    key = f"{preferred_sport.lower()}::{team_name.lower().strip()}"
-    if not team_name.strip():
-        return ""
-    if key in _BADGE_CACHE:
-        return _BADGE_CACHE[key]
+def _build_team_query_variants(team_name: str) -> list[str]:
+    base = re.sub(r"\s+", " ", str(team_name or "").strip())
+    low = base.lower()
+    variants = []
 
-    query_name = TEAM_ALIASES.get(team_name.lower().strip(), team_name)
+    def _add(v: str):
+        vv = re.sub(r"\s+", " ", (v or "").strip())
+        if len(vv) >= 2 and vv.lower() not in {x.lower() for x in variants}:
+            variants.append(vv)
+
+    if low in TEAM_ALIASES:
+        _add(TEAM_ALIASES[low])
+    _add(base)
+
+    # Variante 2: rimuove parole generiche di città o categoria
+    stripped = re.sub(
+        r"\b(?:citta|city|united|club|sporting|basket|volley|calcio|atene|belgrado|lisbona|monaco|milano|roma|torino|venezia)\b",
+        " ",
+        base,
+        flags=re.I,
+    )
+    _add(stripped)
+
+    # Variante 3: prima parola significativa se il nome ha più parole
+    words = [w for w in re.sub(r"[^A-Za-z0-9 ]", " ", base).split() if len(w) >= 3]
+    if len(words) >= 2:
+        _add(words[0])
+        _add(" ".join(words[:2]))
+
+    return variants[:3]
+
+
+def _search_sportsdb_once(query_name: str, preferred_sport: str = "", timeout: int = 8) -> str:
     url = f"https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t={quote(query_name)}"
-    try:
-        r = requests.get(url, headers=HTTP_HEADERS, timeout=timeout)
-        if r.status_code == 200:
+    for attempt in range(3):
+        try:
+            r = requests.get(url, headers=HTTP_HEADERS, timeout=timeout)
+            if r.status_code in (429, 500, 502, 503, 504):
+                time.sleep(0.4 * (attempt + 1))
+                continue
+            if r.status_code != 200:
+                return ""
             data = r.json() or {}
             teams = data.get("teams") or []
 
@@ -565,7 +597,7 @@ def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeou
                 gender = (item.get("strGender") or "").lower()
                 country = (item.get("strCountry") or "").lower()
                 name = (item.get("strTeam") or "").lower()
-                is_pref_sport = 1 if sport == preferred_sport.lower() else 0
+                is_pref_sport = 1 if (preferred_sport and sport == preferred_sport.lower()) else 0
                 is_male = 1 if gender == "male" else 0
                 is_italy = 1 if country == "italy" else 0
                 exact_match = 1 if name == query_name.lower() else 0
@@ -577,11 +609,39 @@ def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeou
             ]
             if valid:
                 valid.sort(key=_score_team, reverse=True)
-                badge = (valid[0].get("strBadge") or valid[0].get("strTeamBadge") or "").strip()
-                _BADGE_CACHE[key] = badge
-                return badge
-    except Exception:
-        pass
+                return (valid[0].get("strBadge") or valid[0].get("strTeamBadge") or "").strip()
+            return ""
+        except Exception:
+            if attempt < 2:
+                time.sleep(0.4 * (attempt + 1))
+    return ""
+
+
+def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeout: int = 8) -> str:
+    key = f"{preferred_sport.lower()}::{team_name.lower().strip()}"
+    if not team_name.strip():
+        return ""
+    if key in _BADGE_CACHE:
+        return _BADGE_CACHE[key]
+
+    variants = _build_team_query_variants(team_name)
+
+    # Tentativo 1 & 2: varianti del nome con lo sport preferito
+    for idx, q_name in enumerate(variants[:2]):
+        badge = _search_sportsdb_once(q_name, preferred_sport=preferred_sport, timeout=timeout)
+        if badge:
+            _BADGE_CACHE[key] = badge
+            return badge
+        if idx == 0 and len(variants) > 1:
+            time.sleep(0.35)
+
+    # Tentativo 3: variante aggiuntiva o ricerca libera senza vincolo stretto di sport
+    fallback_queries = variants[2:] if len(variants) > 2 else variants[:1]
+    for q_name in fallback_queries:
+        badge = _search_sportsdb_once(q_name, preferred_sport="", timeout=timeout)
+        if badge:
+            _BADGE_CACHE[key] = badge
+            return badge
 
     _BADGE_CACHE[key] = ""
     return ""
@@ -592,18 +652,26 @@ def _slug(name: str) -> str:
 
 
 def _download_badge_image(url: str, size: int = 460) -> Image.Image | None:
-    try:
-        r = requests.get(url, headers=HTTP_HEADERS, timeout=10)
-        if r.status_code != 200 or not r.content:
-            return None
-        img = Image.open(io.BytesIO(r.content)).convert("RGBA")
-        bbox = img.getbbox()
-        if bbox:
-            img = img.crop(bbox)
-        img.thumbnail((size, size), Image.Resampling.LANCZOS)
-        return img
-    except Exception:
+    if not url:
         return None
+    for attempt in range(3):
+        try:
+            r = requests.get(url, headers=HTTP_HEADERS, timeout=10)
+            if r.status_code in (429, 500, 502, 503, 504):
+                time.sleep(0.4 * (attempt + 1))
+                continue
+            if r.status_code != 200 or not r.content:
+                return None
+            img = Image.open(io.BytesIO(r.content)).convert("RGBA")
+            bbox = img.getbbox()
+            if bbox:
+                img = img.crop(bbox)
+            img.thumbnail((size, size), Image.Resampling.LANCZOS)
+            return img
+        except Exception:
+            if attempt < 2:
+                time.sleep(0.4 * (attempt + 1))
+    return None
 
 
 def _make_monogram_badge(team_name: str, color: tuple[int, int, int], size: int = 380) -> Image.Image:
@@ -909,6 +977,7 @@ def get_event_logo(event_title: str, channel_name: str = "", time_str: str = "",
         public_url = f"{REPO_RAW_BASE}/{filename}"
 
         if os.path.exists(local_path):
+            _LAST_BADGE_META[filename] = f"CACHE:{team_a}={_BADGE_CACHE.get(f'{theme[\"sport\"].lower()}::{team_a.lower()}', 'cached')}, {team_b}={_BADGE_CACHE.get(f'{theme[\"sport\"].lower()}::{team_b.lower()}', 'cached')}"
             return public_url
 
         badge_a = fetch_team_badge_url(team_a, preferred_sport=theme["sport"])
@@ -917,10 +986,15 @@ def get_event_logo(event_title: str, channel_name: str = "", time_str: str = "",
         img_a = _download_badge_image(badge_a, size=460) if badge_a else None
         img_b = _download_badge_image(badge_b, size=460) if badge_b else None
 
+        src_a = "badge" if img_a is not None else "monogram"
+        src_b = "badge" if img_b is not None else "monogram"
+
         if img_a is None:
             img_a = _make_monogram_badge(team_a, theme["top_color"], size=360)
         if img_b is None:
             img_b = _make_monogram_badge(team_b, theme["bottom_color"], size=360)
+
+        _LAST_BADGE_META[filename] = f"{team_a}:{src_a} | {team_b}:{src_b}"
 
         if _build_picon_image(img_a, img_b, time_str, theme, local_path):
             return public_url
@@ -928,6 +1002,7 @@ def get_event_logo(event_title: str, channel_name: str = "", time_str: str = "",
     filename = f"picon_event_{_slug(theme['title'])}_{_slug(time_str or 'live')}.png"
     local_path = os.path.join(LOGOS_DIR, filename)
     public_url = f"{REPO_RAW_BASE}/{filename}"
+    _LAST_BADGE_META[filename] = f"SINGLE_EVENT:{theme['title']}"
 
     if os.path.exists(local_path) or _build_single_event_picon(time_str, theme, local_path):
         return public_url
@@ -1648,10 +1723,18 @@ def main():
                 time_str=ev["time"],
                 fallback_logo=channel_logo,
             )
+            fname = logo_url.rsplit("/", 1)[-1] if logo_url else ""
+            badge_info = _LAST_BADGE_META.get(fname, "")
 
             dt = ev.get("dt")
             sort_key = (dt.hour + 24 if dt.hour < 3 else dt.hour, dt.minute, label.lower()) if dt else (99, 99, label.lower())
-            live_sport_entries.append({"sort_key": sort_key, "name": label, "logo": logo_url, "url": vch["url"]})
+            live_sport_entries.append({
+                "sort_key": sort_key,
+                "name": label,
+                "logo": logo_url,
+                "url": vch["url"],
+                "badge_info": badge_info,
+            })
 
     live_sport_entries.sort(key=lambda x: x["sort_key"])
 
@@ -1678,7 +1761,10 @@ def main():
         dbg.append(f"TOTALE DICHIARATO DAL SITO/API: {api_total}")
     dbg += ["--- FONTI PALINSESTO SPORT ---"] + (schedule_logs or ["Nessun log palinsesto"])
     dbg += ["--- EVENTI LIVE VAVOO (OGGI) ---"]
-    dbg += [f"  - {e['name']} [LOGO: {e['logo'] or 'NO'}] -> {e['url']}" for e in live_sport_entries] or ["  Nessun evento sportivo abbinato"]
+    dbg += [
+        f"  - {e['name']} [LOGO: {e['logo'] or 'NO'}] ({e['badge_info']}) -> {e['url']}"
+        for e in live_sport_entries
+    ] or ["  Nessun evento sportivo abbinato"]
     dbg += ["--- ENDPOINT ---"] + logs
     dbg += ["--- DOPPIONI RIMOSSI (primi 50) ---"] + (duplicates_log or ["Nessun doppione trovato"])
     if errors:
