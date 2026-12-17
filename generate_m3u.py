@@ -29,6 +29,8 @@ MAX_STREAMS_PER_EVENT = 4
 
 OASPORT_RSS_URL = "https://www.oasport.it/tag/sport-in-tv-oggi/feed/"
 SUPERSCOMMESSE_URL = "https://www.superscommesse.it/notizie/calcio_in_tv_oggi___le_partite_in_diretta_stasera-2323.html"
+GOAL_HOME_URL = "https://www.goal.com/it"
+GOAL_LIVE_SCORES_URL = "https://www.goal.com/it/risultati-in-diretta"
 GOAL_IT_URL = "https://www.goal.com/it/notizie/guida-tv-dove-vedere-tutto-il-calcio-in-diretta-e-streaming/1674frahvw8qt1nojf0cwjwlzr"
 TVZOOM_URL = "https://www.tvzoom.it/partite-oggi-in-tv/"
 DIGITAL_NEWS_SKY_URL = "https://www.digital-news.it/news/sky-italia/"
@@ -58,6 +60,7 @@ DIRETTA_EXTRA_SPORT_PATHS = [
 ]
 
 MAX_DIRETTA_DETAIL_PAGES = 15
+MAX_GOAL_POPUP_CLICKS = 25
 
 EXTRA_SPORT_SOURCES = [
     ("TVZoom", TVZOOM_URL),
@@ -75,6 +78,16 @@ LOGOS_DIR = "logos_eventi"
 REPO_RAW_BASE = "https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi"
 
 ROME_TZ = ZoneInfo("Europe/Rome")
+
+# Ordine prioritario delle categorie nell'M3U: Calcio Live sempre per primo
+CATEGORY_PRIORITY_ORDER = [
+    "Calcio Live",
+    "Volley Live",
+    "Basket Live",
+    "Tennis Live",
+    "Sport Invernali & Motori",
+    "Altri Sport Live",
+]
 
 HTTP_HEADERS = {
     "User-Agent": (
@@ -114,10 +127,12 @@ TEAM_ALIASES = {
     "monza": "AC Monza",
     "lecce": "US Lecce",
     "parma": "Parma",
+    "sassuolo": "Sassuolo",
     "como": "Como 1907",
     "venezia": "Venezia",
     "palermo": "Palermo",
     "bari": "Bari",
+    "frosinone": "Frosinone",
     "samp": "Sampdoria",
 
     # Calcio - Europa & Estero
@@ -135,6 +150,8 @@ TEAM_ALIASES = {
     "real avila": "Real Avila",
     "siviglia": "Sevilla",
     "atletico madrid": "Atletico Madrid",
+    "athletic bilbao": "Athletic Bilbao",
+    "granada": "Granada",
     "psg": "Paris Saint-Germain",
     "psg w": "Paris Saint-Germain Feminines",
     "paris saint germain": "Paris Saint-Germain",
@@ -172,10 +189,14 @@ TEAM_ALIASES = {
     "chelsea": "Chelsea",
     "tottenham": "Tottenham Hotspur",
     "brighton": "Brighton & Hove Albion",
+    "brighton hove albion": "Brighton & Hove Albion",
     "newcastle": "Newcastle United",
     "aston villa": "Aston Villa",
     "west ham": "West Ham United",
+    "everton": "Everton",
+    "fleetwood town": "Fleetwood Town",
     "cadice": "Cadiz",
+    "cadiz": "Cadiz",
     "sporting gijon": "Sporting Gijon",
     "mjallby": "Mjallby AIF",
     "castellon": "CD Castellon",
@@ -397,7 +418,7 @@ ITALIAN_CHANNEL_TOKENS = (
     "sky sport 251", "sky sport 252", "sky sport 253", "sky sport 254",
     "sky sport 255", "sky sport 256", "sky sport 257", "sky sport 258",
     "sky sport 259", "sky sport",
-    "now tv", "zona dazn", "dazn 1", "dazn 2", "dazn",
+    "now tv", "now", "zona dazn", "dazn italia", "dazn 1", "dazn 2", "dazn",
     "eurosport1", "eurosport2", "eurosport 1", "eurosport 2",
     "rai sport", "rai 1", "rai 2", "rai 3", "rai1", "rai2", "rai3",
     "canale 5", "italia 1", "mediaset 1", "italia 2", "rete 4", "20 mediaset",
@@ -412,7 +433,7 @@ CHANNEL_EXTRACT_REGEX = re.compile(
 )
 
 BROADCAST_TAIL_REGEX = re.compile(
-    r"\s*(?:\b(?:sky\s+sport(?:\s+(?:uno|calcio|max|arena|f1|motogp|tennis|nba|basket|golf|24|mix|collection|action|football|serie\s+a|4k|25\d|now(?:\s+di\s+norma)?))?|sky\s+go\s+italia|now\s+tv|zona\s+dazn|dazn\s*\d*|eurosport\s*\d*|rai\s+sport|rai\s*[123]|canale\s*5|italia\s*[12]|rete\s*4|tv8|nove|cielo|supertennis|sportitalia|solo\s*calcio)\b.*)$",
+    r"\s*(?:\b(?:sky\s+sport(?:\s+(?:uno|calcio|max|arena|f1|motogp|tennis|nba|basket|golf|24|mix|collection|action|football|serie\s+a|4k|25\d|now(?:\s+di\s+norma)?))?|sky\s+go\s+italia|now\s+tv|now|zona\s+dazn|dazn\s+italia|dazn\s*\d*|eurosport\s*\d*|rai\s+sport|rai\s*[123]|canale\s*5|italia\s*[12]|rete\s*4|tv8|nove|cielo|supertennis|sportitalia|solo\s*calcio)\b.*)$",
     re.I,
 )
 
@@ -430,6 +451,9 @@ ITALIAN_MONTHS = {
     "gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4,
     "maggio": 5, "giugno": 6, "luglio": 7, "agosto": 8,
     "settembre": 9, "ottobre": 10, "novembre": 11, "dicembre": 12,
+    "gen": 1, "feb": 2, "mar": 3, "apr": 4,
+    "mag": 5, "giu": 6, "lug": 7, "ago": 8,
+    "set": 9, "ott": 10, "nov": 11, "dic": 12,
 }
 
 WEEKDAY_NAMES = (
@@ -454,7 +478,7 @@ CANONICAL_DISPLAY_NAMES = {
     "sky sport mix": "Sky Sport Mix", "sky sport collection": "Sky Sport Collection",
     "sky sport action": "Sky Sport Action", "sky sport football": "Sky Sport Football",
     "sky sport serie a": "Sky Sport Serie A", "sky sport 4k": "Sky Sport 4K",
-    "sky go italia": "Sky Go", "now tv": "NOW TV",
+    "sky go italia": "Sky Go", "now tv": "NOW TV", "now": "NOW TV",
     "rsi la 1": "RSI LA 1", "rsi la 2": "RSI LA 2",
 }
 
@@ -581,7 +605,7 @@ def detect_sport_category(event_title: str, channel_name: str = "") -> str:
         w in low
         for w in (
             "calcio", "serie a", "serie b", "champions", "europa league", "conference league",
-            "coppa italia", "copa del rey", "premier league", "bundesliga", "liga", "ligue 1",
+            "coppa italia", "copa del rey", "efl cup", "premier league", "bundesliga", "liga", "ligue 1",
             "calcio femminile", "solocalcio", "solo calcio",
         )
     ):
@@ -1206,6 +1230,8 @@ def normalize_channel_key(name: str) -> str:
     txt = re.sub(r"\bsuper\s+tennis\b", "supertennis", txt)
     txt = re.sub(r"\bsport\s+italia\b", "sportitalia", txt)
     txt = re.sub(r"\bzona\s+dazn\b", "dazn 1", txt)
+    txt = re.sub(r"\bdazn\s+italia\b", "dazn 1", txt)
+    txt = re.sub(r"\bnow\s+tv\b|\bnow\b", "now tv", txt)
     txt = re.sub(r"\bsky\s+sports?\b", "sky sport", txt)
     txt = re.sub(r"\bsky\s+(?:sport\s+)?calcio\s*1?\b", "sky sport calcio", txt)
     txt = re.sub(r"\bsky\s+sport\s+1\b", "sky sport uno", txt)
@@ -1429,16 +1455,260 @@ def fetch_html_with_fallback(url: str, browser=None, use_browser_fallback: bool 
     return status, ""
 
 
-def _dismiss_diretta_consent(pg):
-    for label in ("Accetto", "Accetta tutto", "Accetta tutti", "Agree", "Accept all", "OK"):
+def _dismiss_cookie_banner(pg):
+    for label in (
+        "Accetto", "Accetta tutto", "Accetta tutti", "Accetta e chiudi",
+        "Agree", "Accept all", "I agree", "OK", "Chiudi",
+    ):
         try:
             btn = pg.get_by_role("button", name=re.compile(rf"^{re.escape(label)}$", re.I)).first
-            if btn.is_visible(timeout=600):
-                btn.click(timeout=1200)
-                pg.wait_for_timeout(400)
+            if btn.is_visible(timeout=500):
+                btn.click(timeout=1000)
+                pg.wait_for_timeout(350)
                 return
         except Exception:
             pass
+
+
+def _parse_goal_cards_from_dom(pg, now_rome: datetime, default_comp: str = "Calcio", click_popups: bool = False) -> list:
+    events = []
+    popups_clicked = 0
+
+    # Seleziona il tab di oggi se presente in Risultati in diretta (es. "Oggi 17 dic")
+    try:
+        today_num = str(now_rome.day)
+        day_tabs = pg.locator("button, a, [role='tab'], [class*='day'], [class*='date']")
+        for i in range(min(day_tabs.count(), 25)):
+            el = day_tabs.nth(i)
+            txt = clean(el.inner_text(timeout=400))
+            if re.search(rf"\boggi\b|\b{today_num}\s+(?:gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)\b", txt, re.I):
+                try:
+                    el.click(timeout=800)
+                    pg.wait_for_timeout(600)
+                    break
+                except Exception:
+                    pass
+    except Exception:
+        pass
+
+    for _ in range(5):
+        pg.evaluate("window.scrollBy(0, 850)")
+        pg.wait_for_timeout(350)
+    pg.evaluate("window.scrollTo(0, 0)")
+    pg.wait_for_timeout(400)
+
+    cards = pg.evaluate("""() => {
+        const out = [];
+        const seenTexts = new Set();
+        const candidates = Array.from(document.querySelectorAll(
+            '[class*="match"], [class*="fixture"], [class*="event"], [class*="broadcast"], [class*="tv"], article, li'
+        ));
+
+        for (const el of candidates) {
+            if (el.querySelectorAll('article, [class*="match-row"], [class*="fixture-card"]').length > 2) {
+                continue;
+            }
+            const rect = el.getBoundingClientRect();
+            if (rect.width < 120 || rect.height < 35) continue;
+
+            const txt = (el.innerText || '').trim();
+            if (!txt || txt.length > 420) continue;
+
+            const hasTime = /\\b\\d{1,2}[:.]\\d{2}\\b/.test(txt);
+            const hasVs = /\\bvs\\b/i.test(txt) || txt.split('\\n').map(s => s.trim()).filter(Boolean).length >= 2;
+            if (!hasTime && !hasVs) continue;
+
+            const key = txt.replace(/\\s+/g, ' ').trim();
+            if (seenTexts.has(key)) continue;
+            seenTexts.add(key);
+
+            // Cerca eventuali bottoni / icone tre puntini ("Guarda in diretta su" / menu) dentro la card
+            const menuBtn = el.querySelector(
+                'button[aria-haspopup], button[aria-expanded], button[class*="more"], button[class*="menu"], [class*="dots"], [class*="kebab"], [class*="three-dots"], svg[class*="dots"]'
+            );
+            const hasMenuTrigger = Boolean(menuBtn);
+
+            // Risali per trovare l'intestazione della competizione se presente
+            let comp = '';
+            let parent = el.parentElement;
+            for (let depth = 0; depth < 5 && parent; depth++) {
+                const heading = parent.querySelector('h1, h2, h3, h4, [class*="competition"], [class*="league"], [class*="tournament"]');
+                if (heading && heading !== el && !heading.contains(el)) {
+                    const ht = (heading.innerText || '').trim().split('\\n')[0].trim();
+                    if (ht && ht.length >= 3 && ht.length <= 70) {
+                        comp = ht;
+                        break;
+                    }
+                }
+                parent = parent.parentElement;
+            }
+
+            out.push({
+                text: txt,
+                comp,
+                hasMenuTrigger,
+                y: rect.top + window.scrollY,
+            });
+        }
+        return out;
+    }""") or []
+
+    for c in cards:
+        raw_txt = str(c.get("text") or "")
+        lines = [clean(x) for x in raw_txt.splitlines() if clean(x)]
+        if not lines:
+            continue
+
+        joined = clean(" ".join(lines))
+        if detect_heading_day_status(joined, now_rome) == "other":
+            continue
+
+        # Salta risultati già conclusi ("FIN" o punteggi fissi senza orario futuro)
+        if re.search(r"\bFIN\b", joined) and not re.search(r"\b\d{1,2}[:.]\d{2}\b", joined):
+            continue
+
+        m_time = re.search(r"\b(\d{1,2}[:.]\d{2})\b", joined)
+        dt_rome, hhmm = parse_rome_time(m_time.group(1), now_rome) if m_time else (None, "")
+
+        # Prova a ricavare le due squadre da righe consecutive o separatori "vs" / "-"
+        title_cand = ""
+        team_lines = []
+        for ln in lines:
+            if re.fullmatch(r"\d{1,2}[:.]\d{2}", ln):
+                continue
+            if re.fullmatch(r"\d{1,2}'|\d{1,2}\+\d{1,2}'|FIN|RINV|RIG\s*\d+\s*-\s*\d+", ln, re.I):
+                continue
+            if re.fullmatch(r"\d+", ln):
+                continue
+            if extract_tv_channels(ln) and len(ln.split()) <= 3:
+                continue
+            if len(ln) >= 2 and len(ln) <= 45 and not PROSE_START_REGEX.match(ln):
+                team_lines.append(ln)
+
+        if len(team_lines) >= 2:
+            title_cand = f"{team_lines[0]} vs {team_lines[1]}"
+        else:
+            cleaned_line = re.sub(r"\b\d{1,2}[:.]\d{2}\b", " ", joined)
+            cleaned_line = sanitize_event_text(cleaned_line)
+            title_cand = cleaned_line
+
+        if not is_valid_event_title(title_cand):
+            continue
+
+        comp_txt = clean(c.get("comp") or default_comp)
+        if comp_txt and comp_txt.lower() not in title_cand.lower() and len(comp_txt) <= 40:
+            full_title = f"{comp_txt}: {title_cand}" if is_valid_event_title(f"{comp_txt}: {title_cand}") else title_cand
+        else:
+            full_title = title_cand
+
+        chs = extract_tv_channels(raw_txt)
+
+        # Se la card ha un trigger menu/puntini e riguarda partite italiane o principali, aprilo per leggere "Guarda in diretta su"
+        is_relevant_for_popup = (
+            bool(extract_tv_channels(raw_txt))
+            or any(k in full_title.lower() for k in (
+                "serie a", "champions", "europa league", "conference league", "coppa italia",
+                "juventus", "inter", "milan", "napoli", "roma", "lazio", "atalanta",
+                "fiorentina", "bologna", "como", "parma", "sassuolo", "torino", "genoa", "udinese",
+            ))
+        )
+        if click_popups and c.get("hasMenuTrigger") and is_relevant_for_popup and popups_clicked < MAX_GOAL_POPUP_CLICKS:
+            popups_clicked += 1
+            try:
+                y_pos = float(c.get("y") or 0)
+                pg.evaluate(f"window.scrollTo(0, Math.max(0, {int(y_pos - 220)}))")
+                pg.wait_for_timeout(250)
+                # Cerca un bottone visibile vicino a quella coordinata Y
+                clicked = pg.evaluate(f"""() => {{
+                    const targetY = {int(y_pos)};
+                    const btns = Array.from(document.querySelectorAll('button, [role="button"], [class*="more"], [class*="dots"], [class*="menu"]'));
+                    for (const b of btns) {{
+                        const r = b.getBoundingClientRect();
+                        const absY = r.top + window.scrollY;
+                        if (Math.abs(absY - targetY) < 95 && r.width > 0 && r.height > 0 && r.left > window.innerWidth * 0.65) {{
+                            b.click();
+                            return true;
+                        }}
+                    }}
+                    return false;
+                }}""")
+                if clicked:
+                    pg.wait_for_timeout(450)
+                    modal_txt = pg.evaluate("""() => {
+                        const dlg = document.querySelector('[role="dialog"], [class*="modal"], [class*="sheet"], [class*="drawer"], [class*="popup"], [class*="watch"]');
+                        if (dlg) return dlg.innerText || '';
+                        const txt = document.body ? (document.body.innerText || '') : '';
+                        const idx = txt.toLowerCase().indexOf('guarda in diretta su');
+                        return idx >= 0 ? txt.slice(idx, idx + 600) : '';
+                    }""") or ""
+                    for extra_ch in extract_tv_channels(modal_txt):
+                        if normalize_channel_key(extra_ch) not in {normalize_channel_key(x) for x in chs}:
+                            chs.append(extra_ch)
+                    # Chiude l'eventuale sheet/modal per non bloccare le card successive
+                    pg.keyboard.press("Escape")
+                    pg.wait_for_timeout(200)
+            except Exception:
+                pass
+
+        for ch in chs:
+            events.append({
+                "time": hhmm,
+                "dt": dt_rome,
+                "title": full_title,
+                "channel": ch,
+                "source": "Goal.com IT",
+            })
+
+    return events
+
+
+def fetch_goal_events_interactive(now_rome: datetime, schedule_logs: list, browser=None) -> list:
+    events = []
+    if browser is None:
+        return events
+
+    pg = None
+    try:
+        pg = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
+        pg.set_default_timeout(12000)
+
+        # 1) Pagina Risultati in diretta (match del giorno + "Guarda in diretta su")
+        try:
+            resp = pg.goto(GOAL_LIVE_SCORES_URL, wait_until="domcontentloaded", timeout=15000)
+            _dismiss_cookie_banner(pg)
+            pg.wait_for_timeout(1200)
+            if not resp or resp.status < 400:
+                live_evs = _parse_goal_cards_from_dom(pg, now_rome, default_comp="Calcio", click_popups=True)
+                events.extend(live_evs)
+        except Exception:
+            pass
+
+        # 2) Pagina / articolo Calcio in TV e Streaming (calendario partite + "Guarda in diretta su")
+        try:
+            resp2 = pg.goto(GOAL_IT_URL, wait_until="domcontentloaded", timeout=15000)
+            _dismiss_cookie_banner(pg)
+            pg.wait_for_timeout(1200)
+            if not resp2 or resp2.status < 400:
+                tv_evs = _parse_goal_cards_from_dom(pg, now_rome, default_comp="Serie A", click_popups=True)
+                events.extend(tv_evs)
+                # Fallback anche sul testo / tabelle dell'articolo
+                html2 = pg.content()
+                if html2:
+                    events.extend(_extract_events_from_text_and_tables(html2, "Goal.com IT", now_rome))
+        except Exception:
+            pass
+
+        schedule_logs.append(f"[GOAL.COM IT] Risultati Live + Streaming TV -> (eventi={len(events)})")
+    except Exception as e:
+        schedule_logs.append(f"[GOAL.COM IT] ERRORE: {e}")
+    finally:
+        if pg is not None:
+            try:
+                pg.close()
+            except Exception:
+                pass
+
+    return events
 
 
 def fetch_diretta_events_and_tv(
@@ -1471,7 +1741,7 @@ def fetch_diretta_events_and_tv(
                 resp = pg.goto(page_url, wait_until="domcontentloaded", timeout=15000)
                 st = resp.status if resp else 200
                 if idx == 0:
-                    _dismiss_diretta_consent(pg)
+                    _dismiss_cookie_banner(pg)
                 pg.wait_for_timeout(1200)
                 visited_pages += 1
 
@@ -1697,7 +1967,7 @@ def _extract_events_from_text_and_tables(html: str, source_name: str, now_rome: 
                 continue
 
             m_paren = re.search(
-                r"\(([^()]*(?:diretta|tv|sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia)[^()]*)\)\s*$",
+                r"\(([^()]*(?:diretta|tv|sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia|now)[^()]*)\)\s*$",
                 rest,
                 re.I,
             )
@@ -1705,7 +1975,7 @@ def _extract_events_from_text_and_tables(html: str, source_name: str, now_rome: 
                 ev_title = sanitize_event_text(rest[:m_paren.start()].rstrip(" –-:"))
             else:
                 ev_title = re.split(
-                    r"\s*(?:–|-|\||diretta\s+tv|dove\s+vederla|su\s+(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia))\s*(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia)?",
+                    r"\s*(?:–|-|\||diretta\s+tv|dove\s+vederla|su\s+(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia|now))\s*(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia|now)?",
                     rest,
                     maxsplit=1,
                     flags=re.I,
@@ -1817,14 +2087,8 @@ def fetch_today_sports_events(
     else:
         schedule_logs.append(f"[SUPERSCOMMESSE] HTTP {st_sc} (eventi=0)")
 
-    log_step("Palinsesto: Goal.com IT")
-    st_goal, html_goal = fetch_html_with_fallback(GOAL_IT_URL, browser=browser, use_browser_fallback=True)
-    if html_goal:
-        goal_events = parse_italian_article_schedule(html_goal, "Goal.com IT", now_rome)
-        events.extend(goal_events)
-        schedule_logs.append(f"[GOAL.COM IT] HTTP {st_goal} (eventi={len(goal_events)})")
-    else:
-        schedule_logs.append(f"[GOAL.COM IT] HTTP {st_goal} (eventi=0)")
+    log_step("Palinsesto: Goal.com IT (Risultati Live + Streaming TV)")
+    events.extend(fetch_goal_events_interactive(now_rome, schedule_logs, browser=browser))
 
     for src_name, src_url in EXTRA_SPORT_SOURCES:
         log_step(f"Palinsesto: {src_name}")
@@ -1987,6 +2251,13 @@ def with_query_param(url: str, key: str, value: str) -> str:
     qs = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k.lower() != key.lower()]
     qs.append((key, str(value)))
     return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(qs), parts.fragment))
+
+
+def _category_rank(category_name: str) -> int:
+    try:
+        return CATEGORY_PRIORITY_ORDER.index(category_name)
+    except ValueError:
+        return len(CATEGORY_PRIORITY_ORDER)
 
 
 def main():
@@ -2193,12 +2464,13 @@ def main():
 
         ev_quota_key = (ev["time"], norm_ev_key)
         category = detect_sport_category(ev["title"], ev["channel"])
+        cat_rank = _category_rank(category)
 
         if GROUP_SAME_MATCH_IN_ONE_ENTRY:
             entry = grouped_matches.setdefault(
                 ev_quota_key,
                 {
-                    "sort_key": (*base_sort, ev["title"].lower()),
+                    "sort_key": (cat_rank, *base_sort, ev["title"].lower()),
                     "time": ev["time"],
                     "title": ev["title"],
                     "group": category,
@@ -2244,7 +2516,7 @@ def main():
                 fname = logo_url.rsplit("/", 1)[-1] if logo_url else ""
                 badge_info = _LAST_BADGE_META.get(fname, "")
 
-                sort_key = (*base_sort, category.lower(), label.lower())
+                sort_key = (cat_rank, *base_sort, label.lower())
                 live_sport_entries.append({
                     "sort_key": sort_key,
                     "group": category,
