@@ -26,6 +26,27 @@ GROUP_SAME_MATCH_IN_ONE_ENTRY = False
 
 # Numero massimo di stream generati per singolo evento sportivo live
 MAX_STREAMS_PER_EVENT = 4
+# Quanti backup extra consentire per evento (es. 1 o 2 per DAZN anche se Vavoo è già presente)
+MAX_BACKUPS_PER_EVENT = 2
+ENABLE_BACKUP_HEALTHCHECK = True
+BACKUP_HEALTHCHECK_TIMEOUT = 2.5
+
+# --- CONFIGURAZIONE BACKUP (DAZN & SPORT LIVE) ---
+# Inserisci qui eventuali URL di playlist M3U esterne da cui pescare SOLO canali sportivi di backup
+BACKUP_M3U_URLS = [
+    # "https://raw.githubusercontent.com/.../backup_sport.m3u",
+]
+
+# Inserisci qui link diretti di backup (verranno abbinati dopo Vavoo)
+# Chiavi normalizzate ammesse: "dazn 1", "dazn", "dazn 2", "sky sport calcio", "sky sport uno", ecc.
+BACKUP_DIRECT_STREAMS = {
+    # "dazn 1": [
+    #     {"name": "DAZN 1", "url": "https://easy.jodh.it/proxy/hls/manifest.m3u8?d=...", "logo": ""},
+    # ],
+    # "dazn": [
+    #     {"name": "DAZN", "url": "https://...", "logo": ""},
+    # ],
+}
 
 OASPORT_RSS_URL = "https://www.oasport.it/tag/sport-in-tv-oggi/feed/"
 SUPERSCOMMESSE_URL = "https://www.superscommesse.it/notizie/calcio_in_tv_oggi___le_partite_in_diretta_stasera-2323.html"
@@ -36,7 +57,6 @@ TVZOOM_URL = "https://www.tvzoom.it/partite-oggi-in-tv/"
 DIGITAL_NEWS_SKY_URL = "https://www.digital-news.it/news/sky-italia/"
 DIRETTA_BASE_URL = "https://www.diretta.it"
 
-# Sezioni principali + sport extra su Diretta.it per dettagli evento e emittenti TV
 DIRETTA_MAIN_SPORT_PATHS = [
     "/",
     "/basket/",
@@ -97,279 +117,105 @@ HTTP_HEADERS = {
     "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
 }
 
+SPORT_BACKUP_KEYWORDS = (
+    "dazn", "sky sport", "eurosport", "rai sport", "supertennis", "sportitalia", "solocalcio", "now tv",
+)
+
+EDITORIAL_PREFIX_REGEX = re.compile(
+    r"^(?:calcio\s+in\s+tv\s+oggi(?:\s+e\s+stasera)?|sport\s+in\s+tv\s+oggi|partite\s+(?:in\s+tv\s+)?oggi(?:\s+e\s+stasera)?)\s*[:\-–|]\s*",
+    re.I,
+)
+
+GENERIC_NOISE_TITLE_REGEX = re.compile(
+    r"\b(?:guarda\s+su|dove\s+vedere|dove\s+vederla|canali\s+tv)\s*$",
+    re.I,
+)
+
 TEAM_ALIASES = {
     # Calcio - Serie A & Italia
-    "juve": "Juventus",
-    "juventus": "Juventus",
-    "juventus w": "Juventus Women",
-    "inter": "Inter Milan",
-    "inter milano": "Inter Milan",
-    "inter milano w": "Inter Milan Women",
-    "milan": "AC Milan",
-    "ac milan": "AC Milan",
-    "napoli": "Napoli",
-    "ssc napoli": "Napoli",
-    "roma": "AS Roma",
-    "as roma": "AS Roma",
-    "roma w": "AS Roma Women",
-    "lazio": "Lazio",
-    "atalanta": "Atalanta",
-    "fiorentina": "Fiorentina",
-    "bologna": "Bologna",
-    "torino": "Torino",
-    "genoa": "Genoa",
-    "sampdoria": "Sampdoria",
-    "udinese": "Udinese",
-    "verona": "Hellas Verona",
-    "hellas verona": "Hellas Verona",
-    "cagliari": "Cagliari",
-    "empoli": "Empoli",
-    "monza": "AC Monza",
-    "lecce": "US Lecce",
-    "parma": "Parma",
-    "sassuolo": "Sassuolo",
-    "como": "Como 1907",
-    "venezia": "Venezia",
-    "palermo": "Palermo",
-    "bari": "Bari",
-    "frosinone": "Frosinone",
-    "samp": "Sampdoria",
-
+    "juve": "Juventus", "juventus": "Juventus", "juventus w": "Juventus Women",
+    "inter": "Inter Milan", "inter milano": "Inter Milan", "inter milano w": "Inter Milan Women",
+    "milan": "AC Milan", "ac milan": "AC Milan", "napoli": "Napoli", "ssc napoli": "Napoli",
+    "roma": "AS Roma", "as roma": "AS Roma", "roma w": "AS Roma Women", "lazio": "Lazio",
+    "atalanta": "Atalanta", "fiorentina": "Fiorentina", "bologna": "Bologna", "torino": "Torino",
+    "genoa": "Genoa", "sampdoria": "Sampdoria", "udinese": "Udinese", "verona": "Hellas Verona",
+    "hellas verona": "Hellas Verona", "cagliari": "Cagliari", "empoli": "Empoli",
+    "monza": "AC Monza", "lecce": "US Lecce", "parma": "Parma", "sassuolo": "Sassuolo",
+    "como": "Como 1907", "venezia": "Venezia", "palermo": "Palermo", "bari": "Bari",
+    "frosinone": "Frosinone", "samp": "Sampdoria",
     # Calcio - Europa & Estero
-    "bayern monaco": "Bayern Munich",
-    "bayern munich": "Bayern Munich",
-    "borussia dortmund": "Borussia Dortmund",
-    "bvb": "Borussia Dortmund",
-    "stella rossa": "Crvena Zvezda",
-    "stella rossa belgrado": "Crvena Zvezda",
-    "crvena zvezda": "Crvena Zvezda",
-    "barcellona": "Barcelona",
-    "fc barcelona": "Barcelona",
-    "real madrid": "Real Madrid",
-    "real madrid w": "Real Madrid Femenino",
-    "real avila": "Real Avila",
-    "siviglia": "Sevilla",
-    "atletico madrid": "Atletico Madrid",
-    "athletic bilbao": "Athletic Bilbao",
-    "granada": "Granada",
-    "psg": "Paris Saint-Germain",
-    "psg w": "Paris Saint-Germain Feminines",
-    "paris saint germain": "Paris Saint-Germain",
-    "olympique marsiglia": "Marseille",
-    "marsiglia": "Marseille",
-    "lione": "Lyon",
-    "nizza": "Nice",
-    "monaco": "AS Monaco",
-    "stoccarda": "Stuttgart",
-    "francoforte": "Eintracht Frankfurt",
-    "eintracht francoforte": "Eintracht Frankfurt",
-    "lipsia": "RB Leipzig",
-    "rb lipsia": "RB Leipzig",
-    "colonia": "FC Koln",
-    "basilea": "Basel",
-    "bruges": "Club Brugge",
-    "anversa": "Royal Antwerp",
-    "dinamo zagabria": "Dinamo Zagreb",
-    "sporting lisbona": "Sporting CP",
-    "sporting cp": "Sporting CP",
-    "benfica": "Benfica",
-    "porto": "FC Porto",
-    "ajax": "Ajax",
-    "psv": "PSV Eindhoven",
-    "feyenoord": "Feyenoord",
-    "celtic": "Celtic",
-    "rangers": "Rangers",
-    "galatasaray": "Galatasaray",
-    "fenerbahce": "Fenerbahce",
-    "manchester city": "Manchester City",
-    "manchester united": "Manchester United",
-    "liverpool": "Liverpool",
-    "arsenal": "Arsenal",
-    "arsenal w": "Arsenal Women",
-    "chelsea": "Chelsea",
-    "tottenham": "Tottenham Hotspur",
-    "brighton": "Brighton & Hove Albion",
-    "brighton hove albion": "Brighton & Hove Albion",
-    "newcastle": "Newcastle United",
-    "aston villa": "Aston Villa",
-    "west ham": "West Ham United",
-    "everton": "Everton",
-    "fleetwood town": "Fleetwood Town",
-    "cadice": "Cadiz",
-    "cadiz": "Cadiz",
-    "sporting gijon": "Sporting Gijon",
-    "mjallby": "Mjallby AIF",
-    "castellon": "CD Castellon",
-    "albacete": "Albacete",
-    "arosa": "Arosa SC",
-    "mamelodi sundowns": "Mamelodi Sundowns",
-    "al ahly": "Al Ahly",
-    "sint truiden": "Sint-Truiden",
-    "st truiden": "Sint-Truiden",
+    "bayern monaco": "Bayern Munich", "bayern munich": "Bayern Munich",
+    "borussia dortmund": "Borussia Dortmund", "bvb": "Borussia Dortmund",
+    "stella rossa": "Crvena Zvezda", "stella rossa belgrado": "Crvena Zvezda",
+    "crvena zvezda": "Crvena Zvezda", "barcellona": "Barcelona", "fc barcelona": "Barcelona",
+    "real madrid": "Real Madrid", "real madrid w": "Real Madrid Femenino",
+    "real avila": "Real Avila", "siviglia": "Sevilla", "atletico madrid": "Atletico Madrid",
+    "athletic bilbao": "Athletic Bilbao", "granada": "Granada",
+    "psg": "Paris Saint-Germain", "psg w": "Paris Saint-Germain Feminines",
+    "paris saint germain": "Paris Saint-Germain", "olympique marsiglia": "Marseille",
+    "marsiglia": "Marseille", "lione": "Lyon", "nizza": "Nice", "monaco": "AS Monaco",
+    "stoccarda": "Stuttgart", "francoforte": "Eintracht Frankfurt",
+    "eintracht francoforte": "Eintracht Frankfurt", "lipsia": "RB Leipzig", "rb lipsia": "RB Leipzig",
+    "colonia": "FC Koln", "basilea": "Basel", "bruges": "Club Brugge", "anversa": "Royal Antwerp",
+    "dinamo zagabria": "Dinamo Zagreb", "sporting lisbona": "Sporting CP", "sporting cp": "Sporting CP",
+    "benfica": "Benfica", "porto": "FC Porto", "ajax": "Ajax", "psv": "PSV Eindhoven",
+    "feyenoord": "Feyenoord", "celtic": "Celtic", "rangers": "Rangers",
+    "galatasaray": "Galatasaray", "fenerbahce": "Fenerbahce",
+    "manchester city": "Manchester City", "manchester united": "Manchester United",
+    "liverpool": "Liverpool", "arsenal": "Arsenal", "arsenal w": "Arsenal Women",
+    "chelsea": "Chelsea", "tottenham": "Tottenham Hotspur",
+    "brighton": "Brighton & Hove Albion", "brighton hove albion": "Brighton & Hove Albion",
+    "newcastle": "Newcastle United", "aston villa": "Aston Villa", "west ham": "West Ham United",
+    "everton": "Everton", "fleetwood town": "Fleetwood Town", "cadice": "Cadiz", "cadiz": "Cadiz",
+    "sporting gijon": "Sporting Gijon", "mjallby": "Mjallby AIF", "castellon": "CD Castellon",
+    "albacete": "Albacete", "arosa": "Arosa SC", "mamelodi sundowns": "Mamelodi Sundowns",
+    "al ahly": "Al Ahly", "sint truiden": "Sint-Truiden", "st truiden": "Sint-Truiden",
     "saint truiden": "Sint-Truiden",
-
-    # Basket - EuroLeague, EuroCup, NBA, Italia
-    "aquila trento": "Dolomiti Energia Trento",
-    "trento": "Dolomiti Energia Trento",
-    "chemnitz": "Niners Chemnitz",
-    "niners chemnitz": "Niners Chemnitz",
-    "olimpia milano": "Olimpia Milano",
-    "ea7 emporio armani milano": "Olimpia Milano",
-    "virtus bologna": "Virtus Bologna",
-    "fortitudo bologna": "Fortitudo Bologna",
-    "pesaro": "Victoria Libertas Pesaro",
-    "reyer venezia": "Reyer Venezia",
-    "turk telekom": "Turk Telekom",
-    "turk telekom ankara": "Turk Telekom",
-    "panathinaikos": "Panathinaikos BC",
-    "olympiacos": "Olympiacos BC",
-    "fenerbahce beko": "Fenerbahce Beko",
-    "anadolu efes": "Anadolu Efes",
-    "partizan": "Partizan Belgrade",
-    "valencia basket": "Valencia Basket",
-    "baskonia": "Saski Baskonia",
-    "besiktas": "Besiktas JK",
-    "los angeles lakers": "Los Angeles Lakers",
-    "lakers": "Los Angeles Lakers",
-    "minnesota timberwolves": "Minnesota Timberwolves",
-    "boston celtics": "Boston Celtics",
-    "golden state warriors": "Golden State Warriors",
-    "chicago bulls": "Chicago Bulls",
-    "miami heat": "Miami Heat",
-    "denver nuggets": "Denver Nuggets",
-    "milwaukee bucks": "Milwaukee Bucks",
-    "phoenix suns": "Phoenix Suns",
-    "dallas mavericks": "Dallas Mavericks",
-    "new york knicks": "New York Knicks",
-
+    # Basket
+    "aquila trento": "Dolomiti Energia Trento", "trento": "Dolomiti Energia Trento",
+    "chemnitz": "Niners Chemnitz", "niners chemnitz": "Niners Chemnitz",
+    "olimpia milano": "Olimpia Milano", "ea7 emporio armani milano": "Olimpia Milano",
+    "virtus bologna": "Virtus Bologna", "fortitudo bologna": "Fortitudo Bologna",
+    "pesaro": "Victoria Libertas Pesaro", "reyer venezia": "Reyer Venezia",
+    "turk telekom": "Turk Telekom", "turk telekom ankara": "Turk Telekom",
+    "panathinaikos": "Panathinaikos BC", "olympiacos": "Olympiacos BC",
+    "fenerbahce beko": "Fenerbahce Beko", "anadolu efes": "Anadolu Efes",
+    "partizan": "Partizan Belgrade", "valencia basket": "Valencia Basket",
+    "baskonia": "Saski Baskonia", "besiktas": "Besiktas JK",
+    "los angeles lakers": "Los Angeles Lakers", "lakers": "Los Angeles Lakers",
+    "minnesota timberwolves": "Minnesota Timberwolves", "boston celtics": "Boston Celtics",
+    "golden state warriors": "Golden State Warriors", "chicago bulls": "Chicago Bulls",
+    "miami heat": "Miami Heat", "denver nuggets": "Denver Nuggets",
+    "milwaukee bucks": "Milwaukee Bucks", "phoenix suns": "Phoenix Suns",
+    "dallas mavericks": "Dallas Mavericks", "new york knicks": "New York Knicks",
     # Volley
-    "conegliano": "Imoco Volley Conegliano",
-    "imoco conegliano": "Imoco Volley Conegliano",
-    "conegliano w": "Imoco Volley Conegliano",
-    "rzeszow": "Developres Rzeszow",
-    "rzeszow w": "Developres Rzeszow",
-    "novara": "Igor Gorgonzola Novara",
-    "novara w": "Igor Gorgonzola Novara",
-    "dresda": "Dresdner SC",
-    "dresdner": "Dresdner SC",
-    "dresdner sc w": "Dresdner SC",
-    "perugia": "Sir Safety Perugia",
-    "sir safety perugia": "Sir Safety Perugia",
-    "verona volley": "Rana Verona",
-    "monza volley": "Vero Volley Monza",
-    "milano volley": "Numia Vero Volley Milano",
-    "trentino volley": "Trentino Volley",
-    "lube civitanova": "Cucine Lube Civitanova",
-    "piacenza": "Gas Sales Bluenergy Piacenza",
-    "modena volley": "Modena Volley",
-
+    "conegliano": "Imoco Volley Conegliano", "imoco conegliano": "Imoco Volley Conegliano",
+    "conegliano w": "Imoco Volley Conegliano", "rzeszow": "Developres Rzeszow",
+    "rzeszow w": "Developres Rzeszow", "novara": "Igor Gorgonzola Novara",
+    "novara w": "Igor Gorgonzola Novara", "dresda": "Dresdner SC", "dresdner": "Dresdner SC",
+    "dresdner sc w": "Dresdner SC", "perugia": "Sir Safety Perugia",
+    "sir safety perugia": "Sir Safety Perugia", "verona volley": "Rana Verona",
+    "monza volley": "Vero Volley Monza", "milano volley": "Numia Vero Volley Milano",
+    "trentino volley": "Trentino Volley", "lube civitanova": "Cucine Lube Civitanova",
+    "piacenza": "Gas Sales Bluenergy Piacenza", "modena volley": "Modena Volley",
     # Hockey & Pallanuoto
-    "olimpija ljubljana": "HK Olimpija",
-    "milano hockey": "Hockey Milano Rossoblu",
-    "pro recco": "Pro Recco",
-    "radnicki": "Radnicki Kragujevac",
+    "olimpija ljubljana": "HK Olimpija", "milano hockey": "Hockey Milano Rossoblu",
+    "pro recco": "Pro Recco", "radnicki": "Radnicki Kragujevac",
 }
 
 COMPETITION_THEMES = {
-    "euroleague": {
-        "title": "EuroLeague",
-        "season": "2026-2027",
-        "top_color": (255, 110, 0),
-        "bottom_color": (160, 12, 22),
-        "badge_color": (210, 165, 55),
-        "badge_text": "LIVE",
-        "sport": "Basketball",
-    },
-    "eurolega": {
-        "title": "EuroLeague",
-        "season": "2026-2027",
-        "top_color": (255, 110, 0),
-        "bottom_color": (160, 12, 22),
-        "badge_color": (210, 165, 55),
-        "badge_text": "LIVE",
-        "sport": "Basketball",
-    },
-    "eurocup": {
-        "title": "BKT EuroCup",
-        "season": "2026-2027",
-        "top_color": (0, 130, 230),
-        "bottom_color": (10, 24, 130),
-        "badge_color": (240, 130, 0),
-        "badge_text": "LIVE",
-        "sport": "Basketball",
-    },
-    "copa del rey": {
-        "title": "Copa del Rey",
-        "season": "2026-2027",
-        "top_color": (185, 22, 30),
-        "bottom_color": (22, 26, 58),
-        "badge_color": (235, 145, 0),
-        "badge_text": "DIRETTA",
-        "sport": "Soccer",
-    },
-    "coppa del re": {
-        "title": "Copa del Rey",
-        "season": "2026-2027",
-        "top_color": (185, 22, 30),
-        "bottom_color": (22, 26, 58),
-        "badge_color": (235, 145, 0),
-        "badge_text": "DIRETTA",
-        "sport": "Soccer",
-    },
-    "coppa italia": {
-        "title": "Coppa Italia",
-        "season": "2026-2027",
-        "top_color": (0, 110, 195),
-        "bottom_color": (10, 32, 75),
-        "badge_color": (235, 145, 0),
-        "badge_text": "DIRETTA",
-        "sport": "Soccer",
-    },
-    "conference league": {
-        "title": "Conference League",
-        "season": "2026-2027",
-        "top_color": (0, 165, 80),
-        "bottom_color": (10, 45, 28),
-        "badge_color": (0, 200, 100),
-        "badge_text": "LIVE",
-        "sport": "Soccer",
-    },
-    "serie a": {
-        "title": "SERIE A",
-        "season": "2026-2027",
-        "top_color": (0, 120, 215),
-        "bottom_color": (10, 35, 95),
-        "badge_color": (235, 165, 0),
-        "badge_text": "DIRETTA",
-        "sport": "Soccer",
-    },
-    "champions": {
-        "title": "Champions League",
-        "season": "2026-2027",
-        "top_color": (14, 38, 120),
-        "bottom_color": (4, 10, 48),
-        "badge_color": (235, 145, 0),
-        "badge_text": "DIRETTA",
-        "sport": "Soccer",
-    },
-    "europa league": {
-        "title": "Europa League",
-        "season": "2026-2027",
-        "top_color": (235, 95, 0),
-        "bottom_color": (24, 24, 28),
-        "badge_color": (220, 40, 40),
-        "badge_text": "LIVE",
-        "sport": "Soccer",
-    },
-    "nba": {
-        "title": "NBA",
-        "season": "2026-2027",
-        "top_color": (29, 66, 138),
-        "bottom_color": (175, 16, 40),
-        "badge_color": (210, 165, 55),
-        "badge_text": "LIVE",
-        "sport": "Basketball",
-    },
+    "euroleague": {"title": "EuroLeague", "season": "2026-2027", "top_color": (255, 110, 0), "bottom_color": (160, 12, 22), "badge_color": (210, 165, 55), "badge_text": "LIVE", "sport": "Basketball"},
+    "eurolega": {"title": "EuroLeague", "season": "2026-2027", "top_color": (255, 110, 0), "bottom_color": (160, 12, 22), "badge_color": (210, 165, 55), "badge_text": "LIVE", "sport": "Basketball"},
+    "eurocup": {"title": "BKT EuroCup", "season": "2026-2027", "top_color": (0, 130, 230), "bottom_color": (10, 24, 130), "badge_color": (240, 130, 0), "badge_text": "LIVE", "sport": "Basketball"},
+    "copa del rey": {"title": "Copa del Rey", "season": "2026-2027", "top_color": (185, 22, 30), "bottom_color": (22, 26, 58), "badge_color": (235, 145, 0), "badge_text": "DIRETTA", "sport": "Soccer"},
+    "coppa del re": {"title": "Copa del Rey", "season": "2026-2027", "top_color": (185, 22, 30), "bottom_color": (22, 26, 58), "badge_color": (235, 145, 0), "badge_text": "DIRETTA", "sport": "Soccer"},
+    "coppa italia": {"title": "Coppa Italia", "season": "2026-2027", "top_color": (0, 110, 195), "bottom_color": (10, 32, 75), "badge_color": (235, 145, 0), "badge_text": "DIRETTA", "sport": "Soccer"},
+    "conference league": {"title": "Conference League", "season": "2026-2027", "top_color": (0, 165, 80), "bottom_color": (10, 45, 28), "badge_color": (0, 200, 100), "badge_text": "LIVE", "sport": "Soccer"},
+    "serie a": {"title": "SERIE A", "season": "2026-2027", "top_color": (0, 120, 215), "bottom_color": (10, 35, 95), "badge_color": (235, 165, 0), "badge_text": "DIRETTA", "sport": "Soccer"},
+    "serie c": {"title": "SERIE C", "season": "2026-2027", "top_color": (0, 110, 185), "bottom_color": (12, 32, 78), "badge_color": (235, 165, 0), "badge_text": "LIVE", "sport": "Soccer"},
+    "champions": {"title": "Champions League", "season": "2026-2027", "top_color": (14, 38, 120), "bottom_color": (4, 10, 48), "badge_color": (235, 145, 0), "badge_text": "DIRETTA", "sport": "Soccer"},
+    "europa league": {"title": "Europa League", "season": "2026-2027", "top_color": (235, 95, 0), "bottom_color": (24, 24, 28), "badge_color": (220, 40, 40), "badge_text": "LIVE", "sport": "Soccer"},
+    "nba": {"title": "NBA", "season": "2026-2027", "top_color": (29, 66, 138), "bottom_color": (175, 16, 40), "badge_color": (210, 165, 55), "badge_text": "LIVE", "sport": "Basketball"},
 }
 
 DEFAULT_LOGOS = {
@@ -493,6 +339,7 @@ STREAM_META_TAIL_REGEX = re.compile(r"\s*[–-]\s*diretta\b.*$", re.I)
 
 _BADGE_CACHE: dict[str, str] = {}
 _LAST_BADGE_META: dict[str, str] = {}
+_HEALTH_CACHE: dict[str, bool] = {}
 
 
 def log_step(msg: str):
@@ -510,6 +357,8 @@ def _strip_emoji_and_accents(text: str) -> str:
 def is_valid_event_title(title: str) -> bool:
     t = re.sub(r"\s+", " ", str(title or "")).strip()
     if len(t) < 4 or len(t) > 95:
+        return False
+    if GENERIC_NOISE_TITLE_REGEX.search(t):
         return False
     if "—" in t or (" – " in t and len(t) > 65):
         return False
@@ -539,13 +388,9 @@ def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
     if any(w in low for w in ("volley", "pallavolo", "superlega")):
         title = "VOLLEY CHAMPIONS LEAGUE" if "champions" in low else "VOLLEY LIVE"
         return {
-            "title": title,
-            "season": "2026-2027",
-            "top_color": (0, 145, 165),
-            "bottom_color": (8, 42, 88),
-            "badge_color": (255, 105, 30),
-            "badge_text": "DIRETTA",
-            "sport": "Volleyball",
+            "title": title, "season": "2026-2027",
+            "top_color": (0, 145, 165), "bottom_color": (8, 42, 88),
+            "badge_color": (255, 105, 30), "badge_text": "DIRETTA", "sport": "Volleyball",
         }
 
     for key, theme in COMPETITION_THEMES.items():
@@ -554,39 +399,28 @@ def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
 
     if any(w in low for w in ("basket", "lba", "eurolega", "fiba", "nba")):
         return {
-            "title": "BASKET LIVE",
-            "season": "2026-2027",
-            "top_color": (235, 95, 10),
-            "bottom_color": (130, 20, 25),
-            "badge_color": (210, 165, 55),
-            "badge_text": "LIVE",
-            "sport": "Basketball",
+            "title": "BASKET LIVE", "season": "2026-2027",
+            "top_color": (235, 95, 10), "bottom_color": (130, 20, 25),
+            "badge_color": (210, 165, 55), "badge_text": "LIVE", "sport": "Basketball",
         }
     if any(w in low for w in ("hockey", "nhl", "ice hockey")):
         return {
-            "title": "HOCKEY LIVE",
-            "season": "2026-2027",
-            "top_color": (30, 80, 140),
-            "bottom_color": (10, 22, 48),
-            "badge_color": (220, 50, 50),
-            "badge_text": "LIVE",
-            "sport": "Ice Hockey",
+            "title": "HOCKEY LIVE", "season": "2026-2027",
+            "top_color": (30, 80, 140), "bottom_color": (10, 22, 48),
+            "badge_color": (220, 50, 50), "badge_text": "LIVE", "sport": "Ice Hockey",
         }
 
     return {
-        "title": "LIVE SPORT",
-        "season": "2026-2027",
-        "top_color": (22, 65, 140),
-        "bottom_color": (12, 18, 38),
-        "badge_color": (235, 145, 0),
-        "badge_text": "DIRETTA",
-        "sport": "Soccer",
+        "title": "LIVE SPORT", "season": "2026-2027",
+        "top_color": (22, 65, 140), "bottom_color": (12, 18, 38),
+        "badge_color": (235, 145, 0), "badge_text": "DIRETTA", "sport": "Soccer",
     }
 
 
 def detect_sport_category(event_title: str, channel_name: str = "") -> str:
     low = f"{event_title} {channel_name}".lower()
 
+    # Controlla prima Calcio, Volley, Basket e Tennis per evitare falsi positivi (es. "Brescia" con "sci")
     if any(w in low for w in ("volley", "pallavolo", "superlega")):
         return "Volley Live"
     if any(w in low for w in ("basket", "pallacanestro", "lba", "eurolega", "euroleague", "eurocup", "fiba", "nba")):
@@ -596,20 +430,18 @@ def detect_sport_category(event_title: str, channel_name: str = "") -> str:
     if any(
         w in low
         for w in (
-            "sci", "snowboard", "biathlon", "curling", "ciclocross", "ciclismo",
-            "motori", "formula 1", "f1", "motogp", "moto3", "moto2", "rally", "superbike",
-        )
-    ):
-        return "Sport Invernali & Motori"
-    if any(
-        w in low
-        for w in (
-            "calcio", "serie a", "serie b", "champions", "europa league", "conference league",
+            "calcio", "serie a", "serie b", "serie c", "champions", "europa league", "conference league",
             "coppa italia", "copa del rey", "efl cup", "premier league", "bundesliga", "liga", "ligue 1",
             "calcio femminile", "solocalcio", "solo calcio",
         )
     ):
         return "Calcio Live"
+
+    if re.search(
+        r"\b(?:sci|snowboard|biathlon|curling|ciclocross|ciclismo|motori|formula\s*1|f1|motogp|moto3|moto2|rally|superbike)\b",
+        low,
+    ):
+        return "Sport Invernali & Motori"
 
     theme = detect_theme_and_sport(event_title, channel_name)
     sport = theme.get("sport", "").lower()
@@ -695,6 +527,7 @@ def normalize_team_key(team_name: str) -> str:
 
 def extract_teams(event_title: str) -> tuple[str, str] | None:
     txt = _strip_emoji_and_accents(event_title)
+    txt = EDITORIAL_PREFIX_REGEX.sub("", txt).strip()
     txt = re.sub(r"^\d{1,2}[:.]\d{2}\s+", "", txt)
     if ":" in txt:
         after_colon = txt.split(":")[-1].strip()
@@ -803,7 +636,6 @@ def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeou
         return _BADGE_CACHE[key]
 
     variants = _build_team_query_variants(team_name)
-
     for q_name in variants[:2]:
         badge = _search_sportsdb_once(q_name, preferred_sport=preferred_sport, timeout=timeout)
         if badge:
@@ -852,22 +684,11 @@ def _make_monogram_badge(team_name: str, color: tuple[int, int, int], size: int 
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     pad = 16
-    d.ellipse(
-        [pad, pad, size - pad, size - pad],
-        fill=(color[0], color[1], color[2], 235),
-        outline=(255, 255, 255, 240),
-        width=14,
-    )
+    d.ellipse([pad, pad, size - pad, size - pad], fill=(color[0], color[1], color[2], 235), outline=(255, 255, 255, 240), width=14)
     d.ellipse([pad + 22, pad + 22, size - pad - 22, size - pad - 22], outline=(255, 255, 255, 90), width=4)
 
     words = [w for w in re.sub(r"[^A-Za-z0-9 ]", " ", team_name).split() if w]
-    if len(words) >= 2:
-        initials = (words[0][0] + words[1][0]).upper()
-    elif words:
-        initials = words[0][:3].upper()
-    else:
-        initials = "SP"
-
+    initials = (words[0][0] + words[1][0]).upper() if len(words) >= 2 else (words[0][:3].upper() if words else "SP")
     font = _load_font(int(size * (0.36 if len(initials) <= 2 else 0.28)), bold=True)
     bb = d.textbbox((0, 0), initials, font=font)
     tw, th = bb[2] - bb[0], bb[3] - bb[1]
@@ -875,14 +696,7 @@ def _make_monogram_badge(team_name: str, color: tuple[int, int, int], size: int 
     return img
 
 
-def _paste_with_shadow(
-    canvas: Image.Image,
-    img: Image.Image,
-    pos: tuple[int, int],
-    blur: int = 12,
-    offset: tuple[int, int] = (0, 8),
-    alpha: int = 135,
-):
+def _paste_with_shadow(canvas, img, pos, blur=12, offset=(0, 8), alpha=135):
     x, y = pos
     ox, oy = offset
     shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -893,13 +707,7 @@ def _paste_with_shadow(
     canvas.alpha_composite(img, (x, y))
 
 
-def _draw_radial_glow(
-    canvas: Image.Image,
-    center: tuple[int, int],
-    radius: int,
-    color: tuple[int, int, int],
-    max_alpha: int = 75,
-):
+def _draw_radial_glow(canvas, center, radius, color, max_alpha=75):
     cx, cy = center
     glow = Image.new("RGBA", (radius * 2, radius * 2), (0, 0, 0, 0))
     px = glow.load()
@@ -919,18 +727,14 @@ def _draw_radial_glow(
 
 
 def _load_font(size: int, bold: bool = True):
-    font_paths = []
-    if bold:
-        font_paths += [
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-        ]
-    else:
-        font_paths += [
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-        ]
-    for path in font_paths:
+    paths = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    ] if bold else [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    ]
+    for path in paths:
         if os.path.exists(path):
             try:
                 return ImageFont.truetype(path, size)
@@ -939,17 +743,10 @@ def _load_font(size: int, bold: bool = True):
     return ImageFont.load_default()
 
 
-def _build_picon_image(
-    img_a: Image.Image,
-    img_b: Image.Image,
-    time_str: str,
-    theme: dict,
-    out_path: str,
-) -> bool:
+def _build_picon_image(img_a, img_b, time_str, theme, out_path) -> bool:
     try:
         final_w, final_h = 660, 396
         w, h = final_w * 2, final_h * 2
-
         bg = Image.new("RGBA", (w, h), (13, 19, 33, 255))
         bg_draw = ImageDraw.Draw(bg)
         top_c = theme.get("top_color", (22, 65, 140))
@@ -957,24 +754,19 @@ def _build_picon_image(
 
         for x in range(w):
             ratio = x / float(w - 1)
-            r = int(13 * (1 - ratio) + 24 * ratio)
-            g = int(19 * (1 - ratio) + 34 * ratio)
-            b = int(33 * (1 - ratio) + 56 * ratio)
-            bg_draw.line([(x, 0), (x, h)], fill=(r, g, b, 255))
+            bg_draw.line([(x, 0), (x, h)], fill=(int(13 * (1 - ratio) + 24 * ratio), int(19 * (1 - ratio) + 34 * ratio), int(33 * (1 - ratio) + 56 * ratio), 255))
 
         side_tint = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         st_draw = ImageDraw.Draw(side_tint)
         st_draw.ellipse([-160, -120, int(w * 0.55), h + 120], fill=(top_c[0], top_c[1], top_c[2], 55))
         st_draw.ellipse([int(w * 0.45), -120, w + 160, h + 120], fill=(bot_c[0], bot_c[1], bot_c[2], 65))
-        side_tint = side_tint.filter(ImageFilter.GaussianBlur(36))
-        bg.alpha_composite(side_tint)
+        bg.alpha_composite(side_tint.filter(ImageFilter.GaussianBlur(36)))
 
         field_overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         _draw_picon_field(field_overlay, theme.get("sport", "Soccer"))
         field_subtle = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        fa = field_overlay.split()[3].point(lambda p: int(p * 0.45))
         field_subtle.paste(field_overlay, (0, 0))
-        field_subtle.putalpha(fa)
+        field_subtle.putalpha(field_overlay.split()[3].point(lambda p: int(p * 0.45)))
         bg.alpha_composite(field_subtle)
 
         radius = 68
@@ -988,101 +780,68 @@ def _build_picon_image(
         _draw_radial_glow(canvas, (xa_center, y_center), 235, (235, 242, 255), max_alpha=72)
         _draw_radial_glow(canvas, (xb_center, y_center), 235, (235, 242, 255), max_alpha=72)
 
-        slot_max = 350
-        a_copy = img_a.copy()
-        b_copy = img_b.copy()
-        a_copy.thumbnail((slot_max, slot_max), Image.Resampling.LANCZOS)
-        b_copy.thumbnail((slot_max, slot_max), Image.Resampling.LANCZOS)
-
-        ya = y_center - a_copy.height // 2
-        xa = xa_center - a_copy.width // 2
-        _paste_with_shadow(canvas, a_copy, (xa, ya), blur=16, offset=(0, 10), alpha=150)
-
-        yb = y_center - b_copy.height // 2
-        xb = xb_center - b_copy.width // 2
-        _paste_with_shadow(canvas, b_copy, (xb, yb), blur=16, offset=(0, 10), alpha=150)
+        a_copy, b_copy = img_a.copy(), img_b.copy()
+        a_copy.thumbnail((350, 350), Image.Resampling.LANCZOS)
+        b_copy.thumbnail((350, 350), Image.Resampling.LANCZOS)
+        _paste_with_shadow(canvas, a_copy, (xa_center - a_copy.width // 2, y_center - a_copy.height // 2), blur=16, offset=(0, 10), alpha=150)
+        _paste_with_shadow(canvas, b_copy, (xb_center - b_copy.width // 2, y_center - b_copy.height // 2), blur=16, offset=(0, 10), alpha=150)
 
         txt_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         draw = ImageDraw.Draw(txt_layer)
-        f_badge = _load_font(52, bold=True)
-        f_vs = _load_font(124, bold=True)
-        f_time = _load_font(82, bold=True)
+        f_badge, f_vs, f_time = _load_font(52), _load_font(124), _load_font(82)
 
         badge_txt = theme.get("badge_text", "LIVE").upper()
         badge_col = theme.get("badge_color", (235, 145, 0))
         bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
         bw, bh = bb[2] - bb[0], bb[3] - bb[1]
-        pad_x, pad_y = 40, 16
-        bx0 = (w - (bw + pad_x * 2)) // 2
-        by0 = 76
-        bx1 = bx0 + bw + pad_x * 2
-        by1 = by0 + bh + pad_y * 2
-        draw.rounded_rectangle([bx0, by0, bx1, by1], radius=28, fill=(badge_col[0], badge_col[1], badge_col[2], 245))
-        draw.text((bx0 + pad_x - bb[0], by0 + pad_y - bb[1]), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
+        bx0, by0 = (w - (bw + 80)) // 2, 76
+        draw.rounded_rectangle([bx0, by0, bx0 + bw + 80, by0 + bh + 32], radius=28, fill=(badge_col[0], badge_col[1], badge_col[2], 245))
+        draw.text((bx0 + 40 - bb[0], by0 + 16 - bb[1]), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
 
-        vs_txt = "VS"
-        vb = draw.textbbox((0, 0), vs_txt, font=f_vs)
-        vw, vh = vb[2] - vb[0], vb[3] - vb[1]
-        vx = (w - vw) // 2 - vb[0]
-        vy = (h - vh) // 2 - vb[1] + 6
-        draw.text((vx + 3, vy + 6), vs_txt, fill=(0, 0, 0, 150), font=f_vs)
-        draw.text((vx, vy), vs_txt, fill=(248, 250, 252, 255), font=f_vs)
+        vb = draw.textbbox((0, 0), "VS", font=f_vs)
+        vx, vy = (w - (vb[2] - vb[0])) // 2 - vb[0], (h - (vb[3] - vb[1])) // 2 - vb[1] + 6
+        draw.text((vx + 3, vy + 6), "VS", fill=(0, 0, 0, 150), font=f_vs)
+        draw.text((vx, vy), "VS", fill=(248, 250, 252, 255), font=f_vs)
 
         time_txt = time_str.strip() if time_str else "LIVE"
         tb = draw.textbbox((0, 0), time_txt, font=f_time)
-        tw, th = tb[2] - tb[0], tb[3] - tb[1]
-        tx = (w - tw) // 2 - tb[0]
-        ty = h - th - 78 - tb[1]
+        tx, ty = (w - (tb[2] - tb[0])) // 2 - tb[0], h - (tb[3] - tb[1]) - 78 - tb[1]
         draw.text((tx + 3, ty + 6), time_txt, fill=(0, 0, 0, 150), font=f_time)
         draw.text((tx, ty), time_txt, fill=(255, 255, 255, 255), font=f_time)
 
         canvas.alpha_composite(txt_layer)
-
         border_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        ImageDraw.Draw(border_layer).rounded_rectangle(
-            [3, 3, w - 4, h - 4],
-            radius=radius - 2,
-            outline=(255, 255, 255, 55),
-            width=3,
-        )
+        ImageDraw.Draw(border_layer).rounded_rectangle([3, 3, w - 4, h - 4], radius=radius - 2, outline=(255, 255, 255, 55), width=3)
         canvas.alpha_composite(border_layer)
 
-        final_img = canvas.resize((final_w, final_h), Image.Resampling.LANCZOS)
         os.makedirs(LOGOS_DIR, exist_ok=True)
-        final_img.save(out_path, "PNG", optimize=True)
+        canvas.resize((final_w, final_h), Image.Resampling.LANCZOS).save(out_path, "PNG", optimize=True)
         return True
     except Exception:
         return False
 
 
-def _build_single_event_picon(time_str: str, theme: dict, out_path: str) -> bool:
+def _build_single_event_picon(time_str, theme, out_path) -> bool:
     try:
         final_w, final_h = 660, 396
         w, h = final_w * 2, final_h * 2
-
         bg = Image.new("RGBA", (w, h), (13, 19, 33, 255))
         bg_draw = ImageDraw.Draw(bg)
         top_c = theme.get("top_color", (22, 65, 140))
 
         for x in range(w):
             ratio = x / float(w - 1)
-            r = int(13 * (1 - ratio) + 24 * ratio)
-            g = int(19 * (1 - ratio) + 34 * ratio)
-            b = int(33 * (1 - ratio) + 56 * ratio)
-            bg_draw.line([(x, 0), (x, h)], fill=(r, g, b, 255))
+            bg_draw.line([(x, 0), (x, h)], fill=(int(13 * (1 - ratio) + 24 * ratio), int(19 * (1 - ratio) + 34 * ratio), int(33 * (1 - ratio) + 56 * ratio), 255))
 
         side_tint = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        st_draw = ImageDraw.Draw(side_tint)
-        st_draw.ellipse([-140, -100, w + 140, h + 100], fill=(top_c[0], top_c[1], top_c[2], 50))
-        side_tint = side_tint.filter(ImageFilter.GaussianBlur(36))
-        bg.alpha_composite(side_tint)
+        ImageDraw.Draw(side_tint).ellipse([-140, -100, w + 140, h + 100], fill=(top_c[0], top_c[1], top_c[2], 50))
+        bg.alpha_composite(side_tint.filter(ImageFilter.GaussianBlur(36)))
 
         field_overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         _draw_picon_field(field_overlay, theme.get("sport", "Soccer"))
         field_subtle = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        fa = field_overlay.split()[3].point(lambda p: int(p * 0.4))
         field_subtle.paste(field_overlay, (0, 0))
-        field_subtle.putalpha(fa)
+        field_subtle.putalpha(field_overlay.split()[3].point(lambda p: int(p * 0.4)))
         bg.alpha_composite(field_subtle)
 
         radius = 68
@@ -1095,46 +854,34 @@ def _build_single_event_picon(time_str: str, theme: dict, out_path: str) -> bool
 
         txt_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         draw = ImageDraw.Draw(txt_layer)
-        f_badge = _load_font(52, bold=True)
-        f_title = _load_font(74, bold=True)
-        f_time = _load_font(82, bold=True)
+        f_badge, f_title, f_time = _load_font(52), _load_font(74), _load_font(82)
 
         badge_txt = theme.get("badge_text", "LIVE").upper()
         badge_col = theme.get("badge_color", (235, 145, 0))
         bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
-        bw, bh = bb[2] - bb[0], bb[3] - bb[1]
-        bx0, by0 = (w - (bw + 80)) // 2, 76
-        draw.rounded_rectangle([bx0, by0, bx0 + bw + 80, by0 + bh + 32], radius=28, fill=(badge_col[0], badge_col[1], badge_col[2], 245))
+        bx0, by0 = (w - (bb[2] - bb[0] + 80)) // 2, 76
+        draw.rounded_rectangle([bx0, by0, bx0 + bb[2] - bb[0] + 80, by0 + bb[3] - bb[1] + 32], radius=28, fill=(badge_col[0], badge_col[1], badge_col[2], 245))
         draw.text((bx0 + 40 - bb[0], by0 + 16 - bb[1]), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
 
         short_title = theme.get("title", "LIVE SPORT").upper()[:26]
         tb = draw.textbbox((0, 0), short_title, font=f_title)
-        tw, th = tb[2] - tb[0], tb[3] - tb[1]
-        tx, ty = (w - tw) // 2 - tb[0], (h - th) // 2 - tb[1] + 6
+        tx, ty = (w - (tb[2] - tb[0])) // 2 - tb[0], (h - (tb[3] - tb[1])) // 2 - tb[1] + 6
         draw.text((tx + 3, ty + 6), short_title, fill=(0, 0, 0, 150), font=f_title)
         draw.text((tx, ty), short_title, fill=(255, 255, 255, 255), font=f_title)
 
         time_txt = time_str.strip() if time_str else "LIVE"
         ob = draw.textbbox((0, 0), time_txt, font=f_time)
-        ow, oh = ob[2] - ob[0], ob[3] - ob[1]
-        ox, oy = (w - ow) // 2 - ob[0], h - oh - 78 - ob[1]
+        ox, oy = (w - (ob[2] - ob[0])) // 2 - ob[0], h - (ob[3] - ob[1]) - 78 - ob[1]
         draw.text((ox + 3, oy + 6), time_txt, fill=(0, 0, 0, 150), font=f_time)
         draw.text((ox, oy), time_txt, fill=(255, 255, 255, 255), font=f_time)
 
         canvas.alpha_composite(txt_layer)
-
         border_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        ImageDraw.Draw(border_layer).rounded_rectangle(
-            [3, 3, w - 4, h - 4],
-            radius=radius - 2,
-            outline=(255, 255, 255, 55),
-            width=3,
-        )
+        ImageDraw.Draw(border_layer).rounded_rectangle([3, 3, w - 4, h - 4], radius=radius - 2, outline=(255, 255, 255, 55), width=3)
         canvas.alpha_composite(border_layer)
 
-        final_img = canvas.resize((final_w, final_h), Image.Resampling.LANCZOS)
         os.makedirs(LOGOS_DIR, exist_ok=True)
-        final_img.save(out_path, "PNG", optimize=True)
+        canvas.resize((final_w, final_h), Image.Resampling.LANCZOS).save(out_path, "PNG", optimize=True)
         return True
     except Exception:
         return False
@@ -1159,12 +906,9 @@ def get_event_logo(event_title: str, channel_name: str = "", time_str: str = "",
 
         badge_a = fetch_team_badge_url(team_a, preferred_sport=theme["sport"])
         badge_b = fetch_team_badge_url(team_b, preferred_sport=theme["sport"])
-
         img_a = _download_badge_image(badge_a, size=460) if badge_a else None
         img_b = _download_badge_image(badge_b, size=460) if badge_b else None
-
-        src_a = "badge" if img_a is not None else "monogram"
-        src_b = "badge" if img_b is not None else "monogram"
+        src_a, src_b = ("badge" if img_a else "monogram"), ("badge" if img_b else "monogram")
 
         if img_a is None:
             img_a = _make_monogram_badge(team_a, theme["top_color"], size=360)
@@ -1172,7 +916,6 @@ def get_event_logo(event_title: str, channel_name: str = "", time_str: str = "",
             img_b = _make_monogram_badge(team_b, theme["bottom_color"], size=360)
 
         _LAST_BADGE_META[filename] = f"{team_a}:{src_a} | {team_b}:{src_b}"
-
         if _build_picon_image(img_a, img_b, time_str, theme, local_path):
             return public_url
 
@@ -1180,10 +923,8 @@ def get_event_logo(event_title: str, channel_name: str = "", time_str: str = "",
     local_path = os.path.join(LOGOS_DIR, filename)
     public_url = f"{REPO_RAW_BASE}/{filename}"
     _LAST_BADGE_META[filename] = f"SINGLE_EVENT:{theme['title']}"
-
     if os.path.exists(local_path) or _build_single_event_picon(time_str, theme, local_path):
         return public_url
-
     return fallback_logo
 
 
@@ -1194,6 +935,7 @@ def clean(val) -> str:
 def sanitize_event_text(val: str) -> str:
     txt = re.sub(r"\(?\bID\s*:?\s*\d+\)?", "", str(val or ""), flags=re.I)
     txt = re.sub(r"^(?:LIVE\s*[•|\-:]?\s*|[▼▶►▾▸>•\-]\s+)+", "", txt, flags=re.I)
+    txt = EDITORIAL_PREFIX_REGEX.sub("", txt)
     txt = STREAM_META_TAIL_REGEX.sub("", txt)
     txt = strip_broadcast_tail(txt)
     return clean(txt)
@@ -1229,8 +971,7 @@ def normalize_channel_key(name: str) -> str:
     txt = re.sub(r"\bsolo\s+calcio\b", "solocalcio", txt)
     txt = re.sub(r"\bsuper\s+tennis\b", "supertennis", txt)
     txt = re.sub(r"\bsport\s+italia\b", "sportitalia", txt)
-    txt = re.sub(r"\bzona\s+dazn\b", "dazn 1", txt)
-    txt = re.sub(r"\bdazn\s+italia\b", "dazn 1", txt)
+    txt = re.sub(r"\bzona\s+dazn\b|\bdazn\s+italia\b", "dazn 1", txt)
     txt = re.sub(r"\bnow\s+tv\b|\bnow\b", "now tv", txt)
     txt = re.sub(r"\bsky\s+sports?\b", "sky sport", txt)
     txt = re.sub(r"\bsky\s+(?:sport\s+)?calcio\s*1?\b", "sky sport calcio", txt)
@@ -1238,11 +979,7 @@ def normalize_channel_key(name: str) -> str:
     txt = re.sub(r"\beurosport\s*1\b", "eurosport 1", txt)
     txt = re.sub(r"\beurosport\s*2\b", "eurosport 2", txt)
 
-    drop_tokens = {
-        "it", "ita", "italy", "italia", "italian", "italiano",
-        "hd", "fhd", "uhd", "4k", "sd", "hevc", "h265", "h264",
-        "tv", "channel", "backup", "bk", "raw",
-    }
+    drop_tokens = {"it", "ita", "italy", "italia", "italian", "italiano", "hd", "fhd", "uhd", "4k", "sd", "hevc", "h265", "h264", "tv", "channel", "backup", "bk", "raw"}
     return " ".join(t for t in txt.split() if t not in drop_tokens)
 
 
@@ -1250,7 +987,6 @@ def format_vavoo_channel_name(raw_name: str) -> str:
     txt = sanitize_event_text(raw_name)
     if not txt:
         return ""
-
     txt = re.sub(r"\b(?:mediaset|italia)\s*1\b", "Italia 1", txt, flags=re.I)
     txt = BRACKET_SUFFIX_REGEX.sub(" ", txt)
     txt = strip_useless_trailing_number(txt)
@@ -1290,13 +1026,11 @@ def format_vavoo_channel_name(raw_name: str) -> str:
 
 
 def format_channel_inside_parens(vavoo_name: str) -> str:
-    txt = format_vavoo_channel_name(vavoo_name)
-    return txt.replace("(", "").replace(")", "").strip()
+    return format_vavoo_channel_name(vavoo_name).replace("(", "").replace(")", "").strip()
 
 
 def load_logos_map() -> dict:
     logos = dict(DEFAULT_LOGOS)
-
     for xml_url in OPEN_EPG_URLS:
         try:
             r = requests.get(xml_url, headers=HTTP_HEADERS, timeout=8)
@@ -1316,30 +1050,139 @@ def load_logos_map() -> dict:
                         logos[key] = src
         except Exception:
             pass
-
     return logos
 
 
 def find_channel_logo(channel_name: str, logos_map: dict, existing_logo: str = "") -> str:
     if existing_logo and existing_logo.startswith("http"):
         return existing_logo
-
     base_name = strip_useless_trailing_number(BRACKET_SUFFIX_REGEX.sub(" ", str(channel_name or "")).strip())
     key = normalize_channel_key(base_name) or normalize_channel_key(channel_name)
     if not key:
         return ""
     if key in logos_map:
         return logos_map[key]
-
     key_no_num = re.sub(r"\s+\d+$", "", key).strip()
     if key_no_num and key_no_num in logos_map:
         return logos_map[key_no_num]
-
     if key.startswith("sky sport 25") and "sky sport calcio" in logos_map:
         return logos_map["sky sport calcio"]
     if key.startswith("dazn") and "dazn 1" in logos_map:
         return logos_map["dazn 1"]
     return ""
+
+
+def is_stream_alive(url: str) -> bool:
+    if not ENABLE_BACKUP_HEALTHCHECK:
+        return True
+    u = str(url or "").strip()
+    if not u.startswith("http"):
+        return False
+    if u in _HEALTH_CACHE:
+        return _HEALTH_CACHE[u]
+    ok = False
+    try:
+        r = requests.head(u, headers=HTTP_HEADERS, timeout=BACKUP_HEALTHCHECK_TIMEOUT, allow_redirects=True)
+        if r.status_code < 400:
+            ok = True
+        elif r.status_code in (405, 403):
+            r2 = requests.get(u, headers=HTTP_HEADERS, timeout=BACKUP_HEALTHCHECK_TIMEOUT, stream=True)
+            ok = r2.status_code < 400
+            r2.close()
+    except Exception:
+        ok = False
+    _HEALTH_CACHE[u] = ok
+    return ok
+
+
+def load_sport_backup_lookup(logos_map: dict, backup_logs: list) -> dict:
+    lookup: dict[str, list[dict]] = {}
+    loaded_count = 0
+
+    for raw_key, items in BACKUP_DIRECT_STREAMS.items():
+        key = normalize_channel_key(raw_key)
+        if not key:
+            continue
+        for it in items or []:
+            u = str(it.get("url") or "").strip()
+            if not u.startswith("http"):
+                continue
+            name = format_vavoo_channel_name(it.get("name") or raw_key)
+            logo = find_channel_logo(name, logos_map, str(it.get("logo") or "").strip())
+            lookup.setdefault(key, []).append({"name": name, "url": u, "logo": logo, "is_backup": True})
+            loaded_count += 1
+
+    for m3u_url in BACKUP_M3U_URLS:
+        if not m3u_url or not m3u_url.startswith("http"):
+            continue
+        try:
+            r = requests.get(m3u_url, headers=HTTP_HEADERS, timeout=8)
+            if r.status_code != 200 or not r.text:
+                backup_logs.append(f"[BACKUP M3U] HTTP {r.status_code} -> {m3u_url}")
+                continue
+            lines = [ln.strip() for ln in r.text.splitlines() if ln.strip()]
+            cur_name, cur_logo, added_here = "", "", 0
+            for ln in lines:
+                if ln.startswith("#EXTINF"):
+                    m_logo = re.search(r'tvg-logo="([^"]*)"', ln)
+                    cur_logo = m_logo.group(1).strip() if m_logo else ""
+                    cur_name = ln.rsplit(",", 1)[-1].strip() if "," in ln else ""
+                elif ln.startswith("http") and cur_name:
+                    low_name = cur_name.lower()
+                    if any(kw in low_name for kw in SPORT_BACKUP_KEYWORDS):
+                        norm_k = normalize_channel_key(cur_name)
+                        if norm_k:
+                            disp = format_vavoo_channel_name(cur_name)
+                            lookup.setdefault(norm_k, []).append({
+                                "name": disp,
+                                "url": ln,
+                                "logo": find_channel_logo(disp, logos_map, cur_logo),
+                                "is_backup": True,
+                            })
+                            added_here += 1
+                            loaded_count += 1
+                    cur_name, cur_logo = "", ""
+            backup_logs.append(f"[BACKUP M3U] OK (+{added_here} sport/DAZN) -> {m3u_url}")
+        except Exception as e:
+            backup_logs.append(f"[BACKUP M3U] ERRORE {e} -> {m3u_url}")
+
+    if loaded_count == 0 and not BACKUP_M3U_URLS and not BACKUP_DIRECT_STREAMS:
+        backup_logs.append("[BACKUP] Nessuna fonte esterna configurata (BACKUP_M3U_URLS / BACKUP_DIRECT_STREAMS vuoti)")
+    else:
+        backup_logs.append(f"[BACKUP] Totale stream sport/DAZN caricati: {loaded_count}")
+    return lookup
+
+
+def match_backup_channels(tv_channel: str, backup_lookup: dict) -> list:
+    if not backup_lookup:
+        return []
+    key = normalize_channel_key(tv_channel)
+    if not key:
+        return []
+
+    candidates = []
+    if key in backup_lookup:
+        candidates.extend(backup_lookup[key])
+    elif key.startswith("dazn"):
+        for fb in ("dazn 1", "dazn", "dazn 2"):
+            if fb in backup_lookup:
+                candidates.extend(backup_lookup[fb])
+    elif key in ("sky sport", "now tv", "sky go italia", "sky sport 4k"):
+        for fb in ("sky sport uno", "sky sport calcio"):
+            if fb in backup_lookup:
+                candidates.extend(backup_lookup[fb])
+
+    alive, seen_u = [], set()
+    for ch in candidates:
+        u_low = ch["url"].lower()
+        if u_low in seen_u:
+            continue
+        if is_stream_alive(ch["url"]):
+            seen_u.add(u_low)
+            alive.append(ch)
+        if len(alive) >= MAX_BACKUPS_PER_EVENT:
+            break
+    return alive
 
 
 def parse_rome_time(time_str: str, now_rome: datetime):
@@ -1367,8 +1210,7 @@ def detect_heading_day_status(heading_text: str, now_rome: datetime) -> str:
 
     m_date = re.search(r"\b(\d{1,2})\s+(" + "|".join(ITALIAN_MONTHS.keys()) + r")\b", low)
     if m_date:
-        day_num = int(m_date.group(1))
-        mon_num = ITALIAN_MONTHS[m_date.group(2)]
+        day_num, mon_num = int(m_date.group(1)), ITALIAN_MONTHS[m_date.group(2)]
         return "today" if (day_num == today.day and mon_num == today.month) else "other"
 
     m_num_date = re.search(r"\b(\d{1,2})[/-](\d{1,2})(?:[/-]\d{2,4})?\b", low)
@@ -1414,13 +1256,7 @@ def _extract_diretta_tv_section_text(full_text: str) -> str:
     if not m:
         return ""
     sub = txt[m.start(): m.start() + 1400]
-    sub = re.split(
-        r"\b(?:INFORMAZIONI\s+PARTITA|INFORMAZIONI|CLASSIFICA|FORMAZIONI?|QUOTE|PRECEDENTI|ULTIME\s+PARTITE)\b",
-        sub,
-        maxsplit=1,
-        flags=re.I,
-    )[0]
-    return sub
+    return re.split(r"\b(?:INFORMAZIONI\s+PARTITA|INFORMAZIONI|CLASSIFICA|FORMAZIONI?|QUOTE|PRECEDENTI|ULTIME\s+PARTITE)\b", sub, maxsplit=1, flags=re.I)[0]
 
 
 def fetch_html_with_fallback(url: str, browser=None, use_browser_fallback: bool = True) -> tuple[int, str]:
@@ -1451,15 +1287,11 @@ def fetch_html_with_fallback(url: str, browser=None, use_browser_fallback: bool 
                     pg.close()
                 except Exception:
                     pass
-
     return status, ""
 
 
 def _dismiss_cookie_banner(pg):
-    for label in (
-        "Accetto", "Accetta tutto", "Accetta tutti", "Accetta e chiudi",
-        "Agree", "Accept all", "I agree", "OK", "Chiudi",
-    ):
+    for label in ("Accetto", "Accetta tutto", "Accetta tutti", "Accetta e chiudi", "Agree", "Accept all", "I agree", "OK", "Chiudi"):
         try:
             btn = pg.get_by_role("button", name=re.compile(rf"^{re.escape(label)}$", re.I)).first
             if btn.is_visible(timeout=500):
@@ -1473,8 +1305,6 @@ def _dismiss_cookie_banner(pg):
 def _parse_goal_cards_from_dom(pg, now_rome: datetime, default_comp: str = "Calcio", click_popups: bool = False) -> list:
     events = []
     popups_clicked = 0
-
-    # Seleziona il tab di oggi se presente in Risultati in diretta (es. "Oggi 17 dic")
     try:
         today_num = str(now_rome.day)
         day_tabs = pg.locator("button, a, [role='tab'], [class*='day'], [class*='date']")
@@ -1500,55 +1330,31 @@ def _parse_goal_cards_from_dom(pg, now_rome: datetime, default_comp: str = "Calc
     cards = pg.evaluate("""() => {
         const out = [];
         const seenTexts = new Set();
-        const candidates = Array.from(document.querySelectorAll(
-            '[class*="match"], [class*="fixture"], [class*="event"], [class*="broadcast"], [class*="tv"], article, li'
-        ));
-
+        const candidates = Array.from(document.querySelectorAll('[class*="match"], [class*="fixture"], [class*="event"], [class*="broadcast"], [class*="tv"], article, li'));
         for (const el of candidates) {
-            if (el.querySelectorAll('article, [class*="match-row"], [class*="fixture-card"]').length > 2) {
-                continue;
-            }
+            if (el.querySelectorAll('article, [class*="match-row"], [class*="fixture-card"]').length > 2) continue;
             const rect = el.getBoundingClientRect();
             if (rect.width < 120 || rect.height < 35) continue;
-
             const txt = (el.innerText || '').trim();
             if (!txt || txt.length > 420) continue;
-
             const hasTime = /\\b\\d{1,2}[:.]\\d{2}\\b/.test(txt);
             const hasVs = /\\bvs\\b/i.test(txt) || txt.split('\\n').map(s => s.trim()).filter(Boolean).length >= 2;
             if (!hasTime && !hasVs) continue;
-
             const key = txt.replace(/\\s+/g, ' ').trim();
             if (seenTexts.has(key)) continue;
             seenTexts.add(key);
-
-            // Cerca eventuali bottoni / icone tre puntini ("Guarda in diretta su" / menu) dentro la card
-            const menuBtn = el.querySelector(
-                'button[aria-haspopup], button[aria-expanded], button[class*="more"], button[class*="menu"], [class*="dots"], [class*="kebab"], [class*="three-dots"], svg[class*="dots"]'
-            );
-            const hasMenuTrigger = Boolean(menuBtn);
-
-            // Risali per trovare l'intestazione della competizione se presente
+            const menuBtn = el.querySelector('button[aria-haspopup], button[aria-expanded], button[class*="more"], button[class*="menu"], [class*="dots"], [class*="kebab"], [class*="three-dots"], svg[class*="dots"]');
             let comp = '';
             let parent = el.parentElement;
             for (let depth = 0; depth < 5 && parent; depth++) {
                 const heading = parent.querySelector('h1, h2, h3, h4, [class*="competition"], [class*="league"], [class*="tournament"]');
                 if (heading && heading !== el && !heading.contains(el)) {
                     const ht = (heading.innerText || '').trim().split('\\n')[0].trim();
-                    if (ht && ht.length >= 3 && ht.length <= 70) {
-                        comp = ht;
-                        break;
-                    }
+                    if (ht && ht.length >= 3 && ht.length <= 70) { comp = ht; break; }
                 }
                 parent = parent.parentElement;
             }
-
-            out.push({
-                text: txt,
-                comp,
-                hasMenuTrigger,
-                y: rect.top + window.scrollY,
-            });
+            out.push({ text: txt, comp, hasMenuTrigger: Boolean(menuBtn), y: rect.top + window.scrollY });
         }
         return out;
     }""") or []
@@ -1558,77 +1364,47 @@ def _parse_goal_cards_from_dom(pg, now_rome: datetime, default_comp: str = "Calc
         lines = [clean(x) for x in raw_txt.splitlines() if clean(x)]
         if not lines:
             continue
-
         joined = clean(" ".join(lines))
         if detect_heading_day_status(joined, now_rome) == "other":
             continue
-
-        # Salta risultati già conclusi ("FIN" o punteggi fissi senza orario futuro)
         if re.search(r"\bFIN\b", joined) and not re.search(r"\b\d{1,2}[:.]\d{2}\b", joined):
             continue
 
         m_time = re.search(r"\b(\d{1,2}[:.]\d{2})\b", joined)
         dt_rome, hhmm = parse_rome_time(m_time.group(1), now_rome) if m_time else (None, "")
 
-        # Prova a ricavare le due squadre da righe consecutive o separatori "vs" / "-"
-        title_cand = ""
         team_lines = []
         for ln in lines:
-            if re.fullmatch(r"\d{1,2}[:.]\d{2}", ln):
-                continue
-            if re.fullmatch(r"\d{1,2}'|\d{1,2}\+\d{1,2}'|FIN|RINV|RIG\s*\d+\s*-\s*\d+", ln, re.I):
-                continue
-            if re.fullmatch(r"\d+", ln):
+            if re.fullmatch(r"\d{1,2}[:.]\d{2}", ln) or re.fullmatch(r"\d{1,2}'|\d{1,2}\+\d{1,2}'|FIN|RINV|RIG\s*\d+\s*-\s*\d+", ln, re.I) or re.fullmatch(r"\d+", ln):
                 continue
             if extract_tv_channels(ln) and len(ln.split()) <= 3:
                 continue
-            if len(ln) >= 2 and len(ln) <= 45 and not PROSE_START_REGEX.match(ln):
+            if 2 <= len(ln) <= 45 and not PROSE_START_REGEX.match(ln):
                 team_lines.append(ln)
 
-        if len(team_lines) >= 2:
-            title_cand = f"{team_lines[0]} vs {team_lines[1]}"
-        else:
-            cleaned_line = re.sub(r"\b\d{1,2}[:.]\d{2}\b", " ", joined)
-            cleaned_line = sanitize_event_text(cleaned_line)
-            title_cand = cleaned_line
-
+        title_cand = sanitize_event_text(f"{team_lines[0]} vs {team_lines[1]}" if len(team_lines) >= 2 else re.sub(r"\b\d{1,2}[:.]\d{2}\b", " ", joined))
         if not is_valid_event_title(title_cand):
             continue
 
         comp_txt = clean(c.get("comp") or default_comp)
-        if comp_txt and comp_txt.lower() not in title_cand.lower() and len(comp_txt) <= 40:
-            full_title = f"{comp_txt}: {title_cand}" if is_valid_event_title(f"{comp_txt}: {title_cand}") else title_cand
-        else:
-            full_title = title_cand
-
+        comp_txt = EDITORIAL_PREFIX_REGEX.sub("", comp_txt).strip()
+        full_title = f"{comp_txt}: {title_cand}" if (comp_txt and comp_txt.lower() not in title_cand.lower() and len(comp_txt) <= 40 and is_valid_event_title(f"{comp_txt}: {title_cand}")) else title_cand
         chs = extract_tv_channels(raw_txt)
 
-        # Se la card ha un trigger menu/puntini e riguarda partite italiane o principali, aprilo per leggere "Guarda in diretta su"
-        is_relevant_for_popup = (
-            bool(extract_tv_channels(raw_txt))
-            or any(k in full_title.lower() for k in (
-                "serie a", "champions", "europa league", "conference league", "coppa italia",
-                "juventus", "inter", "milan", "napoli", "roma", "lazio", "atalanta",
-                "fiorentina", "bologna", "como", "parma", "sassuolo", "torino", "genoa", "udinese",
-            ))
-        )
+        is_relevant_for_popup = bool(chs) or any(k in full_title.lower() for k in ("serie a", "champions", "europa league", "conference league", "coppa italia", "juventus", "inter", "milan", "napoli", "roma", "lazio", "atalanta", "fiorentina", "bologna", "como", "parma", "sassuolo", "torino", "genoa", "udinese"))
         if click_popups and c.get("hasMenuTrigger") and is_relevant_for_popup and popups_clicked < MAX_GOAL_POPUP_CLICKS:
             popups_clicked += 1
             try:
                 y_pos = float(c.get("y") or 0)
                 pg.evaluate(f"window.scrollTo(0, Math.max(0, {int(y_pos - 220)}))")
                 pg.wait_for_timeout(250)
-                # Cerca un bottone visibile vicino a quella coordinata Y
                 clicked = pg.evaluate(f"""() => {{
                     const targetY = {int(y_pos)};
                     const btns = Array.from(document.querySelectorAll('button, [role="button"], [class*="more"], [class*="dots"], [class*="menu"]'));
                     for (const b of btns) {{
                         const r = b.getBoundingClientRect();
                         const absY = r.top + window.scrollY;
-                        if (Math.abs(absY - targetY) < 95 && r.width > 0 && r.height > 0 && r.left > window.innerWidth * 0.65) {{
-                            b.click();
-                            return true;
-                        }}
+                        if (Math.abs(absY - targetY) < 95 && r.width > 0 && r.height > 0 && r.left > window.innerWidth * 0.65) {{ b.click(); return true; }}
                     }}
                     return false;
                 }}""")
@@ -1644,21 +1420,13 @@ def _parse_goal_cards_from_dom(pg, now_rome: datetime, default_comp: str = "Calc
                     for extra_ch in extract_tv_channels(modal_txt):
                         if normalize_channel_key(extra_ch) not in {normalize_channel_key(x) for x in chs}:
                             chs.append(extra_ch)
-                    # Chiude l'eventuale sheet/modal per non bloccare le card successive
                     pg.keyboard.press("Escape")
                     pg.wait_for_timeout(200)
             except Exception:
                 pass
 
         for ch in chs:
-            events.append({
-                "time": hhmm,
-                "dt": dt_rome,
-                "title": full_title,
-                "channel": ch,
-                "source": "Goal.com IT",
-            })
-
+            events.append({"time": hhmm, "dt": dt_rome, "title": full_title, "channel": ch, "source": "Goal.com IT"})
     return events
 
 
@@ -1666,38 +1434,29 @@ def fetch_goal_events_interactive(now_rome: datetime, schedule_logs: list, brows
     events = []
     if browser is None:
         return events
-
     pg = None
     try:
         pg = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
         pg.set_default_timeout(12000)
-
-        # 1) Pagina Risultati in diretta (match del giorno + "Guarda in diretta su")
         try:
             resp = pg.goto(GOAL_LIVE_SCORES_URL, wait_until="domcontentloaded", timeout=15000)
             _dismiss_cookie_banner(pg)
             pg.wait_for_timeout(1200)
             if not resp or resp.status < 400:
-                live_evs = _parse_goal_cards_from_dom(pg, now_rome, default_comp="Calcio", click_popups=True)
-                events.extend(live_evs)
+                events.extend(_parse_goal_cards_from_dom(pg, now_rome, default_comp="Calcio", click_popups=True))
         except Exception:
             pass
-
-        # 2) Pagina / articolo Calcio in TV e Streaming (calendario partite + "Guarda in diretta su")
         try:
             resp2 = pg.goto(GOAL_IT_URL, wait_until="domcontentloaded", timeout=15000)
             _dismiss_cookie_banner(pg)
             pg.wait_for_timeout(1200)
             if not resp2 or resp2.status < 400:
-                tv_evs = _parse_goal_cards_from_dom(pg, now_rome, default_comp="Serie A", click_popups=True)
-                events.extend(tv_evs)
-                # Fallback anche sul testo / tabelle dell'articolo
+                events.extend(_parse_goal_cards_from_dom(pg, now_rome, default_comp="Serie A", click_popups=True))
                 html2 = pg.content()
                 if html2:
                     events.extend(_extract_events_from_text_and_tables(html2, "Goal.com IT", now_rome))
         except Exception:
             pass
-
         schedule_logs.append(f"[GOAL.COM IT] Risultati Live + Streaming TV -> (eventi={len(events)})")
     except Exception as e:
         schedule_logs.append(f"[GOAL.COM IT] ERRORE: {e}")
@@ -1707,55 +1466,37 @@ def fetch_goal_events_interactive(now_rome: datetime, schedule_logs: list, brows
                 pg.close()
             except Exception:
                 pass
-
     return events
 
 
-def fetch_diretta_events_and_tv(
-    now_rome: datetime,
-    schedule_logs: list,
-    browser=None,
-    vavoo_lookup: dict | None = None,
-) -> list:
+def fetch_diretta_events_and_tv(now_rome: datetime, schedule_logs: list, browser=None, vavoo_lookup: dict | None = None) -> list:
     events = []
     if browser is None:
         schedule_logs.append("[DIRETTA.IT TV & DETTAGLI] Browser non disponibile (eventi=0)")
         return events
-
-    candidate_items = []
-    seen_urls = set()
+    candidate_items, seen_urls = [], set()
     sport_paths = DIRETTA_MAIN_SPORT_PATHS + DIRETTA_EXTRA_SPORT_PATHS
-    visited_pages = 0
-    opened_details = 0
-    tv_box_found_count = 0
-    matched_tv_details = 0
-
+    visited_pages = opened_details = tv_box_found_count = matched_tv_details = 0
     pg = None
     try:
         pg = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
         pg.set_default_timeout(12000)
-
         for idx, path in enumerate(sport_paths):
             page_url = urljoin(DIRETTA_BASE_URL, path)
             try:
                 resp = pg.goto(page_url, wait_until="domcontentloaded", timeout=15000)
-                st = resp.status if resp else 200
                 if idx == 0:
                     _dismiss_cookie_banner(pg)
                 pg.wait_for_timeout(1200)
                 visited_pages += 1
-
-                if st >= 400:
+                if resp and resp.status >= 400:
                     continue
-
                 for _ in range(3):
                     pg.evaluate("window.scrollBy(0, 750)")
                     pg.wait_for_timeout(350)
                 pg.evaluate("window.scrollTo(0, 0)")
-
                 raw_links = pg.evaluate("""() => {
-                    const out = [];
-                    const seen = new Set();
+                    const out = []; const seen = new Set();
                     const ignoreRe = /\\/(?:classifiche|risultati|calendario|squadre|giocatori|news|pronostici|sport-in-tv|cookie|privacy|termini)\\b/i;
                     for (const a of document.querySelectorAll('a[href]')) {
                         const href = (a.getAttribute('href') || '').trim();
@@ -1763,69 +1504,36 @@ def fetch_diretta_events_and_tv(
                         if (ignoreRe.test(href)) continue;
                         const row = a.closest('[class*="event__match"], [class*="match"], tr, li') || a;
                         const txt = (row.innerText || a.innerText || '').trim();
-                        const hasTime = /\\b\\d{1,2}[:.]\\d{2}\\b/.test(txt);
-                        const hasMatchSlug = /\\/(?:partita|gara|evento|match)\\b/i.test(href) || (href.includes('mid=') || href.includes('#'));
-                        if (!hasTime && !hasMatchSlug) continue;
-                        if (seen.has(href)) continue;
-                        seen.add(href);
+                        if (!/\\b\\d{1,2}[:.]\\d{2}\\b/.test(txt) && !(/\\/(?:partita|gara|evento|match)\\b/i.test(href) || href.includes('mid=') || href.includes('#'))) continue;
+                        if (seen.has(href)) continue; seen.add(href);
                         out.push({ href, txt });
                     }
                     return out;
                 }""")
-
                 for item in raw_links or []:
                     full_url = urljoin(page_url, item.get("href") or "")
                     if not full_url or full_url in seen_urls or full_url.rstrip("/") == DIRETTA_BASE_URL.rstrip("/"):
                         continue
                     seen_urls.add(full_url)
-
                     lines = [clean(x) for x in str(item.get("txt") or "").splitlines() if clean(x)]
                     joined = clean(" ".join(lines))
                     if not joined or detect_heading_day_status(joined, now_rome) == "other":
                         continue
-
                     m_time = re.search(r"\b(\d{1,2}[:.]\d{2})\b", joined)
-                    hhmm = ""
-                    dt_rome = None
-                    if m_time:
-                        dt_rome, hhmm = parse_rome_time(m_time.group(1), now_rome)
-
-                    title_cand = re.sub(r"^\d{1,2}[:.]\d{2}\s*", "", joined)
-                    title_cand = re.sub(r"\b(?:rinv\.?|annull\.?|finita|ft|live|stream)\b", " ", title_cand, flags=re.I)
-                    title_cand = sanitize_event_text(title_cand)
+                    dt_rome, hhmm = parse_rome_time(m_time.group(1), now_rome) if m_time else (None, "")
+                    title_cand = sanitize_event_text(re.sub(r"\b(?:rinv\.?|annull\.?|finita|ft|live|stream)\b", " ", re.sub(r"^\d{1,2}[:.]\d{2}\s*", "", joined), flags=re.I))
                     if len(title_cand) < 4:
                         parts_l = [l for l in lines if not re.match(r"^\d{1,2}[:.]\d{2}$", l) and len(l) >= 3]
                         title_cand = sanitize_event_text(" - ".join(parts_l[:2]))
-
                     if not is_valid_event_title(title_cand):
                         continue
-
                     teams = extract_teams(title_cand)
-                    priority = 0
-                    if hhmm:
-                        priority += 2
-                        if dt_rome and 17 <= dt_rome.hour <= 23:
-                            priority += 2
-                    if path in DIRETTA_MAIN_SPORT_PATHS:
-                        priority += 1
-                    if teams:
-                        priority += 2
-                        if normalize_team_key(teams[0]) in TEAM_ALIASES or normalize_team_key(teams[1]) in TEAM_ALIASES:
-                            priority += 2
-
-                    candidate_items.append({
-                        "priority": priority,
-                        "url": full_url,
-                        "time": hhmm,
-                        "dt": dt_rome,
-                        "title": title_cand,
-                        "sport_path": path,
-                    })
+                    priority = (2 + (2 if dt_rome and 17 <= dt_rome.hour <= 23 else 0) if hhmm else 0) + (1 if path in DIRETTA_MAIN_SPORT_PATHS else 0) + (2 + (2 if teams and (normalize_team_key(teams[0]) in TEAM_ALIASES or normalize_team_key(teams[1]) in TEAM_ALIASES) else 0) if teams else 0)
+                    candidate_items.append({"priority": priority, "url": full_url, "time": hhmm, "dt": dt_rome, "title": title_cand, "sport_path": path})
             except Exception:
                 continue
 
         candidate_items.sort(key=lambda x: x["priority"], reverse=True)
-
         for cand in candidate_items:
             if opened_details >= MAX_DIRETTA_DETAIL_PAGES:
                 break
@@ -1835,61 +1543,30 @@ def fetch_diretta_events_and_tv(
                 if resp and resp.status >= 400:
                     continue
                 pg.wait_for_timeout(900)
-
-                detail_info = pg.evaluate("""() => {
-                    const h1 = (document.querySelector('h1')?.innerText || '').trim();
-                    const bread = Array.from(document.querySelectorAll('[class*="breadcrumb"] a, nav a'))
-                        .map(a => (a.innerText || '').trim())
-                        .filter(Boolean)
-                        .slice(-3)
-                        .join(' / ');
-                    const bodyText = document.body ? (document.body.innerText || '') : '';
-                    return { h1, bread, bodyText };
-                }""") or {}
-
-                body_txt = detail_info.get("bodyText") or ""
-                tv_section_txt = _extract_diretta_tv_section_text(body_txt)
+                detail_info = pg.evaluate("""() => ({
+                    h1: (document.querySelector('h1')?.innerText || '').trim(),
+                    bread: Array.from(document.querySelectorAll('[class*="breadcrumb"] a, nav a')).map(a => (a.innerText || '').trim()).filter(Boolean).slice(-3).join(' / '),
+                    bodyText: document.body ? (document.body.innerText || '') : ''
+                })""") or {}
+                tv_section_txt = _extract_diretta_tv_section_text(detail_info.get("bodyText") or "")
                 if not tv_section_txt:
                     continue
-
                 tv_box_found_count += 1
                 chs = extract_tv_channels(tv_section_txt)
-                if not chs:
-                    continue
-
                 if vavoo_lookup is not None:
                     chs = [c for c in chs if match_vavoo_channels(c, vavoo_lookup)]
                 if not chs:
                     continue
-
                 sport_label = cand["sport_path"].strip("/").replace("-", " ").title() or "Calcio"
-                bread_txt = clean(detail_info.get("bread") or "")
                 h1_txt = sanitize_event_text(detail_info.get("h1") or "")
-                enriched_title = cand["title"]
-                if h1_txt and is_valid_event_title(h1_txt) and ("-" in h1_txt or "vs" in h1_txt.lower() or len(enriched_title) < 6):
-                    enriched_title = h1_txt
-                if bread_txt and bread_txt.lower() not in enriched_title.lower() and len(bread_txt) <= 45:
-                    cand_with_bread = f"{enriched_title} ({bread_txt})"
-                    if is_valid_event_title(cand_with_bread):
-                        enriched_title = cand_with_bread
-
+                enriched_title = h1_txt if (h1_txt and is_valid_event_title(h1_txt) and ("-" in h1_txt or "vs" in h1_txt.lower() or len(cand["title"]) < 6)) else cand["title"]
                 matched_tv_details += 1
                 for ch in chs:
-                    events.append({
-                        "time": cand["time"],
-                        "dt": cand["dt"],
-                        "title": enriched_title,
-                        "channel": ch,
-                        "source": f"Diretta.it ({sport_label})",
-                    })
+                    events.append({"time": cand["time"], "dt": cand["dt"], "title": enriched_title, "channel": ch, "source": f"Diretta.it ({sport_label})"})
             except Exception:
                 continue
 
-        schedule_logs.append(
-            f"[DIRETTA.IT TV & DETTAGLI] sezioni={visited_pages}/{len(sport_paths)}, "
-            f"dettagli_aperti={opened_details}/{len(candidate_items)} (max={MAX_DIRETTA_DETAIL_PAGES}), "
-            f"has_tv_box={tv_box_found_count}, con_tv_compatibile={matched_tv_details} (eventi={len(events)})"
-        )
+        schedule_logs.append(f"[DIRETTA.IT TV & DETTAGLI] sezioni={visited_pages}/{len(sport_paths)}, dettagli_aperti={opened_details}/{len(candidate_items)} (max={MAX_DIRETTA_DETAIL_PAGES}), has_tv_box={tv_box_found_count}, con_tv_compatibile={matched_tv_details} (eventi={len(events)})")
     except Exception as e:
         schedule_logs.append(f"[DIRETTA.IT TV & DETTAGLI] ERRORE: {e}")
     finally:
@@ -1898,7 +1575,6 @@ def fetch_diretta_events_and_tv(
                 pg.close()
             except Exception:
                 pass
-
     return events
 
 
@@ -1906,24 +1582,21 @@ def _extract_events_from_text_and_tables(html: str, source_name: str, now_rome: 
     events = []
     soup = BeautifulSoup(html, "html.parser")
     current_day_status = "today"
-
     for tag in soup.find_all(["h1", "h2", "h3", "h4", "tr", "li", "p"]):
         if tag.name in ("h1", "h2", "h3", "h4"):
             day_st = detect_heading_day_status(clean(tag.get_text(" ", strip=True)), now_rome)
             if day_st in ("today", "other"):
                 current_day_status = day_st
             continue
-
         if tag.name == "tr":
             cols = [clean(c.get_text(" ", strip=True)) for c in tag.find_all(["td", "th"]) if clean(c.get_text(" ", strip=True))]
-            if not cols:
+            if not cols or len(cols) < 2:
                 continue
             row_day_st = detect_heading_day_status(" ".join(cols), now_rome)
             if row_day_st in ("today", "other"):
                 current_day_status = row_day_st
-            if current_day_status == "other" or len(cols) < 2:
+            if current_day_status == "other":
                 continue
-
             time_idx = next((i for i, c in enumerate(cols) if re.search(r"\b\d{1,2}[:.]\d{2}\b", c)), None)
             if time_idx is None:
                 continue
@@ -1933,16 +1606,11 @@ def _extract_events_from_text_and_tables(html: str, source_name: str, now_rome: 
             chs = extract_tv_channels(joined_other)
             if not chs:
                 continue
-
             match_candidates = [c for c in other_cols if not extract_tv_channels(c)]
-            raw_title = match_candidates[0] if match_candidates else BROADCAST_TAIL_REGEX.sub("", joined_other)
-            ev_title = sanitize_event_text(raw_title)
+            ev_title = sanitize_event_text(match_candidates[0] if match_candidates else BROADCAST_TAIL_REGEX.sub("", joined_other))
             if is_valid_event_title(ev_title):
                 for ch in chs:
-                    events.append({
-                        "time": hhmm, "dt": dt_rome, "title": ev_title,
-                        "channel": ch, "source": source_name,
-                    })
+                    events.append({"time": hhmm, "dt": dt_rome, "title": ev_title, "channel": ch, "source": source_name})
         else:
             if tag.find_parent(["table", "ul", "ol"]):
                 continue
@@ -1953,10 +1621,8 @@ def _extract_events_from_text_and_tables(html: str, source_name: str, now_rome: 
             if line_day_st in ("today", "other") and len(txt) <= 85:
                 current_day_status = line_day_st
                 continue
-
             if current_day_status == "other" or len(txt) < 8 or len(txt) > 260:
                 continue
-
             m_time = re.search(r"\b(\d{1,2}[:.]\d{2})\b", txt)
             if not m_time:
                 continue
@@ -1965,30 +1631,11 @@ def _extract_events_from_text_and_tables(html: str, source_name: str, now_rome: 
             channels = extract_tv_channels(rest)
             if not channels:
                 continue
-
-            m_paren = re.search(
-                r"\(([^()]*(?:diretta|tv|sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia|now)[^()]*)\)\s*$",
-                rest,
-                re.I,
-            )
-            if m_paren:
-                ev_title = sanitize_event_text(rest[:m_paren.start()].rstrip(" –-:"))
-            else:
-                ev_title = re.split(
-                    r"\s*(?:–|-|\||diretta\s+tv|dove\s+vederla|su\s+(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia|now))\s*(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia|now)?",
-                    rest,
-                    maxsplit=1,
-                    flags=re.I,
-                )[0]
-                ev_title = sanitize_event_text(ev_title)
-
+            m_paren = re.search(r"\(([^()]*(?:diretta|tv|sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia|now)[^()]*)\)\s*$", rest, re.I)
+            ev_title = sanitize_event_text(rest[:m_paren.start()].rstrip(" –-:") if m_paren else re.split(r"\s*(?:–|-|\||diretta\s+tv|dove\s+vederla|su\s+(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia|now))\s*(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia|now)?", rest, maxsplit=1, flags=re.I)[0])
             if is_valid_event_title(ev_title):
                 for ch in channels:
-                    events.append({
-                        "time": hhmm, "dt": dt_rome, "title": ev_title,
-                        "channel": ch, "source": source_name,
-                    })
-
+                    events.append({"time": hhmm, "dt": dt_rome, "title": ev_title, "channel": ch, "source": source_name})
     return events
 
 
@@ -1998,7 +1645,6 @@ def fetch_oasport_events(now_rome: datetime, schedule_logs: list, browser=None) 
     if not xml_text:
         schedule_logs.append(f"[OA SPORT] {OASPORT_RSS_URL} -> HTTP {status} (eventi=0)")
         return events
-
     try:
         xml_soup = BeautifulSoup(xml_text, "html.parser")
         article_html, article_title, article_link = "", "", ""
@@ -2007,26 +1653,20 @@ def fetch_oasport_events(now_rome: datetime, schedule_logs: list, browser=None) 
             t = t_el.get_text(" ", strip=True) if t_el else ""
             if any(k in t.lower() for k in ("sport in tv", "programmi", "diretta", "oggi")):
                 article_title = clean(t)
-                enc = item.find("content:encoded")
-                desc = item.find("description")
-                link_el = item.find("link")
+                enc, desc, link_el = item.find("content:encoded"), item.find("description"), item.find("link")
                 article_html = enc.get_text() if enc else (desc.get_text() if desc else "")
                 article_link = (link_el.get_text(" ", strip=True) if link_el else "").strip()
                 break
-
         if article_html:
             events.extend(_extract_events_from_text_and_tables(article_html, "OA Sport", now_rome))
-
         if not events and article_link:
             st_art, full_html = fetch_html_with_fallback(article_link, browser=browser, use_browser_fallback=True)
             if full_html:
                 events.extend(_extract_events_from_text_and_tables(full_html, "OA Sport", now_rome))
                 status = st_art
-
         schedule_logs.append(f"[OA SPORT] '{article_title}' -> HTTP {status} (eventi={len(events)})")
     except Exception as e:
         schedule_logs.append(f"[OA SPORT] ERRORE parsing: {e}")
-
     return events
 
 
@@ -2039,23 +1679,18 @@ def fetch_extra_sport_source(source_name: str, base_url: str, now_rome: datetime
     if not html:
         schedule_logs.append(f"[{source_name.upper()}] HTTP {status} (eventi=0)")
         return []
-
     parsed = parse_italian_article_schedule(html, source_name, now_rome)
     if parsed:
         schedule_logs.append(f"[{source_name.upper()}] HTTP {status} (eventi={len(parsed)})")
         return parsed
-
     try:
         soup = BeautifulSoup(html, "html.parser")
-        today_keywords = ("oggi", "stasera", "diretta", "palinsesto", "guida tv", "programma", "sky sport", "sport")
         for a in soup.find_all("a", href=True)[:35]:
-            txt = clean(a.get_text(" ", strip=True))
-            href = a["href"].strip()
+            txt, href = clean(a.get_text(" ", strip=True)), a["href"].strip()
             if not href or href.startswith("#") or "javascript:" in href.lower():
                 continue
-            if any(k in txt.lower() for k in today_keywords) and detect_heading_day_status(txt, now_rome) != "other":
-                art_url = urljoin(base_url, href)
-                st_art, html_art = fetch_html_with_fallback(art_url, browser=browser, use_browser_fallback=True)
+            if any(k in txt.lower() for k in ("oggi", "stasera", "diretta", "palinsesto", "guida tv", "programma", "sky sport", "sport")) and detect_heading_day_status(txt, now_rome) != "other":
+                st_art, html_art = fetch_html_with_fallback(urljoin(base_url, href), browser=browser, use_browser_fallback=True)
                 if html_art:
                     art_events = parse_italian_article_schedule(html_art, source_name, now_rome)
                     if art_events:
@@ -2063,17 +1698,11 @@ def fetch_extra_sport_source(source_name: str, base_url: str, now_rome: datetime
                         return art_events
     except Exception:
         pass
-
     schedule_logs.append(f"[{source_name.upper()}] HTTP {status} (eventi=0)")
     return []
 
 
-def fetch_today_sports_events(
-    now_rome: datetime,
-    schedule_logs: list,
-    browser=None,
-    vavoo_lookup: dict | None = None,
-) -> list:
+def fetch_today_sports_events(now_rome: datetime, schedule_logs: list, browser=None, vavoo_lookup: dict | None = None) -> list:
     events = []
     log_step("Palinsesto: OA Sport")
     events.extend(fetch_oasport_events(now_rome, schedule_logs, browser=browser))
@@ -2095,33 +1724,25 @@ def fetch_today_sports_events(
         events.extend(fetch_extra_sport_source(src_name, src_url, now_rome, schedule_logs, browser=browser))
 
     log_step("Palinsesto: Diretta.it Dettagli e Emittenti TV")
-    events.extend(
-        fetch_diretta_events_and_tv(
-            now_rome,
-            schedule_logs,
-            browser=browser,
-            vavoo_lookup=vavoo_lookup,
-        )
-    )
+    events.extend(fetch_diretta_events_and_tv(now_rome, schedule_logs, browser=browser, vavoo_lookup=vavoo_lookup))
 
-    deduped = []
-    seen_ev = set()
+    deduped, seen_ev = [], set()
     for ev in events:
-        if not is_valid_event_title(ev["title"]):
+        cleaned_title = sanitize_event_text(ev["title"])
+        if not is_valid_event_title(cleaned_title):
             continue
+        ev["title"] = cleaned_title
         teams = extract_teams(ev["title"])
         if teams:
             t_pair = tuple(sorted([normalize_team_key(teams[0]), normalize_team_key(teams[1])]))
             norm_title = f"{t_pair[0]} vs {t_pair[1]}"
         else:
             norm_title = re.sub(r"[^a-z0-9]+", " ", _strip_emoji_and_accents(ev["title"]).lower()).strip()
-        norm_ch = normalize_channel_key(ev["channel"])
-        k = (ev["time"], norm_title, norm_ch)
+        k = (ev["time"], norm_title, normalize_channel_key(ev["channel"]))
         if not norm_title or k in seen_ev:
             continue
         seen_ev.add(k)
         deduped.append(ev)
-
     return deduped
 
 
@@ -2140,28 +1761,25 @@ def match_vavoo_channels(tv_channel: str, vavoo_lookup: dict) -> list:
         return []
     if key in vavoo_lookup:
         return vavoo_lookup[key][:MAX_STREAMS_PER_EVENT]
-
     if re.match(r"^sky sport 25\d$", key):
         out = []
         for fb in ("sky sport calcio", "sky sport uno", "sky sport arena"):
             if fb in vavoo_lookup:
                 out.extend(vavoo_lookup[fb][:2])
         return out[:MAX_STREAMS_PER_EVENT]
-
     if key.startswith("dazn"):
         out = []
         for exact_fb in ("dazn 1", "dazn", "dazn 2"):
             if exact_fb in vavoo_lookup:
                 out.extend(vavoo_lookup[exact_fb][:2])
         return out[:MAX_STREAMS_PER_EVENT]
-
     if key in ("sky sport", "now tv", "sky go italia", "sky sport 4k"):
+        # Rimossa Sky Sport 24 dal fallback generico delle partite di calcio
         out = []
-        for fb in ("sky sport uno", "sky sport calcio", "sky sport 24"):
+        for fb in ("sky sport calcio", "sky sport uno", "sky sport arena"):
             if fb in vavoo_lookup:
                 out.extend(vavoo_lookup[fb][:2])
         return out[:MAX_STREAMS_PER_EVENT]
-
     return []
 
 
@@ -2208,10 +1826,7 @@ def parse_json(obj, results):
         for item in obj:
             parse_json(item, results)
     elif isinstance(obj, dict):
-        grp = (
-            obj.get("country") or obj.get("group") or obj.get("group_title")
-            or obj.get("groupTitle") or obj.get("category")
-        )
+        grp = obj.get("country") or obj.get("group") or obj.get("group_title") or obj.get("groupTitle") or obj.get("category")
         if grp and not is_it_group(grp):
             return
         name = obj.get("name") or obj.get("title") or obj.get("channel") or obj.get("label")
@@ -2264,7 +1879,7 @@ def main():
     now_rome = datetime.now(ROME_TZ)
     unique, seen_urls, seen_stream_ids, seen_name_urls = [], set(), set(), set()
     raw_count = 0
-    duplicates_log, logs, schedule_logs, errors = [], [], [], []
+    duplicates_log, logs, schedule_logs, backup_logs, errors = [], [], [], [], []
     captured_urls, processed_urls, fetched_cursors, pending_cursors = [], set(), set(), []
     api_total = None
     no_more_data = False
@@ -2273,6 +1888,9 @@ def main():
     log_step("Caricamento loghi EPG...")
     logos_map = load_logos_map()
     log_step(f"Loghi caricati: {len(logos_map)}")
+
+    log_step("Caricamento backup sport/DAZN...")
+    backup_lookup = load_sport_backup_lookup(logos_map, backup_logs)
 
     def add_channels(batch: list, source_tag: str) -> tuple[int, int]:
         nonlocal raw_count
@@ -2283,13 +1901,11 @@ def main():
             u = ch["url"].strip()
             sid = extract_stream_id(u)
             key_nu = (n.lower(), u.lower())
-
             if u.lower() in seen_urls or sid in seen_stream_ids or key_nu in seen_name_urls:
                 dups += 1
                 if len(duplicates_log) < 50:
                     duplicates_log.append(f"[{source_tag}] {n} -> {u}")
                 continue
-
             seen_urls.add(u.lower())
             seen_stream_ids.add(sid)
             seen_name_urls.add(key_nu)
@@ -2303,33 +1919,22 @@ def main():
         if norm_url in processed_urls:
             return
         processed_urls.add(norm_url)
-
         cur = get_query_param(norm_url, "cursor")
         if cur:
             fetched_cursors.add(str(cur))
-
         data = json.loads(raw_text)
         tot = extract_total(data)
         if tot and (api_total is None or tot > api_total):
             api_total = tot
-
         batch = []
         parse_json(data, batch)
         added, dups = add_channels(batch, status_label)
-
         nxt = data.get("nextCursor") if isinstance(data, dict) else None
         logs.append(f"[{status_label}] (+{added} nuovi, {dups} doppioni, totale={len(unique)}, nextCursor={nxt}) {norm_url}")
-
-        if len(batch) == 0 or added == 0:
+        if len(batch) == 0 or added == 0 or (api_total is not None and len(unique) >= api_total):
             no_more_data = True
             pending_cursors.clear()
             return
-
-        if api_total is not None and len(unique) >= api_total:
-            no_more_data = True
-            pending_cursors.clear()
-            return
-
         if nxt is not None and str(nxt).strip() != "":
             nxt_s = str(nxt).strip()
             if nxt_s not in fetched_cursors and nxt_s not in pending_cursors:
@@ -2341,10 +1946,7 @@ def main():
     try:
         with sync_playwright() as p:
             log_step("Avvio Chromium Playwright...")
-            browser = p.chromium.launch(
-                headless=True,
-                args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-blink-features=AutomationControlled"],
-            )
+            browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-blink-features=AutomationControlled"])
             page = browser.new_page(locale="it-IT", viewport={"width": 1280, "height": 900})
             page.set_default_timeout(15000)
 
@@ -2381,16 +1983,13 @@ def main():
                     document.querySelectorAll('*').forEach(el => {
                         if (el.scrollHeight > el.clientHeight + 20) {
                             el.scrollTop = el.scrollHeight;
-                            if (el.scrollTop + el.clientHeight < el.scrollHeight - 10) {
-                                bottomReached = false;
-                            }
+                            if (el.scrollTop + el.clientHeight < el.scrollHeight - 10) bottomReached = false;
                         }
                     });
                     return bottomReached;
                 }""")
                 page.keyboard.press("End")
                 page.wait_for_timeout(700)
-
                 if len(unique) == before_scroll:
                     idle_scrolls += 1
                     if at_bottom or idle_scrolls >= 2:
@@ -2398,10 +1997,7 @@ def main():
                 else:
                     idle_scrolls = 0
 
-            base_url = (
-                captured_urls[0] if captured_urls
-                else "/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy"
-            )
+            base_url = captured_urls[0] if captured_urls else "/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy"
             if not unique:
                 raw = page.evaluate("async (u) => (await fetch(u)).text()", base_url)
                 if raw:
@@ -2416,22 +2012,13 @@ def main():
                     continue
                 steps += 1
                 next_url = with_query_param(base_url, "cursor", cur)
-                raw = page.evaluate(
-                    "async (u) => { const r = await fetch(u); return r.ok ? await r.text() : ''; }",
-                    next_url,
-                )
+                raw = page.evaluate("async (u) => { const r = await fetch(u); return r.ok ? await r.text() : ''; }", next_url)
                 if not raw:
                     break
                 process_payload(f"CURSOR={cur}", next_url, raw)
 
             log_step(f"Canali Vavoo raccolti: {len(unique)}. Avvio raccolta palinsesti sportivi...")
-            vavoo_lookup_pre = build_vavoo_lookup(unique)
-            today_events = fetch_today_sports_events(
-                now_rome,
-                schedule_logs,
-                browser=browser,
-                vavoo_lookup=vavoo_lookup_pre,
-            )
+            today_events = fetch_today_sports_events(now_rome, schedule_logs, browser=browser, vavoo_lookup=build_vavoo_lookup(unique))
     except Exception:
         errors.append(traceback.format_exc())
     finally:
@@ -2443,13 +2030,15 @@ def main():
 
     log_step(f"Eventi sportivi oggi: {len(today_events)}. Generazione picon e file {OUTPUT_FILE}...")
     vavoo_lookup = build_vavoo_lookup(unique)
-    live_sport_entries, seen_live_slots, grouped_matches = [], set(), {}
+    live_sport_entries, seen_live_slots = [], set()
     event_stream_counts: dict[tuple[str, str], int] = {}
     event_seen_canon_ch: dict[tuple[str, str], set[str]] = {}
+    backups_added = 0
 
     for ev in today_events:
-        matched_channels = match_vavoo_channels(ev["channel"], vavoo_lookup)
-        if not matched_channels:
+        primary_channels = match_vavoo_channels(ev["channel"], vavoo_lookup)
+        backup_channels = match_backup_channels(ev["channel"], backup_lookup)
+        if not primary_channels and not backup_channels:
             continue
 
         time_prefix = f"{ev['time']} " if ev["time"] else ""
@@ -2466,85 +2055,53 @@ def main():
         category = detect_sport_category(ev["title"], ev["channel"])
         cat_rank = _category_rank(category)
 
-        if GROUP_SAME_MATCH_IN_ONE_ENTRY:
-            entry = grouped_matches.setdefault(
-                ev_quota_key,
-                {
-                    "sort_key": (cat_rank, *base_sort, ev["title"].lower()),
-                    "time": ev["time"],
-                    "title": ev["title"],
-                    "group": category,
-                    "raw_ch_name": matched_channels[0]["name"],
-                    "fallback_logo": find_channel_logo(matched_channels[0]["name"], logos_map, matched_channels[0]["logo"]),
-                    "url": matched_channels[0]["url"],
-                    "channels": [],
-                    "seen_ch": set(),
-                },
-            )
-            for vch in matched_channels:
-                if len(entry["channels"]) >= MAX_STREAMS_PER_EVENT:
-                    break
-                ch_disp = format_channel_inside_parens(vch["name"])
-                if ch_disp and ch_disp.lower() not in entry["seen_ch"]:
-                    entry["seen_ch"].add(ch_disp.lower())
-                    entry["channels"].append(ch_disp)
-        else:
-            seen_ch_for_ev = event_seen_canon_ch.setdefault(ev_quota_key, set())
-            for vch in matched_channels:
-                if event_stream_counts.get(ev_quota_key, 0) >= MAX_STREAMS_PER_EVENT:
-                    break
-                ch_disp = format_channel_inside_parens(vch["name"])
-                canon_ch = normalize_channel_key(ch_disp) or ch_disp.lower()
-                if canon_ch in seen_ch_for_ev:
-                    continue
+        seen_ch_for_ev = event_seen_canon_ch.setdefault(ev_quota_key, set())
+        # Riserva spazio per i backup se disponibili (max MAX_STREAMS_PER_EVENT in totale)
+        reserved_for_bk = min(len(backup_channels), MAX_BACKUPS_PER_EVENT)
+        primary_limit = max(1, MAX_STREAMS_PER_EVENT - reserved_for_bk) if backup_channels else MAX_STREAMS_PER_EVENT
 
-                label = clean(f"{time_prefix}{ev['title']} ({ch_disp})")
-                slot_key = (ev["time"], norm_ev_key, vch["url"].lower())
-                if slot_key in seen_live_slots:
-                    continue
-                seen_live_slots.add(slot_key)
-                seen_ch_for_ev.add(canon_ch)
-                event_stream_counts[ev_quota_key] = event_stream_counts.get(ev_quota_key, 0) + 1
+        for vch in primary_channels:
+            if event_stream_counts.get(ev_quota_key, 0) >= primary_limit:
+                break
+            ch_disp = format_channel_inside_parens(vch["name"])
+            canon_ch = normalize_channel_key(ch_disp) or ch_disp.lower()
+            if canon_ch in seen_ch_for_ev:
+                continue
+            label = clean(f"{time_prefix}{ev['title']} ({ch_disp})")
+            slot_key = (ev["time"], norm_ev_key, vch["url"].lower())
+            if slot_key in seen_live_slots:
+                continue
+            seen_live_slots.add(slot_key)
+            seen_ch_for_ev.add(canon_ch)
+            event_stream_counts[ev_quota_key] = event_stream_counts.get(ev_quota_key, 0) + 1
 
-                channel_logo = find_channel_logo(vch["name"], logos_map, vch["logo"])
-                logo_url = get_event_logo(
-                    ev["title"],
-                    channel_name=vch["name"],
-                    time_str=ev["time"],
-                    fallback_logo=channel_logo,
-                )
-                fname = logo_url.rsplit("/", 1)[-1] if logo_url else ""
-                badge_info = _LAST_BADGE_META.get(fname, "")
-
-                sort_key = (cat_rank, *base_sort, label.lower())
-                live_sport_entries.append({
-                    "sort_key": sort_key,
-                    "group": category,
-                    "name": label,
-                    "logo": logo_url,
-                    "url": vch["url"],
-                    "badge_info": badge_info,
-                })
-
-    if GROUP_SAME_MATCH_IN_ONE_ENTRY:
-        for item in grouped_matches.values():
-            ch_list_str = " / ".join(item["channels"][:MAX_STREAMS_PER_EVENT])
-            t_pref = f"{item['time']} " if item["time"] else ""
-            label = clean(f"{t_pref}{item['title']} ({ch_list_str})")
-            logo_url = get_event_logo(
-                item["title"],
-                channel_name=item["raw_ch_name"],
-                time_str=item["time"],
-                fallback_logo=item["fallback_logo"],
-            )
+            logo_url = get_event_logo(ev["title"], channel_name=vch["name"], time_str=ev["time"], fallback_logo=find_channel_logo(vch["name"], logos_map, vch["logo"]))
             fname = logo_url.rsplit("/", 1)[-1] if logo_url else ""
             live_sport_entries.append({
-                "sort_key": item["sort_key"],
-                "group": item["group"],
-                "name": label,
-                "logo": logo_url,
-                "url": item["url"],
-                "badge_info": _LAST_BADGE_META.get(fname, ""),
+                "sort_key": (cat_rank, *base_sort, 0, label.lower()),
+                "group": category, "name": label, "logo": logo_url,
+                "url": vch["url"], "badge_info": _LAST_BADGE_META.get(fname, ""),
+            })
+
+        # Accoda 1 o 2 backup (es. DAZN BK1 / BK2) subito dopo Vavoo sullo stesso evento
+        for bk_idx, bch in enumerate(backup_channels, start=1):
+            if event_stream_counts.get(ev_quota_key, 0) >= MAX_STREAMS_PER_EVENT:
+                break
+            slot_key = (ev["time"], norm_ev_key, bch["url"].lower())
+            if slot_key in seen_live_slots:
+                continue
+            seen_live_slots.add(slot_key)
+            event_stream_counts[ev_quota_key] = event_stream_counts.get(ev_quota_key, 0) + 1
+            backups_added += 1
+
+            ch_disp = format_channel_inside_parens(bch["name"])
+            label = clean(f"{time_prefix}{ev['title']} ({ch_disp} [BK{bk_idx}])")
+            logo_url = get_event_logo(ev["title"], channel_name=bch["name"], time_str=ev["time"], fallback_logo=find_channel_logo(bch["name"], logos_map, bch["logo"]))
+            fname = logo_url.rsplit("/", 1)[-1] if logo_url else ""
+            live_sport_entries.append({
+                "sort_key": (cat_rank, *base_sort, 1, bk_idx, label.lower()),
+                "group": category, "name": label, "logo": logo_url,
+                "url": bch["url"], "badge_info": f"BACKUP:{_LAST_BADGE_META.get(fname, '')}",
             })
 
     live_sport_entries.sort(key=lambda x: x["sort_key"])
@@ -2566,16 +2123,14 @@ def main():
         f"ORA SCANSIONE (IT): {now_rome.strftime('%Y-%m-%d %H:%M')}",
         f"CANALI ITALIANI UNICI ESTRATTI: {len(unique)} | LOGHI IN DIZIONARIO: {len(logos_map)}",
         f"TOTALE GREZZO LETTO: {raw_count} | DOPPIONI RIMOSSI: {raw_count - len(unique)}",
-        f"EVENTI SPORTIVI RILEVATI OGGI: {len(today_events)} | ABBINATI A VAVOO: {len(live_sport_entries)} (con logo: {logos_assigned_live})",
+        f"EVENTI SPORTIVI RILEVATI OGGI: {len(today_events)} | ABBINATI: {len(live_sport_entries)} (backup aggiunti: {backups_added}, con logo: {logos_assigned_live})",
     ]
     if api_total is not None:
         dbg.append(f"TOTALE DICHIARATO DAL SITO/API: {api_total}")
     dbg += ["--- FONTI PALINSESTO SPORT ---"] + (schedule_logs or ["Nessun log palinsesto"])
-    dbg += ["--- EVENTI LIVE VAVOO (OGGI) ---"]
-    dbg += [
-        f"  - [{e['group']}] {e['name']} [LOGO: {e['logo'] or 'NO'}] ({e['badge_info']}) -> {e['url']}"
-        for e in live_sport_entries
-    ] or ["  Nessun evento sportivo abbinato"]
+    dbg += ["--- BACKUP SPORT / DAZN ---"] + (backup_logs or ["Nessun log backup"])
+    dbg += ["--- EVENTI LIVE (OGGI) ---"]
+    dbg += [f"  - [{e['group']}] {e['name']} [LOGO: {e['logo'] or 'NO'}] ({e['badge_info']}) -> {e['url']}" for e in live_sport_entries] or ["  Nessun evento sportivo abbinato"]
     dbg += ["--- ENDPOINT ---"] + logs
     dbg += ["--- DOPPIONI RIMOSSI (primi 50) ---"] + (duplicates_log or ["Nessun doppione trovato"])
     if errors:
