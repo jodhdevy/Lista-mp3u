@@ -1,3 +1,3 @@
-DATA ITALIA: 2026-12-17 01:36 | EVENTI LETTI: 63 | IT RILEVATI: 3 | EVENTI FINALI: 1 | CON LOGO: 1 | CON EPG: 0
+DATA ITALIA: 2026-12-17 01:45 | EVENTI LETTI: 63 | IT RILEVATI: 3 | EVENTI FINALI: 1 | CON LOGO: 1 | CON EPG: 0
 --- DETTAGLIO EVENTI IT ---
   - 21:00 Atalanta x Mjällby (SKY SPORT UNO) [HD7] | Data IT: 17/12/2026 | Canale: SKY SPORT UNO | EPG: NO | Logo: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png
