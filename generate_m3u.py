@@ -560,6 +560,45 @@ def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
     }
 
 
+def detect_sport_category(event_title: str, channel_name: str = "") -> str:
+    low = f"{event_title} {channel_name}".lower()
+
+    if any(w in low for w in ("volley", "pallavolo", "superlega")):
+        return "Volley Live"
+    if any(w in low for w in ("basket", "pallacanestro", "lba", "eurolega", "euroleague", "eurocup", "fiba", "nba")):
+        return "Basket Live"
+    if any(w in low for w in ("tennis", "atp", "wta", "davis", "billie jean king", "supertennis")):
+        return "Tennis Live"
+    if any(
+        w in low
+        for w in (
+            "sci", "snowboard", "biathlon", "curling", "ciclocross", "ciclismo",
+            "motori", "formula 1", "f1", "motogp", "moto3", "moto2", "rally", "superbike",
+        )
+    ):
+        return "Sport Invernali & Motori"
+    if any(
+        w in low
+        for w in (
+            "calcio", "serie a", "serie b", "champions", "europa league", "conference league",
+            "coppa italia", "copa del rey", "premier league", "bundesliga", "liga", "ligue 1",
+            "calcio femminile", "solocalcio", "solo calcio",
+        )
+    ):
+        return "Calcio Live"
+
+    theme = detect_theme_and_sport(event_title, channel_name)
+    sport = theme.get("sport", "").lower()
+    if sport == "volleyball":
+        return "Volley Live"
+    if sport == "basketball":
+        return "Basket Live"
+    if sport == "soccer" and extract_teams(event_title):
+        return "Calcio Live"
+
+    return "Altri Sport Live"
+
+
 def _draw_picon_field(overlay: Image.Image, sport: str):
     w, h = overlay.size
     d = ImageDraw.Draw(overlay)
@@ -2135,6 +2174,7 @@ def main():
     vavoo_lookup = build_vavoo_lookup(unique)
     live_sport_entries, seen_live_slots, grouped_matches = [], set(), {}
     event_stream_counts: dict[tuple[str, str], int] = {}
+    event_seen_canon_ch: dict[tuple[str, str], set[str]] = {}
 
     for ev in today_events:
         matched_channels = match_vavoo_channels(ev["channel"], vavoo_lookup)
@@ -2152,6 +2192,7 @@ def main():
             norm_ev_key = re.sub(r"[^a-z0-9]+", " ", _strip_emoji_and_accents(ev["title"]).lower()).strip()
 
         ev_quota_key = (ev["time"], norm_ev_key)
+        category = detect_sport_category(ev["title"], ev["channel"])
 
         if GROUP_SAME_MATCH_IN_ONE_ENTRY:
             entry = grouped_matches.setdefault(
@@ -2160,6 +2201,7 @@ def main():
                     "sort_key": (*base_sort, ev["title"].lower()),
                     "time": ev["time"],
                     "title": ev["title"],
+                    "group": category,
                     "raw_ch_name": matched_channels[0]["name"],
                     "fallback_logo": find_channel_logo(matched_channels[0]["name"], logos_map, matched_channels[0]["logo"]),
                     "url": matched_channels[0]["url"],
@@ -2175,15 +2217,21 @@ def main():
                     entry["seen_ch"].add(ch_disp.lower())
                     entry["channels"].append(ch_disp)
         else:
+            seen_ch_for_ev = event_seen_canon_ch.setdefault(ev_quota_key, set())
             for vch in matched_channels:
                 if event_stream_counts.get(ev_quota_key, 0) >= MAX_STREAMS_PER_EVENT:
                     break
                 ch_disp = format_channel_inside_parens(vch["name"])
+                canon_ch = normalize_channel_key(ch_disp) or ch_disp.lower()
+                if canon_ch in seen_ch_for_ev:
+                    continue
+
                 label = clean(f"{time_prefix}{ev['title']} ({ch_disp})")
                 slot_key = (ev["time"], norm_ev_key, vch["url"].lower())
                 if slot_key in seen_live_slots:
                     continue
                 seen_live_slots.add(slot_key)
+                seen_ch_for_ev.add(canon_ch)
                 event_stream_counts[ev_quota_key] = event_stream_counts.get(ev_quota_key, 0) + 1
 
                 channel_logo = find_channel_logo(vch["name"], logos_map, vch["logo"])
@@ -2196,9 +2244,10 @@ def main():
                 fname = logo_url.rsplit("/", 1)[-1] if logo_url else ""
                 badge_info = _LAST_BADGE_META.get(fname, "")
 
-                sort_key = (*base_sort, label.lower())
+                sort_key = (*base_sort, category.lower(), label.lower())
                 live_sport_entries.append({
                     "sort_key": sort_key,
+                    "group": category,
                     "name": label,
                     "logo": logo_url,
                     "url": vch["url"],
@@ -2219,6 +2268,7 @@ def main():
             fname = logo_url.rsplit("/", 1)[-1] if logo_url else ""
             live_sport_entries.append({
                 "sort_key": item["sort_key"],
+                "group": item["group"],
                 "name": label,
                 "logo": logo_url,
                 "url": item["url"],
@@ -2230,7 +2280,7 @@ def main():
     nl = chr(10)
     m3u = ["#EXTM3U"]
     for item in live_sport_entries:
-        m3u.append(f'#EXTINF:-1 tvg-name="{item["name"]}" tvg-logo="{item["logo"]}" group-title="Eventi Live Vavoo",{item["name"]}')
+        m3u.append(f'#EXTINF:-1 tvg-name="{item["name"]}" tvg-logo="{item["logo"]}" group-title="{item["group"]}",{item["name"]}')
         m3u.append(item["url"])
     for ch in unique:
         m3u.append(f'#EXTINF:-1 tvg-name="{ch["name"]}" tvg-logo="{ch["logo"]}" group-title="Italy",{ch["name"]}')
@@ -2251,7 +2301,7 @@ def main():
     dbg += ["--- FONTI PALINSESTO SPORT ---"] + (schedule_logs or ["Nessun log palinsesto"])
     dbg += ["--- EVENTI LIVE VAVOO (OGGI) ---"]
     dbg += [
-        f"  - {e['name']} [LOGO: {e['logo'] or 'NO'}] ({e['badge_info']}) -> {e['url']}"
+        f"  - [{e['group']}] {e['name']} [LOGO: {e['logo'] or 'NO'}] ({e['badge_info']}) -> {e['url']}"
         for e in live_sport_entries
     ] or ["  Nessun evento sportivo abbinato"]
     dbg += ["--- ENDPOINT ---"] + logs
