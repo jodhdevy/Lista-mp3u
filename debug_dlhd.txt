@@ -1,7 +1,7 @@
-ORA SCANSIONE (IT): 2026-12-17 02:55 (Filtro: tutta la giornata)
+ORA SCANSIONE (IT): 2026-12-17 04:22 (Filtro: tutta la giornata)
 MIRROR USATO: https://thedaddy.li
 CANALI LIVE RILEVATI: 0
-EVENTI LIVE ITALIANI: 22 (con titolo: 22, di cui extra da 24/7: 0, solo canale: 0)
+EVENTI LIVE ITALIANI: 70 (con titolo: 70, di cui extra da 24/7: 28, solo canale: 0)
   - [ID 854] 21:00 ⚽ Coppa Italia : Napoli 🇮🇹 vs Fiorentina 🇮🇹 (Italia 1 - ID 854) [LOGO: NO]
   - [ID 1229] 21:00 ⚽ Coppa Italia : Napoli 🇮🇹 vs Fiorentina 🇮🇹 (Event SD Stream - ID 1229) [LOGO: NO]
   - [ID 5020] 21:00 ⚽ Coppa Italia : Napoli 🇮🇹 vs Fiorentina 🇮🇹 (Backup Stream - ID 5020) [LOGO: NO]
@@ -15,16 +15,64 @@ EVENTI LIVE ITALIANI: 22 (con titolo: 22, di cui extra da 24/7: 0, solo canale: 
   - [ID 1243] 21:00 ⚽ UEFA Women's Champions League : Roma W 🇮🇹 vs Real Madrid W 🇪🇸 (Event SD Stream - ID 1243) [LOGO: NO]
   - [ID 878] 14:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 20:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 11:45 ⛷️ Val Gardena | Men's Downhill World Cup | Day 1 🇮🇹 (EuroSport 1 Italy - ID 878) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 882] 20:00 🏀 Serie A2 : Fortitudo Bologna 🇮🇹 vs Pesaro 🇮🇹 (Rai Sport 1 IT - ID 882) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-sport-it.png]
+  - [ID 882] 14:20 🏃 2026 European Cross Country Championships - Belgrade (part one) - Under 18 race 🇷🇸 (RAI Sport 1 Italy - ID 882) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-sport-it.png]
+  - [ID 882] 17:30 🏃 2026 European Cross Country Championships - Belgrade (Part 2) - Elite Women's/Men's Trials 🇷🇸 (RAI Sport 1 Italy - ID 882) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-sport-it.png]
+  - [ID 882] 10:10 🥌 Snowboarding: 2026/27 World Cup - Breckenridge Slopestyle 🇺🇸 (Rai Sport 1 IT - ID 882) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-sport-it.png]
+  - [ID 882] 13:00 🥌 Snowboarding. Carezza World Cup: Parallel Giant Slalom 🇮🇹 (Rai Sport 1 IT - ID 882) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-sport-it.png]
   - [ID 1213] 18:00 🏀 Euroleague : Besiktas 🇹🇷 vs Olimpia Milano 🇮🇹 (Event SD Stream - ID 1213) [LOGO: NO]
   - [ID 875] 03:30 🏀 NBA : Los Angeles Lakers 🇺🇸 vs Minnesota Timberwolves 🇺🇸 (Sky Sport Basket IT - ID 875) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-nba-it.png]
+  - [ID 875] 21:00 ⚽ Europe - UEFA Conference League : Monaco 🇫🇷 vs Lincoln Red Imps 🇬🇮 (Sky Sport 255 IT - ID 875) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 870] 21:00 ⚽ Europe - UEFA Conference League : Monaco 🇫🇷 vs Lincoln Red Imps 🇬🇮 (Sky Sport Calcio Italy - ID 870) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 871] 21:00 ⚽ Europe - UEFA Conference League : Monaco 🇫🇷 vs Lincoln Red Imps 🇬🇮 (Sky Calcio 1 (251) Italy - ID 871) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 872] 21:00 ⚽ Europe - UEFA Conference League : Monaco 🇫🇷 vs Lincoln Red Imps 🇬🇮 (Sky Calcio 2 (252) Italy - ID 872) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 873] 21:00 ⚽ Europe - UEFA Conference League : Monaco 🇫🇷 vs Lincoln Red Imps 🇬🇮 (Sky Calcio 3 (253) Italy - ID 873) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 874] 21:00 ⚽ Europe - UEFA Conference League : Monaco 🇫🇷 vs Lincoln Red Imps 🇬🇮 (Sky Calcio 4 (254) Italy - ID 874) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
   - [ID 1201] 19:00 🏒 HockeyAllsvenskan : Visby/Roma 🇸🇪 vs Leksands 🇸🇪 (Event SD Stream - ID 1201) [LOGO: NO]
   - [ID 460] 18:00 🏐 Champions League Women : Rzeszow W 🇵🇱 vs Conegliano W 🇮🇹 (Sky Sport Max IT - ID 460) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-max-it.png]
   - [ID 460] 20:30 🏐 Champions League Women : Novara W 🇮🇹 vs Dresdner SC W 🇩🇪 (Sky Sport Max Italy - ID 460) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-max-it.png]
+  - [ID 460] 18:00 🏐 Champions League Women : Eczacibasi W 🇹🇷 vs Scandicci W 🇮🇹 (Sky Sport Max IT - ID 460) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-max-it.png]
   - [ID 461] 18:00 🏐 Champions League Women : Rzeszow W 🇵🇱 vs Conegliano W 🇮🇹 (Sky Sport Uno IT - ID 461) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png]
   - [ID 461] 20:30 🏐 Champions League Women : Novara W 🇮🇹 vs Dresdner SC W 🇩🇪 (Sky Sport Uno IT - ID 461) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png]
+  - [ID 461] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Sky Sport Uno IT - ID 461) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png]
+  - [ID 461] 18:00 🏐 Champions League Women : Eczacibasi W 🇹🇷 vs Scandicci W 🇮🇹 (Sky Sport Uno Italy - ID 461) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png]
   - [ID 462] 20:30 🤽 LEN Champions League : Pro Recco 🇮🇹 vs Radnicki 🇷🇸 (Sky Sport Arena Italy - ID 462) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-arena-it.png]
-CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
+  - [ID 462] 20:30 🏐 Champions League Women : Monza W 🇮🇹 vs Fenerbahce W 🇹🇷 (Sky Sport Arena IT - ID 462) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-arena-it.png]
+  - [ID 183] 21:00 ⚽ Europe - UEFA Conference League : Simulcast (Sky Sport 251 IT - ID 183) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 870] 21:00 ⚽ Europe - UEFA Conference League : Simulcast (Sky Sport Calcio Italy - ID 870) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 871] 21:00 ⚽ Europe - UEFA Conference League : Simulcast (Sky Calcio 1 (251) Italy - ID 871) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 872] 21:00 ⚽ Europe - UEFA Conference League : Simulcast (Sky Calcio 2 (252) Italy - ID 872) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 873] 21:00 ⚽ Europe - UEFA Conference League : Simulcast (Sky Calcio 3 (253) Italy - ID 873) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 874] 21:00 ⚽ Europe - UEFA Conference League : Simulcast (Sky Calcio 4 (254) Italy - ID 874) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 873] 21:00 ⚽ Europe - UEFA Conference League : Panathinaikos 🇬🇷 vs Brighton &amp; Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 253 IT - ID 873) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 870] 21:00 ⚽ Europe - UEFA Conference League : Panathinaikos 🇬🇷 vs Brighton &amp; Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio Italy - ID 870) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 871] 21:00 ⚽ Europe - UEFA Conference League : Panathinaikos 🇬🇷 vs Brighton &amp; Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Calcio 1 (251) Italy - ID 871) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 872] 21:00 ⚽ Europe - UEFA Conference League : Panathinaikos 🇬🇷 vs Brighton &amp; Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Calcio 2 (252) Italy - ID 872) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 874] 21:00 ⚽ Europe - UEFA Conference League : Panathinaikos 🇬🇷 vs Brighton &amp; Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Calcio 4 (254) Italy - ID 874) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 870] 21:00 ⚽ Europe - UEFA Conference League : Panathinaikos 🇬🇷 vs Brighton &amp; Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 873] 21:00 ⚽ Europe - UEFA Conference League : Panathinaikos 🇬🇷 vs Brighton &amp; Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Calcio 3 (253) Italy - ID 873) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 12] 21:00 ⚽ Europe - UEFA Conference League : Lugano 🇨🇭 vs Sint-Truiden 🇧🇪 (Sky Sport 256 IT - ID 12) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 870] 21:00 ⚽ Europe - UEFA Conference League : Lugano 🇨🇭 vs Sint-Truiden 🇧🇪 (Sky Sport Calcio Italy - ID 870) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 871] 21:00 ⚽ Europe - UEFA Conference League : Lugano 🇨🇭 vs Sint-Truiden 🇧🇪 (Sky Calcio 1 (251) Italy - ID 871) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 872] 21:00 ⚽ Europe - UEFA Conference League : Lugano 🇨🇭 vs Sint-Truiden 🇧🇪 (Sky Calcio 2 (252) Italy - ID 872) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 873] 21:00 ⚽ Europe - UEFA Conference League : Lugano 🇨🇭 vs Sint-Truiden 🇧🇪 (Sky Calcio 3 (253) Italy - ID 873) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 874] 21:00 ⚽ Europe - UEFA Conference League : Lugano 🇨🇭 vs Sint-Truiden 🇧🇪 (Sky Calcio 4 (254) Italy - ID 874) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 872] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Sky Sport 252 IT - ID 872) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 870] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Sky Sport Calcio Italy - ID 870) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 871] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Sky Calcio 1 (251) Italy - ID 871) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 873] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Sky Calcio 3 (253) Italy - ID 873) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 874] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Sky Calcio 4 (254) Italy - ID 874) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 874] 21:00 ⚽ Europe - UEFA Conference League : Ajax 🇳🇱 vs Getafe 🇪🇸 (Sky Sport 254 IT - ID 874) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 870] 21:00 ⚽ Europe - UEFA Conference League : Ajax 🇳🇱 vs Getafe 🇪🇸 (Sky Sport Calcio Italy - ID 870) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 871] 21:00 ⚽ Europe - UEFA Conference League : Ajax 🇳🇱 vs Getafe 🇪🇸 (Sky Calcio 1 (251) Italy - ID 871) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 872] 21:00 ⚽ Europe - UEFA Conference League : Ajax 🇳🇱 vs Getafe 🇪🇸 (Sky Calcio 2 (252) Italy - ID 872) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 873] 21:00 ⚽ Europe - UEFA Conference League : Ajax 🇳🇱 vs Getafe 🇪🇸 (Sky Calcio 3 (253) Italy - ID 873) [EXTRA 24/7] [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png]
+  - [ID 879] 17:00 🚴 HG Cross Mol | Elite Race (F) 🇳🇱 (EuroSport 2 Italy - ID 879) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
+  - [ID 879] 18:30 🚴 HG Cross Mol | Elite Race (M) 🇳🇱 (EuroSport 2 Italy - ID 879) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
+  - [ID 879] 12:45 🥌 World Cup Carezza | Parallel Giant Slalom 🇮🇹 (EuroSport 2 Italy - ID 879) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
+  - [ID 879] 13:00 🥌 Snowboarding. Carezza World Cup: Parallel Giant Slalom 🇮🇹 (EuroSport 2 Italy - ID 879) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
+CANALI 24/7 RILEVATI: 899 (Lista Italia: 41)
 * [ID 857] 20 Mediaset Italy
 * [ID 877] DAZN ZONA Italy
 * [ID 878] EuroSport 1 Italy
@@ -54,6 +102,8 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 860] Sky Cinema Uno Italy
 * [ID 880] Sky Serie Italy
 * [ID 869] Sky Sport 24 Italy
+* [ID 183] Sky Sport 251 IT [LIVE: 21:00 ⚽ Europe - UEFA Conference League : Simulcast] [TEMP]
+* [ID 12] Sky Sport 256 IT [LIVE: 21:00 ⚽ Europe - UEFA Conference League : Lugano 🇨🇭 vs Sint-Truiden 🇧🇪] [TEMP]
 * [ID 462] Sky Sport Arena Italy
 * [ID 875] Sky Sport Basket Italy
 * [ID 870] Sky Sport Calcio Italy
