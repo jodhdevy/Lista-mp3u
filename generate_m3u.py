@@ -31,20 +31,23 @@ MAX_BACKUPS_PER_EVENT = 2
 ENABLE_BACKUP_HEALTHCHECK = True
 BACKUP_HEALTHCHECK_TIMEOUT = 2.5
 
-# --- CONFIGURAZIONE BACKUP (DAZN & SPORT LIVE) ---
-# Inserisci qui eventuali URL di playlist M3U esterne da cui pescare SOLO canali sportivi di backup
-BACKUP_M3U_URLS = [
-    # "https://raw.githubusercontent.com/.../backup_sport.m3u",
+# --- CONFIGURAZIONE BACKUP (DLHD & SPORT LIVE) ---
+# Prima controlla i file locali (stessa run GitHub Actions se generate_dlhd.py gira prima),
+# poi eventualmente usa gli URL remoti come fallback.
+LOCAL_BACKUP_FILES = [
+    "dlhd.m3u",
+    "sport.m3u",
 ]
 
-# Inserisci qui link diretti di backup (verranno abbinati dopo Vavoo)
-# Chiavi normalizzate ammesse: "dazn 1", "dazn", "dazn 2", "sky sport calcio", "sky sport uno", ecc.
+BACKUP_M3U_URLS = [
+    "https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/dlhd.m3u",
+    "https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/sport.m3u",
+]
+
+# Link diretti di backup opzionali (verranno abbinati dopo Vavoo)
 BACKUP_DIRECT_STREAMS = {
     # "dazn 1": [
     #     {"name": "DAZN 1", "url": "https://easy.jodh.it/proxy/hls/manifest.m3u8?d=...", "logo": ""},
-    # ],
-    # "dazn": [
-    #     {"name": "DAZN", "url": "https://...", "logo": ""},
     # ],
 }
 
@@ -420,7 +423,6 @@ def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
 def detect_sport_category(event_title: str, channel_name: str = "") -> str:
     low = f"{event_title} {channel_name}".lower()
 
-    # Controlla prima Calcio, Volley, Basket e Tennis per evitare falsi positivi (es. "Brescia" con "sci")
     if any(w in low for w in ("volley", "pallavolo", "superlega")):
         return "Volley Live"
     if any(w in low for w in ("basket", "pallacanestro", "lba", "eurolega", "euroleague", "eurocup", "fiba", "nba")):
@@ -1095,8 +1097,38 @@ def is_stream_alive(url: str) -> bool:
     return ok
 
 
+def _parse_m3u_backup_text(raw_text: str, source_label: str, lookup: dict, seen_urls: set, logos_map: dict) -> int:
+    added_here = 0
+    lines = [ln.strip() for ln in raw_text.splitlines() if ln.strip()]
+    cur_name, cur_logo = "", ""
+    for ln in lines:
+        if ln.startswith("#EXTINF"):
+            m_logo = re.search(r'tvg-logo="([^"]*)"', ln)
+            cur_logo = m_logo.group(1).strip() if m_logo else ""
+            cur_name = ln.rsplit(",", 1)[-1].strip() if "," in ln else ""
+        elif ln.startswith("http") and cur_name:
+            if "intestazione_eventi.m3u8" not in ln and ln.lower() not in seen_urls:
+                low_name = cur_name.lower()
+                if "[it]" in low_name or any(kw in low_name for kw in SPORT_BACKUP_KEYWORDS):
+                    norm_k = normalize_channel_key(cur_name)
+                    if norm_k:
+                        disp = format_vavoo_channel_name(cur_name)
+                        lookup.setdefault(norm_k, []).append({
+                            "name": disp,
+                            "url": ln,
+                            "logo": find_channel_logo(disp, logos_map, cur_logo),
+                            "is_backup": True,
+                            "source": source_label,
+                        })
+                        seen_urls.add(ln.lower())
+                        added_here += 1
+            cur_name, cur_logo = "", ""
+    return added_here
+
+
 def load_sport_backup_lookup(logos_map: dict, backup_logs: list) -> dict:
     lookup: dict[str, list[dict]] = {}
+    seen_urls: set[str] = set()
     loaded_count = 0
 
     for raw_key, items in BACKUP_DIRECT_STREAMS.items():
@@ -1105,51 +1137,50 @@ def load_sport_backup_lookup(logos_map: dict, backup_logs: list) -> dict:
             continue
         for it in items or []:
             u = str(it.get("url") or "").strip()
-            if not u.startswith("http"):
+            if not u.startswith("http") or u.lower() in seen_urls:
                 continue
             name = format_vavoo_channel_name(it.get("name") or raw_key)
             logo = find_channel_logo(name, logos_map, str(it.get("logo") or "").strip())
-            lookup.setdefault(key, []).append({"name": name, "url": u, "logo": logo, "is_backup": True})
+            lookup.setdefault(key, []).append({"name": name, "url": u, "logo": logo, "is_backup": True, "source": "DIRECT"})
+            seen_urls.add(u.lower())
             loaded_count += 1
 
+    # 1. File locali (preferiti se esistono nella stessa run)
+    loaded_local_files = set()
+    for local_path in LOCAL_BACKUP_FILES:
+        if os.path.exists(local_path):
+            try:
+                with open(local_path, "r", encoding="utf-8", errors="ignore") as f:
+                    content = f.read()
+                added = _parse_m3u_backup_text(content, f"LOCAL:{local_path}", lookup, seen_urls, logos_map)
+                loaded_count += added
+                loaded_local_files.add(os.path.basename(local_path).lower())
+                backup_logs.append(f"[BACKUP LOCAL] OK (+{added} IT/sport/DAZN) -> {local_path}")
+            except Exception as e:
+                backup_logs.append(f"[BACKUP LOCAL] ERRORE {e} -> {local_path}")
+
+    # 2. Fallback remoto da GitHub (solo per file non caricati localmente)
     for m3u_url in BACKUP_M3U_URLS:
         if not m3u_url or not m3u_url.startswith("http"):
+            continue
+        basename = os.path.basename(urlsplit(m3u_url).path).lower()
+        if basename in loaded_local_files:
             continue
         try:
             r = requests.get(m3u_url, headers=HTTP_HEADERS, timeout=8)
             if r.status_code != 200 or not r.text:
                 backup_logs.append(f"[BACKUP M3U] HTTP {r.status_code} -> {m3u_url}")
                 continue
-            lines = [ln.strip() for ln in r.text.splitlines() if ln.strip()]
-            cur_name, cur_logo, added_here = "", "", 0
-            for ln in lines:
-                if ln.startswith("#EXTINF"):
-                    m_logo = re.search(r'tvg-logo="([^"]*)"', ln)
-                    cur_logo = m_logo.group(1).strip() if m_logo else ""
-                    cur_name = ln.rsplit(",", 1)[-1].strip() if "," in ln else ""
-                elif ln.startswith("http") and cur_name:
-                    low_name = cur_name.lower()
-                    if any(kw in low_name for kw in SPORT_BACKUP_KEYWORDS):
-                        norm_k = normalize_channel_key(cur_name)
-                        if norm_k:
-                            disp = format_vavoo_channel_name(cur_name)
-                            lookup.setdefault(norm_k, []).append({
-                                "name": disp,
-                                "url": ln,
-                                "logo": find_channel_logo(disp, logos_map, cur_logo),
-                                "is_backup": True,
-                            })
-                            added_here += 1
-                            loaded_count += 1
-                    cur_name, cur_logo = "", ""
-            backup_logs.append(f"[BACKUP M3U] OK (+{added_here} sport/DAZN) -> {m3u_url}")
+            added = _parse_m3u_backup_text(r.text, m3u_url, lookup, seen_urls, logos_map)
+            loaded_count += added
+            backup_logs.append(f"[BACKUP M3U] OK (+{added} IT/sport/DAZN) -> {m3u_url}")
         except Exception as e:
             backup_logs.append(f"[BACKUP M3U] ERRORE {e} -> {m3u_url}")
 
-    if loaded_count == 0 and not BACKUP_M3U_URLS and not BACKUP_DIRECT_STREAMS:
-        backup_logs.append("[BACKUP] Nessuna fonte esterna configurata (BACKUP_M3U_URLS / BACKUP_DIRECT_STREAMS vuoti)")
+    if loaded_count == 0:
+        backup_logs.append("[BACKUP] Nessun canale backup caricato")
     else:
-        backup_logs.append(f"[BACKUP] Totale stream sport/DAZN caricati: {loaded_count}")
+        backup_logs.append(f"[BACKUP] Totale stream backup IT/sport/DAZN caricati: {loaded_count}")
     return lookup
 
 
@@ -1774,7 +1805,6 @@ def match_vavoo_channels(tv_channel: str, vavoo_lookup: dict) -> list:
                 out.extend(vavoo_lookup[exact_fb][:2])
         return out[:MAX_STREAMS_PER_EVENT]
     if key in ("sky sport", "now tv", "sky go italia", "sky sport 4k"):
-        # Rimossa Sky Sport 24 dal fallback generico delle partite di calcio
         out = []
         for fb in ("sky sport calcio", "sky sport uno", "sky sport arena"):
             if fb in vavoo_lookup:
@@ -1889,7 +1919,7 @@ def main():
     logos_map = load_logos_map()
     log_step(f"Loghi caricati: {len(logos_map)}")
 
-    log_step("Caricamento backup sport/DAZN...")
+    log_step("Caricamento backup IT/sport/DAZN...")
     backup_lookup = load_sport_backup_lookup(logos_map, backup_logs)
 
     def add_channels(batch: list, source_tag: str) -> tuple[int, int]:
@@ -2056,7 +2086,6 @@ def main():
         cat_rank = _category_rank(category)
 
         seen_ch_for_ev = event_seen_canon_ch.setdefault(ev_quota_key, set())
-        # Riserva spazio per i backup se disponibili (max MAX_STREAMS_PER_EVENT in totale)
         reserved_for_bk = min(len(backup_channels), MAX_BACKUPS_PER_EVENT)
         primary_limit = max(1, MAX_STREAMS_PER_EVENT - reserved_for_bk) if backup_channels else MAX_STREAMS_PER_EVENT
 
@@ -2083,7 +2112,7 @@ def main():
                 "url": vch["url"], "badge_info": _LAST_BADGE_META.get(fname, ""),
             })
 
-        # Accoda 1 o 2 backup (es. DAZN BK1 / BK2) subito dopo Vavoo sullo stesso evento
+        # Accoda 1 o 2 backup (es. DLHD / DAZN BK1 / BK2) subito dopo Vavoo sullo stesso evento
         for bk_idx, bch in enumerate(backup_channels, start=1):
             if event_stream_counts.get(ev_quota_key, 0) >= MAX_STREAMS_PER_EVENT:
                 break
@@ -2128,7 +2157,7 @@ def main():
     if api_total is not None:
         dbg.append(f"TOTALE DICHIARATO DAL SITO/API: {api_total}")
     dbg += ["--- FONTI PALINSESTO SPORT ---"] + (schedule_logs or ["Nessun log palinsesto"])
-    dbg += ["--- BACKUP SPORT / DAZN ---"] + (backup_logs or ["Nessun log backup"])
+    dbg += ["--- BACKUP SPORT / DAZN / DLHD ---"] + (backup_logs or ["Nessun log backup"])
     dbg += ["--- EVENTI LIVE (OGGI) ---"]
     dbg += [f"  - [{e['group']}] {e['name']} [LOGO: {e['logo'] or 'NO'}] ({e['badge_info']}) -> {e['url']}" for e in live_sport_entries] or ["  Nessun evento sportivo abbinato"]
     dbg += ["--- ENDPOINT ---"] + logs
