@@ -1,3 +1,4 @@
-DATA ITALIA: 2026-12-17 22:27 | EVENTI LETTI: 55 | IT RILEVATI: 3 | EVENTI FINALI: 1 | CON LOGO: 1 | CON EPG: 0
+DATA ITALIA: 2026-12-18 00:29 | EVENTI LETTI: 55 | IT RILEVATI: 3 | EVENTI FINALI: 2 | CON LOGO: 2 | CON EPG: 0
 --- DETTAGLIO EVENTI IT ---
-  - 21:00 Atalanta x Mjällby (SKY SPORT UNO) [HD7] | Data IT: 17/12/2026 | Canale: SKY SPORT UNO | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_mjallby.png
+  - 18:30 Frosinone x Lazio (DAZN) [HD8] | Data IT: 18/12/2026 | Canale: DAZN | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png
+  - 20:45 Lecce x Internazionale (DAZN) [HD7] | Data IT: 18/12/2026 | Canale: DAZN | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecce_vs_internazionale.png
