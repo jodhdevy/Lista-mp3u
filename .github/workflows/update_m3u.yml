@@ -81,10 +81,9 @@ jobs:
           if [ -d logos_eventi ] && [ -n "$(ls -A logos_eventi/*.png 2>/dev/null)" ]; then
             git add -A 'logos_eventi/*.png'
           fi
-          git fetch origin "${GITHUB_REF_NAME}"
-          git rebase "origin/${GITHUB_REF_NAME}" --autostash || true
           if ! git diff --staged --quiet; then
             git commit -m "Update liste - $(date '+%Y-%m-%d %H:%M:%S')"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           elif [ "${{ inputs.forza_commit }}" = "true" ]; then
             git commit --allow-empty -m "Forza update liste - $(date '+%Y-%m-%d %H:%M:%S')"
