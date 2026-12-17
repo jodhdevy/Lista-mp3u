@@ -2,13 +2,14 @@ from datetime import date, datetime, timedelta
 import io
 import os
 import re
+import time
 import unicodedata
 import urllib.request
 from urllib.parse import quote
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from playwright.sync_api import sync_playwright
 import requests
 
@@ -60,6 +61,202 @@ LANG_INITIALS = {
     "DUTCH": "NL", "NL": "NL", "NED": "NL",
     "ARABIC": "AR", "AR": "AR",
     "POLISH": "PL", "PL": "PL",
+}
+
+TEAM_ALIASES = {
+    "juve": "Juventus",
+    "juventus": "Juventus",
+    "juventus w": "Juventus Women",
+    "inter": "Inter Milan",
+    "inter milano": "Inter Milan",
+    "inter milano w": "Inter Milan Women",
+    "milan": "AC Milan",
+    "ac milan": "AC Milan",
+    "napoli": "Napoli",
+    "ssc napoli": "Napoli",
+    "roma": "AS Roma",
+    "as roma": "AS Roma",
+    "roma w": "AS Roma Women",
+    "lazio": "Lazio",
+    "atalanta": "Atalanta",
+    "fiorentina": "Fiorentina",
+    "bologna": "Bologna",
+    "torino": "Torino",
+    "genoa": "Genoa",
+    "sampdoria": "Sampdoria",
+    "udinese": "Udinese",
+    "verona": "Hellas Verona",
+    "hellas verona": "Hellas Verona",
+    "cagliari": "Cagliari",
+    "empoli": "Empoli",
+    "monza": "AC Monza",
+    "lecce": "US Lecce",
+    "parma": "Parma",
+    "como": "Como 1907",
+    "venezia": "Venezia",
+    "palermo": "Palermo",
+    "bari": "Bari",
+    "bayern monaco": "Bayern Munich",
+    "bayern munich": "Bayern Munich",
+    "borussia dortmund": "Borussia Dortmund",
+    "bvb": "Borussia Dortmund",
+    "stella rossa": "Crvena Zvezda",
+    "crvena zvezda": "Crvena Zvezda",
+    "barcellona": "Barcelona",
+    "fc barcelona": "Barcelona",
+    "real madrid": "Real Madrid",
+    "siviglia": "Sevilla",
+    "atletico madrid": "Atletico Madrid",
+    "psg": "Paris Saint-Germain",
+    "paris saint germain": "Paris Saint-Germain",
+    "marsiglia": "Marseille",
+    "lione": "Lyon",
+    "nizza": "Nice",
+    "monaco": "AS Monaco",
+    "stoccarda": "Stuttgart",
+    "francoforte": "Eintracht Frankfurt",
+    "lipsia": "RB Leipzig",
+    "sporting lisbona": "Sporting CP",
+    "sporting cp": "Sporting CP",
+    "benfica": "Benfica",
+    "porto": "FC Porto",
+    "ajax": "Ajax",
+    "psv": "PSV Eindhoven",
+    "feyenoord": "Feyenoord",
+    "celtic": "Celtic",
+    "rangers": "Rangers",
+    "galatasaray": "Galatasaray",
+    "fenerbahce": "Fenerbahce",
+    "manchester city": "Manchester City",
+    "manchester united": "Manchester United",
+    "liverpool": "Liverpool",
+    "arsenal": "Arsenal",
+    "chelsea": "Chelsea",
+    "tottenham": "Tottenham Hotspur",
+    "brighton": "Brighton & Hove Albion",
+    "newcastle": "Newcastle United",
+    "aston villa": "Aston Villa",
+    "west ham": "West Ham United",
+    "aquila trento": "Dolomiti Energia Trento",
+    "trento": "Dolomiti Energia Trento",
+    "olimpia milano": "Olimpia Milano",
+    "virtus bologna": "Virtus Bologna",
+    "reyer venezia": "Reyer Venezia",
+    "panathinaikos": "Panathinaikos BC",
+    "olympiacos": "Olympiacos BC",
+    "fenerbahce beko": "Fenerbahce Beko",
+    "anadolu efes": "Anadolu Efes",
+    "partizan": "Partizan Belgrade",
+    "valencia basket": "Valencia Basket",
+    "baskonia": "Saski Baskonia",
+    "besiktas": "Besiktas JK",
+    "los angeles lakers": "Los Angeles Lakers",
+    "lakers": "Los Angeles Lakers",
+    "boston celtics": "Boston Celtics",
+    "golden state warriors": "Golden State Warriors",
+    "conegliano": "Imoco Volley Conegliano",
+    "imoco conegliano": "Imoco Volley Conegliano",
+    "rzeszow": "Developres Rzeszow",
+    "novara": "Igor Gorgonzola Novara",
+    "perugia": "Sir Safety Perugia",
+    "sir safety perugia": "Sir Safety Perugia",
+    "trentino volley": "Trentino Volley",
+    "lube civitanova": "Cucine Lube Civitanova",
+    "piacenza": "Gas Sales Bluenergy Piacenza",
+    "modena volley": "Modena Volley",
+}
+
+COMPETITION_THEMES = {
+    "euroleague": {
+        "title": "EuroLeague",
+        "season": "2026-2027",
+        "top_color": (255, 110, 0),
+        "bottom_color": (160, 12, 22),
+        "badge_color": (210, 165, 55),
+        "badge_text": "LIVE",
+        "sport": "Basketball",
+    },
+    "eurolega": {
+        "title": "EuroLeague",
+        "season": "2026-2027",
+        "top_color": (255, 110, 0),
+        "bottom_color": (160, 12, 22),
+        "badge_color": (210, 165, 55),
+        "badge_text": "LIVE",
+        "sport": "Basketball",
+    },
+    "eurocup": {
+        "title": "BKT EuroCup",
+        "season": "2026-2027",
+        "top_color": (0, 130, 230),
+        "bottom_color": (10, 24, 130),
+        "badge_color": (240, 130, 0),
+        "badge_text": "LIVE",
+        "sport": "Basketball",
+    },
+    "copa del rey": {
+        "title": "Copa del Rey",
+        "season": "2026-2027",
+        "top_color": (185, 22, 30),
+        "bottom_color": (22, 26, 58),
+        "badge_color": (235, 145, 0),
+        "badge_text": "DIRETTA",
+        "sport": "Soccer",
+    },
+    "coppa italia": {
+        "title": "Coppa Italia",
+        "season": "2026-2027",
+        "top_color": (0, 110, 195),
+        "bottom_color": (10, 32, 75),
+        "badge_color": (235, 145, 0),
+        "badge_text": "DIRETTA",
+        "sport": "Soccer",
+    },
+    "conference league": {
+        "title": "Conference League",
+        "season": "2026-2027",
+        "top_color": (0, 165, 80),
+        "bottom_color": (10, 45, 28),
+        "badge_color": (0, 200, 100),
+        "badge_text": "LIVE",
+        "sport": "Soccer",
+    },
+    "serie a": {
+        "title": "SERIE A",
+        "season": "2026-2027",
+        "top_color": (0, 120, 215),
+        "bottom_color": (10, 35, 95),
+        "badge_color": (235, 165, 0),
+        "badge_text": "DIRETTA",
+        "sport": "Soccer",
+    },
+    "champions": {
+        "title": "Champions League",
+        "season": "2026-2027",
+        "top_color": (14, 38, 120),
+        "bottom_color": (4, 10, 48),
+        "badge_color": (235, 145, 0),
+        "badge_text": "DIRETTA",
+        "sport": "Soccer",
+    },
+    "europa league": {
+        "title": "Europa League",
+        "season": "2026-2027",
+        "top_color": (235, 95, 0),
+        "bottom_color": (24, 24, 28),
+        "badge_color": (220, 40, 40),
+        "badge_text": "LIVE",
+        "sport": "Soccer",
+    },
+    "nba": {
+        "title": "NBA",
+        "season": "2026-2027",
+        "top_color": (29, 66, 138),
+        "bottom_color": (175, 16, 40),
+        "badge_color": (210, 165, 55),
+        "badge_text": "LIVE",
+        "sport": "Basketball",
+    },
 }
 
 DEFAULT_LOGOS = {
@@ -145,6 +342,101 @@ def _strip_emoji_and_accents(text: str) -> str:
     return txt
 
 
+def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
+    low = f"{event_title} {channel_name}".lower()
+
+    if any(w in low for w in ("volley", "pallavolo", "superlega")):
+        title = "VOLLEY CHAMPIONS LEAGUE" if "champions" in low else "VOLLEY LIVE"
+        return {
+            "title": title,
+            "season": "2026-2027",
+            "top_color": (0, 145, 165),
+            "bottom_color": (8, 42, 88),
+            "badge_color": (255, 105, 30),
+            "badge_text": "DIRETTA",
+            "sport": "Volleyball",
+        }
+
+    for key, theme in COMPETITION_THEMES.items():
+        if key in low:
+            return theme
+
+    if any(w in low for w in ("basket", "lba", "eurolega", "fiba", "nba")):
+        return {
+            "title": "BASKET LIVE",
+            "season": "2026-2027",
+            "top_color": (235, 95, 10),
+            "bottom_color": (130, 20, 25),
+            "badge_color": (210, 165, 55),
+            "badge_text": "LIVE",
+            "sport": "Basketball",
+        }
+    if any(w in low for w in ("hockey", "nhl", "ice hockey")):
+        return {
+            "title": "HOCKEY LIVE",
+            "season": "2026-2027",
+            "top_color": (30, 80, 140),
+            "bottom_color": (10, 22, 48),
+            "badge_color": (220, 50, 50),
+            "badge_text": "LIVE",
+            "sport": "Ice Hockey",
+        }
+
+    return {
+        "title": "LIVE SPORT",
+        "season": "2026-2027",
+        "top_color": (22, 65, 140),
+        "bottom_color": (12, 18, 38),
+        "badge_color": (235, 145, 0),
+        "badge_text": "DIRETTA",
+        "sport": "Soccer",
+    }
+
+
+def _draw_picon_field(overlay: Image.Image, sport: str):
+    w, h = overlay.size
+    d = ImageDraw.Draw(overlay)
+    pad = 38
+    line_col = (255, 255, 255, 50)
+    line_soft = (255, 255, 255, 30)
+
+    sp = sport.lower()
+    if sp == "basketball":
+        d.rectangle([pad, pad, w - pad, h - pad], outline=line_col, width=5)
+        d.line([(w // 2, pad), (w // 2, h - pad)], fill=line_col, width=5)
+        d.ellipse([w // 2 - 116, h // 2 - 116, w // 2 + 116, h // 2 + 116], outline=line_col, width=5)
+        d.rectangle([pad, h // 2 - 112, pad + 180, h // 2 + 112], outline=line_soft, width=4)
+        d.rectangle([w - pad - 180, h // 2 - 112, w - pad, h // 2 + 112], outline=line_soft, width=4)
+        d.arc([pad - 210, pad + 15, pad + 360, h - pad - 15], start=280, end=80, fill=line_col, width=5)
+        d.arc([w - pad - 360, pad + 15, w - pad + 210, h - pad - 15], start=100, end=260, fill=line_col, width=5)
+    elif sp == "volleyball":
+        net_top, net_bot = int(h * 0.28), int(h * 0.72)
+        for x in range(0, w + 1, 48):
+            d.line([(x, net_top), (x, net_bot)], fill=(255, 255, 255, 26), width=2)
+        for y in range(net_top, net_bot + 1, 42):
+            d.line([(0, y), (w, y)], fill=(255, 255, 255, 28), width=2)
+        d.line([(0, net_top), (w, net_top)], fill=(255, 255, 255, 70), width=8)
+        d.line([(0, net_bot), (w, net_bot)], fill=(255, 255, 255, 45), width=6)
+        d.line([(int(w * 0.12), 0), (int(w * 0.34), h)], fill=(255, 255, 255, 16), width=52)
+        d.line([(int(w * 0.68), 0), (int(w * 0.90), h)], fill=(255, 255, 255, 12), width=42)
+    elif sp == "ice hockey":
+        d.rounded_rectangle([pad, pad, w - pad, h - pad], radius=120, outline=line_col, width=6)
+        d.line([(w // 2, pad), (w // 2, h - pad)], fill=(220, 60, 60, 75), width=8)
+        d.line([(int(w * 0.32), pad), (int(w * 0.32), h - pad)], fill=(80, 155, 255, 65), width=7)
+        d.line([(int(w * 0.68), pad), (int(w * 0.68), h - pad)], fill=(80, 155, 255, 65), width=7)
+        d.ellipse([w // 2 - 105, h // 2 - 105, w // 2 + 105, h // 2 + 105], outline=(80, 155, 255, 70), width=6)
+    else:
+        for i in range(0, 6, 2):
+            x0 = int(w * (i / 6.0))
+            x1 = int(w * ((i + 1) / 6.0))
+            d.rectangle([x0, 0, x1, h], fill=(255, 255, 255, 12))
+        d.rectangle([pad, pad, w - pad, h - pad], outline=line_col, width=5)
+        d.line([(w // 2, pad), (w // 2, h - pad)], fill=line_col, width=5)
+        d.ellipse([w // 2 - 116, h // 2 - 116, w // 2 + 116, h // 2 + 116], outline=line_col, width=5)
+        d.rectangle([pad, h // 2 - 165, pad + 172, h // 2 + 165], outline=line_soft, width=4)
+        d.rectangle([w - pad - 172, h // 2 - 165, w - pad, h // 2 + 165], outline=line_soft, width=4)
+
+
 def clean_team_name(raw_team: str) -> str:
     t = _strip_emoji_and_accents(raw_team)
     t = re.sub(r"^\d{1,2}[:.]\d{2}\s+", "", t)
@@ -182,26 +474,97 @@ def extract_teams(event_title: str) -> tuple[str, str] | None:
     return team_a, team_b
 
 
-def fetch_team_badge_url(team_name: str, timeout: int = 8) -> str:
-    key = team_name.lower().strip()
-    if not key:
+def _build_team_query_variants(team_name: str) -> list[str]:
+    base = re.sub(r"\s+", " ", str(team_name or "").strip())
+    low = base.lower()
+    variants = []
+
+    def _add(v: str):
+        vv = re.sub(r"\s+", " ", (v or "").strip())
+        if len(vv) >= 2 and vv.lower() not in {x.lower() for x in variants}:
+            variants.append(vv)
+
+    if low in TEAM_ALIASES:
+        _add(TEAM_ALIASES[low])
+    _add(base)
+
+    stripped = re.sub(
+        r"\b(?:citta|city|united|club|sporting|basket|volley|calcio|atene|belgrado|lisbona|monaco|milano|roma|torino|venezia)\b",
+        " ",
+        base,
+        flags=re.I,
+    )
+    _add(stripped)
+
+    words = [w for w in re.sub(r"[^A-Za-z0-9 ]", " ", base).split() if len(w) >= 3]
+    if len(words) >= 2:
+        _add(words[0])
+        _add(" ".join(words[:2]))
+
+    return variants[:3]
+
+
+def _search_sportsdb_once(query_name: str, preferred_sport: str = "", timeout: int = 8) -> str:
+    url = f"https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t={quote(query_name)}"
+    for attempt in range(3):
+        try:
+            r = requests.get(url, headers=HTTP_HEADERS, timeout=timeout)
+            if r.status_code in (429, 500, 502, 503, 504):
+                time.sleep(0.4 * (attempt + 1))
+                continue
+            if r.status_code != 200:
+                return ""
+            data = r.json() or {}
+            teams = data.get("teams") or []
+
+            def _score_team(item: dict) -> tuple:
+                sport = (item.get("strSport") or "").lower()
+                gender = (item.get("strGender") or "").lower()
+                country = (item.get("strCountry") or "").lower()
+                name = (item.get("strTeam") or "").lower()
+                is_pref_sport = 1 if (preferred_sport and sport == preferred_sport.lower()) else 0
+                is_male = 1 if gender == "male" else 0
+                is_italy = 1 if country == "italy" else 0
+                exact_match = 1 if name == query_name.lower() else 0
+                return (is_pref_sport, is_male, is_italy, exact_match)
+
+            valid = [
+                item for item in teams
+                if (item.get("strBadge") or item.get("strTeamBadge") or "").strip().startswith("http")
+            ]
+            if valid:
+                valid.sort(key=_score_team, reverse=True)
+                return (valid[0].get("strBadge") or valid[0].get("strTeamBadge") or "").strip()
+            return ""
+        except Exception:
+            if attempt < 2:
+                time.sleep(0.4 * (attempt + 1))
+    return ""
+
+
+def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeout: int = 8) -> str:
+    key = f"{preferred_sport.lower()}::{team_name.lower().strip()}"
+    if not team_name.strip():
         return ""
     if key in _BADGE_CACHE:
         return _BADGE_CACHE[key]
 
-    url = f"https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t={quote(team_name)}"
-    try:
-        r = requests.get(url, headers=HTTP_HEADERS, timeout=timeout)
-        if r.status_code == 200:
-            data = r.json() or {}
-            teams = data.get("teams") or []
-            for item in teams:
-                badge = (item.get("strBadge") or item.get("strTeamBadge") or "").strip()
-                if badge.startswith("http"):
-                    _BADGE_CACHE[key] = badge
-                    return badge
-    except Exception:
-        pass
+    variants = _build_team_query_variants(team_name)
+
+    for idx, q_name in enumerate(variants[:2]):
+        badge = _search_sportsdb_once(q_name, preferred_sport=preferred_sport, timeout=timeout)
+        if badge:
+            _BADGE_CACHE[key] = badge
+            return badge
+        if idx == 0 and len(variants) > 1:
+            time.sleep(0.35)
+
+    fallback_queries = variants[2:] if len(variants) > 2 else variants[:1]
+    for q_name in fallback_queries:
+        badge = _search_sportsdb_once(q_name, preferred_sport="", timeout=timeout)
+        if badge:
+            _BADGE_CACHE[key] = badge
+            return badge
 
     _BADGE_CACHE[key] = ""
     return ""
@@ -211,71 +574,356 @@ def _slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
-def _download_badge_image(url: str, size: int = 220) -> Image.Image | None:
-    try:
-        r = requests.get(url, headers=HTTP_HEADERS, timeout=10)
-        if r.status_code != 200 or not r.content:
-            return None
-        img = Image.open(io.BytesIO(r.content)).convert("RGBA")
-        img.thumbnail((size, size), Image.Resampling.LANCZOS)
-        return img
-    except Exception:
+def _download_badge_image(url: str, size: int = 460) -> Image.Image | None:
+    if not url:
         return None
-
-
-def _build_vs_image(img_a: Image.Image, img_b: Image.Image, out_path: str) -> bool:
-    try:
-        w, h = 640, 360
-        canvas = Image.new("RGBA", (w, h), (18, 22, 32, 255))
-        draw = ImageDraw.Draw(canvas)
-
-        xa = (250 - img_a.width) // 2 + 20
-        ya = (h - img_a.height) // 2
-        canvas.paste(img_a, (xa, ya), img_a)
-
-        xb = w - 270 + (250 - img_b.width) // 2
-        yb = (h - img_b.height) // 2
-        canvas.paste(img_b, (xb, yb), img_b)
-
+    for attempt in range(3):
         try:
-            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 52)
+            r = requests.get(url, headers=HTTP_HEADERS, timeout=10)
+            if r.status_code in (429, 500, 502, 503, 504):
+                time.sleep(0.4 * (attempt + 1))
+                continue
+            if r.status_code != 200 or not r.content:
+                return None
+            img = Image.open(io.BytesIO(r.content)).convert("RGBA")
+            bbox = img.getbbox()
+            if bbox:
+                img = img.crop(bbox)
+            img.thumbnail((size, size), Image.Resampling.LANCZOS)
+            return img
         except Exception:
-            font = ImageFont.load_default()
+            if attempt < 2:
+                time.sleep(0.4 * (attempt + 1))
+    return None
 
-        bbox = draw.textbbox((0, 0), "VS", font=font)
-        tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        draw.text(((w - tw) // 2, (h - th) // 2 - 4), "VS", fill=(255, 255, 255, 255), font=font)
 
+def _load_font(size: int, bold: bool = True):
+    font_paths = []
+    if bold:
+        font_paths += [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        ]
+    else:
+        font_paths += [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        ]
+    for path in font_paths:
+        if os.path.exists(path):
+            try:
+                return ImageFont.truetype(path, size)
+            except Exception:
+                pass
+    return ImageFont.load_default()
+
+
+def _make_monogram_badge(team_name: str, color: tuple[int, int, int], size: int = 380) -> Image.Image:
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    pad = 16
+    d.ellipse(
+        [pad, pad, size - pad, size - pad],
+        fill=(color[0], color[1], color[2], 235),
+        outline=(255, 255, 255, 240),
+        width=14,
+    )
+    d.ellipse([pad + 22, pad + 22, size - pad - 22, size - pad - 22], outline=(255, 255, 255, 90), width=4)
+
+    words = [w for w in re.sub(r"[^A-Za-z0-9 ]", " ", team_name).split() if w]
+    if len(words) >= 2:
+        initials = (words[0][0] + words[1][0]).upper()
+    elif words:
+        initials = words[0][:3].upper()
+    else:
+        initials = "SP"
+
+    font = _load_font(int(size * (0.36 if len(initials) <= 2 else 0.28)), bold=True)
+    bb = d.textbbox((0, 0), initials, font=font)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    d.text(((size - tw) // 2 - bb[0], (size - th) // 2 - bb[1] - 4), initials, fill=(255, 255, 255, 255), font=font)
+    return img
+
+
+def _paste_with_shadow(
+    canvas: Image.Image,
+    img: Image.Image,
+    pos: tuple[int, int],
+    blur: int = 12,
+    offset: tuple[int, int] = (0, 8),
+    alpha: int = 135,
+):
+    x, y = pos
+    ox, oy = offset
+    shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    shadow_alpha = img.split()[3].point(lambda a: int(a * (alpha / 255.0)))
+    shadow.putalpha(shadow_alpha)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(blur))
+    canvas.alpha_composite(shadow, (x + ox, y + oy))
+    canvas.alpha_composite(img, (x, y))
+
+
+def _draw_radial_glow(
+    canvas: Image.Image,
+    center: tuple[int, int],
+    radius: int,
+    color: tuple[int, int, int],
+    max_alpha: int = 75,
+):
+    cx, cy = center
+    glow = Image.new("RGBA", (radius * 2, radius * 2), (0, 0, 0, 0))
+    px = glow.load()
+    r2 = float(radius * radius)
+    for y in range(radius * 2):
+        dy = y - radius
+        for x in range(radius * 2):
+            dx = x - radius
+            d2 = dx * dx + dy * dy
+            if d2 < r2:
+                falloff = (1.0 - (d2 / r2)) ** 2.2
+                a = int(max_alpha * falloff)
+                if a > 0:
+                    px[x, y] = (color[0], color[1], color[2], a)
+    glow = glow.filter(ImageFilter.GaussianBlur(12))
+    canvas.alpha_composite(glow, (cx - radius, cy - radius))
+
+
+def _build_picon_image(
+    img_a: Image.Image,
+    img_b: Image.Image,
+    time_str: str,
+    theme: dict,
+    out_path: str,
+) -> bool:
+    try:
+        final_w, final_h = 660, 396
+        w, h = final_w * 2, final_h * 2
+
+        bg = Image.new("RGBA", (w, h), (13, 19, 33, 255))
+        bg_draw = ImageDraw.Draw(bg)
+        top_c = theme.get("top_color", (22, 65, 140))
+        bot_c = theme.get("bottom_color", (12, 18, 38))
+
+        for x in range(w):
+            ratio = x / float(w - 1)
+            r = int(13 * (1 - ratio) + 24 * ratio)
+            g = int(19 * (1 - ratio) + 34 * ratio)
+            b = int(33 * (1 - ratio) + 56 * ratio)
+            bg_draw.line([(x, 0), (x, h)], fill=(r, g, b, 255))
+
+        side_tint = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        st_draw = ImageDraw.Draw(side_tint)
+        st_draw.ellipse([-160, -120, int(w * 0.55), h + 120], fill=(top_c[0], top_c[1], top_c[2], 55))
+        st_draw.ellipse([int(w * 0.45), -120, w + 160, h + 120], fill=(bot_c[0], bot_c[1], bot_c[2], 65))
+        side_tint = side_tint.filter(ImageFilter.GaussianBlur(36))
+        bg.alpha_composite(side_tint)
+
+        field_overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        _draw_picon_field(field_overlay, theme.get("sport", "Soccer"))
+        field_subtle = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        fa = field_overlay.split()[3].point(lambda p: int(p * 0.45))
+        field_subtle.paste(field_overlay, (0, 0))
+        field_subtle.putalpha(fa)
+        bg.alpha_composite(field_subtle)
+
+        radius = 68
+        mask = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
+        canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        canvas.paste(bg, (0, 0), mask)
+
+        xa_center, xb_center = int(w * 0.21), int(w * 0.79)
+        y_center = h // 2 + 10
+        _draw_radial_glow(canvas, (xa_center, y_center), 235, (235, 242, 255), max_alpha=72)
+        _draw_radial_glow(canvas, (xb_center, y_center), 235, (235, 242, 255), max_alpha=72)
+
+        slot_max = 350
+        a_copy = img_a.copy()
+        b_copy = img_b.copy()
+        a_copy.thumbnail((slot_max, slot_max), Image.Resampling.LANCZOS)
+        b_copy.thumbnail((slot_max, slot_max), Image.Resampling.LANCZOS)
+
+        ya = y_center - a_copy.height // 2
+        xa = xa_center - a_copy.width // 2
+        _paste_with_shadow(canvas, a_copy, (xa, ya), blur=16, offset=(0, 10), alpha=150)
+
+        yb = y_center - b_copy.height // 2
+        xb = xb_center - b_copy.width // 2
+        _paste_with_shadow(canvas, b_copy, (xb, yb), blur=16, offset=(0, 10), alpha=150)
+
+        txt_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(txt_layer)
+        f_badge = _load_font(52, bold=True)
+        f_vs = _load_font(124, bold=True)
+        f_time = _load_font(82, bold=True)
+
+        badge_txt = theme.get("badge_text", "LIVE").upper()
+        badge_col = theme.get("badge_color", (235, 145, 0))
+        bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
+        bw, bh = bb[2] - bb[0], bb[3] - bb[1]
+        pad_x, pad_y = 40, 16
+        bx0 = (w - (bw + pad_x * 2)) // 2
+        by0 = 76
+        bx1 = bx0 + bw + pad_x * 2
+        by1 = by0 + bh + pad_y * 2
+        draw.rounded_rectangle([bx0, by0, bx1, by1], radius=28, fill=(badge_col[0], badge_col[1], badge_col[2], 245))
+        draw.text((bx0 + pad_x - bb[0], by0 + pad_y - bb[1]), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
+
+        vs_txt = "VS"
+        vb = draw.textbbox((0, 0), vs_txt, font=f_vs)
+        vw, vh = vb[2] - vb[0], vb[3] - vb[1]
+        vx = (w - vw) // 2 - vb[0]
+        vy = (h - vh) // 2 - vb[1] + 6
+        draw.text((vx + 3, vy + 6), vs_txt, fill=(0, 0, 0, 150), font=f_vs)
+        draw.text((vx, vy), vs_txt, fill=(248, 250, 252, 255), font=f_vs)
+
+        time_txt = time_str.strip() if time_str else "LIVE"
+        tb = draw.textbbox((0, 0), time_txt, font=f_time)
+        tw, th = tb[2] - tb[0], tb[3] - tb[1]
+        tx = (w - tw) // 2 - tb[0]
+        ty = h - th - 78 - tb[1]
+        draw.text((tx + 3, ty + 6), time_txt, fill=(0, 0, 0, 150), font=f_time)
+        draw.text((tx, ty), time_txt, fill=(255, 255, 255, 255), font=f_time)
+
+        canvas.alpha_composite(txt_layer)
+
+        border_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(border_layer).rounded_rectangle(
+            [3, 3, w - 4, h - 4],
+            radius=radius - 2,
+            outline=(255, 255, 255, 55),
+            width=3,
+        )
+        canvas.alpha_composite(border_layer)
+
+        final_img = canvas.resize((final_w, final_h), Image.Resampling.LANCZOS)
         os.makedirs(LOGOS_DIR, exist_ok=True)
-        canvas.save(out_path, "PNG")
+        final_img.save(out_path, "PNG", optimize=True)
         return True
     except Exception:
         return False
 
 
-def get_event_logo(event_title: str, fallback_logo: str = "") -> str:
-    teams = extract_teams(event_title)
-    if not teams:
-        return fallback_logo
+def _build_single_event_picon(time_str: str, theme: dict, out_path: str) -> bool:
+    try:
+        final_w, final_h = 660, 396
+        w, h = final_w * 2, final_h * 2
 
-    team_a, team_b = teams
-    filename = f"{_slug(team_a)}_vs_{_slug(team_b)}.png"
+        bg = Image.new("RGBA", (w, h), (13, 19, 33, 255))
+        bg_draw = ImageDraw.Draw(bg)
+        top_c = theme.get("top_color", (22, 65, 140))
+
+        for x in range(w):
+            ratio = x / float(w - 1)
+            r = int(13 * (1 - ratio) + 24 * ratio)
+            g = int(19 * (1 - ratio) + 34 * ratio)
+            b = int(33 * (1 - ratio) + 56 * ratio)
+            bg_draw.line([(x, 0), (x, h)], fill=(r, g, b, 255))
+
+        side_tint = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        st_draw = ImageDraw.Draw(side_tint)
+        st_draw.ellipse([-140, -100, w + 140, h + 100], fill=(top_c[0], top_c[1], top_c[2], 50))
+        side_tint = side_tint.filter(ImageFilter.GaussianBlur(36))
+        bg.alpha_composite(side_tint)
+
+        field_overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        _draw_picon_field(field_overlay, theme.get("sport", "Soccer"))
+        field_subtle = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        fa = field_overlay.split()[3].point(lambda p: int(p * 0.4))
+        field_subtle.paste(field_overlay, (0, 0))
+        field_subtle.putalpha(fa)
+        bg.alpha_composite(field_subtle)
+
+        radius = 68
+        mask = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
+        canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        canvas.paste(bg, (0, 0), mask)
+
+        _draw_radial_glow(canvas, (w // 2, h // 2 + 8), 260, (235, 242, 255), max_alpha=55)
+
+        txt_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(txt_layer)
+        f_badge = _load_font(52, bold=True)
+        f_title = _load_font(74, bold=True)
+        f_time = _load_font(82, bold=True)
+
+        badge_txt = theme.get("badge_text", "LIVE").upper()
+        badge_col = theme.get("badge_color", (235, 145, 0))
+        bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
+        bw, bh = bb[2] - bb[0], bb[3] - bb[1]
+        bx0, by0 = (w - (bw + 80)) // 2, 76
+        draw.rounded_rectangle([bx0, by0, bx0 + bw + 80, by0 + bh + 32], radius=28, fill=(badge_col[0], badge_col[1], badge_col[2], 245))
+        draw.text((bx0 + 40 - bb[0], by0 + 16 - bb[1]), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
+
+        short_title = theme.get("title", "LIVE SPORT").upper()[:26]
+        tb = draw.textbbox((0, 0), short_title, font=f_title)
+        tw, th = tb[2] - tb[0], tb[3] - tb[1]
+        tx, ty = (w - tw) // 2 - tb[0], (h - th) // 2 - tb[1] + 6
+        draw.text((tx + 3, ty + 6), short_title, fill=(0, 0, 0, 150), font=f_title)
+        draw.text((tx, ty), short_title, fill=(255, 255, 255, 255), font=f_title)
+
+        time_txt = time_str.strip() if time_str else "LIVE"
+        ob = draw.textbbox((0, 0), time_txt, font=f_time)
+        ow, oh = ob[2] - ob[0], ob[3] - ob[1]
+        ox, oy = (w - ow) // 2 - ob[0], h - oh - 78 - ob[1]
+        draw.text((ox + 3, oy + 6), time_txt, fill=(0, 0, 0, 150), font=f_time)
+        draw.text((ox, oy), time_txt, fill=(255, 255, 255, 255), font=f_time)
+
+        canvas.alpha_composite(txt_layer)
+
+        border_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(border_layer).rounded_rectangle(
+            [3, 3, w - 4, h - 4],
+            radius=radius - 2,
+            outline=(255, 255, 255, 55),
+            width=3,
+        )
+        canvas.alpha_composite(border_layer)
+
+        final_img = canvas.resize((final_w, final_h), Image.Resampling.LANCZOS)
+        os.makedirs(LOGOS_DIR, exist_ok=True)
+        final_img.save(out_path, "PNG", optimize=True)
+        return True
+    except Exception:
+        return False
+
+
+def get_event_logo(event_title: str, channel_name: str = "", time_str: str = "", fallback_logo: str = "") -> str:
+    theme = detect_theme_and_sport(event_title, channel_name)
+    teams = extract_teams(event_title)
+
+    if teams:
+        team_a, team_b = teams
+        filename = f"picon_{_slug(theme['sport'])}_{_slug(team_a)}_vs_{_slug(team_b)}.png"
+        local_path = os.path.join(LOGOS_DIR, filename)
+        public_url = f"{REPO_RAW_BASE}/{filename}"
+
+        if os.path.exists(local_path):
+            return public_url
+
+        badge_a = fetch_team_badge_url(team_a, preferred_sport=theme["sport"])
+        badge_b = fetch_team_badge_url(team_b, preferred_sport=theme["sport"])
+
+        img_a = _download_badge_image(badge_a, size=460) if badge_a else None
+        img_b = _download_badge_image(badge_b, size=460) if badge_b else None
+
+        if img_a is None:
+            img_a = _make_monogram_badge(team_a, theme["top_color"], size=360)
+        if img_b is None:
+            img_b = _make_monogram_badge(team_b, theme["bottom_color"], size=360)
+
+        if _build_picon_image(img_a, img_b, time_str, theme, local_path):
+            return public_url
+
+    filename = f"picon_event_{_slug(theme['title'])}_{_slug(time_str or 'live')}.png"
     local_path = os.path.join(LOGOS_DIR, filename)
     public_url = f"{REPO_RAW_BASE}/{filename}"
 
-    if os.path.exists(local_path):
+    if os.path.exists(local_path) or _build_single_event_picon(time_str, theme, local_path):
         return public_url
 
-    badge_a = fetch_team_badge_url(team_a)
-    badge_b = fetch_team_badge_url(team_b)
-
-    if badge_a and badge_b:
-        img_a = _download_badge_image(badge_a)
-        img_b = _download_badge_image(badge_b)
-        if img_a and img_b and _build_vs_image(img_a, img_b, local_path):
-            return public_url
-
-    return badge_a or badge_b or fallback_logo
+    return fallback_logo
 
 
 def http_get_bytes(url: str, headers: dict | None = None, timeout: int = 18) -> bytes:
@@ -633,7 +1281,12 @@ def main():
                 broadcaster = "Sky Sport Uno" if ("volley" in event.lower() or "basket" in event.lower()) else "DAZN 1"
 
             channel_logo, tvg_id = resolve_channel_meta(broadcaster, logos_map, epg_map)
-            logo_url = get_event_logo(event, fallback_logo=channel_logo)
+            logo_url = get_event_logo(
+                event,
+                channel_name=broadcaster,
+                time_str=time_rome_str,
+                fallback_logo=channel_logo,
+            )
             broadcaster_label = broadcaster.upper()
             date_str = ev_date_rome.strftime("%d/%m/%Y")
 
