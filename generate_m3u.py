@@ -91,21 +91,21 @@ COMPETITION_THEMES = {
         "sport": "Basketball",
     },
     "serie a": {
-        "title": "Serie A",
+        "title": "SERIE A",
         "season": "2026-2027",
         "top_color": (0, 120, 215),
         "bottom_color": (10, 35, 95),
         "sport": "Soccer",
     },
     "champions": {
-        "title": "Champions League",
+        "title": "UEFA Champions League",
         "season": "2026-2027",
         "top_color": (14, 30, 110),
         "bottom_color": (4, 8, 45),
         "sport": "Soccer",
     },
     "europa league": {
-        "title": "Europa League",
+        "title": "UEFA Europa League",
         "season": "2026-2027",
         "top_color": (240, 100, 0),
         "bottom_color": (25, 25, 25),
@@ -236,7 +236,7 @@ def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
 
     if any(w in low for w in ("basket", "lba", "eurolega", "fiba", "nba")):
         return {
-            "title": "Basket Live",
+            "title": "BASKET LIVE",
             "season": "2026-2027",
             "top_color": (235, 95, 10),
             "bottom_color": (130, 20, 25),
@@ -244,7 +244,7 @@ def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
         }
     if any(w in low for w in ("volley", "superlega", "pallavolo")):
         return {
-            "title": "Volley Live",
+            "title": "VOLLEY LIVE",
             "season": "2026-2027",
             "top_color": (0, 140, 160),
             "bottom_color": (10, 40, 90),
@@ -252,7 +252,7 @@ def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
         }
     if any(w in low for w in ("hockey", "nhl")):
         return {
-            "title": "Hockey Live",
+            "title": "HOCKEY LIVE",
             "season": "2026-2027",
             "top_color": (30, 60, 110),
             "bottom_color": (10, 15, 35),
@@ -351,7 +351,7 @@ def _slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
-def _download_badge_image(url: str, size: int = 185) -> Image.Image | None:
+def _download_badge_image(url: str, size: int = 165) -> Image.Image | None:
     try:
         r = requests.get(url, headers=HTTP_HEADERS, timeout=10)
         if r.status_code != 200 or not r.content:
@@ -363,11 +363,19 @@ def _download_badge_image(url: str, size: int = 185) -> Image.Image | None:
         return None
 
 
-def _load_font(size: int):
-    for path in (
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-    ):
+def _load_font(size: int, bold: bool = True):
+    font_paths = []
+    if bold:
+        font_paths += [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        ]
+    else:
+        font_paths += [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        ]
+    for path in font_paths:
         if os.path.exists(path):
             try:
                 return ImageFont.truetype(path, size)
@@ -376,10 +384,19 @@ def _load_font(size: int):
     return ImageFont.load_default()
 
 
-def _build_poster_image(img_a: Image.Image, img_b: Image.Image, theme: dict, out_path: str) -> bool:
+def _build_poster_image(
+    img_a: Image.Image,
+    img_b: Image.Image,
+    team_a_name: str,
+    team_b_name: str,
+    time_str: str,
+    channel_disp: str,
+    theme: dict,
+    out_path: str,
+) -> bool:
     try:
         w, h = 500, 750
-        canvas = Image.new("RGBA", (w, h), (0, 0, 0, 255))
+        canvas = Image.new("RGBA", (w, h), (10, 15, 25, 255))
         draw = ImageDraw.Draw(canvas)
 
         top_c = theme["top_color"]
@@ -391,29 +408,70 @@ def _build_poster_image(img_a: Image.Image, img_b: Image.Image, theme: dict, out
             b = int(top_c[2] * (1 - ratio) + bot_c[2] * ratio)
             draw.line([(0, y), (w, y)], fill=(r, g, b, 255))
 
-        font_title = _load_font(46)
-        font_season = _load_font(30)
+        f_comp = _load_font(38, bold=True)
+        f_season = _load_font(22, bold=False)
+        f_team = _load_font(34, bold=True)
+        f_badge = _load_font(20, bold=True)
+        f_sub = _load_font(20, bold=False)
+        f_foot = _load_font(18, bold=True)
 
-        title_txt = theme["title"]
+        comp_txt = theme["title"].upper()
         season_txt = theme["season"]
 
-        tb = draw.textbbox((0, 0), title_txt, font=font_title)
+        tb = draw.textbbox((0, 0), comp_txt, font=f_comp)
         tw, th = tb[2] - tb[0], tb[3] - tb[1]
-        draw.text(((w - tw) // 2, 165), title_txt, fill=(255, 255, 255, 255), font=font_title)
+        draw.text(((w - tw) // 2, 70), comp_txt, fill=(255, 255, 255, 255), font=f_comp)
 
-        sb = draw.textbbox((0, 0), season_txt, font=font_season)
+        sb = draw.textbbox((0, 0), season_txt, font=f_season)
         sw, sh = sb[2] - sb[0], sb[3] - sb[1]
-        draw.text(((w - sw) // 2, 165 + th + 20), season_txt, fill=(240, 240, 240, 235), font=font_season)
+        draw.text(((w - sw) // 2, 70 + th + 12), season_txt, fill=(240, 240, 240, 210), font=f_season)
 
-        # Due stemmi affiancati in basso (stile poster Jellyfin)
-        center_y = 515
-        xa = (w // 2 - img_a.width) // 2 + 12
+        y_match = 220
+        team_a_clean = team_a_name.upper()
+        team_b_clean = team_b_name.upper()
+
+        ta_b = draw.textbbox((0, 0), team_a_clean, font=f_team)
+        ta_w = ta_b[2] - ta_b[0]
+        draw.text(((w - ta_w) // 2, y_match), team_a_clean, fill=(255, 255, 255, 255), font=f_team)
+
+        dash_b = draw.textbbox((0, 0), "-", font=f_team)
+        dash_w = dash_b[2] - dash_b[0]
+        draw.text(((w - dash_w) // 2, y_match + 45), "-", fill=(255, 255, 255, 255), font=f_team)
+
+        tb_b = draw.textbbox((0, 0), team_b_clean, font=f_team)
+        tb_w = tb_b[2] - tb_b[0]
+        draw.text(((w - tb_w) // 2, y_match + 90), team_b_clean, fill=(255, 255, 255, 255), font=f_team)
+
+        badge_txt = "DIRETTA"
+        bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
+        bw, bh = bb[2] - bb[0], bb[3] - bb[1]
+        pad_x, pad_y = 16, 8
+        bx0 = (w - (bw + pad_x * 2)) // 2
+        by0 = y_match + 155
+        bx1 = bx0 + bw + pad_x * 2
+        by1 = by0 + bh + pad_y * 2
+
+        draw.rounded_rectangle([bx0, by0, bx1, by1], radius=8, fill=(225, 140, 0, 255))
+        draw.text((bx0 + pad_x, by0 + pad_y), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
+
+        time_txt = f"ore {time_str}" if time_str else "DIRETTA LIVE"
+        t_bb = draw.textbbox((0, 0), time_txt, font=f_sub)
+        t_bw = t_bb[2] - t_bb[0]
+        draw.text(((w - t_bw) // 2, by1 + 12), time_txt, fill=(245, 245, 245, 220), font=f_sub)
+
+        center_y = 525
+        xa = (w // 2 - img_a.width) // 2 + 15
         ya = center_y - img_a.height // 2
         canvas.paste(img_a, (xa, ya), img_a)
 
-        xb = (w // 2) + (w // 2 - img_b.width) // 2 - 12
+        xb = (w // 2) + (w // 2 - img_b.width) // 2 - 15
         yb = center_y - img_b.height // 2
         canvas.paste(img_b, (xb, yb), img_b)
+
+        foot_txt = channel_disp.upper()
+        fb = draw.textbbox((0, 0), foot_txt, font=f_foot)
+        fw, fh = fb[2] - fb[0], fb[3] - fb[1]
+        draw.text(((w - fw) // 2, h - 55), foot_txt, fill=(230, 230, 230, 200), font=f_foot)
 
         os.makedirs(LOGOS_DIR, exist_ok=True)
         canvas.save(out_path, "PNG")
@@ -422,7 +480,7 @@ def _build_poster_image(img_a: Image.Image, img_b: Image.Image, theme: dict, out
         return False
 
 
-def get_event_logo(event_title: str, channel_name: str = "", fallback_logo: str = "") -> str:
+def get_event_logo(event_title: str, channel_name: str = "", time_str: str = "", fallback_logo: str = "") -> str:
     teams = extract_teams(event_title)
     if not teams:
         return fallback_logo
@@ -442,8 +500,10 @@ def get_event_logo(event_title: str, channel_name: str = "", fallback_logo: str 
     if badge_a and badge_b:
         img_a = _download_badge_image(badge_a)
         img_b = _download_badge_image(badge_b)
-        if img_a and img_b and _build_poster_image(img_a, img_b, theme, local_path):
-            return public_url
+        if img_a and img_b:
+            channel_disp = format_vavoo_channel_name(channel_name) or "DIRETTA TV"
+            if _build_poster_image(img_a, img_b, team_a, team_b, time_str, channel_disp, theme, local_path):
+                return public_url
 
     return badge_a or badge_b or fallback_logo
 
@@ -1153,7 +1213,12 @@ def main():
             seen_live_slots.add(slot_key)
 
             channel_logo = find_channel_logo(vch["name"], logos_map, vch["logo"])
-            logo_url = get_event_logo(ev["title"], channel_name=vch["name"], fallback_logo=channel_logo)
+            logo_url = get_event_logo(
+                ev["title"],
+                channel_name=vch["name"],
+                time_str=ev["time"],
+                fallback_logo=channel_logo,
+            )
 
             dt = ev.get("dt")
             sort_key = (dt.hour + 24 if dt.hour < 3 else dt.hour, dt.minute, label.lower()) if dt else (99, 99, label.lower())
