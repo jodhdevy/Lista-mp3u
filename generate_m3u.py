@@ -17,6 +17,7 @@ from playwright.sync_api import sync_playwright
 TARGET_URL = "https://geil.to/#/channels"
 OUTPUT_FILE = "italia.m3u"
 DEBUG_FILE = "debug.txt"
+GROUP_SAME_MATCH_IN_ONE_ENTRY = True
 
 OASPORT_RSS_URL = "https://www.oasport.it/tag/sport-in-tv-oggi/feed/"
 SUPERSCOMMESSE_URL = "https://www.superscommesse.it/notizie/calcio_in_tv_oggi___le_partite_in_diretta_stasera-2323.html"
@@ -1699,7 +1700,7 @@ def main():
         errors.append(traceback.format_exc())
 
     vavoo_lookup = build_vavoo_lookup(unique)
-    live_sport_entries, seen_live_slots = [], set()
+    live_sport_entries, seen_live_slots, grouped_matches = [], set(), {}
 
     for ev in today_events:
         matched_channels = match_vavoo_channels(ev["channel"], vavoo_lookup)
@@ -1707,32 +1708,75 @@ def main():
             continue
 
         time_prefix = f"{ev['time']} " if ev["time"] else ""
-        for vch in matched_channels:
-            ch_disp = format_channel_inside_parens(vch["name"])
-            label = clean(f"{time_prefix}{ev['title']} ({ch_disp})")
-            slot_key = (ev["time"], vch["url"].lower()) if ev["time"] else (label.lower(), vch["url"].lower())
-            if slot_key in seen_live_slots:
-                continue
-            seen_live_slots.add(slot_key)
+        dt = ev.get("dt")
+        base_sort = (dt.hour + 24 if dt.hour < 3 else dt.hour, dt.minute) if dt else (99, 99)
 
-            channel_logo = find_channel_logo(vch["name"], logos_map, vch["logo"])
+        if GROUP_SAME_MATCH_IN_ONE_ENTRY:
+            match_key = (ev["time"], re.sub(r"[^a-z0-9]+", " ", ev["title"].lower()).strip())
+            entry = grouped_matches.setdefault(
+                match_key,
+                {
+                    "sort_key": (*base_sort, ev["title"].lower()),
+                    "time": ev["time"],
+                    "title": ev["title"],
+                    "raw_ch_name": matched_channels[0]["name"],
+                    "fallback_logo": find_channel_logo(matched_channels[0]["name"], logos_map, matched_channels[0]["logo"]),
+                    "url": matched_channels[0]["url"],
+                    "channels": [],
+                    "seen_ch": set(),
+                },
+            )
+            for vch in matched_channels:
+                ch_disp = format_channel_inside_parens(vch["name"])
+                if ch_disp and ch_disp.lower() not in entry["seen_ch"]:
+                    entry["seen_ch"].add(ch_disp.lower())
+                    entry["channels"].append(ch_disp)
+        else:
+            for vch in matched_channels:
+                ch_disp = format_channel_inside_parens(vch["name"])
+                label = clean(f"{time_prefix}{ev['title']} ({ch_disp})")
+                slot_key = (ev["time"], vch["url"].lower()) if ev["time"] else (label.lower(), vch["url"].lower())
+                if slot_key in seen_live_slots:
+                    continue
+                seen_live_slots.add(slot_key)
+
+                channel_logo = find_channel_logo(vch["name"], logos_map, vch["logo"])
+                logo_url = get_event_logo(
+                    ev["title"],
+                    channel_name=vch["name"],
+                    time_str=ev["time"],
+                    fallback_logo=channel_logo,
+                )
+                fname = logo_url.rsplit("/", 1)[-1] if logo_url else ""
+                badge_info = _LAST_BADGE_META.get(fname, "")
+
+                sort_key = (*base_sort, label.lower())
+                live_sport_entries.append({
+                    "sort_key": sort_key,
+                    "name": label,
+                    "logo": logo_url,
+                    "url": vch["url"],
+                    "badge_info": badge_info,
+                })
+
+    if GROUP_SAME_MATCH_IN_ONE_ENTRY:
+        for item in grouped_matches.values():
+            ch_list_str = " / ".join(item["channels"])
+            t_pref = f"{item['time']} " if item["time"] else ""
+            label = clean(f"{t_pref}{item['title']} ({ch_list_str})")
             logo_url = get_event_logo(
-                ev["title"],
-                channel_name=vch["name"],
-                time_str=ev["time"],
-                fallback_logo=channel_logo,
+                item["title"],
+                channel_name=item["raw_ch_name"],
+                time_str=item["time"],
+                fallback_logo=item["fallback_logo"],
             )
             fname = logo_url.rsplit("/", 1)[-1] if logo_url else ""
-            badge_info = _LAST_BADGE_META.get(fname, "")
-
-            dt = ev.get("dt")
-            sort_key = (dt.hour + 24 if dt.hour < 3 else dt.hour, dt.minute, label.lower()) if dt else (99, 99, label.lower())
             live_sport_entries.append({
-                "sort_key": sort_key,
+                "sort_key": item["sort_key"],
                 "name": label,
                 "logo": logo_url,
-                "url": vch["url"],
-                "badge_info": badge_info,
+                "url": item["url"],
+                "badge_info": _LAST_BADGE_META.get(fname, ""),
             })
 
     live_sport_entries.sort(key=lambda x: x["sort_key"])
