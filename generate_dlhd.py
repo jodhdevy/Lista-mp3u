@@ -1,3 +1,4 @@
+import html
 import io
 import json
 import os
@@ -31,6 +32,9 @@ OUTPUT_FILE = "dlhd.m3u"
 SPORT_M3U_FILE = "sport.m3u"
 VAVOO_LIVE_GROUP = "Vavoo Partite Live"
 DEBUG_FILE = "debug_dlhd.txt"
+
+# Se True, include anche i canali [TEMP] nella lista 24/7 Italia; se False, restano solo negli Eventi Live IT
+INCLUDE_TEMP_IN_ITALIA_247 = False
 
 LOGOS_DIR = "logos_eventi"
 REPO_RAW_BASE = "https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi"
@@ -147,6 +151,8 @@ TEAM_ALIASES = {
     "lube civitanova": "Cucine Lube Civitanova",
     "piacenza": "Gas Sales Bluenergy Piacenza",
     "modena volley": "Modena Volley",
+    "eczacibasi": "Eczacibasi Dynavit",
+    "scandicci": "Savino Del Bene Scandicci",
 }
 
 COMPETITION_THEMES = {
@@ -210,15 +216,6 @@ COMPETITION_THEMES = {
         "top_color": (0, 120, 215),
         "bottom_color": (10, 35, 95),
         "badge_color": (235, 165, 0),
-        "badge_text": "DIRETTA",
-        "sport": "Soccer",
-    },
-    "champions": {
-        "title": "Champions League",
-        "season": "2026-2027",
-        "top_color": (14, 38, 120),
-        "bottom_color": (4, 10, 48),
-        "badge_color": (235, 145, 0),
         "badge_text": "DIRETTA",
         "sport": "Soccer",
     },
@@ -337,17 +334,28 @@ MONTH_MAP = {
 _BADGE_CACHE: dict[str, str] = {}
 
 
-def _strip_emoji_and_accents(text: str) -> str:
+def _decode_html(text: str) -> str:
     txt = str(text or "")
+    for _ in range(2):
+        unescaped = html.unescape(txt)
+        if unescaped == txt:
+            break
+        txt = unescaped
+    return txt
+
+
+def _strip_emoji_and_accents(text: str) -> str:
+    txt = _decode_html(text)
     txt = re.sub(r"[\U0001F1E6-\U0001F1FF\U0001F300-\U0001FAFF\u2600-\u27BF]+", " ", txt)
     txt = unicodedata.normalize("NFKD", txt).encode("ascii", "ignore").decode("ascii")
     return txt
 
 
 def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
-    low = f"{event_title} {channel_name}".lower()
+    raw = _decode_html(f"{event_title} {channel_name}")
+    low = raw.lower()
 
-    if any(w in low for w in ("volley", "pallavolo", "superlega")):
+    if "🏐" in raw or any(w in low for w in ("volley", "pallavolo", "superlega", "eczacibasi", "scandicci", "imoco", "conegliano", "novara", "lube", "trentino volley")):
         title = "VOLLEY CHAMPIONS LEAGUE" if "champions" in low else "VOLLEY LIVE"
         return {
             "title": title,
@@ -359,11 +367,10 @@ def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
             "sport": "Volleyball",
         }
 
-    for key, theme in COMPETITION_THEMES.items():
-        if key in low:
-            return theme
-
-    if any(w in low for w in ("basket", "lba", "eurolega", "fiba", "nba")):
+    if "🏀" in raw or any(w in low for w in ("basket", "lba", "eurolega", "euroleague", "eurocup", "fiba", "nba")):
+        for key in ("euroleague", "eurolega", "eurocup", "nba"):
+            if key in low:
+                return COMPETITION_THEMES[key]
         return {
             "title": "BASKET LIVE",
             "season": "2026-2027",
@@ -373,7 +380,8 @@ def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
             "badge_text": "LIVE",
             "sport": "Basketball",
         }
-    if any(w in low for w in ("hockey", "nhl", "ice hockey")):
+
+    if "🏒" in raw or any(w in low for w in ("hockey", "nhl", "ice hockey")):
         return {
             "title": "HOCKEY LIVE",
             "season": "2026-2027",
@@ -383,6 +391,23 @@ def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
             "badge_text": "LIVE",
             "sport": "Ice Hockey",
         }
+
+    if any(w in raw for w in ("🥌", "⛷️", "🏂", "🏃", "🚴", "🎱", "🎾", "🏎️", "🏍️", "⛳")) or any(
+        w in low for w in ("snowboard", "downhill", "slalom", "cross country", "cyclocross", "snooker", "tennis", "golf", "formula 1", "motogp")
+    ):
+        return {
+            "title": "LIVE SPORT",
+            "season": "2026-2027",
+            "top_color": (28, 72, 132),
+            "bottom_color": (12, 24, 48),
+            "badge_color": (235, 145, 0),
+            "badge_text": "DIRETTA",
+            "sport": "MultiSport",
+        }
+
+    for key, theme in COMPETITION_THEMES.items():
+        if key in low:
+            return theme
 
     return {
         "title": "LIVE SPORT",
@@ -427,6 +452,9 @@ def _draw_picon_field(overlay: Image.Image, sport: str):
         d.line([(int(w * 0.32), pad), (int(w * 0.32), h - pad)], fill=(80, 155, 255, 65), width=7)
         d.line([(int(w * 0.68), pad), (int(w * 0.68), h - pad)], fill=(80, 155, 255, 65), width=7)
         d.ellipse([w // 2 - 105, h // 2 - 105, w // 2 + 105, h // 2 + 105], outline=(80, 155, 255, 70), width=6)
+    elif sp == "multisport":
+        d.rounded_rectangle([pad, pad, w - pad, h - pad], radius=60, outline=line_soft, width=4)
+        d.line([(w // 2, pad + 24), (w // 2, h - pad - 24)], fill=line_soft, width=3)
     else:
         for i in range(0, 6, 2):
             x0 = int(w * (i / 6.0))
@@ -479,12 +507,12 @@ def extract_teams_and_time(event_title: str) -> tuple[str, str, str] | None:
 
 
 def _build_team_query_variants(team_name: str) -> list[str]:
-    base = re.sub(r"\s+", " ", str(team_name or "").strip())
+    base = re.sub(r"\s+", " ", _decode_html(team_name).strip())
     low = base.lower()
     variants = []
 
     def _add(v: str):
-        vv = re.sub(r"\s+", " ", (v or "").strip())
+        vv = re.sub(r"\s+", " ", (_decode_html(v) or "").strip())
         if len(vv) >= 2 and vv.lower() not in {x.lower() for x in variants}:
             variants.append(vv)
 
@@ -554,9 +582,10 @@ def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeou
         return _BADGE_CACHE[key]
 
     variants = _build_team_query_variants(team_name)
+    sport_filter = "" if preferred_sport.lower() == "multisport" else preferred_sport
 
     for idx, q_name in enumerate(variants[:2]):
-        badge = _search_sportsdb_once(q_name, preferred_sport=preferred_sport, timeout=timeout)
+        badge = _search_sportsdb_once(q_name, preferred_sport=sport_filter, timeout=timeout)
         if badge:
             _BADGE_CACHE[key] = badge
             return badge
@@ -575,7 +604,7 @@ def fetch_team_badge_url(team_name: str, preferred_sport: str = "Soccer", timeou
 
 
 def _slug(name: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+    return re.sub(r"[^a-z0-9]+", "_", _strip_emoji_and_accents(name).lower()).strip("_")
 
 
 def _download_badge_image(url: str, size: int = 460) -> Image.Image | None:
@@ -634,7 +663,7 @@ def _make_monogram_badge(team_name: str, color: tuple[int, int, int], size: int 
     )
     d.ellipse([pad + 22, pad + 22, size - pad - 22, size - pad - 22], outline=(255, 255, 255, 90), width=4)
 
-    words = [w for w in re.sub(r"[^A-Za-z0-9 ]", " ", team_name).split() if w]
+    words = [w for w in re.sub(r"[^A-Za-z0-9 ]", " ", _strip_emoji_and_accents(team_name)).split() if w]
     if len(words) >= 2:
         initials = (words[0][0] + words[1][0]).upper()
     elif words:
@@ -856,7 +885,7 @@ def load_sport_m3u_live_entries(m3u_path: str = SPORT_M3U_FILE) -> list[dict]:
                     if "intestazione_eventi.m3u8" not in line and line.startswith("http"):
                         m_name = re.search(r'tvg-name="([^"]*)"', cur_extinf)
                         m_logo = re.search(r'tvg-logo="([^"]*)"', cur_extinf)
-                        title = m_name.group(1) if m_name else cur_extinf.split(",")[-1].strip()
+                        title = _decode_html(m_name.group(1)) if m_name else _decode_html(cur_extinf.split(",")[-1].strip())
                         logo = m_logo.group(1) if m_logo else ""
                         entries.append({"name": title, "logo": logo, "url": line})
                     cur_extinf = ""
@@ -866,14 +895,15 @@ def load_sport_m3u_live_entries(m3u_path: str = SPORT_M3U_FILE) -> list[dict]:
 
 
 def strip_raw_id(val: str) -> str:
-    txt = re.sub(r"\(?\bID\s*:?\s*\d+\)?", "", str(val or ""), flags=re.I)
+    txt = _decode_html(val)
+    txt = re.sub(r"\(?\bID\s*:?\s*\d+\)?", "", txt, flags=re.I)
     txt = re.sub(r"^(?:LIVE\s*[•|\-:]?\s*|[▼▶►▾▸>v]\s+)+", "", txt, flags=re.I)
     txt = re.sub(r"\s*[▼▶►▾▸>v]$", "", txt)
     return re.sub(r"\s+", " ", txt).replace('"', "").replace(",", " ").strip()
 
 
 def sanitize_m3u_text(val: str) -> str:
-    return re.sub(r"\s+", " ", str(val or "")).replace('"', "").replace(",", " ").strip()
+    return re.sub(r"\s+", " ", _decode_html(val)).replace('"', "").replace(",", " ").strip()
 
 
 def normalize_channel_key(name: str) -> str:
@@ -987,7 +1017,7 @@ def is_today_event(time_str: str, date_header: str, now_rome: datetime) -> tuple
 
 
 def is_italian_channel(name: str) -> bool:
-    low = name.lower()
+    low = _decode_html(name).lower()
     tokens = set(re.split(r"[\s\-_\[\]\(\)|:,/]+", low))
     has_it = bool({"italy", "italia", "italian", "italiano", "it", "ita"} & tokens) or "🇮🇹" in low
     if tokens & FOREIGN_MARKERS and not has_it:
@@ -998,10 +1028,11 @@ def is_italian_channel(name: str) -> bool:
 
 
 def is_italian_event(event_title: str) -> bool:
-    low = f" {event_title.lower()} "
-    if re.search(r"\b(italy|italia|italian|italiano|ita)\b", low) or "🇮🇹" in event_title:
+    decoded = _decode_html(event_title)
+    low = f" {decoded.lower()} "
+    if re.search(r"\b(italy|italia|italian|italiano|ita)\b", low) or "🇮🇹" in decoded:
         return True
-    if re.search(r"[\[\(\|\-:]\s*it\s*[\]\)\|\-:]?|\bit\s*$", event_title.strip(), re.I):
+    if re.search(r"[\[\(\|\-:]\s*it\s*[\]\)\|\-:]?|\bit\s*$", decoded.strip(), re.I):
         return True
     if NON_ITALIAN_LEAGUES_REGEX.search(low):
         return False
@@ -1064,10 +1095,21 @@ def parse_schedule_json(obj, live_found: dict, date_ctx: str = ""):
                 if not c_id.isdigit():
                     c_id = extract_id_from_url(str(ch.get("url") or ch.get("link") or ""))
                 if c_id.isdigit():
-                    live_found.setdefault(c_id, []).append({
-                        "channel": c_name or f"Channel {c_id}",
-                        "event": ev_clean, "time": event_time, "date": local_date,
-                    })
+                    entry_tuple = (c_name or f"Channel {c_id}", ev_clean, event_time, local_date)
+                    bucket = live_found.setdefault(c_id, [])
+                    if not any(
+                        x["channel"] == entry_tuple[0]
+                        and x["event"] == entry_tuple[1]
+                        and x["time"] == entry_tuple[2]
+                        and x["date"] == entry_tuple[3]
+                        for x in bucket
+                    ):
+                        bucket.append({
+                            "channel": entry_tuple[0],
+                            "event": entry_tuple[1],
+                            "time": entry_tuple[2],
+                            "date": entry_tuple[3],
+                        })
 
         for k, v in obj.items():
             if isinstance(v, (dict, list)):
@@ -1097,6 +1139,7 @@ def main():
     now_rome = datetime.now(ROME_TZ)
     channels_247, live_events_raw, dom_live_italian, errors = {}, {}, {}, []
     skipped_other_day = []
+    seen_skipped_keys = set()
     used_mirror = "Nessuno"
     current_mode = "schedule"
 
@@ -1313,6 +1356,12 @@ def main():
     italian_live_with_event, italian_live_without_event, italian_live_channels = [], [], {}
     seen_live_keys = set()
 
+    def record_skipped(cid: str, ev_name: str, ch_name: str, ev_date_label: str):
+        sk_line = f"[ID {cid}] {ev_name} ({ch_name}) -> Data: {ev_date_label}"
+        if sk_line not in seen_skipped_keys:
+            seen_skipped_keys.add(sk_line)
+            skipped_other_day.append(sk_line)
+
     def register_live_channel(cid: str, cname: str, full_ev: str):
         entry = italian_live_channels.setdefault(cid, {"name": cname, "events": []})
         entry["name"] = cname
@@ -1338,7 +1387,7 @@ def main():
                 continue
             ok_today, ev_date_label = is_today_event(t_str or ev_name, d_str, now_rome)
             if not ok_today:
-                skipped_other_day.append(f"[ID {ch_id}] {ev_name} ({ch_name}) -> Data: {ev_date_label}")
+                record_skipped(ch_id, ev_name, ch_name, ev_date_label)
                 continue
             dt_rome = parse_event_datetime(t_str or ev_name, d_str, now_rome)
             rome_hhmm = format_rome_time(dt_rome, t_str)
@@ -1361,7 +1410,7 @@ def main():
             d_str = str(info.get("date") or "").strip()
             ok_today, ev_date_label = is_today_event(ev_name, d_str, now_rome)
             if not ok_today:
-                skipped_other_day.append(f"[ID {ch_id}] {ev_name} ({ch_name}) -> Data: {ev_date_label}")
+                record_skipped(ch_id, ev_name, ch_name, ev_date_label)
                 continue
             if info.get("is_named_channel", True):
                 register_live_channel(ch_id, ch_name, ev_name)
@@ -1376,6 +1425,7 @@ def main():
 
     italian_live_entries = italian_live_with_event if italian_live_with_event else italian_live_without_event
     italian_static = {cid: {"base_name": name, "suffix": "", "is_temp": False} for cid, name in italian_247_only.items()}
+    temp_live_only = {}
     temp_no_event_counter = {}
 
     for ch_id in sorted(italian_live_channels.keys(), key=lambda x: int(x) if x.isdigit() else 999999):
@@ -1385,11 +1435,14 @@ def main():
         own_name, evs = info["name"], info["events"]
         if evs:
             ev_summary = " / ".join(evs[:2]) + (f" (+{len(evs) - 2})" if len(evs) > 2 else "")
-            italian_static[ch_id] = {"base_name": own_name, "suffix": f"[LIVE: {ev_summary}]", "is_temp": True}
+            entry = {"base_name": own_name, "suffix": f"[LIVE: {ev_summary}]", "is_temp": True}
         else:
             key_low = own_name.lower()
             temp_no_event_counter[key_low] = temp_no_event_counter.get(key_low, 0) + 1
-            italian_static[ch_id] = {"base_name": own_name, "suffix": f"[LIVE #{temp_no_event_counter[key_low]}]", "is_temp": True}
+            entry = {"base_name": own_name, "suffix": f"[LIVE #{temp_no_event_counter[key_low]}]", "is_temp": True}
+        temp_live_only[ch_id] = entry
+        if INCLUDE_TEMP_IN_ITALIA_247:
+            italian_static[ch_id] = entry
 
     sport_m3u_entries = load_sport_m3u_live_entries(SPORT_M3U_FILE)
 
@@ -1442,6 +1495,10 @@ def main():
         for cid, item in sorted(italian_static.items(), key=lambda x: (x[1]["base_name"].lower(), int(x[0]) if x[0].isdigit() else 999999)):
             tag = " [TEMP]" if item["is_temp"] else ""
             f.write(f"  * [ID {cid}] {item['base_name']} {item['suffix']}".strip() + f"{tag}\n")
+        if temp_live_only:
+            f.write(f"CANALI LIVE TEMPORANEI (non 24/7): {len(temp_live_only)}\n")
+            for cid, item in sorted(temp_live_only.items(), key=lambda x: (x[1]["base_name"].lower(), int(x[0]) if x[0].isdigit() else 999999)):
+                f.write(f"  * [ID {cid}] {item['base_name']} {item['suffix']} [TEMP]\n".strip() + "\n")
         if errors:
             f.write("\n--- ERRORI ---\n" + "\n".join(errors[:15]) + "\n")
 
