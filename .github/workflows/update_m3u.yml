@@ -50,7 +50,7 @@ jobs:
       - name: Run Scripts
         run: |
           set +e
-          for script in generate_m3u.py generate_sport.py generate_dlhd.py; do
+          for script in generate_m3u.py generate_sport.py generate_dlhd.py scrape_italia_pages.py; do
             echo "=== Avvio $script ==="
             python "$script" || echo "ERRORE in $script"
           done
