@@ -1338,6 +1338,7 @@ def _extract_diretta_tv_section_text(full_text: str) -> str:
 
 
 def fetch_html_with_fallback(url: str, browser=None, use_browser_fallback: bool = True) -> tuple[int, str]:
+    status = 0
     try:
         r = requests.get(url, headers=HTTP_HEADERS, timeout=8)
         if r.status_code == 200 and r.text:
@@ -1400,6 +1401,7 @@ def fetch_diretta_events_and_tv(
     sport_paths = DIRETTA_MAIN_SPORT_PATHS + DIRETTA_EXTRA_SPORT_PATHS
     visited_pages = 0
     opened_details = 0
+    tv_box_found_count = 0
     matched_tv_details = 0
 
     pg = None
@@ -1420,7 +1422,6 @@ def fetch_diretta_events_and_tv(
                 if st >= 400:
                     continue
 
-                # Scorre per caricare i match presenti nella vista sport
                 for _ in range(3):
                     pg.evaluate("window.scrollBy(0, 750)")
                     pg.wait_for_timeout(350)
@@ -1477,6 +1478,8 @@ def fetch_diretta_events_and_tv(
                     priority = 0
                     if hhmm:
                         priority += 2
+                        if dt_rome and 17 <= dt_rome.hour <= 23:
+                            priority += 2
                     if path in DIRETTA_EXTRA_SPORT_PATHS:
                         priority += 1
                     if teams:
@@ -1523,6 +1526,7 @@ def fetch_diretta_events_and_tv(
                 if not tv_section_txt:
                     continue
 
+                tv_box_found_count += 1
                 chs = extract_tv_channels(tv_section_txt)
                 if not chs:
                     continue
@@ -1556,7 +1560,7 @@ def fetch_diretta_events_and_tv(
         schedule_logs.append(
             f"[DIRETTA.IT TV & DETTAGLI] sezioni={visited_pages}/{len(sport_paths)}, "
             f"dettagli_aperti={opened_details}/{len(candidate_items)} (max={MAX_DIRETTA_DETAIL_PAGES}), "
-            f"con_tv_compatibile={matched_tv_details} (eventi={len(events)})"
+            f"has_tv_box={tv_box_found_count}, con_tv_compatibile={matched_tv_details} (eventi={len(events)})"
         )
     except Exception as e:
         schedule_logs.append(f"[DIRETTA.IT TV & DETTAGLI] ERRORE: {e}")
@@ -1566,6 +1570,96 @@ def fetch_diretta_events_and_tv(
                 pg.close()
             except Exception:
                 pass
+
+    return events
+
+
+def _extract_events_from_text_and_tables(html: str, source_name: str, now_rome: datetime) -> list:
+    events = []
+    soup = BeautifulSoup(html, "html.parser")
+    current_day_status = "today"
+
+    for tag in soup.find_all(["h1", "h2", "h3", "h4", "tr", "li", "p"]):
+        if tag.name in ("h1", "h2", "h3", "h4"):
+            day_st = detect_heading_day_status(clean(tag.get_text(" ", strip=True)), now_rome)
+            if day_st in ("today", "other"):
+                current_day_status = day_st
+            continue
+
+        if tag.name == "tr":
+            cols = [clean(c.get_text(" ", strip=True)) for c in tag.find_all(["td", "th"]) if clean(c.get_text(" ", strip=True))]
+            if not cols:
+                continue
+            row_day_st = detect_heading_day_status(" ".join(cols), now_rome)
+            if row_day_st in ("today", "other"):
+                current_day_status = row_day_st
+            if current_day_status == "other" or len(cols) < 2:
+                continue
+
+            time_idx = next((i for i, c in enumerate(cols) if re.search(r"\b\d{1,2}[:.]\d{2}\b", c)), None)
+            if time_idx is None:
+                continue
+            dt_rome, hhmm = parse_rome_time(cols[time_idx], now_rome)
+            other_cols = [c for i, c in enumerate(cols) if i != time_idx]
+            joined_other = " - ".join(other_cols)
+            chs = extract_tv_channels(joined_other)
+            if not chs:
+                continue
+
+            match_candidates = [c for c in other_cols if not extract_tv_channels(c)]
+            raw_title = match_candidates[0] if match_candidates else BROADCAST_TAIL_REGEX.sub("", joined_other)
+            ev_title = sanitize_event_text(raw_title)
+            if ev_title and len(ev_title) >= 3:
+                for ch in chs:
+                    events.append({
+                        "time": hhmm, "dt": dt_rome, "title": ev_title,
+                        "channel": ch, "source": source_name,
+                    })
+        else:
+            if tag.find_parent(["table", "ul", "ol"]):
+                continue
+            txt = clean(tag.get_text(" ", strip=True))
+            if not txt:
+                continue
+            line_day_st = detect_heading_day_status(txt, now_rome)
+            if line_day_st in ("today", "other") and len(txt) <= 85:
+                current_day_status = line_day_st
+                continue
+
+            if current_day_status == "other" or len(txt) < 8 or len(txt) > 350:
+                continue
+
+            m_time = re.search(r"\b(\d{1,2}[:.]\d{2})\b", txt)
+            if not m_time:
+                continue
+            dt_rome, hhmm = parse_rome_time(m_time.group(1), now_rome)
+            rest = txt[m_time.end():].strip(" -–:•|")
+            channels = extract_tv_channels(rest)
+            if not channels:
+                continue
+
+            m_paren = re.search(
+                r"\(([^()]*(?:diretta|tv|sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia)[^()]*)\)\s*$",
+                rest,
+                re.I,
+            )
+            if m_paren:
+                ev_title = sanitize_event_text(rest[:m_paren.start()].rstrip(" –-:"))
+            else:
+                ev_title = re.split(
+                    r"\s*(?:–|-|\||diretta\s+tv|dove\s+vederla|su\s+(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia))\s*(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia)?",
+                    rest,
+                    maxsplit=1,
+                    flags=re.I,
+                )[0]
+                ev_title = sanitize_event_text(ev_title)
+
+            if ev_title and len(ev_title) >= 3:
+                for ch in channels:
+                    events.append({
+                        "time": hhmm, "dt": dt_rome, "title": ev_title,
+                        "channel": ch, "source": source_name,
+                    })
 
     return events
 
@@ -1592,59 +1686,14 @@ def fetch_oasport_events(now_rome: datetime, schedule_logs: list, browser=None) 
                 article_link = (link_el.get_text(" ", strip=True) if link_el else "").strip()
                 break
 
-        if not article_html and article_link:
-            _, article_html = fetch_html_with_fallback(article_link, browser=browser, use_browser_fallback=False)
+        if article_html:
+            events.extend(_extract_events_from_text_and_tables(article_html, "OA Sport", now_rome))
 
-        if not article_html:
-            schedule_logs.append("[OA SPORT] Nessun articolo 'Sport in tv oggi' nel feed (eventi=0)")
-            return events
-
-        soup = BeautifulSoup(article_html, "html.parser")
-        for tr in soup.find_all("tr"):
-            cols = [clean(c.get_text(" ", strip=True)) for c in tr.find_all(["td", "th"]) if clean(c.get_text(" ", strip=True))]
-            if len(cols) >= 2 and detect_heading_day_status(" ".join(cols), now_rome) != "other":
-                time_idx = next((i for i, c in enumerate(cols) if re.search(r"\b\d{1,2}[:.]\d{2}\b", c)), None)
-                if time_idx is not None:
-                    dt_rome, hhmm = parse_rome_time(cols[time_idx], now_rome)
-                    joined_cols = " - ".join(c for i, c in enumerate(cols) if i != time_idx)
-                    chs = extract_tv_channels(joined_cols)
-                    ev_title = sanitize_event_text(BROADCAST_TAIL_REGEX.sub("", joined_cols))
-                    if ev_title and chs:
-                        for ch in chs:
-                            events.append({
-                                "time": hhmm, "dt": dt_rome, "title": ev_title,
-                                "channel": ch, "source": "OA Sport",
-                            })
-
-        for line in soup.get_text("\n").splitlines():
-            line = clean(line)
-            if not line or detect_heading_day_status(line, now_rome) == "other":
-                continue
-            m = re.match(r"^(\d{1,2}[:.]\d{2})\s*[-–:]?\s*(.+)$", line)
-            if not m:
-                continue
-            dt_rome, hhmm = parse_rome_time(m.group(1), now_rome)
-            rest = m.group(2).strip()
-
-            m_paren = re.search(
-                r"\(([^()]*(?:diretta|tv|sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia)[^()]*)\)\s*$",
-                rest,
-                re.I,
-            )
-            if m_paren:
-                ev_title = sanitize_event_text(rest[:m_paren.start()].rstrip(" –-:"))
-                broadcast_info = m_paren.group(1)
-            else:
-                ev_title = sanitize_event_text(rest)
-                broadcast_info = rest
-
-            channels = extract_tv_channels(broadcast_info)
-            if ev_title and channels:
-                for ch in channels:
-                    events.append({
-                        "time": hhmm, "dt": dt_rome, "title": ev_title,
-                        "channel": ch, "source": "OA Sport",
-                    })
+        if not events and article_link:
+            st_art, full_html = fetch_html_with_fallback(article_link, browser=browser, use_browser_fallback=True)
+            if full_html:
+                events.extend(_extract_events_from_text_and_tables(full_html, "OA Sport", now_rome))
+                status = st_art
 
         schedule_logs.append(f"[OA SPORT] '{article_title}' -> HTTP {status} (eventi={len(events)})")
     except Exception as e:
@@ -1654,87 +1703,11 @@ def fetch_oasport_events(now_rome: datetime, schedule_logs: list, browser=None) 
 
 
 def parse_italian_article_schedule(html: str, source_name: str, now_rome: datetime) -> list:
-    events = []
-    soup = BeautifulSoup(html, "html.parser")
-    current_day_status = "today"
-
-    for tag in soup.find_all(["h1", "h2", "h3", "h4", "tr", "li", "p"]):
-        if tag.name in ("h1", "h2", "h3", "h4"):
-            day_st = detect_heading_day_status(clean(tag.get_text(" ", strip=True)), now_rome)
-            if day_st in ("today", "other"):
-                current_day_status = day_st
-            continue
-
-        if tag.name == "tr":
-            cols = [clean(c.get_text(" ", strip=True)) for c in tag.find_all(["td", "th"])]
-            if not cols:
-                continue
-            row_day_st = detect_heading_day_status(" ".join(cols), now_rome)
-            if row_day_st in ("today", "other"):
-                current_day_status = row_day_st
-            if current_day_status == "other" or len(cols) < 2:
-                continue
-
-            time_idx = next((i for i, c in enumerate(cols) if re.search(r"\b\d{1,2}[:.]\d{2}\b", c)), None)
-            if time_idx is None:
-                continue
-            dt_rome, hhmm = parse_rome_time(cols[time_idx], now_rome)
-            other_cols = [c for i, c in enumerate(cols) if i != time_idx and c]
-            if len(other_cols) < 2:
-                continue
-
-            ch_col_idx = next((i for i, c in enumerate(other_cols) if extract_tv_channels(c)), None)
-            if ch_col_idx is None:
-                continue
-            channels = extract_tv_channels(other_cols[ch_col_idx])
-            match_candidates = [c for i, c in enumerate(other_cols) if i != ch_col_idx and not extract_tv_channels(c)]
-            ev_title = sanitize_event_text(match_candidates[0]) if match_candidates else ""
-            if ev_title and channels:
-                for ch in channels:
-                    events.append({
-                        "time": hhmm, "dt": dt_rome, "title": ev_title,
-                        "channel": ch, "source": source_name,
-                    })
-        else:
-            if tag.find_parent(["table", "ul", "ol"]):
-                continue
-            txt = clean(tag.get_text(" ", strip=True))
-            if not txt:
-                continue
-            m = re.match(r"^(\d{1,2}[:.]\d{2})\s*[-–:]?\s*(.+)$", txt)
-            if not m:
-                line_day_st = detect_heading_day_status(txt, now_rome)
-                if line_day_st in ("today", "other") and len(txt) <= 80:
-                    current_day_status = line_day_st
-                continue
-
-            if current_day_status == "other" or len(txt) < 10 or len(txt) > 220:
-                continue
-
-            dt_rome, hhmm = parse_rome_time(m.group(1), now_rome)
-            rest = m.group(2)
-            channels = extract_tv_channels(rest)
-            if not channels:
-                continue
-            ev_title = re.split(
-                r"\s*(?:\(|–|-|\||diretta\s+tv|dove\s+vederla|su\s+(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia))\s*(?:sky|dazn|rai|eurosport|italia|canale|tv8|nove|supertennis|sportitalia)?",
-                rest,
-                maxsplit=1,
-                flags=re.I,
-            )[0]
-            ev_title = sanitize_event_text(ev_title)
-            if ev_title and len(ev_title) >= 4:
-                for ch in channels:
-                    events.append({
-                        "time": hhmm, "dt": dt_rome, "title": ev_title,
-                        "channel": ch, "source": source_name,
-                    })
-
-    return events
+    return _extract_events_from_text_and_tables(html, source_name, now_rome)
 
 
 def fetch_extra_sport_source(source_name: str, base_url: str, now_rome: datetime, schedule_logs: list, browser=None) -> list:
-    status, html = fetch_html_with_fallback(base_url, browser=browser, use_browser_fallback=False)
+    status, html = fetch_html_with_fallback(base_url, browser=browser, use_browser_fallback=True)
     if not html:
         schedule_logs.append(f"[{source_name.upper()}] HTTP {status} (eventi=0)")
         return []
@@ -1754,7 +1727,7 @@ def fetch_extra_sport_source(source_name: str, base_url: str, now_rome: datetime
                 continue
             if any(k in txt.lower() for k in today_keywords) and detect_heading_day_status(txt, now_rome) != "other":
                 art_url = urljoin(base_url, href)
-                st_art, html_art = fetch_html_with_fallback(art_url, browser=browser, use_browser_fallback=False)
+                st_art, html_art = fetch_html_with_fallback(art_url, browser=browser, use_browser_fallback=True)
                 if html_art:
                     art_events = parse_italian_article_schedule(html_art, source_name, now_rome)
                     if art_events:
@@ -1778,7 +1751,7 @@ def fetch_today_sports_events(
     events.extend(fetch_oasport_events(now_rome, schedule_logs, browser=browser))
 
     log_step("Palinsesto: Superscommesse")
-    st_sc, html_sc = fetch_html_with_fallback(SUPERSCOMMESSE_URL, browser=browser, use_browser_fallback=False)
+    st_sc, html_sc = fetch_html_with_fallback(SUPERSCOMMESSE_URL, browser=browser, use_browser_fallback=True)
     if html_sc:
         sc_events = parse_italian_article_schedule(html_sc, "Superscommesse", now_rome)
         events.extend(sc_events)
@@ -1787,7 +1760,7 @@ def fetch_today_sports_events(
         schedule_logs.append(f"[SUPERSCOMMESSE] HTTP {st_sc} (eventi=0)")
 
     log_step("Palinsesto: Goal.com IT")
-    st_goal, html_goal = fetch_html_with_fallback(GOAL_IT_URL, browser=browser, use_browser_fallback=False)
+    st_goal, html_goal = fetch_html_with_fallback(GOAL_IT_URL, browser=browser, use_browser_fallback=True)
     if html_goal:
         goal_events = parse_italian_article_schedule(html_goal, "Goal.com IT", now_rome)
         events.extend(goal_events)
