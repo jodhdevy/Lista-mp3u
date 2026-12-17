@@ -1,7 +1,7 @@
-ORA SCANSIONE (IT): 2026-12-17 07:16
-CANALI ITALIANI UNICI ESTRATTI: 355 | LOGHI IN DIZIONARIO: 34
-TOTALE GREZZO LETTO: 355 | DOPPIONI RIMOSSI: 0
-EVENTI SPORTIVI RILEVATI OGGI: 15 | ABBINATI A VAVOO: 5 (con logo: 5)
+ORA SCANSIONE (IT): 2026-12-17 07:40
+CANALI ITALIANI UNICI ESTRATTI: 366 | LOGHI IN DIZIONARIO: 34
+TOTALE GREZZO LETTO: 366 | DOPPIONI RIMOSSI: 0
+EVENTI SPORTIVI RILEVATI OGGI: 15 | ABBINATI A VAVOO: 6 (con logo: 6)
 --- FONTI PALINSESTO SPORT ---
 [OA SPORT] 'Sport in tv oggi (giovedì 17 dicembre): orari e programma. Dove vedere gli eventi in streaming' -> HTTP 200 (eventi=0)
 [SUPERSCOMMESSE] HTTP 403 (eventi=0)
@@ -9,11 +9,12 @@ EVENTI SPORTIVI RILEVATI OGGI: 15 | ABBINATI A VAVOO: 5 (con logo: 5)
 --- EVENTI LIVE VAVOO (OGGI) ---
   - 19:00 Cadice-Sporting Gijon (Coppa del Re) (DAZN 4) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cadice_vs_sporting_gijon.png] (CACHE:Cadice=cached, Sporting Gijon=cached) -> https://geil.to/live/play/2599051149
   - 21:00 Atalanta-Mjallby (Conference League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_mjallby.png] (CACHE:Atalanta=cached, Mjallby=cached) -> https://geil.to/live/play/3192996672
+  - 21:00 Atalanta-Mjallby (Conference League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_mjallby.png] (CACHE:Atalanta=cached, Mjallby=cached) -> https://geil.to/live/play/210669162
   - 21:00 Diretta Gol Conference League (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_conference_league_21_00.png] (SINGLE_EVENT:Conference League) -> https://geil.to/live/play/924661659
   - 21:00 Panathinaikos-Brighton (Conference League) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_panathinaikos_vs_brighton.png] (CACHE:Panathinaikos=cached, Brighton=cached) -> https://geil.to/live/play/449990998
   - 21:00 Real Avila-Real Madrid (Coppa del Re) (DAZN 4) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_real_avila_vs_real_madrid.png] (CACHE:Real Avila=cached, Real Madrid=cached) -> https://geil.to/live/play/2599051149
 --- ENDPOINT ---
 [200] (+300 nuovi, 0 doppioni, totale=300, nextCursor=300) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
-[200] (+55 nuovi, 0 doppioni, totale=355, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
+[200] (+66 nuovi, 0 doppioni, totale=366, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&cursor=300&sort=trending&filter%5Bgroup%5D=Italy
 --- DOPPIONI RIMOSSI (primi 50) ---
 Nessun doppione trovato
