@@ -651,6 +651,31 @@ def _paste_with_shadow(
     canvas.alpha_composite(img, (x, y))
 
 
+def _draw_radial_glow(
+    canvas: Image.Image,
+    center: tuple[int, int],
+    radius: int,
+    color: tuple[int, int, int],
+    max_alpha: int = 75,
+):
+    cx, cy = center
+    glow = Image.new("RGBA", (radius * 2, radius * 2), (0, 0, 0, 0))
+    px = glow.load()
+    r2 = float(radius * radius)
+    for y in range(radius * 2):
+        dy = y - radius
+        for x in range(radius * 2):
+            dx = x - radius
+            d2 = dx * dx + dy * dy
+            if d2 < r2:
+                falloff = (1.0 - (d2 / r2)) ** 2.2
+                a = int(max_alpha * falloff)
+                if a > 0:
+                    px[x, y] = (color[0], color[1], color[2], a)
+    glow = glow.filter(ImageFilter.GaussianBlur(12))
+    canvas.alpha_composite(glow, (cx - radius, cy - radius))
+
+
 def _load_font(size: int, bold: bool = True):
     font_paths = []
     if bold:
@@ -683,77 +708,102 @@ def _build_picon_image(
         final_w, final_h = 660, 396
         w, h = final_w * 2, final_h * 2
 
-        bg = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        bg = Image.new("RGBA", (w, h), (13, 19, 33, 255))
         bg_draw = ImageDraw.Draw(bg)
-        top_c = theme["top_color"]
-        bot_c = theme["bottom_color"]
+        top_c = theme.get("top_color", (22, 65, 140))
+        bot_c = theme.get("bottom_color", (12, 18, 38))
+
         for x in range(w):
             ratio = x / float(w - 1)
-            r = int(top_c[0] * (1 - ratio) + bot_c[0] * ratio)
-            g = int(top_c[1] * (1 - ratio) + bot_c[1] * ratio)
-            b = int(top_c[2] * (1 - ratio) + bot_c[2] * ratio)
+            r = int(13 * (1 - ratio) + 24 * ratio)
+            g = int(19 * (1 - ratio) + 34 * ratio)
+            b = int(33 * (1 - ratio) + 56 * ratio)
             bg_draw.line([(x, 0), (x, h)], fill=(r, g, b, 255))
+
+        side_tint = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        st_draw = ImageDraw.Draw(side_tint)
+        st_draw.ellipse([-160, -120, int(w * 0.55), h + 120], fill=(top_c[0], top_c[1], top_c[2], 55))
+        st_draw.ellipse([int(w * 0.45), -120, w + 160, h + 120], fill=(bot_c[0], bot_c[1], bot_c[2], 65))
+        side_tint = side_tint.filter(ImageFilter.GaussianBlur(36))
+        bg.alpha_composite(side_tint)
 
         field_overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         _draw_picon_field(field_overlay, theme.get("sport", "Soccer"))
-        bg.alpha_composite(field_overlay)
+        field_subtle = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        fa = field_overlay.split()[3].point(lambda p: int(p * 0.45))
+        field_subtle.paste(field_overlay, (0, 0))
+        field_subtle.putalpha(fa)
+        bg.alpha_composite(field_subtle)
 
-        radius = 72
+        radius = 68
         mask = Image.new("L", (w, h), 0)
         ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
         canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         canvas.paste(bg, (0, 0), mask)
 
-        border_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        ImageDraw.Draw(border_layer).rounded_rectangle(
-            [4, 4, w - 5, h - 5],
-            radius=radius - 2,
-            outline=(255, 255, 255, 65),
-            width=4,
-        )
-        canvas.alpha_composite(border_layer)
+        xa_center, xb_center = int(w * 0.21), int(w * 0.79)
+        y_center = h // 2 + 10
+        _draw_radial_glow(canvas, (xa_center, y_center), 235, (235, 242, 255), max_alpha=72)
+        _draw_radial_glow(canvas, (xb_center, y_center), 235, (235, 242, 255), max_alpha=72)
 
-        ya = (h - img_a.height) // 2
-        xa = int(w * 0.21) - img_a.width // 2
-        _paste_with_shadow(canvas, img_a, (xa, ya), blur=14, offset=(0, 10), alpha=150)
+        slot_max = 350
+        a_copy = img_a.copy()
+        b_copy = img_b.copy()
+        a_copy.thumbnail((slot_max, slot_max), Image.Resampling.LANCZOS)
+        b_copy.thumbnail((slot_max, slot_max), Image.Resampling.LANCZOS)
 
-        yb = (h - img_b.height) // 2
-        xb = int(w * 0.79) - img_b.width // 2
-        _paste_with_shadow(canvas, img_b, (xb, yb), blur=14, offset=(0, 10), alpha=150)
+        ya = y_center - a_copy.height // 2
+        xa = xa_center - a_copy.width // 2
+        _paste_with_shadow(canvas, a_copy, (xa, ya), blur=16, offset=(0, 10), alpha=150)
+
+        yb = y_center - b_copy.height // 2
+        xb = xb_center - b_copy.width // 2
+        _paste_with_shadow(canvas, b_copy, (xb, yb), blur=16, offset=(0, 10), alpha=150)
 
         txt_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         draw = ImageDraw.Draw(txt_layer)
-        f_badge = _load_font(60, bold=True)
-        f_vs = _load_font(184, bold=True)
-        f_time = _load_font(90, bold=True)
+        f_badge = _load_font(52, bold=True)
+        f_vs = _load_font(124, bold=True)
+        f_time = _load_font(82, bold=True)
 
         badge_txt = theme.get("badge_text", "LIVE").upper()
         badge_col = theme.get("badge_color", (235, 145, 0))
         bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
         bw, bh = bb[2] - bb[0], bb[3] - bb[1]
-        pad_x, pad_y = 44, 20
+        pad_x, pad_y = 40, 16
         bx0 = (w - (bw + pad_x * 2)) // 2
-        by0 = 92
+        by0 = 76
         bx1 = bx0 + bw + pad_x * 2
         by1 = by0 + bh + pad_y * 2
-        draw.rounded_rectangle([bx0, by0, bx1, by1], radius=32, fill=(badge_col[0], badge_col[1], badge_col[2], 255))
+        draw.rounded_rectangle([bx0, by0, bx1, by1], radius=28, fill=(badge_col[0], badge_col[1], badge_col[2], 245))
         draw.text((bx0 + pad_x - bb[0], by0 + pad_y - bb[1]), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
 
         vs_txt = "VS"
         vb = draw.textbbox((0, 0), vs_txt, font=f_vs)
         vw, vh = vb[2] - vb[0], vb[3] - vb[1]
-        vx, vy = (w - vw) // 2 - vb[0], (h - vh) // 2 - vb[1] + 8
-        draw.text((vx + 4, vy + 8), vs_txt, fill=(0, 0, 0, 110), font=f_vs)
-        draw.text((vx, vy), vs_txt, fill=(255, 255, 255, 255), font=f_vs)
+        vx = (w - vw) // 2 - vb[0]
+        vy = (h - vh) // 2 - vb[1] + 6
+        draw.text((vx + 3, vy + 6), vs_txt, fill=(0, 0, 0, 150), font=f_vs)
+        draw.text((vx, vy), vs_txt, fill=(248, 250, 252, 255), font=f_vs)
 
         time_txt = time_str.strip() if time_str else "LIVE"
         tb = draw.textbbox((0, 0), time_txt, font=f_time)
         tw, th = tb[2] - tb[0], tb[3] - tb[1]
-        tx, ty = (w - tw) // 2 - tb[0], h - th - 96 - tb[1]
-        draw.text((tx + 3, ty + 6), time_txt, fill=(0, 0, 0, 110), font=f_time)
+        tx = (w - tw) // 2 - tb[0]
+        ty = h - th - 78 - tb[1]
+        draw.text((tx + 3, ty + 6), time_txt, fill=(0, 0, 0, 150), font=f_time)
         draw.text((tx, ty), time_txt, fill=(255, 255, 255, 255), font=f_time)
 
         canvas.alpha_composite(txt_layer)
+
+        border_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(border_layer).rounded_rectangle(
+            [3, 3, w - 4, h - 4],
+            radius=radius - 2,
+            outline=(255, 255, 255, 55),
+            width=3,
+        )
+        canvas.alpha_composite(border_layer)
 
         final_img = canvas.resize((final_w, final_h), Image.Resampling.LANCZOS)
         os.makedirs(LOGOS_DIR, exist_ok=True)
@@ -768,61 +818,78 @@ def _build_single_event_picon(time_str: str, theme: dict, out_path: str) -> bool
         final_w, final_h = 660, 396
         w, h = final_w * 2, final_h * 2
 
-        bg = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        bg = Image.new("RGBA", (w, h), (13, 19, 33, 255))
         bg_draw = ImageDraw.Draw(bg)
-        top_c, bot_c = theme["top_color"], theme["bottom_color"]
+        top_c = theme.get("top_color", (22, 65, 140))
+
         for x in range(w):
             ratio = x / float(w - 1)
-            r = int(top_c[0] * (1 - ratio) + bot_c[0] * ratio)
-            g = int(top_c[1] * (1 - ratio) + bot_c[1] * ratio)
-            b = int(top_c[2] * (1 - ratio) + bot_c[2] * ratio)
+            r = int(13 * (1 - ratio) + 24 * ratio)
+            g = int(19 * (1 - ratio) + 34 * ratio)
+            b = int(33 * (1 - ratio) + 56 * ratio)
             bg_draw.line([(x, 0), (x, h)], fill=(r, g, b, 255))
+
+        side_tint = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        st_draw = ImageDraw.Draw(side_tint)
+        st_draw.ellipse([-140, -100, w + 140, h + 100], fill=(top_c[0], top_c[1], top_c[2], 50))
+        side_tint = side_tint.filter(ImageFilter.GaussianBlur(36))
+        bg.alpha_composite(side_tint)
 
         field_overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         _draw_picon_field(field_overlay, theme.get("sport", "Soccer"))
-        bg.alpha_composite(field_overlay)
+        field_subtle = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        fa = field_overlay.split()[3].point(lambda p: int(p * 0.4))
+        field_subtle.paste(field_overlay, (0, 0))
+        field_subtle.putalpha(fa)
+        bg.alpha_composite(field_subtle)
 
-        radius = 72
+        radius = 68
         mask = Image.new("L", (w, h), 0)
         ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
         canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         canvas.paste(bg, (0, 0), mask)
 
-        border_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        ImageDraw.Draw(border_layer).rounded_rectangle(
-            [4, 4, w - 5, h - 5], radius=radius - 2, outline=(255, 255, 255, 65), width=4
-        )
-        canvas.alpha_composite(border_layer)
+        _draw_radial_glow(canvas, (w // 2, h // 2 + 8), 260, (235, 242, 255), max_alpha=55)
 
         txt_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         draw = ImageDraw.Draw(txt_layer)
-        f_badge = _load_font(58, bold=True)
-        f_title = _load_font(78, bold=True)
-        f_time = _load_font(86, bold=True)
+        f_badge = _load_font(52, bold=True)
+        f_title = _load_font(74, bold=True)
+        f_time = _load_font(82, bold=True)
 
         badge_txt = theme.get("badge_text", "LIVE").upper()
         badge_col = theme.get("badge_color", (235, 145, 0))
         bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
         bw, bh = bb[2] - bb[0], bb[3] - bb[1]
-        bx0, by0 = (w - (bw + 88)) // 2, 96
-        draw.rounded_rectangle([bx0, by0, bx0 + bw + 88, by0 + bh + 40], radius=32, fill=(badge_col[0], badge_col[1], badge_col[2], 255))
-        draw.text((bx0 + 44 - bb[0], by0 + 20 - bb[1]), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
+        bx0, by0 = (w - (bw + 80)) // 2, 76
+        draw.rounded_rectangle([bx0, by0, bx0 + bw + 80, by0 + bh + 32], radius=28, fill=(badge_col[0], badge_col[1], badge_col[2], 245))
+        draw.text((bx0 + 40 - bb[0], by0 + 16 - bb[1]), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
 
         short_title = theme.get("title", "LIVE SPORT").upper()[:26]
         tb = draw.textbbox((0, 0), short_title, font=f_title)
         tw, th = tb[2] - tb[0], tb[3] - tb[1]
         tx, ty = (w - tw) // 2 - tb[0], (h - th) // 2 - tb[1] + 6
-        draw.text((tx + 4, ty + 8), short_title, fill=(0, 0, 0, 120), font=f_title)
+        draw.text((tx + 3, ty + 6), short_title, fill=(0, 0, 0, 150), font=f_title)
         draw.text((tx, ty), short_title, fill=(255, 255, 255, 255), font=f_title)
 
         time_txt = time_str.strip() if time_str else "LIVE"
         ob = draw.textbbox((0, 0), time_txt, font=f_time)
         ow, oh = ob[2] - ob[0], ob[3] - ob[1]
-        ox, oy = (w - ow) // 2 - ob[0], h - oh - 96 - ob[1]
-        draw.text((ox + 3, oy + 6), time_txt, fill=(0, 0, 0, 110), font=f_time)
+        ox, oy = (w - ow) // 2 - ob[0], h - oh - 78 - ob[1]
+        draw.text((ox + 3, oy + 6), time_txt, fill=(0, 0, 0, 150), font=f_time)
         draw.text((ox, oy), time_txt, fill=(255, 255, 255, 255), font=f_time)
 
         canvas.alpha_composite(txt_layer)
+
+        border_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(border_layer).rounded_rectangle(
+            [3, 3, w - 4, h - 4],
+            radius=radius - 2,
+            outline=(255, 255, 255, 55),
+            width=3,
+        )
+        canvas.alpha_composite(border_layer)
+
         final_img = canvas.resize((final_w, final_h), Image.Resampling.LANCZOS)
         os.makedirs(LOGOS_DIR, exist_ok=True)
         final_img.save(out_path, "PNG", optimize=True)
