@@ -46,6 +46,7 @@ TEAM_ALIASES = {
     "borussia dortmund": "Borussia Dortmund",
     "stella rossa": "Crvena Zvezda",
     "stella rossa belgrado": "Crvena Zvezda",
+    "crvena zvezda": "Crvena Zvezda",
     "barcellona": "Barcelona",
     "siviglia": "Sevilla",
     "atletico madrid": "Atletico Madrid",
@@ -71,8 +72,20 @@ TEAM_ALIASES = {
     "milan": "AC Milan",
     "aquila trento": "Dolomiti Energia Trento",
     "trento": "Dolomiti Energia Trento",
+    "chemnitz": "Niners Chemnitz",
+    "niners chemnitz": "Niners Chemnitz",
     "olimpia milano": "Olimpia Milano",
     "virtus bologna": "Virtus Bologna",
+    "panathinaikos": "Panathinaikos BC",
+    "conegliano": "Imoco Volley Conegliano",
+    "rzeszow": "Developres Rzeszow",
+    "novara": "Igor Gorgonzola Novara",
+    "dresda": "Dresdner SC",
+    "dresdner": "Dresdner SC",
+    "castellon": "CD Castellon",
+    "albacete": "Albacete",
+    "arosa": "Arosa SC",
+    "olimpija ljubljana": "HK Olimpija",
 }
 
 COMPETITION_THEMES = {
@@ -80,15 +93,29 @@ COMPETITION_THEMES = {
         "title": "EuroLeague",
         "season": "2026-2027",
         "top_color": (255, 110, 0),
-        "bottom_color": (190, 12, 24),
+        "bottom_color": (160, 12, 22),
+        "sport": "Basketball",
+    },
+    "eurolega": {
+        "title": "EuroLeague",
+        "season": "2026-2027",
+        "top_color": (255, 110, 0),
+        "bottom_color": (160, 12, 22),
         "sport": "Basketball",
     },
     "eurocup": {
         "title": "BKT EuroCup",
         "season": "2026-2027",
         "top_color": (0, 130, 230),
-        "bottom_color": (12, 24, 150),
+        "bottom_color": (10, 24, 130),
         "sport": "Basketball",
+    },
+    "copa del rey": {
+        "title": "Copa del Rey",
+        "season": "2026-2027",
+        "top_color": (185, 22, 30),
+        "bottom_color": (22, 26, 58),
+        "sport": "Soccer",
     },
     "serie a": {
         "title": "SERIE A",
@@ -98,24 +125,24 @@ COMPETITION_THEMES = {
         "sport": "Soccer",
     },
     "champions": {
-        "title": "UEFA Champions League",
+        "title": "Champions League",
         "season": "2026-2027",
-        "top_color": (14, 30, 110),
-        "bottom_color": (4, 8, 45),
+        "top_color": (14, 38, 120),
+        "bottom_color": (4, 10, 48),
         "sport": "Soccer",
     },
     "europa league": {
-        "title": "UEFA Europa League",
+        "title": "Europa League",
         "season": "2026-2027",
-        "top_color": (240, 100, 0),
-        "bottom_color": (25, 25, 25),
+        "top_color": (235, 95, 0),
+        "bottom_color": (24, 24, 28),
         "sport": "Soccer",
     },
     "nba": {
         "title": "NBA",
         "season": "2026-2027",
         "top_color": (29, 66, 138),
-        "bottom_color": (200, 16, 46),
+        "bottom_color": (175, 16, 40),
         "sport": "Basketball",
     },
 }
@@ -230,6 +257,17 @@ def _strip_emoji_and_accents(text: str) -> str:
 
 def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
     low = f"{event_title} {channel_name}".lower()
+
+    if any(w in low for w in ("volley", "pallavolo", "superlega")):
+        title = "VOLLEY CHAMPIONS LEAGUE" if "champions" in low else "VOLLEY LIVE"
+        return {
+            "title": title,
+            "season": "2026-2027",
+            "top_color": (0, 145, 165),
+            "bottom_color": (8, 42, 88),
+            "sport": "Volleyball",
+        }
+
     for key, theme in COMPETITION_THEMES.items():
         if key in low:
             return theme
@@ -242,20 +280,12 @@ def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
             "bottom_color": (130, 20, 25),
             "sport": "Basketball",
         }
-    if any(w in low for w in ("volley", "superlega", "pallavolo")):
-        return {
-            "title": "VOLLEY LIVE",
-            "season": "2026-2027",
-            "top_color": (0, 140, 160),
-            "bottom_color": (10, 40, 90),
-            "sport": "Volleyball",
-        }
-    if any(w in low for w in ("hockey", "nhl")):
+    if any(w in low for w in ("hockey", "nhl", "ice hockey")):
         return {
             "title": "HOCKEY LIVE",
             "season": "2026-2027",
-            "top_color": (30, 60, 110),
-            "bottom_color": (10, 15, 35),
+            "top_color": (30, 80, 140),
+            "bottom_color": (10, 22, 48),
             "sport": "Ice Hockey",
         }
 
@@ -266,6 +296,63 @@ def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
         "bottom_color": (12, 18, 38),
         "sport": "Soccer",
     }
+
+
+def _draw_sport_background(canvas: Image.Image, sport: str):
+    """Disegna un campo/palazzetto stilizzato semi-trasparente sullo sfondo."""
+    w, h = canvas.size
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(overlay)
+
+    line_soft = (255, 255, 255, 34)
+    line_mid = (255, 255, 255, 48)
+    floor_tint = (255, 255, 255, 18)
+
+    # Riflettori / luci arena in alto a sinistra e destra
+    for cx in (0, w):
+        for r in (210, 140, 80):
+            d.ellipse([cx - r, -r + 60, cx + r, r + 60], fill=(255, 255, 255, 14))
+
+    sport_low = sport.lower()
+    if sport_low == "basketball":
+        # Campo da basket in prospettiva nella metà inferiore
+        d.polygon([(35, h - 10), (w - 35, h - 10), (w - 95, 415), (95, 415)], fill=floor_tint, outline=line_mid)
+        # Linea di metà campo / arco
+        d.line([(65, 555), (w - 65, 555)], fill=line_soft, width=2)
+        d.ellipse([w // 2 - 58, 505, w // 2 + 58, 605], outline=line_mid, width=2)
+        # Area/lunetta
+        d.rectangle([w // 2 - 70, 415, w // 2 + 70, 485], outline=line_soft, width=2)
+        d.arc([w // 2 - 140, 420, w // 2 + 140, 560], start=10, end=170, fill=line_mid, width=2)
+    elif sport_low == "volleyball":
+        # Rete stilizzata al centro-basso + campo
+        d.polygon([(25, h - 15), (w - 25, h - 15), (w - 90, 430), (90, 430)], fill=floor_tint, outline=line_mid)
+        d.line([(55, 565), (w - 55, 565)], fill=line_soft, width=2)
+        # Rete
+        net_y0, net_y1 = 465, 515
+        for x in range(45, w - 40, 22):
+            d.line([(x, net_y0), (x, net_y1)], fill=(255, 255, 255, 24), width=1)
+        for y in range(net_y0, net_y1 + 1, 12):
+            d.line([(45, y), (w - 45, y)], fill=(255, 255, 255, 26), width=1)
+        d.line([(45, net_y0), (w - 45, net_y0)], fill=line_mid, width=2)
+    elif sport_low == "ice hockey":
+        # Pista di ghiaccio con cerchi d'ingaggio
+        d.rounded_rectangle([35, 420, w - 35, h - 25], radius=65, fill=(220, 240, 255, 24), outline=line_mid, width=2)
+        d.line([(40, 555), (w - 40, 555)], fill=(220, 50, 50, 45), width=3)
+        d.ellipse([w // 2 - 55, 500, w // 2 + 55, 610], outline=(80, 150, 255, 55), width=2)
+        for cx in (125, w - 125):
+            d.ellipse([cx - 32, 468, cx + 32, 532], outline=(220, 50, 50, 42), width=2)
+    else:
+        # Calcio (default): prato a bande + linee campo in prospettiva
+        for i in range(4):
+            y0 = 420 + i * 75
+            d.rectangle([0, y0, w, y0 + 38], fill=(255, 255, 255, 10))
+        d.polygon([(18, h - 10), (w - 18, h - 10), (w - 85, 420), (85, 420)], outline=line_mid)
+        d.line([(48, 560), (w - 48, 560)], fill=line_soft, width=2)
+        d.ellipse([w // 2 - 62, 505, w // 2 + 62, 615], outline=line_mid, width=2)
+        # Area di rigore superiore
+        d.rectangle([w // 2 - 90, 420, w // 2 + 90, 470], outline=line_soft, width=2)
+
+    canvas.alpha_composite(overlay)
 
 
 def clean_team_name(raw_team: str) -> str:
@@ -408,9 +495,13 @@ def _build_poster_image(
             b = int(top_c[2] * (1 - ratio) + bot_c[2] * ratio)
             draw.line([(0, y), (w, y)], fill=(r, g, b, 255))
 
-        f_comp = _load_font(38, bold=True)
+        # Sfondo a campo/palazzetto in base allo sport
+        _draw_sport_background(canvas, theme.get("sport", "Soccer"))
+        draw = ImageDraw.Draw(canvas)
+
+        f_comp = _load_font(34, bold=True)
         f_season = _load_font(22, bold=False)
-        f_team = _load_font(34, bold=True)
+        f_team = _load_font(32, bold=True)
         f_badge = _load_font(20, bold=True)
         f_sub = _load_font(20, bold=False)
         f_foot = _load_font(18, bold=True)
@@ -420,13 +511,13 @@ def _build_poster_image(
 
         tb = draw.textbbox((0, 0), comp_txt, font=f_comp)
         tw, th = tb[2] - tb[0], tb[3] - tb[1]
-        draw.text(((w - tw) // 2, 70), comp_txt, fill=(255, 255, 255, 255), font=f_comp)
+        draw.text(((w - tw) // 2, 68), comp_txt, fill=(255, 255, 255, 255), font=f_comp)
 
         sb = draw.textbbox((0, 0), season_txt, font=f_season)
         sw, sh = sb[2] - sb[0], sb[3] - sb[1]
-        draw.text(((w - sw) // 2, 70 + th + 12), season_txt, fill=(240, 240, 240, 210), font=f_season)
+        draw.text(((w - sw) // 2, 68 + th + 12), season_txt, fill=(240, 240, 240, 220), font=f_season)
 
-        y_match = 220
+        y_match = 215
         team_a_clean = team_a_name.upper()
         team_b_clean = team_b_name.upper()
 
@@ -436,30 +527,30 @@ def _build_poster_image(
 
         dash_b = draw.textbbox((0, 0), "-", font=f_team)
         dash_w = dash_b[2] - dash_b[0]
-        draw.text(((w - dash_w) // 2, y_match + 45), "-", fill=(255, 255, 255, 255), font=f_team)
+        draw.text(((w - dash_w) // 2, y_match + 42), "-", fill=(255, 255, 255, 255), font=f_team)
 
         tb_b = draw.textbbox((0, 0), team_b_clean, font=f_team)
         tb_w = tb_b[2] - tb_b[0]
-        draw.text(((w - tb_w) // 2, y_match + 90), team_b_clean, fill=(255, 255, 255, 255), font=f_team)
+        draw.text(((w - tb_w) // 2, y_match + 84), team_b_clean, fill=(255, 255, 255, 255), font=f_team)
 
         badge_txt = "DIRETTA"
         bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
         bw, bh = bb[2] - bb[0], bb[3] - bb[1]
-        pad_x, pad_y = 16, 8
+        pad_x, pad_y = 18, 8
         bx0 = (w - (bw + pad_x * 2)) // 2
-        by0 = y_match + 155
+        by0 = y_match + 148
         bx1 = bx0 + bw + pad_x * 2
         by1 = by0 + bh + pad_y * 2
 
-        draw.rounded_rectangle([bx0, by0, bx1, by1], radius=8, fill=(225, 140, 0, 255))
+        draw.rounded_rectangle([bx0, by0, bx1, by1], radius=8, fill=(230, 145, 0, 255))
         draw.text((bx0 + pad_x, by0 + pad_y), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
 
         time_txt = f"ore {time_str}" if time_str else "DIRETTA LIVE"
         t_bb = draw.textbbox((0, 0), time_txt, font=f_sub)
         t_bw = t_bb[2] - t_bb[0]
-        draw.text(((w - t_bw) // 2, by1 + 12), time_txt, fill=(245, 245, 245, 220), font=f_sub)
+        draw.text(((w - t_bw) // 2, by1 + 12), time_txt, fill=(245, 245, 245, 225), font=f_sub)
 
-        center_y = 525
+        center_y = 540
         xa = (w // 2 - img_a.width) // 2 + 15
         ya = center_y - img_a.height // 2
         canvas.paste(img_a, (xa, ya), img_a)
@@ -471,7 +562,7 @@ def _build_poster_image(
         foot_txt = channel_disp.upper()
         fb = draw.textbbox((0, 0), foot_txt, font=f_foot)
         fw, fh = fb[2] - fb[0], fb[3] - fb[1]
-        draw.text(((w - fw) // 2, h - 55), foot_txt, fill=(230, 230, 230, 200), font=f_foot)
+        draw.text(((w - fw) // 2, h - 50), foot_txt, fill=(235, 235, 235, 210), font=f_foot)
 
         os.makedirs(LOGOS_DIR, exist_ok=True)
         canvas.save(out_path, "PNG")
