@@ -6,7 +6,7 @@ import time
 import traceback
 import unicodedata
 from urllib.parse import quote, urljoin
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -296,14 +296,6 @@ ITALIAN_DOMESTIC = (
 ITALIAN_EVENTS_KEYWORDS = (
     "serie a", "serie b", "serie c", "coppa italia", "supercoppa italiana",
     "lega basket", "superlega",
-    "juventus", "inter", "internazionale", "ac milan", "milan", "napoli", "roma", "lazio",
-    "atalanta", "fiorentina", "bologna", "torino", "udinese", "genoa",
-    "cagliari", "venezia", "lecce", "empoli", "parma", "como", "verona",
-    "hellas", "monza", "sassuolo", "palermo", "sampdoria", "bari",
-    "cremonese", "spezia", "pisa", "brescia", "salernitana", "frosinone",
-    "catanzaro", "cesena", "modena", "mantova", "reggiana", "cosenza",
-    "sudtirol", "juve stabia", "carrarese", "cittadella", "arezzo", "avellino",
-    "perugia", "pergolettese", "novara", "gubbio", "potenza", "giugliano",
 )
 
 ITALIAN_EVENTS_REGEX = re.compile(
@@ -336,6 +328,9 @@ MONTH_MAP = {
     "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7,
     "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9,
     "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12,
+    "gen": 1, "gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4,
+    "maggio": 5, "giugno": 6, "luglio": 7, "agosto": 8,
+    "settembre": 9, "ott": 10, "ottobre": 10, "novembre": 11, "dic": 12, "dicembre": 12,
 }
 
 _BADGE_CACHE: dict[str, str] = {}
@@ -911,7 +906,7 @@ def find_channel_logo(channel_name: str) -> str:
     return ""
 
 
-def parse_schedule_date(date_header: str):
+def parse_schedule_date(date_header: str, fallback_year: int | None = None) -> date | None:
     if not date_header:
         return None
     m_iso = re.search(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})\b", date_header)
@@ -920,7 +915,7 @@ def parse_schedule_date(date_header: str):
             return datetime(int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3))).date()
         except ValueError:
             return None
-    m_txt = re.search(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\s+(20\d{2})\b", date_header, re.I)
+    m_txt = re.search(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,12})\s+(20\d{2})\b", date_header, re.I)
     if m_txt:
         mon = MONTH_MAP.get(m_txt.group(2).lower())
         if mon:
@@ -928,7 +923,7 @@ def parse_schedule_date(date_header: str):
                 return datetime(int(m_txt.group(3)), mon, int(m_txt.group(1))).date()
             except ValueError:
                 return None
-    m_mdy = re.search(r"\b([A-Za-z]{3,9})\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d{2})\b", date_header, re.I)
+    m_mdy = re.search(r"\b([A-Za-z]{3,12})\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d{2})\b", date_header, re.I)
     if m_mdy:
         mon = MONTH_MAP.get(m_mdy.group(1).lower())
         if mon:
@@ -936,6 +931,15 @@ def parse_schedule_date(date_header: str):
                 return datetime(int(m_mdy.group(3)), mon, int(m_mdy.group(2))).date()
             except ValueError:
                 return None
+    if fallback_year:
+        m_dm = re.search(r"\b(\d{1,2})\s+([A-Za-z]{3,12})\b", date_header, re.I)
+        if m_dm:
+            mon = MONTH_MAP.get(m_dm.group(2).lower())
+            if mon:
+                try:
+                    return datetime(fallback_year, mon, int(m_dm.group(1))).date()
+                except ValueError:
+                    return None
     return None
 
 
@@ -948,10 +952,10 @@ def parse_event_datetime(time_str: str, date_header: str, now_rome: datetime):
         return None
     is_uk = bool(re.search(r"\b(?:uk|gmt|bst)\b", f"{time_str} {date_header}", re.I))
     tz = UK_TZ if is_uk else ROME_TZ
-    parsed_date = parse_schedule_date(date_header)
+    parsed_date = parse_schedule_date(date_header, fallback_year=now_rome.year)
     if parsed_date is not None:
         return datetime(parsed_date.year, parsed_date.month, parsed_date.day, hour, minute, tzinfo=tz).astimezone(ROME_TZ)
-    return now_rome.astimezone(tz).replace(hour=hour, minute=minute, second=0, microsecond=0).astimezone(ROME_TZ)
+    return None
 
 
 def format_rome_time(dt_rome: datetime, fallback_time: str) -> str:
@@ -961,18 +965,24 @@ def format_rome_time(dt_rome: datetime, fallback_time: str) -> str:
     return m.group(1) if m else ""
 
 
-def is_today_event(time_str: str, date_header: str, now_rome: datetime) -> bool:
+def is_today_event(time_str: str, date_header: str, now_rome: datetime) -> tuple[bool, str]:
+    parsed_date = parse_schedule_date(date_header, fallback_year=now_rome.year)
     dt_rome = parse_event_datetime(time_str, date_header, now_rome)
-    if dt_rome is None:
-        return True
     today_rome = now_rome.date()
-    if dt_rome.date() == today_rome:
-        return True
-    if dt_rome.date() == (today_rome + timedelta(days=1)) and dt_rome.hour < 3:
-        return True
-    if now_rome.hour < 3 and dt_rome.date() == (today_rome - timedelta(days=1)) and dt_rome.hour >= 21:
-        return True
-    return False
+
+    if dt_rome is not None:
+        ev_date = dt_rome.date()
+        is_today = (
+            ev_date == today_rome
+            or (ev_date == (today_rome + timedelta(days=1)) and dt_rome.hour < 3)
+            or (now_rome.hour < 3 and ev_date == (today_rome - timedelta(days=1)) and dt_rome.hour >= 21)
+        )
+        return is_today, ev_date.strftime("%Y-%m-%d")
+
+    if parsed_date is not None:
+        return (parsed_date == today_rome), parsed_date.strftime("%Y-%m-%d")
+
+    return True, f"{today_rome.isoformat()} (senza data esplicita)"
 
 
 def is_italian_channel(name: str) -> bool:
@@ -1085,6 +1095,7 @@ def extract_247_json(obj, found: dict):
 def main():
     now_rome = datetime.now(ROME_TZ)
     channels_247, live_events_raw, dom_live_italian, errors = {}, {}, {}, []
+    skipped_other_day = []
     used_mirror = "Nessuno"
     current_mode = "schedule"
 
@@ -1127,12 +1138,39 @@ def main():
                     const timeRe = /\b\d{1,2}:\d{2}\b/;
                     const pureTimeRe = /^\d{1,2}:\d{2}$/;
                     const catRe = /^(?:all\s+.*events|soccer|football|basketball|tennis|cricket|motorsport|baseball|hockey|boxing|mma|rugby|golf|schedule|24\/7)$/i;
+                    const dateRe = /\b(?:20\d{2}-\d{1,2}-\d{1,2}|\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,12}(?:\s+20\d{2})?|[A-Za-z]{3,12}\s+\d{1,2}(?:st|nd|rd|th)?,?\s+20\d{2})\b/i;
 
                     function hasStreamUrl(el) {
                         if (!el) return false;
                         const selfHref = (el.getAttribute && el.getAttribute('href')) || '';
                         if (/stream-\d+\.php|watch\.php|\/(?:stream|watch|cast|plus|player)\/\d+/i.test(selfHref)) return true;
                         return Boolean(el.querySelector && el.querySelector('a[href*="stream-"], a[href*="watch.php"], a[href*="/stream/"], a[href*="/watch/"], a[href*="/cast/"], a[href*="/plus/"]'));
+                    }
+
+                    function findSectionDate(el) {
+                        const attrD = el.getAttribute('data-date') || el.getAttribute('data-day') || '';
+                        if (attrD && dateRe.test(attrD)) return attrD.trim();
+                        const wrapD = el.closest('[data-date], [data-day]');
+                        if (wrapD) {
+                            const wVal = wrapD.getAttribute('data-date') || wrapD.getAttribute('data-day') || '';
+                            if (wVal && dateRe.test(wVal)) return wVal.trim();
+                        }
+                        let node = el;
+                        for (let i = 0; i < 8 && node; i++) {
+                            let prev = node.previousElementSibling, steps = 0;
+                            while (prev && steps < 6) {
+                                if (!hasStreamUrl(prev)) {
+                                    const t = (prev.textContent || '').trim().replace(/\s+/g, ' ');
+                                    if (t.length <= 120 && dateRe.test(t) && !timeRe.test(t)) return t;
+                                }
+                                prev = prev.previousElementSibling;
+                                steps++;
+                            }
+                            node = node.parentElement;
+                        }
+                        const bodyTxt = (document.body && document.body.innerText) || '';
+                        const m = bodyTxt.match(/(?:schedule|updated|date)[^\n]{0,40}(\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,12}\s+20\d{2}|20\d{2}-\d{1,2}-\d{1,2})/i);
+                        return m ? m[1] : '';
                     }
 
                     function extractHeader(el, targetEl, requireTime) {
@@ -1195,7 +1233,7 @@ def main():
                         const dataId = el.getAttribute('data-id') || el.getAttribute('data-channel') || el.getAttribute('data-stream') || '';
                         const text = (el.textContent || el.getAttribute('title') || '').trim().replace(/\s+/g, ' ');
                         if (!href && !onclick && !dataId) return;
-                        out.push({ href, onclick, dataId, text, eventTitle: findEventTitle(el) });
+                        out.push({ href, onclick, dataId, text, eventTitle: findEventTitle(el), sectionDate: findSectionDate(el) });
                     });
                     return out;
                 }""")
@@ -1204,13 +1242,17 @@ def main():
                     ch_id = item["dataId"].strip() if str(item["dataId"]).strip().isdigit() else extract_id_from_url(f"{item['href']} {item['onclick']}")
                     name = strip_raw_id(item["text"])
                     ev_title = strip_raw_id(item.get("eventTitle") or "")
+                    sec_date = str(item.get("sectionDate") or "").strip()
                     if not ch_id.isdigit() or not name or len(name) < 2:
                         continue
                     is_it_ch = is_italian_channel(name) and not is_generic_stream_label(name)
                     is_it_ev = is_generic_stream_label(name) and bool(ev_title) and is_italian_event(ev_title)
                     if is_it_ch or is_it_ev:
                         dom_live_italian.setdefault(ch_id, []).append({
-                            "channel": name, "event": ev_title, "is_named_channel": is_it_ch,
+                            "channel": name,
+                            "event": ev_title,
+                            "date": sec_date,
+                            "is_named_channel": is_it_ch,
                         })
 
             def collect_dom_247():
@@ -1266,14 +1308,9 @@ def main():
         errors.append(traceback.format_exc())
 
     italian_247_only = {cid: name for cid, name in channels_247.items() if is_italian_channel(name) and not is_generic_stream_label(name)}
-    italian_247_by_norm_name = {}
-    for ch_id_247, name_247 in italian_247_only.items():
-        norm_k = normalize_channel_key(name_247)
-        if norm_k:
-            italian_247_by_norm_name.setdefault(norm_k, []).append((ch_id_247, name_247))
 
     italian_live_with_event, italian_live_without_event, italian_live_channels = [], [], {}
-    seen_live_keys, matched_247_debug_ids = set(), set()
+    seen_live_keys = set()
 
     def register_live_channel(cid: str, cname: str, full_ev: str):
         entry = italian_live_channels.setdefault(cid, {"name": cname, "events": []})
@@ -1281,26 +1318,14 @@ def main():
         if full_ev and full_ev.lower() != cname.lower() and full_ev not in entry["events"]:
             entry["events"].append(full_ev)
 
-    def add_live_with_event(cid: str, cname: str, event_title: str):
+    def add_live_with_event(cid: str, cname: str, event_title: str, ev_date_label: str):
         ch_logo = find_channel_logo(cname)
         ev_logo = get_event_logo(event_title, channel_name=cname, fallback_logo=ch_logo)
         label = sanitize_m3u_text(f"{event_title} ({cname} - ID {cid})")
         dedup_key = (cid, label.lower())
         if dedup_key not in seen_live_keys:
             seen_live_keys.add(dedup_key)
-            italian_live_with_event.append((cid, label, ev_logo))
-
-        norm_k = normalize_channel_key(cname)
-        if norm_k:
-            for id_247, name_247 in italian_247_by_norm_name.get(norm_k, []):
-                if id_247 == cid:
-                    continue
-                label_247 = sanitize_m3u_text(f"{event_title} ({name_247} - ID {id_247})")
-                dedup_247 = (id_247, label_247.lower())
-                if dedup_247 not in seen_live_keys:
-                    seen_live_keys.add(dedup_247)
-                    italian_live_with_event.append((id_247, label_247, ev_logo))
-                    matched_247_debug_ids.add((id_247, label_247))
+            italian_live_with_event.append((cid, label, ev_logo, ev_date_label))
 
     for ch_id, entries in live_events_raw.items():
         for info in entries:
@@ -1310,7 +1335,9 @@ def main():
             is_it_ev = is_generic_stream_label(ch_name) and is_italian_event(ev_name)
             if not (is_it_ch or is_it_ev):
                 continue
-            if ev_name and not is_today_event(t_str or ev_name, d_str, now_rome):
+            ok_today, ev_date_label = is_today_event(t_str or ev_name, d_str, now_rome)
+            if not ok_today:
+                skipped_other_day.append(f"[ID {ch_id}] {ev_name} ({ch_name}) -> Data: {ev_date_label}")
                 continue
             dt_rome = parse_event_datetime(t_str or ev_name, d_str, now_rome)
             rome_hhmm = format_rome_time(dt_rome, t_str)
@@ -1319,29 +1346,32 @@ def main():
             if is_it_ch and not is_generic_stream_label(ch_name):
                 register_live_channel(ch_id, ch_name, full_ev)
             if full_ev and full_ev.lower() != ch_name.lower():
-                add_live_with_event(ch_id, ch_name, full_ev)
+                add_live_with_event(ch_id, ch_name, full_ev, ev_date_label)
             else:
                 label = sanitize_m3u_text(f"{ch_name} (ID {ch_id})")
                 dedup_key = (ch_id, label.lower())
                 if dedup_key not in seen_live_keys:
                     seen_live_keys.add(dedup_key)
-                    italian_live_without_event.append((ch_id, label, find_channel_logo(ch_name)))
+                    italian_live_without_event.append((ch_id, label, find_channel_logo(ch_name), ev_date_label))
 
     for ch_id, dom_entries in dom_live_italian.items():
         for info in dom_entries:
             ch_name, ev_name = strip_raw_id(info["channel"]), strip_raw_id(info["event"])
-            if ev_name and not is_today_event(ev_name, "", now_rome):
+            d_str = str(info.get("date") or "").strip()
+            ok_today, ev_date_label = is_today_event(ev_name, d_str, now_rome)
+            if not ok_today:
+                skipped_other_day.append(f"[ID {ch_id}] {ev_name} ({ch_name}) -> Data: {ev_date_label}")
                 continue
             if info.get("is_named_channel", True):
                 register_live_channel(ch_id, ch_name, ev_name)
             if ev_name and ev_name.lower() != ch_name.lower():
-                add_live_with_event(ch_id, ch_name, ev_name)
+                add_live_with_event(ch_id, ch_name, ev_name, ev_date_label)
             else:
                 label = sanitize_m3u_text(f"{ch_name} (ID {ch_id})")
                 dedup_key = (ch_id, label.lower())
                 if dedup_key not in seen_live_keys:
                     seen_live_keys.add(dedup_key)
-                    italian_live_without_event.append((ch_id, label, find_channel_logo(ch_name)))
+                    italian_live_without_event.append((ch_id, label, find_channel_logo(ch_name), ev_date_label))
 
     italian_live_entries = italian_live_with_event if italian_live_with_event else italian_live_without_event
     italian_static = {cid: {"base_name": name, "suffix": "", "is_temp": False} for cid, name in italian_247_only.items()}
@@ -1366,7 +1396,7 @@ def main():
     base = EMBED_DOMAIN.rstrip("/")
     main_variant_label, main_variant_folder = PLAYER_VARIANTS[0]
 
-    for ch_id, label, ev_logo in sorted(italian_live_entries, key=lambda x: x[1].lower()):
+    for ch_id, label, ev_logo, _ in sorted(italian_live_entries, key=lambda x: x[1].lower()):
         base_label = label if label.upper().startswith("[IT]") else f"[IT] {label}"
         full_name = sanitize_m3u_text(f"{base_label} [{main_variant_label}]")
         lines.append(f'#EXTINF:-1 tvg-id="dlhd-live-{ch_id}" tvg-name="{full_name}" tvg-logo="{ev_logo}" group-title="Eventi Live IT",{full_name}')
@@ -1396,17 +1426,16 @@ def main():
         f.write("\n".join(lines) + "\n")
 
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
-        f.write(f"ORA SCANSIONE (IT): {now_rome.strftime('%Y-%m-%d %H:%M')} (Filtro: tutta la giornata)\n")
+        f.write(f"ORA SCANSIONE (IT): {now_rome.strftime('%Y-%m-%d %H:%M')} (Filtro: solo oggi {now_rome.date().isoformat()})\n")
         f.write(f"MIRROR USATO: {used_mirror}\n")
         f.write(f"CANALI LIVE RILEVATI: {len(live_events_raw)}\n")
-        f.write(
-            f"EVENTI LIVE ITALIANI: {len(italian_live_entries)}"
-            f" (con titolo: {len(italian_live_with_event)}, di cui extra da 24/7: {len(matched_247_debug_ids)},"
-            f" solo canale: {len(italian_live_without_event)})\n"
-        )
-        for cid, lbl, ev_logo in italian_live_entries:
-            extra_tag = " [EXTRA 24/7]" if (cid, lbl) in matched_247_debug_ids else ""
-            f.write(f"  - [ID {cid}] {lbl}{extra_tag} [LOGO: {ev_logo or 'NO'}]\n")
+        f.write(f"EVENTI LIVE ITALIANI: {len(italian_live_entries)}\n")
+        for cid, lbl, ev_logo, d_lbl in italian_live_entries:
+            f.write(f"  - [ID {cid}] {lbl} | Data: {d_lbl} [LOGO: {ev_logo or 'NO'}]\n")
+        if skipped_other_day:
+            f.write(f"EVENTI SCARTATI PER DATA DIVERSA: {len(skipped_other_day)}\n")
+            for sk in skipped_other_day[:30]:
+                f.write(f"  * {sk}\n")
         f.write(f"LINK IN {VAVOO_LIVE_GROUP} (da {SPORT_M3U_FILE}): {len(seen_vavoo_urls)}\n")
         f.write(f"CANALI 24/7 RILEVATI: {len(channels_247)} (Lista Italia: {len(italian_static)})\n")
         for cid, item in sorted(italian_static.items(), key=lambda x: (x[1]["base_name"].lower(), int(x[0]) if x[0].isdigit() else 999999)):
