@@ -42,15 +42,58 @@ HTTP_HEADERS = {
 }
 
 TEAM_ALIASES = {
+    # Calcio - Serie A & Italia
+    "juve": "Juventus",
+    "juventus": "Juventus",
+    "juventus w": "Juventus Women",
+    "inter": "Inter Milan",
+    "inter milano": "Inter Milan",
+    "inter milano w": "Inter Milan Women",
+    "milan": "AC Milan",
+    "ac milan": "AC Milan",
+    "napoli": "Napoli",
+    "ssc napoli": "Napoli",
+    "roma": "AS Roma",
+    "as roma": "AS Roma",
+    "roma w": "AS Roma Women",
+    "lazio": "Lazio",
+    "atalanta": "Atalanta",
+    "fiorentina": "Fiorentina",
+    "bologna": "Bologna",
+    "torino": "Torino",
+    "genoa": "Genoa",
+    "sampdoria": "Sampdoria",
+    "udinese": "Udinese",
+    "verona": "Hellas Verona",
+    "hellas verona": "Hellas Verona",
+    "cagliari": "Cagliari",
+    "empoli": "Empoli",
+    "monza": "AC Monza",
+    "lecce": "US Lecce",
+    "parma": "Parma",
+    "como": "Como 1907",
+    "venezia": "Venezia",
+    "palermo": "Palermo",
+    "bari": "Bari",
+    "samp": "Sampdoria",
+
+    # Calcio - Europa & Estero
     "bayern monaco": "Bayern Munich",
+    "bayern munich": "Bayern Munich",
     "borussia dortmund": "Borussia Dortmund",
+    "bvb": "Borussia Dortmund",
     "stella rossa": "Crvena Zvezda",
     "stella rossa belgrado": "Crvena Zvezda",
     "crvena zvezda": "Crvena Zvezda",
     "barcellona": "Barcelona",
+    "fc barcelona": "Barcelona",
+    "real madrid": "Real Madrid",
+    "real madrid w": "Real Madrid Femenino",
+    "real avila": "Real Avila",
     "siviglia": "Sevilla",
     "atletico madrid": "Atletico Madrid",
     "psg": "Paris Saint-Germain",
+    "psg w": "Paris Saint-Germain Feminines",
     "paris saint germain": "Paris Saint-Germain",
     "olympique marsiglia": "Marseille",
     "marsiglia": "Marseille",
@@ -61,38 +104,103 @@ TEAM_ALIASES = {
     "francoforte": "Eintracht Frankfurt",
     "eintracht francoforte": "Eintracht Frankfurt",
     "lipsia": "RB Leipzig",
+    "rb lipsia": "RB Leipzig",
     "colonia": "FC Koln",
     "basilea": "Basel",
     "bruges": "Club Brugge",
     "anversa": "Royal Antwerp",
     "dinamo zagabria": "Dinamo Zagreb",
     "sporting lisbona": "Sporting CP",
-    "juve": "Juventus",
-    "inter": "Inter Milan",
-    "milan": "AC Milan",
+    "sporting cp": "Sporting CP",
+    "benfica": "Benfica",
+    "porto": "FC Porto",
+    "ajax": "Ajax",
+    "psv": "PSV Eindhoven",
+    "feyenoord": "Feyenoord",
+    "celtic": "Celtic",
+    "rangers": "Rangers",
+    "galatasaray": "Galatasaray",
+    "fenerbahce": "Fenerbahce",
+    "manchester city": "Manchester City",
+    "manchester united": "Manchester United",
+    "liverpool": "Liverpool",
+    "arsenal": "Arsenal",
+    "arsenal w": "Arsenal Women",
+    "chelsea": "Chelsea",
+    "tottenham": "Tottenham Hotspur",
+    "brighton": "Brighton & Hove Albion",
+    "newcastle": "Newcastle United",
+    "aston villa": "Aston Villa",
+    "west ham": "West Ham United",
+    "cadice": "Cadiz",
+    "sporting gijon": "Sporting Gijon",
+    "mjallby": "Mjallby AIF",
+    "castellon": "CD Castellon",
+    "albacete": "Albacete",
+    "arosa": "Arosa SC",
+    "mamelodi sundowns": "Mamelodi Sundowns",
+    "al ahly": "Al Ahly",
+
+    # Basket - EuroLeague, EuroCup, NBA, Italia
     "aquila trento": "Dolomiti Energia Trento",
     "trento": "Dolomiti Energia Trento",
     "chemnitz": "Niners Chemnitz",
     "niners chemnitz": "Niners Chemnitz",
     "olimpia milano": "Olimpia Milano",
+    "ea7 emporio armani milano": "Olimpia Milano",
     "virtus bologna": "Virtus Bologna",
+    "fortitudo bologna": "Fortitudo Bologna",
+    "pesaro": "Victoria Libertas Pesaro",
+    "reyer venezia": "Reyer Venezia",
+    "turk telekom": "Turk Telekom",
+    "turk telekom ankara": "Turk Telekom",
     "panathinaikos": "Panathinaikos BC",
+    "olympiacos": "Olympiacos BC",
+    "fenerbahce beko": "Fenerbahce Beko",
+    "anadolu efes": "Anadolu Efes",
+    "partizan": "Partizan Belgrade",
+    "valencia basket": "Valencia Basket",
+    "baskonia": "Saski Baskonia",
+    "besiktas": "Besiktas JK",
+    "los angeles lakers": "Los Angeles Lakers",
+    "lakers": "Los Angeles Lakers",
+    "minnesota timberwolves": "Minnesota Timberwolves",
+    "boston celtics": "Boston Celtics",
+    "golden state warriors": "Golden State Warriors",
+    "chicago bulls": "Chicago Bulls",
+    "miami heat": "Miami Heat",
+    "denver nuggets": "Denver Nuggets",
+    "milwaukee bucks": "Milwaukee Bucks",
+    "phoenix suns": "Phoenix Suns",
+    "dallas mavericks": "Dallas Mavericks",
+    "new york knicks": "New York Knicks",
+
+    # Volley
     "conegliano": "Imoco Volley Conegliano",
+    "imoco conegliano": "Imoco Volley Conegliano",
+    "conegliano w": "Imoco Volley Conegliano",
     "rzeszow": "Developres Rzeszow",
+    "rzeszow w": "Developres Rzeszow",
     "novara": "Igor Gorgonzola Novara",
+    "novara w": "Igor Gorgonzola Novara",
     "dresda": "Dresdner SC",
     "dresdner": "Dresdner SC",
-    "castellon": "CD Castellon",
-    "albacete": "Albacete",
-    "arosa": "Arosa SC",
+    "dresdner sc w": "Dresdner SC",
+    "perugia": "Sir Safety Perugia",
+    "sir safety perugia": "Sir Safety Perugia",
+    "verona volley": "Rana Verona",
+    "monza volley": "Vero Volley Monza",
+    "milano volley": "Numia Vero Volley Milano",
+    "trentino volley": "Trentino Volley",
+    "lube civitanova": "Cucine Lube Civitanova",
+    "piacenza": "Gas Sales Bluenergy Piacenza",
+    "modena volley": "Modena Volley",
+
+    # Hockey & Pallanuoto
     "olimpija ljubljana": "HK Olimpija",
-    "cadice": "Cadiz",
-    "sporting gijon": "Sporting Gijon",
-    "atalanta": "Atalanta",
-    "mjallby": "Mjallby",
-    "brighton": "Brighton",
-    "real avila": "Real Avila",
-    "real madrid": "Real Madrid",
+    "milano hockey": "Hockey Milano Rossoblu",
+    "pro recco": "Pro Recco",
+    "radnicki": "Radnicki Kragujevac",
 }
 
 COMPETITION_THEMES = {
@@ -137,6 +245,15 @@ COMPETITION_THEMES = {
         "season": "2026-2027",
         "top_color": (185, 22, 30),
         "bottom_color": (22, 26, 58),
+        "badge_color": (235, 145, 0),
+        "badge_text": "DIRETTA",
+        "sport": "Soccer",
+    },
+    "coppa italia": {
+        "title": "Coppa Italia",
+        "season": "2026-2027",
+        "top_color": (0, 110, 195),
+        "bottom_color": (10, 32, 75),
         "badge_color": (235, 145, 0),
         "badge_text": "DIRETTA",
         "sport": "Soccer",
@@ -348,7 +465,6 @@ def detect_theme_and_sport(event_title: str, channel_name: str = "") -> dict:
 
 
 def _draw_picon_field(overlay: Image.Image, sport: str):
-    """Disegna le linee del campo/rete/pista sul canvas ad alta risoluzione."""
     w, h = overlay.size
     d = ImageDraw.Draw(overlay)
     pad = 38
@@ -418,7 +534,6 @@ def extract_teams(event_title: str) -> tuple[str, str] | None:
     txt = re.sub(r"\([^)]*\)", " ", txt)
     txt = re.sub(r"\s*–\s*diretta\b.*$", "", txt, flags=re.I).strip()
 
-    # Accetta sia "A - B" sia "A-B"
     parts = re.split(r"\s+(?:vs\.?|v|x|@)\s+|\s*[-–]\s*", txt, maxsplit=1, flags=re.I)
     if len(parts) != 2:
         return None
@@ -482,7 +597,6 @@ def _download_badge_image(url: str, size: int = 460) -> Image.Image | None:
         if r.status_code != 200 or not r.content:
             return None
         img = Image.open(io.BytesIO(r.content)).convert("RGBA")
-        # Ritaglia i bordi trasparenti vuoti così lo stemma è sempre grande e centrato
         bbox = img.getbbox()
         if bbox:
             img = img.crop(bbox)
@@ -490,6 +604,33 @@ def _download_badge_image(url: str, size: int = 460) -> Image.Image | None:
         return img
     except Exception:
         return None
+
+
+def _make_monogram_badge(team_name: str, color: tuple[int, int, int], size: int = 380) -> Image.Image:
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    pad = 16
+    d.ellipse(
+        [pad, pad, size - pad, size - pad],
+        fill=(color[0], color[1], color[2], 235),
+        outline=(255, 255, 255, 240),
+        width=14,
+    )
+    d.ellipse([pad + 22, pad + 22, size - pad - 22, size - pad - 22], outline=(255, 255, 255, 90), width=4)
+
+    words = [w for w in re.sub(r"[^A-Za-z0-9 ]", " ", team_name).split() if w]
+    if len(words) >= 2:
+        initials = (words[0][0] + words[1][0]).upper()
+    elif words:
+        initials = words[0][:3].upper()
+    else:
+        initials = "SP"
+
+    font = _load_font(int(size * (0.36 if len(initials) <= 2 else 0.28)), bold=True)
+    bb = d.textbbox((0, 0), initials, font=font)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    d.text(((size - tw) // 2 - bb[0], (size - th) // 2 - bb[1] - 4), initials, fill=(255, 255, 255, 255), font=font)
+    return img
 
 
 def _paste_with_shadow(
@@ -538,12 +679,10 @@ def _build_picon_image(
     theme: dict,
     out_path: str,
 ) -> bool:
-    """Genera una picon HD 660x396 (5:3, trasparente con bordi arrotondati) via supersampling 2x."""
     try:
         final_w, final_h = 660, 396
-        w, h = final_w * 2, final_h * 2  # 1320x792 per massima nitidezza
+        w, h = final_w * 2, final_h * 2
 
-        # Gradiente morbido orizzontale
         bg = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         bg_draw = ImageDraw.Draw(bg)
         top_c = theme["top_color"]
@@ -555,19 +694,16 @@ def _build_picon_image(
             b = int(top_c[2] * (1 - ratio) + bot_c[2] * ratio)
             bg_draw.line([(x, 0), (x, h)], fill=(r, g, b, 255))
 
-        # Overlay campo/rete/pista
         field_overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         _draw_picon_field(field_overlay, theme.get("sport", "Soccer"))
         bg.alpha_composite(field_overlay)
 
-        # Maschera angoli arrotondati -> esterno trasparente
         radius = 72
         mask = Image.new("L", (w, h), 0)
         ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
         canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         canvas.paste(bg, (0, 0), mask)
 
-        # Bordo interno sottile effetto "vetro"
         border_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         ImageDraw.Draw(border_layer).rounded_rectangle(
             [4, 4, w - 5, h - 5],
@@ -577,7 +713,6 @@ def _build_picon_image(
         )
         canvas.alpha_composite(border_layer)
 
-        # Stemmi affiancati con ombra morbida
         ya = (h - img_a.height) // 2
         xa = int(w * 0.21) - img_a.width // 2
         _paste_with_shadow(canvas, img_a, (xa, ya), blur=14, offset=(0, 10), alpha=150)
@@ -586,14 +721,12 @@ def _build_picon_image(
         xb = int(w * 0.79) - img_b.width // 2
         _paste_with_shadow(canvas, img_b, (xb, yb), blur=14, offset=(0, 10), alpha=150)
 
-        # Layer testi con ombra
         txt_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         draw = ImageDraw.Draw(txt_layer)
         f_badge = _load_font(60, bold=True)
         f_vs = _load_font(184, bold=True)
         f_time = _load_font(90, bold=True)
 
-        # Badge LIVE / DIRETTA
         badge_txt = theme.get("badge_text", "LIVE").upper()
         badge_col = theme.get("badge_color", (235, 145, 0))
         bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
@@ -606,7 +739,6 @@ def _build_picon_image(
         draw.rounded_rectangle([bx0, by0, bx1, by1], radius=32, fill=(badge_col[0], badge_col[1], badge_col[2], 255))
         draw.text((bx0 + pad_x - bb[0], by0 + pad_y - bb[1]), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
 
-        # Scritta VS centrale
         vs_txt = "VS"
         vb = draw.textbbox((0, 0), vs_txt, font=f_vs)
         vw, vh = vb[2] - vb[0], vb[3] - vb[1]
@@ -614,7 +746,6 @@ def _build_picon_image(
         draw.text((vx + 4, vy + 8), vs_txt, fill=(0, 0, 0, 110), font=f_vs)
         draw.text((vx, vy), vs_txt, fill=(255, 255, 255, 255), font=f_vs)
 
-        # Orario centrato in basso
         time_txt = time_str.strip() if time_str else "LIVE"
         tb = draw.textbbox((0, 0), time_txt, font=f_time)
         tw, th = tb[2] - tb[0], tb[3] - tb[1]
@@ -624,7 +755,74 @@ def _build_picon_image(
 
         canvas.alpha_composite(txt_layer)
 
-        # Downscale nitido a 660x396 trasparente
+        final_img = canvas.resize((final_w, final_h), Image.Resampling.LANCZOS)
+        os.makedirs(LOGOS_DIR, exist_ok=True)
+        final_img.save(out_path, "PNG", optimize=True)
+        return True
+    except Exception:
+        return False
+
+
+def _build_single_event_picon(time_str: str, theme: dict, out_path: str) -> bool:
+    try:
+        final_w, final_h = 660, 396
+        w, h = final_w * 2, final_h * 2
+
+        bg = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        bg_draw = ImageDraw.Draw(bg)
+        top_c, bot_c = theme["top_color"], theme["bottom_color"]
+        for x in range(w):
+            ratio = x / float(w - 1)
+            r = int(top_c[0] * (1 - ratio) + bot_c[0] * ratio)
+            g = int(top_c[1] * (1 - ratio) + bot_c[1] * ratio)
+            b = int(top_c[2] * (1 - ratio) + bot_c[2] * ratio)
+            bg_draw.line([(x, 0), (x, h)], fill=(r, g, b, 255))
+
+        field_overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        _draw_picon_field(field_overlay, theme.get("sport", "Soccer"))
+        bg.alpha_composite(field_overlay)
+
+        radius = 72
+        mask = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
+        canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        canvas.paste(bg, (0, 0), mask)
+
+        border_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(border_layer).rounded_rectangle(
+            [4, 4, w - 5, h - 5], radius=radius - 2, outline=(255, 255, 255, 65), width=4
+        )
+        canvas.alpha_composite(border_layer)
+
+        txt_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(txt_layer)
+        f_badge = _load_font(58, bold=True)
+        f_title = _load_font(78, bold=True)
+        f_time = _load_font(86, bold=True)
+
+        badge_txt = theme.get("badge_text", "LIVE").upper()
+        badge_col = theme.get("badge_color", (235, 145, 0))
+        bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
+        bw, bh = bb[2] - bb[0], bb[3] - bb[1]
+        bx0, by0 = (w - (bw + 88)) // 2, 96
+        draw.rounded_rectangle([bx0, by0, bx0 + bw + 88, by0 + bh + 40], radius=32, fill=(badge_col[0], badge_col[1], badge_col[2], 255))
+        draw.text((bx0 + 44 - bb[0], by0 + 20 - bb[1]), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
+
+        short_title = theme.get("title", "LIVE SPORT").upper()[:26]
+        tb = draw.textbbox((0, 0), short_title, font=f_title)
+        tw, th = tb[2] - tb[0], tb[3] - tb[1]
+        tx, ty = (w - tw) // 2 - tb[0], (h - th) // 2 - tb[1] + 6
+        draw.text((tx + 4, ty + 8), short_title, fill=(0, 0, 0, 120), font=f_title)
+        draw.text((tx, ty), short_title, fill=(255, 255, 255, 255), font=f_title)
+
+        time_txt = time_str.strip() if time_str else "LIVE"
+        ob = draw.textbbox((0, 0), time_txt, font=f_time)
+        ow, oh = ob[2] - ob[0], ob[3] - ob[1]
+        ox, oy = (w - ow) // 2 - ob[0], h - oh - 96 - ob[1]
+        draw.text((ox + 3, oy + 6), time_txt, fill=(0, 0, 0, 110), font=f_time)
+        draw.text((ox, oy), time_txt, fill=(255, 255, 255, 255), font=f_time)
+
+        canvas.alpha_composite(txt_layer)
         final_img = canvas.resize((final_w, final_h), Image.Resampling.LANCZOS)
         os.makedirs(LOGOS_DIR, exist_ok=True)
         final_img.save(out_path, "PNG", optimize=True)
@@ -634,30 +832,40 @@ def _build_picon_image(
 
 
 def get_event_logo(event_title: str, channel_name: str = "", time_str: str = "", fallback_logo: str = "") -> str:
-    teams = extract_teams(event_title)
-    if not teams:
-        return fallback_logo
-
     theme = detect_theme_and_sport(event_title, channel_name)
-    team_a, team_b = teams
-    filename = f"picon_{_slug(theme['sport'])}_{_slug(team_a)}_vs_{_slug(team_b)}.png"
+    teams = extract_teams(event_title)
+
+    if teams:
+        team_a, team_b = teams
+        filename = f"picon_{_slug(theme['sport'])}_{_slug(team_a)}_vs_{_slug(team_b)}.png"
+        local_path = os.path.join(LOGOS_DIR, filename)
+        public_url = f"{REPO_RAW_BASE}/{filename}"
+
+        if os.path.exists(local_path):
+            return public_url
+
+        badge_a = fetch_team_badge_url(team_a, preferred_sport=theme["sport"])
+        badge_b = fetch_team_badge_url(team_b, preferred_sport=theme["sport"])
+
+        img_a = _download_badge_image(badge_a, size=460) if badge_a else None
+        img_b = _download_badge_image(badge_b, size=460) if badge_b else None
+
+        if img_a is None:
+            img_a = _make_monogram_badge(team_a, theme["top_color"], size=360)
+        if img_b is None:
+            img_b = _make_monogram_badge(team_b, theme["bottom_color"], size=360)
+
+        if _build_picon_image(img_a, img_b, time_str, theme, local_path):
+            return public_url
+
+    filename = f"picon_event_{_slug(theme['title'])}_{_slug(time_str or 'live')}.png"
     local_path = os.path.join(LOGOS_DIR, filename)
     public_url = f"{REPO_RAW_BASE}/{filename}"
 
-    if os.path.exists(local_path):
+    if os.path.exists(local_path) or _build_single_event_picon(time_str, theme, local_path):
         return public_url
 
-    badge_a = fetch_team_badge_url(team_a, preferred_sport=theme["sport"])
-    badge_b = fetch_team_badge_url(team_b, preferred_sport=theme["sport"])
-
-    if badge_a and badge_b:
-        img_a = _download_badge_image(badge_a, size=460)
-        img_b = _download_badge_image(badge_b, size=460)
-        if img_a and img_b:
-            if _build_picon_image(img_a, img_b, time_str, theme, local_path):
-                return public_url
-
-    return badge_a or badge_b or fallback_logo
+    return fallback_logo
 
 
 def clean(val) -> str:
