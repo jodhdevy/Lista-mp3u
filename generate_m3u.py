@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from playwright.sync_api import sync_playwright
 
 TARGET_URL = "https://geil.to/#/channels"
@@ -351,45 +351,45 @@ def _draw_picon_field(overlay: Image.Image, sport: str):
     """Disegna le linee del campo/rete/pista sul canvas ad alta risoluzione."""
     w, h = overlay.size
     d = ImageDraw.Draw(overlay)
-    pad = 26
+    pad = 38
     line_col = (255, 255, 255, 50)
     line_soft = (255, 255, 255, 30)
 
     sp = sport.lower()
     if sp == "basketball":
-        d.rectangle([pad, pad, w - pad, h - pad], outline=line_col, width=4)
-        d.line([(w // 2, pad), (w // 2, h - pad)], fill=line_col, width=4)
-        d.ellipse([w // 2 - 78, h // 2 - 78, w // 2 + 78, h // 2 + 78], outline=line_col, width=4)
-        d.rectangle([pad, h // 2 - 75, pad + 120, h // 2 + 75], outline=line_soft, width=3)
-        d.rectangle([w - pad - 120, h // 2 - 75, w - pad, h // 2 + 75], outline=line_soft, width=3)
-        d.arc([pad - 140, pad + 10, pad + 240, h - pad - 10], start=280, end=80, fill=line_col, width=4)
-        d.arc([w - pad - 240, pad + 10, w - pad + 140, h - pad - 10], start=100, end=260, fill=line_col, width=4)
+        d.rectangle([pad, pad, w - pad, h - pad], outline=line_col, width=5)
+        d.line([(w // 2, pad), (w // 2, h - pad)], fill=line_col, width=5)
+        d.ellipse([w // 2 - 116, h // 2 - 116, w // 2 + 116, h // 2 + 116], outline=line_col, width=5)
+        d.rectangle([pad, h // 2 - 112, pad + 180, h // 2 + 112], outline=line_soft, width=4)
+        d.rectangle([w - pad - 180, h // 2 - 112, w - pad, h // 2 + 112], outline=line_soft, width=4)
+        d.arc([pad - 210, pad + 15, pad + 360, h - pad - 15], start=280, end=80, fill=line_col, width=5)
+        d.arc([w - pad - 360, pad + 15, w - pad + 210, h - pad - 15], start=100, end=260, fill=line_col, width=5)
     elif sp == "volleyball":
         net_top, net_bot = int(h * 0.28), int(h * 0.72)
-        for x in range(0, w + 1, 32):
+        for x in range(0, w + 1, 48):
             d.line([(x, net_top), (x, net_bot)], fill=(255, 255, 255, 26), width=2)
-        for y in range(net_top, net_bot + 1, 28):
+        for y in range(net_top, net_bot + 1, 42):
             d.line([(0, y), (w, y)], fill=(255, 255, 255, 28), width=2)
-        d.line([(0, net_top), (w, net_top)], fill=(255, 255, 255, 70), width=6)
-        d.line([(0, net_bot), (w, net_bot)], fill=(255, 255, 255, 45), width=4)
-        d.line([(int(w * 0.12), 0), (int(w * 0.34), h)], fill=(255, 255, 255, 16), width=35)
-        d.line([(int(w * 0.68), 0), (int(w * 0.90), h)], fill=(255, 255, 255, 12), width=28)
+        d.line([(0, net_top), (w, net_top)], fill=(255, 255, 255, 70), width=8)
+        d.line([(0, net_bot), (w, net_bot)], fill=(255, 255, 255, 45), width=6)
+        d.line([(int(w * 0.12), 0), (int(w * 0.34), h)], fill=(255, 255, 255, 16), width=52)
+        d.line([(int(w * 0.68), 0), (int(w * 0.90), h)], fill=(255, 255, 255, 12), width=42)
     elif sp == "ice hockey":
-        d.rounded_rectangle([pad, pad, w - pad, h - pad], radius=80, outline=line_col, width=4)
-        d.line([(w // 2, pad), (w // 2, h - pad)], fill=(220, 60, 60, 75), width=6)
-        d.line([(int(w * 0.32), pad), (int(w * 0.32), h - pad)], fill=(80, 155, 255, 65), width=5)
-        d.line([(int(w * 0.68), pad), (int(w * 0.68), h - pad)], fill=(80, 155, 255, 65), width=5)
-        d.ellipse([w // 2 - 70, h // 2 - 70, w // 2 + 70, h // 2 + 70], outline=(80, 155, 255, 70), width=4)
+        d.rounded_rectangle([pad, pad, w - pad, h - pad], radius=120, outline=line_col, width=6)
+        d.line([(w // 2, pad), (w // 2, h - pad)], fill=(220, 60, 60, 75), width=8)
+        d.line([(int(w * 0.32), pad), (int(w * 0.32), h - pad)], fill=(80, 155, 255, 65), width=7)
+        d.line([(int(w * 0.68), pad), (int(w * 0.68), h - pad)], fill=(80, 155, 255, 65), width=7)
+        d.ellipse([w // 2 - 105, h // 2 - 105, w // 2 + 105, h // 2 + 105], outline=(80, 155, 255, 70), width=6)
     else:
         for i in range(0, 6, 2):
             x0 = int(w * (i / 6.0))
             x1 = int(w * ((i + 1) / 6.0))
             d.rectangle([x0, 0, x1, h], fill=(255, 255, 255, 12))
-        d.rectangle([pad, pad, w - pad, h - pad], outline=line_col, width=4)
-        d.line([(w // 2, pad), (w // 2, h - pad)], fill=line_col, width=4)
-        d.ellipse([w // 2 - 78, h // 2 - 78, w // 2 + 78, h // 2 + 78], outline=line_col, width=4)
-        d.rectangle([pad, h // 2 - 110, pad + 115, h // 2 + 110], outline=line_soft, width=3)
-        d.rectangle([w - pad - 115, h // 2 - 110, w - pad, h // 2 + 110], outline=line_soft, width=3)
+        d.rectangle([pad, pad, w - pad, h - pad], outline=line_col, width=5)
+        d.line([(w // 2, pad), (w // 2, h - pad)], fill=line_col, width=5)
+        d.ellipse([w // 2 - 116, h // 2 - 116, w // 2 + 116, h // 2 + 116], outline=line_col, width=5)
+        d.rectangle([pad, h // 2 - 165, pad + 172, h // 2 + 165], outline=line_soft, width=4)
+        d.rectangle([w - pad - 172, h // 2 - 165, w - pad, h // 2 + 165], outline=line_soft, width=4)
 
 
 def clean_team_name(raw_team: str) -> str:
@@ -476,16 +476,38 @@ def _slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
-def _download_badge_image(url: str, size: int = 330) -> Image.Image | None:
+def _download_badge_image(url: str, size: int = 460) -> Image.Image | None:
     try:
         r = requests.get(url, headers=HTTP_HEADERS, timeout=10)
         if r.status_code != 200 or not r.content:
             return None
         img = Image.open(io.BytesIO(r.content)).convert("RGBA")
+        # Ritaglia i bordi trasparenti vuoti così lo stemma è sempre grande e centrato
+        bbox = img.getbbox()
+        if bbox:
+            img = img.crop(bbox)
         img.thumbnail((size, size), Image.Resampling.LANCZOS)
         return img
     except Exception:
         return None
+
+
+def _paste_with_shadow(
+    canvas: Image.Image,
+    img: Image.Image,
+    pos: tuple[int, int],
+    blur: int = 12,
+    offset: tuple[int, int] = (0, 8),
+    alpha: int = 135,
+):
+    x, y = pos
+    ox, oy = offset
+    shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    shadow_alpha = img.split()[3].point(lambda a: int(a * (alpha / 255.0)))
+    shadow.putalpha(shadow_alpha)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(blur))
+    canvas.alpha_composite(shadow, (x + ox, y + oy))
+    canvas.alpha_composite(img, (x, y))
 
 
 def _load_font(size: int, bold: bool = True):
@@ -516,11 +538,12 @@ def _build_picon_image(
     theme: dict,
     out_path: str,
 ) -> bool:
-    """Genera una picon 220x132 (trasparente con bordi arrotondati) via supersampling 4x."""
+    """Genera una picon HD 660x396 (5:3, trasparente con bordi arrotondati) via supersampling 2x."""
     try:
-        final_w, final_h = 220, 132
-        w, h = final_w * 4, final_h * 4  # 880x528
+        final_w, final_h = 660, 396
+        w, h = final_w * 2, final_h * 2  # 1320x792 per massima nitidezza
 
+        # Gradiente morbido orizzontale
         bg = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         bg_draw = ImageDraw.Draw(bg)
         top_c = theme["top_color"]
@@ -532,53 +555,79 @@ def _build_picon_image(
             b = int(top_c[2] * (1 - ratio) + bot_c[2] * ratio)
             bg_draw.line([(x, 0), (x, h)], fill=(r, g, b, 255))
 
+        # Overlay campo/rete/pista
         field_overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         _draw_picon_field(field_overlay, theme.get("sport", "Soccer"))
         bg.alpha_composite(field_overlay)
 
+        # Maschera angoli arrotondati -> esterno trasparente
+        radius = 72
         mask = Image.new("L", (w, h), 0)
-        ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=48, fill=255)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
         canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         canvas.paste(bg, (0, 0), mask)
 
+        # Bordo interno sottile effetto "vetro"
+        border_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(border_layer).rounded_rectangle(
+            [4, 4, w - 5, h - 5],
+            radius=radius - 2,
+            outline=(255, 255, 255, 65),
+            width=4,
+        )
+        canvas.alpha_composite(border_layer)
+
+        # Stemmi affiancati con ombra morbida
         ya = (h - img_a.height) // 2
-        xa = int(w * 0.20) - img_a.width // 2
-        canvas.paste(img_a, (xa, ya), img_a)
+        xa = int(w * 0.21) - img_a.width // 2
+        _paste_with_shadow(canvas, img_a, (xa, ya), blur=14, offset=(0, 10), alpha=150)
 
         yb = (h - img_b.height) // 2
-        xb = int(w * 0.80) - img_b.width // 2
-        canvas.paste(img_b, (xb, yb), img_b)
+        xb = int(w * 0.79) - img_b.width // 2
+        _paste_with_shadow(canvas, img_b, (xb, yb), blur=14, offset=(0, 10), alpha=150)
 
-        draw = ImageDraw.Draw(canvas)
-        f_badge = _load_font(42, bold=True)
-        f_vs = _load_font(124, bold=True)
-        f_time = _load_font(62, bold=True)
+        # Layer testi con ombra
+        txt_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(txt_layer)
+        f_badge = _load_font(60, bold=True)
+        f_vs = _load_font(184, bold=True)
+        f_time = _load_font(90, bold=True)
 
+        # Badge LIVE / DIRETTA
         badge_txt = theme.get("badge_text", "LIVE").upper()
         badge_col = theme.get("badge_color", (235, 145, 0))
         bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
         bw, bh = bb[2] - bb[0], bb[3] - bb[1]
-        pad_x, pad_y = 30, 14
+        pad_x, pad_y = 44, 20
         bx0 = (w - (bw + pad_x * 2)) // 2
-        by0 = 64
+        by0 = 92
         bx1 = bx0 + bw + pad_x * 2
         by1 = by0 + bh + pad_y * 2
-        draw.rounded_rectangle([bx0, by0, bx1, by1], radius=22, fill=(badge_col[0], badge_col[1], badge_col[2], 255))
+        draw.rounded_rectangle([bx0, by0, bx1, by1], radius=32, fill=(badge_col[0], badge_col[1], badge_col[2], 255))
         draw.text((bx0 + pad_x - bb[0], by0 + pad_y - bb[1]), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
 
+        # Scritta VS centrale
         vs_txt = "VS"
         vb = draw.textbbox((0, 0), vs_txt, font=f_vs)
         vw, vh = vb[2] - vb[0], vb[3] - vb[1]
-        draw.text(((w - vw) // 2 - vb[0], (h - vh) // 2 - vb[1] + 6), vs_txt, fill=(255, 255, 255, 255), font=f_vs)
+        vx, vy = (w - vw) // 2 - vb[0], (h - vh) // 2 - vb[1] + 8
+        draw.text((vx + 4, vy + 8), vs_txt, fill=(0, 0, 0, 110), font=f_vs)
+        draw.text((vx, vy), vs_txt, fill=(255, 255, 255, 255), font=f_vs)
 
+        # Orario centrato in basso
         time_txt = time_str.strip() if time_str else "LIVE"
         tb = draw.textbbox((0, 0), time_txt, font=f_time)
         tw, th = tb[2] - tb[0], tb[3] - tb[1]
-        draw.text(((w - tw) // 2 - tb[0], h - th - 68 - tb[1]), time_txt, fill=(255, 255, 255, 255), font=f_time)
+        tx, ty = (w - tw) // 2 - tb[0], h - th - 96 - tb[1]
+        draw.text((tx + 3, ty + 6), time_txt, fill=(0, 0, 0, 110), font=f_time)
+        draw.text((tx, ty), time_txt, fill=(255, 255, 255, 255), font=f_time)
 
+        canvas.alpha_composite(txt_layer)
+
+        # Downscale nitido a 660x396 trasparente
         final_img = canvas.resize((final_w, final_h), Image.Resampling.LANCZOS)
         os.makedirs(LOGOS_DIR, exist_ok=True)
-        final_img.save(out_path, "PNG")
+        final_img.save(out_path, "PNG", optimize=True)
         return True
     except Exception:
         return False
@@ -602,8 +651,8 @@ def get_event_logo(event_title: str, channel_name: str = "", time_str: str = "",
     badge_b = fetch_team_badge_url(team_b, preferred_sport=theme["sport"])
 
     if badge_a and badge_b:
-        img_a = _download_badge_image(badge_a, size=330)
-        img_b = _download_badge_image(badge_b, size=330)
+        img_a = _download_badge_image(badge_a, size=460)
+        img_b = _download_badge_image(badge_b, size=460)
         if img_a and img_b:
             if _build_picon_image(img_a, img_b, time_str, theme, local_path):
                 return public_url
