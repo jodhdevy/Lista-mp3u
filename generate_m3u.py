@@ -86,6 +86,13 @@ TEAM_ALIASES = {
     "albacete": "Albacete",
     "arosa": "Arosa SC",
     "olimpija ljubljana": "HK Olimpija",
+    "cadice": "Cadiz",
+    "sporting gijon": "Sporting Gijon",
+    "atalanta": "Atalanta",
+    "mjallby": "Mjallby",
+    "brighton": "Brighton",
+    "real avila": "Real Avila",
+    "real madrid": "Real Madrid",
 }
 
 COMPETITION_THEMES = {
@@ -123,6 +130,24 @@ COMPETITION_THEMES = {
         "bottom_color": (22, 26, 58),
         "badge_color": (235, 145, 0),
         "badge_text": "DIRETTA",
+        "sport": "Soccer",
+    },
+    "coppa del re": {
+        "title": "Copa del Rey",
+        "season": "2026-2027",
+        "top_color": (185, 22, 30),
+        "bottom_color": (22, 26, 58),
+        "badge_color": (235, 145, 0),
+        "badge_text": "DIRETTA",
+        "sport": "Soccer",
+    },
+    "conference league": {
+        "title": "Conference League",
+        "season": "2026-2027",
+        "top_color": (0, 165, 80),
+        "bottom_color": (10, 45, 28),
+        "badge_color": (0, 200, 100),
+        "badge_text": "LIVE",
         "sport": "Soccer",
     },
     "serie a": {
@@ -332,17 +357,14 @@ def _draw_picon_field(overlay: Image.Image, sport: str):
 
     sp = sport.lower()
     if sp == "basketball":
-        # Rettangolo campo basket orizzontale
         d.rectangle([pad, pad, w - pad, h - pad], outline=line_col, width=4)
         d.line([(w // 2, pad), (w // 2, h - pad)], fill=line_col, width=4)
         d.ellipse([w // 2 - 78, h // 2 - 78, w // 2 + 78, h // 2 + 78], outline=line_col, width=4)
-        # Aree di tiro libere e archi da 3 punti
         d.rectangle([pad, h // 2 - 75, pad + 120, h // 2 + 75], outline=line_soft, width=3)
         d.rectangle([w - pad - 120, h // 2 - 75, w - pad, h // 2 + 75], outline=line_soft, width=3)
         d.arc([pad - 140, pad + 10, pad + 240, h - pad - 10], start=280, end=80, fill=line_col, width=4)
         d.arc([w - pad - 240, pad + 10, w - pad + 140, h - pad - 10], start=100, end=260, fill=line_col, width=4)
     elif sp == "volleyball":
-        # Rete da pallavolo stilizzata a tutto campo
         net_top, net_bot = int(h * 0.28), int(h * 0.72)
         for x in range(0, w + 1, 32):
             d.line([(x, net_top), (x, net_bot)], fill=(255, 255, 255, 26), width=2)
@@ -350,18 +372,15 @@ def _draw_picon_field(overlay: Image.Image, sport: str):
             d.line([(0, y), (w, y)], fill=(255, 255, 255, 28), width=2)
         d.line([(0, net_top), (w, net_top)], fill=(255, 255, 255, 70), width=6)
         d.line([(0, net_bot), (w, net_bot)], fill=(255, 255, 255, 45), width=4)
-        # Riflesso diagonale luce arena
         d.line([(int(w * 0.12), 0), (int(w * 0.34), h)], fill=(255, 255, 255, 16), width=35)
         d.line([(int(w * 0.68), 0), (int(w * 0.90), h)], fill=(255, 255, 255, 12), width=28)
     elif sp == "ice hockey":
-        # Pista di ghiaccio con linee blu/rossa e cerchi
         d.rounded_rectangle([pad, pad, w - pad, h - pad], radius=80, outline=line_col, width=4)
         d.line([(w // 2, pad), (w // 2, h - pad)], fill=(220, 60, 60, 75), width=6)
         d.line([(int(w * 0.32), pad), (int(w * 0.32), h - pad)], fill=(80, 155, 255, 65), width=5)
         d.line([(int(w * 0.68), pad), (int(w * 0.68), h - pad)], fill=(80, 155, 255, 65), width=5)
         d.ellipse([w // 2 - 70, h // 2 - 70, w // 2 + 70, h // 2 + 70], outline=(80, 155, 255, 70), width=4)
     else:
-        # Calcio: strisce campo + linea centrale + cerchio + aree
         for i in range(0, 6, 2):
             x0 = int(w * (i / 6.0))
             x1 = int(w * ((i + 1) / 6.0))
@@ -394,12 +413,13 @@ def extract_teams(event_title: str) -> tuple[str, str] | None:
     txt = re.sub(r"^\d{1,2}[:.]\d{2}\s+", "", txt)
     if ":" in txt:
         after_colon = txt.split(":")[-1].strip()
-        if re.search(r"\b(?:vs\.?|v|x|@)\b|\s+[-–]\s+", after_colon, re.I):
+        if re.search(r"\b(?:vs\.?|v|x|@)\b|[-–]", after_colon, re.I):
             txt = after_colon
     txt = re.sub(r"\([^)]*\)", " ", txt)
     txt = re.sub(r"\s*–\s*diretta\b.*$", "", txt, flags=re.I).strip()
 
-    parts = re.split(r"\s+(?:vs\.?|v|x|@)\s+|\s+[-–]\s+", txt, maxsplit=1, flags=re.I)
+    # Accetta sia "A - B" sia "A-B"
+    parts = re.split(r"\s+(?:vs\.?|v|x|@)\s+|\s*[-–]\s*", txt, maxsplit=1, flags=re.I)
     if len(parts) != 2:
         return None
 
@@ -499,9 +519,8 @@ def _build_picon_image(
     """Genera una picon 220x132 (trasparente con bordi arrotondati) via supersampling 4x."""
     try:
         final_w, final_h = 220, 132
-        w, h = final_w * 4, final_h * 4  # 880x528 per massima nitidezza
+        w, h = final_w * 4, final_h * 4  # 880x528
 
-        # Gradiente orizzontale-diagonale morbido
         bg = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         bg_draw = ImageDraw.Draw(bg)
         top_c = theme["top_color"]
@@ -513,18 +532,15 @@ def _build_picon_image(
             b = int(top_c[2] * (1 - ratio) + bot_c[2] * ratio)
             bg_draw.line([(x, 0), (x, h)], fill=(r, g, b, 255))
 
-        # Overlay campo/rete/pista in base allo sport
         field_overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         _draw_picon_field(field_overlay, theme.get("sport", "Soccer"))
         bg.alpha_composite(field_overlay)
 
-        # Maschera angoli arrotondati -> esterno trasparente
         mask = Image.new("L", (w, h), 0)
         ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=48, fill=255)
         canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         canvas.paste(bg, (0, 0), mask)
 
-        # Stemmi affiancati a sinistra e destra
         ya = (h - img_a.height) // 2
         xa = int(w * 0.20) - img_a.width // 2
         canvas.paste(img_a, (xa, ya), img_a)
@@ -538,7 +554,6 @@ def _build_picon_image(
         f_vs = _load_font(124, bold=True)
         f_time = _load_font(62, bold=True)
 
-        # Badge LIVE / DIRETTA centrato in alto
         badge_txt = theme.get("badge_text", "LIVE").upper()
         badge_col = theme.get("badge_color", (235, 145, 0))
         bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
@@ -551,19 +566,16 @@ def _build_picon_image(
         draw.rounded_rectangle([bx0, by0, bx1, by1], radius=22, fill=(badge_col[0], badge_col[1], badge_col[2], 255))
         draw.text((bx0 + pad_x - bb[0], by0 + pad_y - bb[1]), badge_txt, fill=(255, 255, 255, 255), font=f_badge)
 
-        # Scritta VS centrale
         vs_txt = "VS"
         vb = draw.textbbox((0, 0), vs_txt, font=f_vs)
         vw, vh = vb[2] - vb[0], vb[3] - vb[1]
         draw.text(((w - vw) // 2 - vb[0], (h - vh) // 2 - vb[1] + 6), vs_txt, fill=(255, 255, 255, 255), font=f_vs)
 
-        # Orario centrato in basso
         time_txt = time_str.strip() if time_str else "LIVE"
         tb = draw.textbbox((0, 0), time_txt, font=f_time)
         tw, th = tb[2] - tb[0], tb[3] - tb[1]
         draw.text(((w - tw) // 2 - tb[0], h - th - 68 - tb[1]), time_txt, fill=(255, 255, 255, 255), font=f_time)
 
-        # Downscale nitido a 220x132 trasparente
         final_img = canvas.resize((final_w, final_h), Image.Resampling.LANCZOS)
         os.makedirs(LOGOS_DIR, exist_ok=True)
         final_img.save(out_path, "PNG")
@@ -848,14 +860,16 @@ def fetch_oasport_events(now_rome: datetime, schedule_logs: list, browser=None) 
         return events
 
     try:
-        root = ET.fromstring(xml_text.encode("utf-8", errors="ignore"))
+        xml_soup = BeautifulSoup(xml_text, "html.parser")
         article_html, article_title = "", ""
-        for item in root.findall(".//item")[:5]:
-            t = item.findtext("title") or ""
+        for item in xml_soup.find_all("item")[:5]:
+            t_el = item.find("title")
+            t = t_el.get_text(" ", strip=True) if t_el else ""
             if "sport in tv oggi" in t.lower() or "programmi" in t.lower():
                 article_title = clean(t)
-                enc = item.find("{http://purl.org/rss/1.0/modules/content/}encoded")
-                article_html = enc.text if (enc is not None and enc.text) else (item.findtext("description") or "")
+                enc = item.find("content:encoded")
+                desc = item.find("description")
+                article_html = enc.get_text() if enc else (desc.get_text() if desc else "")
                 break
 
         if not article_html:
