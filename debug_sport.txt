@@ -1,4 +1,4 @@
-DATA ITALIA: 2026-12-18 01:37 | EVENTI LETTI: 33 | IT RILEVATI: 2 | EVENTI FINALI: 2 | CON LOGO: 2 | CON EPG: 0
+DATA ITALIA: 2026-12-18 01:54 | EVENTI LETTI: 33 | IT RILEVATI: 2 | EVENTI FINALI: 2 | CON LOGO: 2 | CON EPG: 0
 --- DETTAGLIO EVENTI IT ---
   - 18:30 Frosinone x Lazio (DAZN) [HD8] | Data IT: 18/12/2026 | Canale: DAZN | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png
   - 20:45 Lecce x Internazionale (DAZN) [HD7] | Data IT: 18/12/2026 | Canale: DAZN | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecce_vs_internazionale.png
