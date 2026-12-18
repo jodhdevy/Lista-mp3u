@@ -1,60 +1,34 @@
-ORA SCANSIONE (IT): 2026-12-18 07:49 (Filtro: solo oggi 2026-12-18)
+ORA SCANSIONE (IT): 2026-12-18 15:06 (Filtro: solo oggi 2026-12-18)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 34
-  - [ID 873] 20:30 ⚽ Italy - Serie C : Sambenedettese 🇮🇹 vs Ostia Mare Lidocalcio 🇮🇹 (Sky Sport 253 Italia - ID 873) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sambenedettese_vs_ostia_mare_lidocalcio.png]
+EVENTI LIVE ITALIANI: 22
+  - [ID 871] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (Sky Sport 251 IT - ID 871) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png]
   - [ID 870] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (Sky Sport Calcio IT - ID 870) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png]
-  - [ID 872] 20:30 ⚽ Italy - Serie C : Team Altamura 🇮🇹 vs Salernitana 🇮🇹 (Sky Sport 252 Italia - ID 872) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_team_altamura_vs_salernitana.png]
-  - [ID 461] 18:00 🏐 Champions League Women : Eczacibasi W 🇹🇷 vs Scandicci W 🇮🇹 (Sky Sport Uno Italy - ID 461) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_volleyball_eczacibasi_vs_scandicci.png]
-  - [ID 461] 13:00 🥋 Judo World Masters Tajikistan Day 1 🇹🇯 (Sky Sport UNO Italy - ID 461) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png]
-  - [ID 874] 20:30 ⚽ Italy - Serie C : Grosseto 🇮🇹 vs Forlì 🇮🇹 (Sky Sport 254 Italia - ID 874) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_grosseto_vs_forli.png]
-  - [ID 878] 14:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 20:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 11:45 ⛷️ Val Gardena | Men's Downhill World Cup | Day 1 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 10:15 ⛷️ Saint Moritz | Women's Super-G World Cup | Day 1 🇨🇭 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 11:45 ⛷️ Super-G | Val Gardena / Groeden 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 17:00 🎿 World Cup | Qualifying Engelberg | Men's HS 140 🇨🇭 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 12:45 🥌 Nordic combined Ramsau | Women's 5km Mass Start 🇦🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 882] 14:20 🏃 2026 European Cross Country Championships - Belgrade (part one) - Under 18 race 🇷🇸 (RAI Sport 1 Italy - ID 882) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_multisport_2026_european_cross_country_championships_vs_belgrade_under_18_race.png]
-  - [ID 882] 17:30 🏃 2026 European Cross Country Championships - Belgrade (Part 2) - Elite Women's/Men's Trials 🇷🇸 (RAI Sport 1 Italy - ID 882) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_multisport_2026_european_cross_country_championships_vs_belgrade_elite_s_men_s_trials.png]
-  - [ID 882] 10:10 🥌 Snowboarding: 2026/27 World Cup - Breckenridge Slopestyle 🇺🇸 (Rai Sport 1 IT - ID 882) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_multisport_2026_27_world_cup_vs_breckenridge_slopestyle.png]
-  - [ID 882] 13:00 🥌 Snowboarding. Carezza World Cup: Parallel Giant Slalom 🇮🇹 (Rai Sport 1 IT - ID 882) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-sport-it.png]
-  - [ID 882] 18:15 🎿 Nordic Combined: 2026/27 World Cup - Val di Fiemme Cross-Country Skiing - Race 3 (Mixed Teams) 🇮🇹 (Rai Sport 1 IT - ID 882) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_2026_27_world_cup_vs_val_di_fiemme_cross_country_skiing_race_3.png]
-  - [ID 879] 17:00 🚴 HG Cross Mol | Elite Race (F) 🇳🇱 (EuroSport 2 Italy - ID 879) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
-  - [ID 879] 18:30 🚴 HG Cross Mol | Elite Race (M) 🇳🇱 (EuroSport 2 Italy - ID 879) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
-  - [ID 879] 12:45 🥌 World Cup Carezza | Parallel Giant Slalom 🇮🇹 (EuroSport 2 Italy - ID 879) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
-  - [ID 879] 13:00 🥌 Snowboarding. Carezza World Cup: Parallel Giant Slalom 🇮🇹 (EuroSport 2 Italy - ID 879) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
-  - [ID 879] 13:30 🥌 Nordic combined Ramsau | Men's 10km Mass Start 🇦🇹 (EuroSport 2 Italy - ID 879) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
-  - [ID 460] 18:00 🏐 Champions League Women : Eczacibasi W 🇹🇷 vs Scandicci W 🇮🇹 (Sky Sport Max IT - ID 460) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_volleyball_eczacibasi_vs_scandicci.png]
-  - [ID 462] 20:30 🏐 Champions League Women : Monza W 🇮🇹 vs Fenerbahce W 🇹🇷 (Sky Sport Arena IT - ID 462) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_volleyball_monza_vs_fenerbahce.png]
+  - [ID 59] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (DAZN IT - ID 59) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png]
   - [ID 462] 20:30 ⚽ Germany - Bundesliga : Bayern München 🇩🇪 vs Werder Bremen 🇩🇪 (Sky Sport Arena IT - ID 462) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_bayern_munchen_vs_werder_bremen.png]
   - [ID 462] 13:00 🥋 Judo World Masters Tajikistan Day 1 🇹🇯 (Sky Sport Arena Italy - ID 462) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-arena-it.png]
-  - [ID 871] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (Sky Sport 251 IT - ID 871) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png]
-  - [ID 59] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (DAZN IT - ID 59) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png]
+  - [ID 874] 20:30 ⚽ Italy - Serie C : Grosseto 🇮🇹 vs Forlì 🇮🇹 (Sky Sport 254 Italia - ID 874) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_grosseto_vs_forli.png]
+  - [ID 873] 20:30 ⚽ Italy - Serie C : Sambenedettese 🇮🇹 vs Ostia Mare Lidocalcio 🇮🇹 (Sky Sport 253 Italia - ID 873) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sambenedettese_vs_ostia_mare_lidocalcio.png]
+  - [ID 872] 20:30 ⚽ Italy - Serie C : Team Altamura 🇮🇹 vs Salernitana 🇮🇹 (Sky Sport 252 Italia - ID 872) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_team_altamura_vs_salernitana.png]
   - [ID 157] 20:30 ⚽ Italy - Serie C : Monopoli 🇮🇹 vs Picerno 🇮🇹 (Sky Sport 256 Italia - ID 157) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monopoli_vs_picerno.png]
   - [ID 158] 20:30 ⚽ Italy - Serie C : Scafatese 🇮🇹 vs Savoia 🇮🇹 (Sky Sport 255 Italia - ID 158) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_scafatese_vs_savoia.png]
   - [ID 76] 20:30 ⚽ Italy - Serie B : Verona 🇮🇹 vs Cremonese 🇮🇹 (DAZN Italia - ID 76) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_verona_vs_cremonese.png]
   - [ID 877] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (ZONA DAZN Italy - ID 877) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecce_vs_internazionale.png]
   - [ID 86] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (DAZN IT - ID 86) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecce_vs_internazionale.png]
-EVENTI SCARTATI PER DATA DIVERSA: 18
+  - [ID 461] 13:00 🥋 Judo World Masters Tajikistan Day 1 🇹🇯 (Sky Sport UNO Italy - ID 461) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png]
+  - [ID 878] 14:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 20:00 🎱 Scottish Open | Round 1 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 10:15 ⛷️ Saint Moritz | Women's Super-G World Cup | Day 1 🇨🇭 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 11:45 ⛷️ Super-G | Val Gardena / Groeden 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 17:00 🎿 World Cup | Qualifying Engelberg | Men's HS 140 🇨🇭 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 12:45 🥌 Nordic combined Ramsau | Women's 5km Mass Start 🇦🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 882] 18:15 🎿 Nordic Combined: 2026/27 World Cup - Val di Fiemme Cross-Country Skiing - Race 3 (Mixed Teams) 🇮🇹 (Rai Sport 1 IT - ID 882) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_2026_27_world_cup_vs_val_di_fiemme_cross_country_skiing_race_3.png]
+  - [ID 879] 13:30 🥌 Nordic combined Ramsau | Men's 10km Mass Start 🇦🇹 (EuroSport 2 Italy - ID 879) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
+EVENTI SCARTATI PER DATA DIVERSA: 4
   * [ID 850] UEFA Nations League : Italy vs Germany (RAI 1 IT) -> Data: 2025-03-20
   * [ID 462] NBA : Milwaukee Bucks vs Los Angeles Lakers (Sky Sport Arena IT) -> Data: 2025-03-20
   * [ID 877] Champions League : Perugia Umbria Volley vs. VV Monza (Zona DAZN IT) -> Data: 2025-03-20
   * [ID 460] Champions League : Perugia Umbria Volley vs. VV Monza (Sky Sport Max IT) -> Data: 2025-03-20
-  * [ID 183] 21:00 ⚽ Europe - UEFA Conference League : Simulcast (Sky Sport 251 IT) -> Data: 2026-12-17
-  * [ID 873] 21:00 ⚽ Europe - UEFA Conference League : Panathinaikos 🇬🇷 vs Brighton & Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 253 IT) -> Data: 2026-12-17
-  * [ID 870] 21:00 ⚽ Europe - UEFA Conference League : Panathinaikos 🇬🇷 vs Brighton & Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT) -> Data: 2026-12-17
-  * [ID 875] 21:00 ⚽ Europe - UEFA Conference League : Monaco 🇫🇷 vs Lincoln Red Imps 🇬🇮 (Sky Sport 255 IT) -> Data: 2026-12-17
-  * [ID 12] 21:00 ⚽ Europe - UEFA Conference League : Lugano 🇨🇭 vs Sint-Truiden 🇧🇪 (Sky Sport 256 IT) -> Data: 2026-12-17
-  * [ID 1225] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Event SD Stream) -> Data: 2026-12-17
-  * [ID 872] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Sky Sport 252 IT) -> Data: 2026-12-17
-  * [ID 461] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Sky Sport Uno IT) -> Data: 2026-12-17
-  * [ID 3047] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Sky Sport Uno IT) -> Data: 2026-12-17
-  * [ID 5012] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Backup Stream) -> Data: 2026-12-17
-  * [ID 4028] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Backup Stream) -> Data: 2026-12-17
-  * [ID 2003] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Backup Stream) -> Data: 2026-12-17
-  * [ID 5045] 21:00 ⚽ Europe - UEFA Conference League : Atalanta 🇮🇹 vs Mjällby 🇸🇪 (Backup Stream) -> Data: 2026-12-17
-  * [ID 874] 21:00 ⚽ Europe - UEFA Conference League : Ajax 🇳🇱 vs Getafe 🇪🇸 (Sky Sport 254 IT) -> Data: 2026-12-17
 LINK IN Vavoo Partite Live (da sport.m3u): 2
 CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 857] 20 Mediaset Italy
