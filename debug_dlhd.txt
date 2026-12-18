@@ -1,10 +1,13 @@
-ORA SCANSIONE (IT): 2026-12-18 15:06 (Filtro: solo oggi 2026-12-18)
+ORA SCANSIONE (IT): 2026-12-18 20:06 (Filtro: solo oggi 2026-12-18)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 22
+EVENTI LIVE ITALIANI: 26
+  - [ID 1216] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (Event SD Stream - ID 1216) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png]
   - [ID 871] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (Sky Sport 251 IT - ID 871) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png]
   - [ID 870] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (Sky Sport Calcio IT - ID 870) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png]
   - [ID 59] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (DAZN IT - ID 59) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png]
+  - [ID 3047] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (Sky Sport Calcio IT - ID 3047) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png]
+  - [ID 3047] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (DAZN IT - ID 3047) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecce_vs_internazionale.png]
   - [ID 462] 20:30 ⚽ Germany - Bundesliga : Bayern München 🇩🇪 vs Werder Bremen 🇩🇪 (Sky Sport Arena IT - ID 462) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_bayern_munchen_vs_werder_bremen.png]
   - [ID 462] 13:00 🥋 Judo World Masters Tajikistan Day 1 🇹🇯 (Sky Sport Arena Italy - ID 462) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-arena-it.png]
   - [ID 874] 20:30 ⚽ Italy - Serie C : Grosseto 🇮🇹 vs Forlì 🇮🇹 (Sky Sport 254 Italia - ID 874) | Data: 2026-12-18 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_grosseto_vs_forli.png]
@@ -22,6 +25,7 @@ EVENTI LIVE ITALIANI: 22
   - [ID 878] 11:45 ⛷️ Super-G | Val Gardena / Groeden 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 17:00 🎿 World Cup | Qualifying Engelberg | Men's HS 140 🇨🇭 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 12:45 🥌 Nordic combined Ramsau | Women's 5km Mass Start 🇦🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 1219] 18:30 🏀 Euroleague : Anadolu Efes 🇹🇷 vs Olimpia Milano 🇮🇹 (Event SD Stream - ID 1219) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_anadolu_efes_vs_olimpia_milano.png]
   - [ID 882] 18:15 🎿 Nordic Combined: 2026/27 World Cup - Val di Fiemme Cross-Country Skiing - Race 3 (Mixed Teams) 🇮🇹 (Rai Sport 1 IT - ID 882) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_2026_27_world_cup_vs_val_di_fiemme_cross_country_skiing_race_3.png]
   - [ID 879] 13:30 🥌 Nordic combined Ramsau | Men's 10km Mass Start 🇦🇹 (EuroSport 2 Italy - ID 879) | Data: 2026-12-18 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
 EVENTI SCARTATI PER DATA DIVERSA: 4
@@ -70,9 +74,10 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 461] Sky Sport UNO Italy
 * [ID 574] Sky Sports Golf Italy
 * [ID 881] Sky UNO Italy
-CANALI LIVE TEMPORANEI (non 24/7): 5
+CANALI LIVE TEMPORANEI (non 24/7): 6
 * [ID 59] DAZN IT [LIVE: 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹] [TEMP]
 * [ID 86] DAZN IT [LIVE: 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹] [TEMP]
+* [ID 3047] DAZN IT [LIVE: 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 / 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹] [TEMP]
 * [ID 76] DAZN Italia [LIVE: 20:30 ⚽ Italy - Serie B : Verona 🇮🇹 vs Cremonese 🇮🇹] [TEMP]
 * [ID 158] Sky Sport 255 Italia [LIVE: 20:30 ⚽ Italy - Serie C : Scafatese 🇮🇹 vs Savoia 🇮🇹] [TEMP]
 * [ID 157] Sky Sport 256 Italia [LIVE: 20:30 ⚽ Italy - Serie C : Monopoli 🇮🇹 vs Picerno 🇮🇹] [TEMP]
