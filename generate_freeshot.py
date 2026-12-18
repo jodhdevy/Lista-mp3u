@@ -3,6 +3,7 @@ from urllib.parse import urljoin
 import requests
 
 BASE_URL = "https://freeshot.live/live-tv/italia"
+PROXY_BASE_URL = "https://freeshot.jodh.it/play"
 MAX_PAGES = 10
 OUTPUT_M3U = "freeshot.m3u"
 DEBUG_FILE = "debug_freeshot.txt"
@@ -19,6 +20,12 @@ HEADERS = {
 
 def sanitize(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "").replace('"', "").replace(",", " ")).strip()
+
+
+def extract_slug(freeshot_embed: str) -> str:
+    """Estrae lo slug da https://freeshot.live/embed/<slug>.php"""
+    m = re.search(r"/embed/([A-Za-z0-9_.\-]+)\.php", freeshot_embed, re.I)
+    return m.group(1) if m else ""
 
 
 def is_alive(session: requests.Session, url: str, referer: str = "https://freeshot.live/") -> bool:
@@ -38,39 +45,6 @@ def is_alive(session: requests.Session, url: str, referer: str = "https://freesh
         return True
     except Exception:
         return False
-
-
-def pick_best_m3u8_variant(session: requests.Session, m3u8_url: str, referer: str) -> str:
-    """Se è una master playlist HLS, sceglie la variante con risoluzione e bitrate massimi."""
-    try:
-        r = session.get(m3u8_url, headers={**HEADERS, "Referer": referer}, timeout=10)
-        if r.status_code != 200 or "#EXT-X-STREAM-INF" not in r.text:
-            return m3u8_url
-
-        lines = [line.strip() for line in r.text.splitlines() if line.strip()]
-        best_url = m3u8_url
-        best_score = (-1, -1)  # (altezza_video, bandwidth)
-
-        for i, line in enumerate(lines):
-            if line.startswith("#EXT-X-STREAM-INF") and i + 1 < len(lines):
-                variant_url = lines[i + 1]
-                if variant_url.startswith("#"):
-                    continue
-                variant_url = urljoin(m3u8_url, variant_url)
-
-                m_bw = re.search(r"BANDWIDTH=(\d+)", line)
-                m_res = re.search(r"RESOLUTION=(\d+)x(\d+)", line)
-                bw = int(m_bw.group(1)) if m_bw else 0
-                height = int(m_res.group(2)) if m_res else 0
-
-                score = (height, bw)
-                if score > best_score:
-                    best_score = score
-                    best_url = variant_url
-
-        return best_url
-    except Exception:
-        return m3u8_url
 
 
 def extract_embed_from_page(session: requests.Session, page_url: str) -> tuple[str, str]:
@@ -102,11 +76,9 @@ def extract_embed_from_page(session: requests.Session, page_url: str) -> tuple[s
             timeout=15,
         )
         if r2.status_code == 200:
-            # Se c'è un .m3u8 diretto, prende quello e seleziona la qualità massima
             m_m3u8 = re.search(r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*', r2.text, re.I)
             if m_m3u8:
-                best_m3u8 = pick_best_m3u8_variant(session, m_m3u8.group(0), freeshot_embed)
-                return freeshot_embed, best_m3u8
+                return freeshot_embed, m_m3u8.group(0)
 
             iframes = re.findall(r'<iframe[^>]+src=["\']([^"\']+)["\']', r2.text, re.I)
             for src in iframes:
@@ -180,7 +152,7 @@ def main():
         if added == 0:
             break
 
-    # 2. Estrae embed e verifica che siano attivi
+    # 2. Estrae embed, verifica che siano attivi e genera URL /play/<slug>
     m3u_lines = ["#EXTM3U"]
     written = 0
 
@@ -197,18 +169,20 @@ def main():
             ch["status"] = "SALTATO (/stream/ 404)"
             continue
 
-        # Se è un .m3u8 diretto, lo teniamo (già filtrato alla qualità massima)
-        if ".m3u8" in final_embed.lower():
-            stream_url = final_embed
-            ch["status"] = "OK (M3U8 MAX)"
-        else:
-            # Controlla che il player finale risponda HTTP 200
+        slug = extract_slug(fs_embed)
+        if not slug:
+            ch["status"] = "NO SLUG"
+            continue
+
+        # Se non è già un .m3u8 diretto, verifica che risponda 200
+        if ".m3u8" not in final_embed.lower():
             target_check = final_embed or fs_embed
             if not is_alive(session, target_check, referer="https://freeshot.live/"):
                 ch["status"] = "OFFLINE (NON 200)"
                 continue
-            stream_url = fs_embed or final_embed
-            ch["status"] = "OK"
+
+        stream_url = f"{PROXY_BASE_URL.rstrip('/')}/{slug}"
+        ch["status"] = f"OK -> {slug}"
 
         name = ch["name"]
         logo = ch["logo"]
@@ -223,6 +197,7 @@ def main():
 
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
         f.write(f"BASE_URL: {BASE_URL}\n")
+        f.write(f"PROXY_BASE_URL: {PROXY_BASE_URL}\n")
         f.write(f"PAGINE SCANSIONATE: {pages_scanned}\n")
         f.write(f"CANALI TROVATI: {len(channels)} | SCRITTI IN M3U: {written}\n\n")
         for ch in channels:
