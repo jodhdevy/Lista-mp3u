@@ -30,11 +30,9 @@ def extract_embed_from_page(session: requests.Session, page_url: str) -> tuple[s
         r = session.get(page_url, headers=HEADERS, timeout=15)
         if r.status_code != 200:
             return "", ""
-        html = r.text
-
         m = re.search(
-            r'https?://freeshot\.live/embed/[A-Za-z0-9_.\-]+\.php',
-            html,
+            r"https?://freeshot\.live/embed/[A-Za-z0-9_.\-]+\.php",
+            r.text,
             re.I,
         )
         if m:
@@ -45,7 +43,7 @@ def extract_embed_from_page(session: requests.Session, page_url: str) -> tuple[s
     if not freeshot_embed:
         return "", ""
 
-    # Entra dentro freeshot.live/embed/...php per pescare il vero iframe (es. wideiptv.top)
+    # Entra dentro freeshot.live/embed/...php per controllare il vero iframe (es. wideiptv.top)
     try:
         r2 = session.get(
             freeshot_embed,
@@ -53,16 +51,18 @@ def extract_embed_from_page(session: requests.Session, page_url: str) -> tuple[s
             timeout=15,
         )
         if r2.status_code == 200:
-            # Cerca prima eventuali link diretti .m3u8 se presenti nell'HTML
+            # Se c'è già un .m3u8 diretto nell'HTML, lo prende subito
             m_m3u8 = re.search(r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*', r2.text, re.I)
             if m_m3u8:
                 return freeshot_embed, m_m3u8.group(0)
 
-            # Altrimenti cerca l'iframe esterno del player (es. //wideiptv.top/stream/...)
             iframes = re.findall(r'<iframe[^>]+src=["\']([^"\']+)["\']', r2.text, re.I)
             for src in iframes:
                 low = src.lower()
-                if any(bad in low for bad in ("/ads/", "300x250", "300v250", "chatango", "aiscore", "lijit", "sharethis")):
+                if any(
+                    bad in low
+                    for bad in ("/ads/", "300x250", "300v250", "chatango", "aiscore", "lijit", "sharethis")
+                ):
                     continue
                 if src.startswith("//"):
                     src = "https:" + src
@@ -95,7 +95,6 @@ def main():
             errors.append(f"Errore pagina {page_num}: {e}")
             break
 
-        # Estrae link /live-tv/<slug>/<id>, logo e nome
         pattern = re.compile(
             r'<a[^>]+href=["\']([^"\']*?/live-tv/[^"\']+/\d+)["\'][^>]*>(.*?)</a>',
             re.I | re.S,
@@ -128,24 +127,39 @@ def main():
         if added == 0:
             break
 
-    # 2. Per ogni canale pesca il link embed reale
+    # 2. Per ogni canale estrae l'embed reale
     for ch in channels:
         fs_embed, final_embed = extract_embed_from_page(session, ch["page_url"])
         ch["freeshot_embed"] = fs_embed
         ch["final_embed"] = final_embed
 
-    # 3. Scrittura M3U (usa l'embed finale pescato, altrimenti freeshot_embed)
+    # 3. Scrittura M3U senza EasyProxy (salta i vecchi /stream/ che danno 404)
     m3u_lines = ["#EXTM3U"]
+    written = 0
     for idx, ch in enumerate(channels, start=1):
-        stream_url = ch["final_embed"] or ch["freeshot_embed"]
+        raw_final = ch["final_embed"] or ""
+        fs_embed = ch["freeshot_embed"] or ""
+
+        # Salta i canali morti con il vecchio percorso /stream/...php
+        if "/stream/" in raw_final:
+            continue
+
+        # Se trova un .m3u8 diretto usa quello, altrimenti l'embed freeshot.live
+        if ".m3u8" in raw_final.lower():
+            stream_url = raw_final
+        else:
+            stream_url = fs_embed or raw_final
+
         if not stream_url:
             continue
+
         name = ch["name"]
         logo = ch["logo"]
         m3u_lines.append(
             f'#EXTINF:-1 tvg-id="freeshot-{idx}" tvg-name="{name}" tvg-logo="{logo}" group-title="Freeshot Italia",{name}'
         )
         m3u_lines.append(stream_url)
+        written += 1
 
     with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
         f.write("\n".join(m3u_lines) + "\n")
@@ -154,14 +168,13 @@ def main():
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
         f.write(f"BASE_URL: {BASE_URL}\n")
         f.write(f"PAGINE SCANSIONATE: {pages_scanned}\n")
-        f.write(f"CANALI TROVATI: {len(channels)}\n")
-        f.write(
-            f"CON EMBED FINALE: {sum(1 for c in channels if c['final_embed'])} | "
-            f"CON EMBED FREESHOT: {sum(1 for c in channels if c['freeshot_embed'])}\n\n"
-        )
+        f.write(f"CANALI TROVATI: {len(channels)} | SCRITTI IN M3U: {written}\n\n")
         for ch in channels:
+            status = "SALTATO (/stream/ 404)" if "/stream/" in (ch["final_embed"] or "") else "OK"
+            if not ch["freeshot_embed"] and not ch["final_embed"]:
+                status = "NO EMBED"
             f.write(
-                f"- {ch['name']}\n"
+                f"- {ch['name']} [{status}]\n"
                 f"    FINAL:    {ch['final_embed'] or 'NO'}\n"
                 f"    FREESHOT: {ch['freeshot_embed'] or 'NO'}\n"
             )
