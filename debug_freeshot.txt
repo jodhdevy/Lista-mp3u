@@ -12,10 +12,10 @@ CANALI TROVATI: 35 | SCRITTI IN M3U: 29
 - Inter TV [OK -> InterTV]
     FINAL:    https://wideiptv.top/player/InterTV
     FREESHOT: https://freeshot.live/embed/InterTV.php
-- EUROSPORT 2 IT [OK -> Eurosport2IT]
+- EUROSPORT 2 IT [OK -> euro2it]
     FINAL:    https://wideiptv.top/player/euro2it
     FREESHOT: https://freeshot.live/embed/Eurosport2IT.php
-- EUROSPORT 1 IT [OK -> Eurosport1IT]
+- EUROSPORT 1 IT [OK -> euro1it]
     FINAL:    https://wideiptv.top/player/euro1it
     FREESHOT: https://freeshot.live/embed/Eurosport1IT.php
 - Sky Sport Legend IT [OK -> SkySportLegendIT]
@@ -33,7 +33,7 @@ CANALI TROVATI: 35 | SCRITTI IN M3U: 29
 - LA7d [SALTATO (/stream/ 404)]
     FINAL:    https://wideiptv.top/stream/LA7d.php
     FREESHOT: https://freeshot.live/embed/LA7d.php
-- La7 [OK -> La7]
+- La7 [OK -> LA7]
     FINAL:    https://wideiptv.top/player/LA7
     FREESHOT: https://freeshot.live/embed/La7.php
 - SoloCalcio [OK -> SoloCalcio]
@@ -54,7 +54,7 @@ CANALI TROVATI: 35 | SCRITTI IN M3U: 29
 - FM Italia TV [NO EMBED]
     FINAL:    NO
     FREESHOT: NO
-- SuperTennis [OK -> SuperTennisIT]
+- SuperTennis [OK -> Supertennis]
     FINAL:    https://wideiptv.top/player/Supertennis
     FREESHOT: https://freeshot.live/embed/SuperTennisIT.php
 - Sky Sports Arena IT [OK -> SkySportArenaIT]
@@ -66,7 +66,7 @@ CANALI TROVATI: 35 | SCRITTI IN M3U: 29
 - Sky Sport Calcio IT [OK -> SkySportCalcioIT]
     FINAL:    https://wideiptv.top/player/SkySportCalcioIT
     FREESHOT: https://freeshot.live/embed/SkySportCalcioIT.php
-- Rai Sport + HD [OK -> RaiSport]
+- Rai Sport + HD [OK -> RAISportIT]
     FINAL:    https://wideiptv.top/player/RAISportIT
     FREESHOT: https://freeshot.live/embed/RaiSport.php
 - Zona DAZN IT [OK -> ZonaDAZN]
@@ -87,24 +87,24 @@ CANALI TROVATI: 35 | SCRITTI IN M3U: 29
 - Sky Sport Tennis IT [OK -> SkySportTennisIT]
     FINAL:    https://wideiptv.top/player/SkySportTennisIT
     FREESHOT: https://freeshot.live/embed/SkySportTennisIT.php
-- Canale 5 [OK -> Canale-5]
+- Canale 5 [OK -> Canale5]
     FINAL:    https://wideiptv.top/player/Canale5
     FREESHOT: https://freeshot.live/embed/Canale-5.php
-- Rai 4 [OK -> Rai4IT]
+- Rai 4 [OK -> Rai-4]
     FINAL:    https://wideiptv.top/player/Rai-4
     FREESHOT: https://freeshot.live/embed/Rai4IT.php
-- Rai 3 [OK -> Rai3IT]
+- Rai 3 [OK -> Rai-3]
     FINAL:    https://wideiptv.top/player/Rai-3
     FREESHOT: https://freeshot.live/embed/Rai3IT.php
-- Rai 2 [OK -> Rai2IT]
+- Rai 2 [OK -> Rai-2]
     FINAL:    https://wideiptv.top/player/Rai-2
     FREESHOT: https://freeshot.live/embed/Rai2IT.php
-- Rai 1 [OK -> Rai1IT]
+- Rai 1 [OK -> Rai-1]
     FINAL:    https://wideiptv.top/player/Rai-1
     FREESHOT: https://freeshot.live/embed/Rai1IT.php
-- Sky Sport F1 IT [OK -> SkySportF1Italia]
+- Sky Sport F1 IT [OK -> SkySportF1IT]
     FINAL:    https://wideiptv.top/player/SkySportF1IT
     FREESHOT: https://freeshot.live/embed/SkySportF1Italia.php
-- Sky Sport Uno IT [OK -> SkySportUnoItalia]
+- Sky Sport Uno IT [OK -> SkySportUnoIT]
     FINAL:    https://wideiptv.top/player/SkySportUnoIT
     FREESHOT: https://freeshot.live/embed/SkySportUnoItalia.php

@@ -2,9 +2,9 @@
 #EXTINF:-1 tvg-id="freeshot-3" tvg-name="Inter TV" tvg-logo="https://freeshot.live/upload/source/InterTV-logo.png" group-title="Freeshot Italia",Inter TV
 https://freeshot.jodh.it/play/InterTV
 #EXTINF:-1 tvg-id="freeshot-4" tvg-name="EUROSPORT 2 IT" tvg-logo="https://freeshot.live/upload/source/Eurosport_2_logo.png" group-title="Freeshot Italia",EUROSPORT 2 IT
-https://freeshot.jodh.it/play/Eurosport2IT
+https://freeshot.jodh.it/play/euro2it
 #EXTINF:-1 tvg-id="freeshot-5" tvg-name="EUROSPORT 1 IT" tvg-logo="https://freeshot.live/upload/source/Eurosport_1_logo.png" group-title="Freeshot Italia",EUROSPORT 1 IT
-https://freeshot.jodh.it/play/Eurosport1IT
+https://freeshot.jodh.it/play/euro1it
 #EXTINF:-1 tvg-id="freeshot-6" tvg-name="Sky Sport Legend IT" tvg-logo="https://freeshot.live/upload/source/Sky-Sport-Legend-logo.png" group-title="Freeshot Italia",Sky Sport Legend IT
 https://freeshot.jodh.it/play/SkySportLegendIT
 #EXTINF:-1 tvg-id="freeshot-7" tvg-name="Milan TV" tvg-logo="https://freeshot.live/upload/source/Milan-TV-logo.png" group-title="Freeshot Italia",Milan TV
@@ -14,7 +14,7 @@ https://freeshot.jodh.it/play/SkySportMaxIT
 #EXTINF:-1 tvg-id="freeshot-9" tvg-name="Sky Sport Mix IT" tvg-logo="https://freeshot.live/upload/source/Sky-Sport-Mix-logo.png" group-title="Freeshot Italia",Sky Sport Mix IT
 https://freeshot.jodh.it/play/SkySportMixIT
 #EXTINF:-1 tvg-id="freeshot-11" tvg-name="La7" tvg-logo="https://freeshot.live/upload/source/la7-logo.png" group-title="Freeshot Italia",La7
-https://freeshot.jodh.it/play/La7
+https://freeshot.jodh.it/play/LA7
 #EXTINF:-1 tvg-id="freeshot-12" tvg-name="SoloCalcio" tvg-logo="https://freeshot.live/upload/source/Sportitalia-logo.png" group-title="Freeshot Italia",SoloCalcio
 https://freeshot.jodh.it/play/SoloCalcio
 #EXTINF:-1 tvg-id="freeshot-13" tvg-name="Sportitalia" tvg-logo="https://freeshot.live/upload/source/Sportitalia-logo.png" group-title="Freeshot Italia",Sportitalia
@@ -24,7 +24,7 @@ https://freeshot.jodh.it/play/SkySportNBAIT
 #EXTINF:-1 tvg-id="freeshot-15" tvg-name="Rai News 24" tvg-logo="https://freeshot.live/upload/source/RaiNews24-logo.png" group-title="Freeshot Italia",Rai News 24
 https://freeshot.jodh.it/play/RaiNews24
 #EXTINF:-1 tvg-id="freeshot-18" tvg-name="SuperTennis" tvg-logo="https://freeshot.live/upload/source/SuperTennis-logo.png" group-title="Freeshot Italia",SuperTennis
-https://freeshot.jodh.it/play/SuperTennisIT
+https://freeshot.jodh.it/play/Supertennis
 #EXTINF:-1 tvg-id="freeshot-19" tvg-name="Sky Sports Arena IT" tvg-logo="https://freeshot.live/upload/source/Sky_Sport_Arena-Logo.png" group-title="Freeshot Italia",Sky Sports Arena IT
 https://freeshot.jodh.it/play/SkySportArenaIT
 #EXTINF:-1 tvg-id="freeshot-20" tvg-name="Sky Sport 24 IT" tvg-logo="https://freeshot.live/upload/source/SkySport24-logo.png" group-title="Freeshot Italia",Sky Sport 24 IT
@@ -32,7 +32,7 @@ https://freeshot.jodh.it/play/SkySport24IT
 #EXTINF:-1 tvg-id="freeshot-21" tvg-name="Sky Sport Calcio IT" tvg-logo="https://freeshot.live/upload/source/SkySportCalcio-logo.png" group-title="Freeshot Italia",Sky Sport Calcio IT
 https://freeshot.jodh.it/play/SkySportCalcioIT
 #EXTINF:-1 tvg-id="freeshot-22" tvg-name="Rai Sport + HD" tvg-logo="https://freeshot.live/upload/source/Rais_Sort1-logo.png" group-title="Freeshot Italia",Rai Sport + HD
-https://freeshot.jodh.it/play/RaiSport
+https://freeshot.jodh.it/play/RAISportIT
 #EXTINF:-1 tvg-id="freeshot-23" tvg-name="Zona DAZN IT" tvg-logo="https://freeshot.live/upload/source/ZonaDAZN-logo.png" group-title="Freeshot Italia",Zona DAZN IT
 https://freeshot.jodh.it/play/ZonaDAZN
 #EXTINF:-1 tvg-id="freeshot-24" tvg-name="Sky Sport Moto GP IT" tvg-logo="https://freeshot.live/upload/source/sky_sport_motogp_logo.png" group-title="Freeshot Italia",Sky Sport Moto GP IT
@@ -44,16 +44,16 @@ https://freeshot.jodh.it/play/MediasetExtra
 #EXTINF:-1 tvg-id="freeshot-28" tvg-name="Sky Sport Tennis IT" tvg-logo="https://freeshot.live/upload/source/Sky-sport-tennis.png" group-title="Freeshot Italia",Sky Sport Tennis IT
 https://freeshot.jodh.it/play/SkySportTennisIT
 #EXTINF:-1 tvg-id="freeshot-29" tvg-name="Canale 5" tvg-logo="https://freeshot.live/upload/source/Canale-5-logo.png" group-title="Freeshot Italia",Canale 5
-https://freeshot.jodh.it/play/Canale-5
+https://freeshot.jodh.it/play/Canale5
 #EXTINF:-1 tvg-id="freeshot-30" tvg-name="Rai 4" tvg-logo="https://freeshot.live/upload/source/Rai-4-logo.png" group-title="Freeshot Italia",Rai 4
-https://freeshot.jodh.it/play/Rai4IT
+https://freeshot.jodh.it/play/Rai-4
 #EXTINF:-1 tvg-id="freeshot-31" tvg-name="Rai 3" tvg-logo="https://freeshot.live/upload/source/Rai-3-logo.png" group-title="Freeshot Italia",Rai 3
-https://freeshot.jodh.it/play/Rai3IT
+https://freeshot.jodh.it/play/Rai-3
 #EXTINF:-1 tvg-id="freeshot-32" tvg-name="Rai 2" tvg-logo="https://freeshot.live/upload/source/Rai-2-logo.png" group-title="Freeshot Italia",Rai 2
-https://freeshot.jodh.it/play/Rai2IT
+https://freeshot.jodh.it/play/Rai-2
 #EXTINF:-1 tvg-id="freeshot-33" tvg-name="Rai 1" tvg-logo="https://freeshot.live/upload/source/Rai-1-logo.png" group-title="Freeshot Italia",Rai 1
-https://freeshot.jodh.it/play/Rai1IT
+https://freeshot.jodh.it/play/Rai-1
 #EXTINF:-1 tvg-id="freeshot-34" tvg-name="Sky Sport F1 IT" tvg-logo="https://freeshot.live/upload/source/sky-sport-F1-logo.png" group-title="Freeshot Italia",Sky Sport F1 IT
-https://freeshot.jodh.it/play/SkySportF1Italia
+https://freeshot.jodh.it/play/SkySportF1IT
 #EXTINF:-1 tvg-id="freeshot-35" tvg-name="Sky Sport Uno IT" tvg-logo="https://freeshot.live/upload/source/sky-sport-uno-logo.png" group-title="Freeshot Italia",Sky Sport Uno IT
-https://freeshot.jodh.it/play/SkySportUnoItalia
+https://freeshot.jodh.it/play/SkySportUnoIT
