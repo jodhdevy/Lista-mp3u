@@ -21,8 +21,60 @@ def sanitize(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "").replace('"', "").replace(",", " ")).strip()
 
 
+def is_alive(session: requests.Session, url: str, referer: str = "https://freeshot.live/") -> bool:
+    """Verifica che l'URL risponda HTTP 200 e non sia una pagina 404/errore."""
+    try:
+        r = session.get(
+            url,
+            headers={**HEADERS, "Referer": referer},
+            timeout=10,
+            allow_redirects=True,
+        )
+        if r.status_code != 200:
+            return False
+        low = r.text[:1000].lower()
+        if "404 not found" in low or "file not found" in low or "channel offline" in low:
+            return False
+        return True
+    except Exception:
+        return False
+
+
+def pick_best_m3u8_variant(session: requests.Session, m3u8_url: str, referer: str) -> str:
+    """Se è una master playlist HLS, sceglie la variante con risoluzione e bitrate massimi."""
+    try:
+        r = session.get(m3u8_url, headers={**HEADERS, "Referer": referer}, timeout=10)
+        if r.status_code != 200 or "#EXT-X-STREAM-INF" not in r.text:
+            return m3u8_url
+
+        lines = [line.strip() for line in r.text.splitlines() if line.strip()]
+        best_url = m3u8_url
+        best_score = (-1, -1)  # (altezza_video, bandwidth)
+
+        for i, line in enumerate(lines):
+            if line.startswith("#EXT-X-STREAM-INF") and i + 1 < len(lines):
+                variant_url = lines[i + 1]
+                if variant_url.startswith("#"):
+                    continue
+                variant_url = urljoin(m3u8_url, variant_url)
+
+                m_bw = re.search(r"BANDWIDTH=(\d+)", line)
+                m_res = re.search(r"RESOLUTION=(\d+)x(\d+)", line)
+                bw = int(m_bw.group(1)) if m_bw else 0
+                height = int(m_res.group(2)) if m_res else 0
+
+                score = (height, bw)
+                if score > best_score:
+                    best_score = score
+                    best_url = variant_url
+
+        return best_url
+    except Exception:
+        return m3u8_url
+
+
 def extract_embed_from_page(session: requests.Session, page_url: str) -> tuple[str, str]:
-    """Ritorna (freeshot_embed_url, final_iframe_url)."""
+    """Ritorna (freeshot_embed_url, final_iframe_or_m3u8_url)."""
     freeshot_embed = ""
     final_iframe = ""
 
@@ -43,7 +95,6 @@ def extract_embed_from_page(session: requests.Session, page_url: str) -> tuple[s
     if not freeshot_embed:
         return "", ""
 
-    # Entra dentro freeshot.live/embed/...php per controllare il vero iframe (es. wideiptv.top)
     try:
         r2 = session.get(
             freeshot_embed,
@@ -51,10 +102,11 @@ def extract_embed_from_page(session: requests.Session, page_url: str) -> tuple[s
             timeout=15,
         )
         if r2.status_code == 200:
-            # Se c'è già un .m3u8 diretto nell'HTML, lo prende subito
+            # Se c'è un .m3u8 diretto, prende quello e seleziona la qualità massima
             m_m3u8 = re.search(r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*', r2.text, re.I)
             if m_m3u8:
-                return freeshot_embed, m_m3u8.group(0)
+                best_m3u8 = pick_best_m3u8_variant(session, m_m3u8.group(0), freeshot_embed)
+                return freeshot_embed, best_m3u8
 
             iframes = re.findall(r'<iframe[^>]+src=["\']([^"\']+)["\']', r2.text, re.I)
             for src in iframes:
@@ -121,37 +173,42 @@ def main():
                 "freeshot_embed": "",
                 "final_embed": "",
                 "logo": logo,
+                "status": "NO EMBED",
             })
             added += 1
 
         if added == 0:
             break
 
-    # 2. Per ogni canale estrae l'embed reale
-    for ch in channels:
+    # 2. Estrae embed e verifica che siano attivi
+    m3u_lines = ["#EXTM3U"]
+    written = 0
+
+    for idx, ch in enumerate(channels, start=1):
         fs_embed, final_embed = extract_embed_from_page(session, ch["page_url"])
         ch["freeshot_embed"] = fs_embed
         ch["final_embed"] = final_embed
 
-    # 3. Scrittura M3U senza EasyProxy (salta i vecchi /stream/ che danno 404)
-    m3u_lines = ["#EXTM3U"]
-    written = 0
-    for idx, ch in enumerate(channels, start=1):
-        raw_final = ch["final_embed"] or ""
-        fs_embed = ch["freeshot_embed"] or ""
-
-        # Salta i canali morti con il vecchio percorso /stream/...php
-        if "/stream/" in raw_final:
+        if not fs_embed and not final_embed:
+            ch["status"] = "NO EMBED"
             continue
 
-        # Se trova un .m3u8 diretto usa quello, altrimenti l'embed freeshot.live
-        if ".m3u8" in raw_final.lower():
-            stream_url = raw_final
+        if "/stream/" in final_embed:
+            ch["status"] = "SALTATO (/stream/ 404)"
+            continue
+
+        # Se è un .m3u8 diretto, lo teniamo (già filtrato alla qualità massima)
+        if ".m3u8" in final_embed.lower():
+            stream_url = final_embed
+            ch["status"] = "OK (M3U8 MAX)"
         else:
-            stream_url = fs_embed or raw_final
-
-        if not stream_url:
-            continue
+            # Controlla che il player finale risponda HTTP 200
+            target_check = final_embed or fs_embed
+            if not is_alive(session, target_check, referer="https://freeshot.live/"):
+                ch["status"] = "OFFLINE (NON 200)"
+                continue
+            stream_url = fs_embed or final_embed
+            ch["status"] = "OK"
 
         name = ch["name"]
         logo = ch["logo"]
@@ -164,17 +221,13 @@ def main():
     with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
         f.write("\n".join(m3u_lines) + "\n")
 
-    # 4. Scrittura debug
     with open(DEBUG_FILE, "w", encoding="utf-8") as f:
         f.write(f"BASE_URL: {BASE_URL}\n")
         f.write(f"PAGINE SCANSIONATE: {pages_scanned}\n")
         f.write(f"CANALI TROVATI: {len(channels)} | SCRITTI IN M3U: {written}\n\n")
         for ch in channels:
-            status = "SALTATO (/stream/ 404)" if "/stream/" in (ch["final_embed"] or "") else "OK"
-            if not ch["freeshot_embed"] and not ch["final_embed"]:
-                status = "NO EMBED"
             f.write(
-                f"- {ch['name']} [{status}]\n"
+                f"- {ch['name']} [{ch['status']}]\n"
                 f"    FINAL:    {ch['final_embed'] or 'NO'}\n"
                 f"    FREESHOT: {ch['freeshot_embed'] or 'NO'}\n"
             )
