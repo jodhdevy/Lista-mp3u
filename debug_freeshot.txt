@@ -1,40 +1,110 @@
 BASE_URL: https://freeshot.live/live-tv/italia
 PAGINE SCANSIONATE: 4
-CANALI ITALIANI UNICI: 35
-CON EMBED URL: 33 | CON M3U8 DIRETTO: 26
+CANALI TROVATI: 35
+CON EMBED FINALE: 33 | CON EMBED FREESHOT: 33
 
-- ITALIA 2 TV | EMBED: https://freeshot.live/embed/ITALIA2TV.php | STREAM: NO | PAGE: https://freeshot.live/live-tv/italia-2-tv/785
-- Bike Channel | EMBED: https://freeshot.live/embed/BikeIT.php | STREAM: NO | PAGE: https://freeshot.live/live-tv/bike-channel/784
-- Inter TV | EMBED: https://freeshot.live/embed/InterTV.php | STREAM: https://cdn.hdm1.net/InterTV/index.m3u8?token=SW50ZXJUVnxub19jaGVja19pcHwxNzk3NTUxNjky.15f03b5ea53806fcc2edc655639db0b0727f71ec610826364f1e58b09afd3426 | PAGE: https://freeshot.live/live-tv/inter-tv/775
-- EUROSPORT 2 IT | EMBED: https://freeshot.live/embed/Eurosport2IT.php | STREAM: https://cdn.hdm1.net/euro2it/index.m3u8?token=ZXVybzJpdHxub19jaGVja19pcHwxNzk3NTUxNjk1.39faff6abeab2c05a8af1a5c096035d768e0f17173d0aea469f155fbf25904ca | PAGE: https://freeshot.live/live-tv/eurosport-2-it/764
-- EUROSPORT 1 IT | EMBED: https://freeshot.live/embed/Eurosport1IT.php | STREAM: https://cdn.hdm1.net/euro1it/index.m3u8?token=ZXVybzFpdHxub19jaGVja19pcHwxNzk3NTUxNjk4.638b934518c3ed648af4cbd9ef9c318bf4e11f00118fe68abf9deb2fa63fbe83 | PAGE: https://freeshot.live/live-tv/eurosport-1-it/763
-- Sky Sport Legend IT | EMBED: https://freeshot.live/embed/SkySportLegendIT.php | STREAM: NO | PAGE: https://freeshot.live/live-tv/sky-sport-legend-it/742
-- Milan TV | EMBED: https://freeshot.live/embed/MilanTV.php | STREAM: https://cdn.hdm1.net/MilanTV/index.m3u8?token=TWlsYW5UVnxub19jaGVja19pcHwxNzk3NTUxNzA1.9c05036122091babb3fcd2983dbac457665e113517d615ae2cb4678a77b1aca2 | PAGE: https://freeshot.live/live-tv/milan-tv/721
-- Sky Sport Max IT | EMBED: https://freeshot.live/embed/SkySportMaxIT.php | STREAM: NO | PAGE: https://freeshot.live/live-tv/sky-sport-max-it/715
-- Sky Sport Mix IT | EMBED: https://freeshot.live/embed/SkySportMixIT.php | STREAM: NO | PAGE: https://freeshot.live/live-tv/sky-sport-mix-it/700
-- LA7d | EMBED: https://freeshot.live/embed/LA7d.php | STREAM: NO | PAGE: https://freeshot.live/live-tv/la7d/643
-- La7 | EMBED: https://freeshot.live/embed/La7.php | STREAM: https://cdn.hdm1.net/LA7/index.m3u8?token=TEE3fG5vX2NoZWNrX2lwfDE3OTc1NTE3MTg=.68d038f5426b4e6addc96e7eb17f8101484412a97df3027e22a8bbd69153583b | PAGE: https://freeshot.live/live-tv/la7/642
-- SoloCalcio | EMBED: https://freeshot.live/embed/SoloCalcio.php | STREAM: https://cdn.hdm1.net/SoloCalcio/index.m3u8?token=U29sb0NhbGNpb3xub19jaGVja19pcHwxNzk3NTUxNzIy.e28bd37a99c16e80aa95508e8cf8fa5f770371e04fa559d28cdf97cf913ea551 | PAGE: https://freeshot.live/live-tv/solocalcio/630
-- Sportitalia | EMBED: https://freeshot.live/embed/Sportitalia.php | STREAM: https://cdn.hdm1.net/Sportitalia/index.m3u8?token=U3BvcnRpdGFsaWF8bm9fY2hlY2tfaXB8MTc5NzU1MTcyNQ==.e1eb03a9131555452c564f481aa43589c9f7aad84e2462869f0d16ebdb9fe1f6 | PAGE: https://freeshot.live/live-tv/sportitalia/501
-- Sky Sport Basket IT | EMBED: https://freeshot.live/embed/SkySportNBAIT.php | STREAM: NO | PAGE: https://freeshot.live/live-tv/sky-sport-basket-it/493
-- Rai News 24 | EMBED: https://freeshot.live/embed/RaiNews24.php | STREAM: https://cdn.hdm1.net/RaiNews24/index.m3u8?token=UmFpTmV3czI0fG5vX2NoZWNrX2lwfDE3OTc1NTE3MzI=.e1ae42e39f6e3b8feb67cafdd2bdd0d25086a7b4ab08749826526414b119d521 | PAGE: https://freeshot.live/live-tv/rai-news-24/459
-- Euronews IT | EMBED: NO | STREAM: NO | PAGE: https://freeshot.live/live-tv/euronews-it/428
-- FM Italia TV | EMBED: NO | STREAM: https://stream1.xdevel.com/video0s975817-1182/stream/playlist.m3u8 | PAGE: https://freeshot.live/live-tv/fm-italia-tv/423
-- SuperTennis | EMBED: https://freeshot.live/embed/SuperTennisIT.php | STREAM: https://cdn.hdm1.net/Supertennis/index.m3u8?token=U3VwZXJ0ZW5uaXN8bm9fY2hlY2tfaXB8MTc5NzU1MTc0Mg==.34faae5dfee332daf34b522a480bc6ab5d29c6bb8665c04ded38e8b233d57821 | PAGE: https://freeshot.live/live-tv/supertennis/385
-- Sky Sports Arena IT | EMBED: https://freeshot.live/embed/SkySportArenaIT.php | STREAM: https://cdn.hdm1.net/SkySportArenaIT/index.m3u8?token=U2t5U3BvcnRBcmVuYUlUfG5vX2NoZWNrX2lwfDE3OTc1NTE3NDU=.6217c689197d0a7de947b31cbed459ba714977e976f7b8daac5503ad2facf77f | PAGE: https://freeshot.live/live-tv/sky-sports-arena-it/384
-- Sky Sport 24 IT | EMBED: https://freeshot.live/embed/SkySport24IT.php | STREAM: https://cdn.hdm1.net/SkySport24IT/index.m3u8?token=U2t5U3BvcnQyNElUfG5vX2NoZWNrX2lwfDE3OTc1NTE3NDk=.f0e9a9f90c16d282ee0bc969d8a02ff13187eefeae6330ae5f6a6ec829315daa | PAGE: https://freeshot.live/live-tv/sky-sport-24-it/383
-- Sky Sport Calcio IT | EMBED: https://freeshot.live/embed/SkySportCalcioIT.php | STREAM: https://cdn.hdm1.net/SkySportCalcioIT/index.m3u8?token=U2t5U3BvcnRDYWxjaW9JVHxub19jaGVja19pcHwxNzk3NTUxNzUy.6253a0d1af739d753438885ae4e1733e51673384fb10e33f60b16dc88af37f2f | PAGE: https://freeshot.live/live-tv/sky-sport-calcio-it/382
-- Rai Sport + HD | EMBED: https://freeshot.live/embed/RaiSport.php | STREAM: https://cdn.hdm1.net/RAISportIT/index.m3u8?token=UkFJU3BvcnRJVHxub19jaGVja19pcHwxNzk3NTUxNzU1.c0e85b578e79e6b6c5171de900adc4a8816546716807bae8e16650fd3febb493 | PAGE: https://freeshot.live/live-tv/rai-sport-hd/380
-- Zona DAZN IT | EMBED: https://freeshot.live/embed/ZonaDAZN.php | STREAM: https://cdn.hdm1.net/ZonaDAZN/index.m3u8?token=Wm9uYURBWk58bm9fY2hlY2tfaXB8MTc5NzU1MTc1OQ==.066e9c9a6fd79e457c3c6a290b9df653293705f1f97a8b8b50130fc6e0fee019 | PAGE: https://freeshot.live/live-tv/zona-dazn-it/351
-- Sky Sport Moto GP IT | EMBED: https://freeshot.live/embed/SkySportMotoGPIT.php | STREAM: https://cdn.hdm1.net/SkySportMotoGPIT/index.m3u8?token=U2t5U3BvcnRNb3RvR1BJVHxub19jaGVja19pcHwxNzk3NTUxNzYy.0866c433272a39040b93e933e965473959ea668f3c50a8a2e049ee2ee54997c0 | PAGE: https://freeshot.live/live-tv/sky-sport-moto-gp-it/350
-- Rai Italia IT | EMBED: https://freeshot.live/embed/RaiItalia.php | STREAM: NO | PAGE: https://freeshot.live/live-tv/rai-italia-it/349
-- Sky Sport Golf IT | EMBED: https://freeshot.live/embed/SkySportGolfIT.php | STREAM: https://cdn.hdm1.net/SkySportGolfIT/index.m3u8?token=U2t5U3BvcnRHb2xmSVR8bm9fY2hlY2tfaXB8MTc5NzU1MTc2OQ==.1dccb12fbeb80c1f746dc50eb1c06cd661200a2c33fe59af939aa1490afeaa1e | PAGE: https://freeshot.live/live-tv/sky-sport-golf-it/346
-- Mediaset Extra IT | EMBED: https://freeshot.live/embed/MediasetExtra.php | STREAM: https://cdn.hdm1.net/MediasetExtra/index.m3u8?token=TWVkaWFzZXRFeHRyYXxub19jaGVja19pcHwxNzk3NTUxNzcy.ec340beb17fb95d0b35747e5be7736b34f35306fc50f7be372e57adbe1e7bf51 | PAGE: https://freeshot.live/live-tv/mediaset-extra-it/321
-- Sky Sport Tennis IT | EMBED: https://freeshot.live/embed/SkySportTennisIT.php | STREAM: https://cdn.hdm1.net/SkySportTennisIT/index.m3u8?token=U2t5U3BvcnRUZW5uaXNJVHxub19jaGVja19pcHwxNzk3NTUxNzc2.e94792c9744d7d570ab96f2008fbce0618ebf287bb16ffa55e46fee421439c31 | PAGE: https://freeshot.live/live-tv/sky-sport-tennis-it/318
-- Canale 5 | EMBED: https://freeshot.live/embed/Canale-5.php | STREAM: https://cdn.hdm1.net/Canale5/index.m3u8?token=Q2FuYWxlNXxub19jaGVja19pcHwxNzk3NTUxNzc5.e86a75fb7d496c0c27a089979e2ecca02d34a1e14e9b00327d2243895b307b3d | PAGE: https://freeshot.live/live-tv/canale-5/209
-- Rai 4 | EMBED: https://freeshot.live/embed/Rai4IT.php | STREAM: https://cdn.hdm1.net/Rai-4/index.m3u8?token=UmFpLTR8bm9fY2hlY2tfaXB8MTc5NzU1MTc4Mg==.99fb62d1a94f112d0bece982d13a736e9b8d9a11572f3166adab1d9c9f2d7d40 | PAGE: https://freeshot.live/live-tv/rai-4/208
-- Rai 3 | EMBED: https://freeshot.live/embed/Rai3IT.php | STREAM: https://cdn.hdm1.net/Rai-3/index.m3u8?token=UmFpLTN8bm9fY2hlY2tfaXB8MTc5NzU1MTc4Ng==.f65809c84f2a3c1252dc02a9f3d3d2dc5d562ed5889a18291d210681b439bd4c | PAGE: https://freeshot.live/live-tv/rai-3/207
-- Rai 2 | EMBED: https://freeshot.live/embed/Rai2IT.php | STREAM: https://cdn.hdm1.net/Rai-2/index.m3u8?token=UmFpLTJ8bm9fY2hlY2tfaXB8MTc5NzU1MTc4OQ==.d4949e9abb89fe6349011baeb225f96fc4a53b737cc439795fdbf1fbffa0e86c | PAGE: https://freeshot.live/live-tv/rai-2/206
-- Rai 1 | EMBED: https://freeshot.live/embed/Rai1IT.php | STREAM: https://cdn.hdm1.net/Rai-1/index.m3u8?token=UmFpLTF8bm9fY2hlY2tfaXB8MTc5NzU1MTc5Mg==.141a4b047715ecfb288cd40a888e9d462188536abf18ecd3596565865b4223e7 | PAGE: https://freeshot.live/live-tv/rai-1/205
-- Sky Sport F1 IT | EMBED: https://freeshot.live/embed/SkySportF1Italia.php | STREAM: https://cdn.hdm1.net/SkySportF1IT/index.m3u8?token=U2t5U3BvcnRGMUlUfG5vX2NoZWNrX2lwfDE3OTc1NTE3OTY=.0037085b91b41e8487dbe154534b7e7aa8390ae41d0f39d78112896684c3eb89 | PAGE: https://freeshot.live/live-tv/sky-sport-f1-it/27
-- Sky Sport Uno IT | EMBED: https://freeshot.live/embed/SkySportUnoItalia.php | STREAM: https://cdn.hdm1.net/SkySportUnoIT/index.m3u8?token=U2t5U3BvcnRVbm9JVHxub19jaGVja19pcHwxNzk3NTUxNzk5.d180ee1942a7e8c682381f6531a17199d6466f5c2165cac2c63f1d2fc1ff97f6 | PAGE: https://freeshot.live/live-tv/sky-sport-uno-it/26
+- ITALIA 2 TV
+    FINAL:    https://wideiptv.top/stream/ITALIA2TV.php
+    FREESHOT: https://freeshot.live/embed/ITALIA2TV.php
+- Bike Channel
+    FINAL:    https://wideiptv.top/stream/BikeIT.php
+    FREESHOT: https://freeshot.live/embed/BikeIT.php
+- Inter TV
+    FINAL:    https://wideiptv.top/player/InterTV
+    FREESHOT: https://freeshot.live/embed/InterTV.php
+- EUROSPORT 2 IT
+    FINAL:    https://wideiptv.top/player/euro2it
+    FREESHOT: https://freeshot.live/embed/Eurosport2IT.php
+- EUROSPORT 1 IT
+    FINAL:    https://wideiptv.top/player/euro1it
+    FREESHOT: https://freeshot.live/embed/Eurosport1IT.php
+- Sky Sport Legend IT
+    FINAL:    https://wideiptv.top/player/SkySportLegendIT
+    FREESHOT: https://freeshot.live/embed/SkySportLegendIT.php
+- Milan TV
+    FINAL:    https://wideiptv.top/player/MilanTV
+    FREESHOT: https://freeshot.live/embed/MilanTV.php
+- Sky Sport Max IT
+    FINAL:    https://wideiptv.top/player/SkySportMaxIT
+    FREESHOT: https://freeshot.live/embed/SkySportMaxIT.php
+- Sky Sport Mix IT
+    FINAL:    https://wideiptv.top/player/SkySportMixIT
+    FREESHOT: https://freeshot.live/embed/SkySportMixIT.php
+- LA7d
+    FINAL:    https://wideiptv.top/stream/LA7d.php
+    FREESHOT: https://freeshot.live/embed/LA7d.php
+- La7
+    FINAL:    https://wideiptv.top/player/LA7
+    FREESHOT: https://freeshot.live/embed/La7.php
+- SoloCalcio
+    FINAL:    https://wideiptv.top/player/SoloCalcio
+    FREESHOT: https://freeshot.live/embed/SoloCalcio.php
+- Sportitalia
+    FINAL:    https://wideiptv.top/player/Sportitalia
+    FREESHOT: https://freeshot.live/embed/Sportitalia.php
+- Sky Sport Basket IT
+    FINAL:    https://wideiptv.top/player/SkySportNBAIT
+    FREESHOT: https://freeshot.live/embed/SkySportNBAIT.php
+- Rai News 24
+    FINAL:    https://wideiptv.top/player/RaiNews24
+    FREESHOT: https://freeshot.live/embed/RaiNews24.php
+- Euronews IT
+    FINAL:    NO
+    FREESHOT: NO
+- FM Italia TV
+    FINAL:    NO
+    FREESHOT: NO
+- SuperTennis
+    FINAL:    https://wideiptv.top/player/Supertennis
+    FREESHOT: https://freeshot.live/embed/SuperTennisIT.php
+- Sky Sports Arena IT
+    FINAL:    https://wideiptv.top/player/SkySportArenaIT
+    FREESHOT: https://freeshot.live/embed/SkySportArenaIT.php
+- Sky Sport 24 IT
+    FINAL:    https://wideiptv.top/player/SkySport24IT
+    FREESHOT: https://freeshot.live/embed/SkySport24IT.php
+- Sky Sport Calcio IT
+    FINAL:    https://wideiptv.top/player/SkySportCalcioIT
+    FREESHOT: https://freeshot.live/embed/SkySportCalcioIT.php
+- Rai Sport + HD
+    FINAL:    https://wideiptv.top/player/RAISportIT
+    FREESHOT: https://freeshot.live/embed/RaiSport.php
+- Zona DAZN IT
+    FINAL:    https://wideiptv.top/player/ZonaDAZN
+    FREESHOT: https://freeshot.live/embed/ZonaDAZN.php
+- Sky Sport Moto GP IT
+    FINAL:    https://wideiptv.top/player/SkySportMotoGPIT
+    FREESHOT: https://freeshot.live/embed/SkySportMotoGPIT.php
+- Rai Italia IT
+    FINAL:    https://wideiptv.top/stream/RaiItalia.php
+    FREESHOT: https://freeshot.live/embed/RaiItalia.php
+- Sky Sport Golf IT
+    FINAL:    https://wideiptv.top/player/SkySportGolfIT
+    FREESHOT: https://freeshot.live/embed/SkySportGolfIT.php
+- Mediaset Extra IT
+    FINAL:    https://wideiptv.top/player/MediasetExtra
+    FREESHOT: https://freeshot.live/embed/MediasetExtra.php
+- Sky Sport Tennis IT
+    FINAL:    https://wideiptv.top/player/SkySportTennisIT
+    FREESHOT: https://freeshot.live/embed/SkySportTennisIT.php
+- Canale 5
+    FINAL:    https://wideiptv.top/player/Canale5
+    FREESHOT: https://freeshot.live/embed/Canale-5.php
+- Rai 4
+    FINAL:    https://wideiptv.top/player/Rai-4
+    FREESHOT: https://freeshot.live/embed/Rai4IT.php
+- Rai 3
+    FINAL:    https://wideiptv.top/player/Rai-3
+    FREESHOT: https://freeshot.live/embed/Rai3IT.php
+- Rai 2
+    FINAL:    https://wideiptv.top/player/Rai-2
+    FREESHOT: https://freeshot.live/embed/Rai2IT.php
+- Rai 1
+    FINAL:    https://wideiptv.top/player/Rai-1
+    FREESHOT: https://freeshot.live/embed/Rai1IT.php
+- Sky Sport F1 IT
+    FINAL:    https://wideiptv.top/player/SkySportF1IT
+    FREESHOT: https://freeshot.live/embed/SkySportF1Italia.php
+- Sky Sport Uno IT
+    FINAL:    https://wideiptv.top/player/SkySportUnoIT
+    FREESHOT: https://freeshot.live/embed/SkySportUnoItalia.php
