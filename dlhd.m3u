@@ -17,6 +17,8 @@ https://dlstreams.pk/stream/stream-878.php
 https://dlstreams.pk/stream/stream-878.php
 #EXTINF:-1 tvg-id="RaiSport.it" tvg-name="[IT] 18:15 🎿 Nordic Combined: 2026/27 World Cup - Val di Fiemme Cross-Country Skiing - Race 3 (Mixed Teams) 🇮🇹 (Rai Sport 1 IT - ID 882) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_2026_27_world_cup_vs_val_di_fiemme_cross_country_skiing_race_3.png" group-title="Eventi Live IT",[IT] 18:15 🎿 Nordic Combined: 2026/27 World Cup - Val di Fiemme Cross-Country Skiing - Race 3 (Mixed Teams) 🇮🇹 (Rai Sport 1 IT - ID 882) [V1]
 https://dlstreams.pk/stream/stream-882.php
+#EXTINF:-1 tvg-id="dlhd-live-5011" tvg-name="[IT] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (Backup Stream - ID 5011) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png" group-title="Eventi Live IT",[IT] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (Backup Stream - ID 5011) [V1]
+https://dlstreams.pk/stream/stream-5011.php
 #EXTINF:-1 tvg-id="dlhd-live-59" tvg-name="[IT] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (DAZN IT - ID 59) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png" group-title="Eventi Live IT",[IT] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (DAZN IT - ID 59) [V1]
 https://dlstreams.pk/stream/stream-59.php
 #EXTINF:-1 tvg-id="dlhd-live-1216" tvg-name="[IT] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (Event SD Stream - ID 1216) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png" group-title="Eventi Live IT",[IT] 18:30 ⚽ Italy - Serie A : Frosinone 🇮🇹 vs Lazio 🇮🇹 (Event SD Stream - ID 1216) [V1]
@@ -35,6 +37,8 @@ https://dlstreams.pk/stream/stream-878.php
 https://dlstreams.pk/stream/stream-462.php
 #EXTINF:-1 tvg-id="dlhd-live-76" tvg-name="[IT] 20:30 ⚽ Italy - Serie B : Verona 🇮🇹 vs Cremonese 🇮🇹 (DAZN Italia - ID 76) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_verona_vs_cremonese.png" group-title="Eventi Live IT",[IT] 20:30 ⚽ Italy - Serie B : Verona 🇮🇹 vs Cremonese 🇮🇹 (DAZN Italia - ID 76) [V1]
 https://dlstreams.pk/stream/stream-76.php
+#EXTINF:-1 tvg-id="dlhd-live-1208" tvg-name="[IT] 20:30 ⚽ Italy - Serie B : Verona 🇮🇹 vs Cremonese 🇮🇹 (Event SD Stream - ID 1208) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_verona_vs_cremonese.png" group-title="Eventi Live IT",[IT] 20:30 ⚽ Italy - Serie B : Verona 🇮🇹 vs Cremonese 🇮🇹 (Event SD Stream - ID 1208) [V1]
+https://dlstreams.pk/stream/stream-1208.php
 #EXTINF:-1 tvg-id="SkySport254.it" tvg-name="[IT] 20:30 ⚽ Italy - Serie C : Grosseto 🇮🇹 vs Forlì 🇮🇹 (Sky Sport 254 Italia - ID 874) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_grosseto_vs_forli.png" group-title="Eventi Live IT",[IT] 20:30 ⚽ Italy - Serie C : Grosseto 🇮🇹 vs Forlì 🇮🇹 (Sky Sport 254 Italia - ID 874) [V1]
 https://dlstreams.pk/stream/stream-874.php
 #EXTINF:-1 tvg-id="SkySport256.it" tvg-name="[IT] 20:30 ⚽ Italy - Serie C : Monopoli 🇮🇹 vs Picerno 🇮🇹 (Sky Sport 256 Italia - ID 157) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monopoli_vs_picerno.png" group-title="Eventi Live IT",[IT] 20:30 ⚽ Italy - Serie C : Monopoli 🇮🇹 vs Picerno 🇮🇹 (Sky Sport 256 Italia - ID 157) [V1]
@@ -45,12 +49,22 @@ https://dlstreams.pk/stream/stream-873.php
 https://dlstreams.pk/stream/stream-158.php
 #EXTINF:-1 tvg-id="SkySport252.it" tvg-name="[IT] 20:30 ⚽ Italy - Serie C : Team Altamura 🇮🇹 vs Salernitana 🇮🇹 (Sky Sport 252 Italia - ID 872) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_team_altamura_vs_salernitana.png" group-title="Eventi Live IT",[IT] 20:30 ⚽ Italy - Serie C : Team Altamura 🇮🇹 vs Salernitana 🇮🇹 (Sky Sport 252 Italia - ID 872) [V1]
 https://dlstreams.pk/stream/stream-872.php
+#EXTINF:-1 tvg-id="dlhd-live-2002" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (Backup Stream - ID 2002) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecce_vs_internazionale.png" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (Backup Stream - ID 2002) [V1]
+https://dlstreams.pk/stream/stream-2002.php
+#EXTINF:-1 tvg-id="dlhd-live-4009" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (Backup Stream - ID 4009) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecce_vs_internazionale.png" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (Backup Stream - ID 4009) [V1]
+https://dlstreams.pk/stream/stream-4009.php
+#EXTINF:-1 tvg-id="dlhd-live-5013" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (Backup Stream - ID 5013) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecce_vs_internazionale.png" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (Backup Stream - ID 5013) [V1]
+https://dlstreams.pk/stream/stream-5013.php
 #EXTINF:-1 tvg-id="dlhd-live-3047" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (DAZN IT - ID 3047) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecce_vs_internazionale.png" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (DAZN IT - ID 3047) [V1]
 https://dlstreams.pk/stream/stream-3047.php
 #EXTINF:-1 tvg-id="dlhd-live-86" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (DAZN IT - ID 86) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecce_vs_internazionale.png" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (DAZN IT - ID 86) [V1]
 https://dlstreams.pk/stream/stream-86.php
+#EXTINF:-1 tvg-id="dlhd-live-1209" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (Event SD Stream - ID 1209) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecce_vs_internazionale.png" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (Event SD Stream - ID 1209) [V1]
+https://dlstreams.pk/stream/stream-1209.php
 #EXTINF:-1 tvg-id="ZonaDazn.it" tvg-name="[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (ZONA DAZN Italy - ID 877) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecce_vs_internazionale.png" group-title="Eventi Live IT",[IT] 20:45 ⚽ Italy - Serie A : Lecce 🇮🇹 vs Internazionale 🇮🇹 (ZONA DAZN Italy - ID 877) [V1]
 https://dlstreams.pk/stream/stream-877.php
+#EXTINF:-1 tvg-id="dlhd-live-1213" tvg-name="[IT] 20:45 🏀 Euroleague : Barcelona 🇪🇸 vs Virtus Bologna 🇮🇹 (Event SD Stream - ID 1213) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_barcelona_vs_virtus_bologna.png" group-title="Eventi Live IT",[IT] 20:45 🏀 Euroleague : Barcelona 🇪🇸 vs Virtus Bologna 🇮🇹 (Event SD Stream - ID 1213) [V1]
+https://dlstreams.pk/stream/stream-1213.php
 #EXTINF:-1 tvg-id="vavoo-live-1" tvg-name="18:30 Frosinone x Lazio (DAZN) [HD8]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_frosinone_vs_lazio.png" group-title="Vavoo Partite Live",18:30 Frosinone x Lazio (DAZN) [HD8]
 https://sportsonliinne.click/channels/hd/hd8.php
 #EXTINF:-1 tvg-id="vavoo-live-2" tvg-name="20:45 Lecce x Internazionale (DAZN) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecce_vs_internazionale.png" group-title="Vavoo Partite Live",20:45 Lecce x Internazionale (DAZN) [HD7]
