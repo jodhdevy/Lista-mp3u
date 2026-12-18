@@ -1,110 +1,109 @@
 BASE_URL: https://freeshot.live/live-tv/italia
 PAGINE SCANSIONATE: 4
-CANALI TROVATI: 35
-CON EMBED FINALE: 33 | CON EMBED FREESHOT: 33
+CANALI TROVATI: 35 | SCRITTI IN M3U: 29
 
-- ITALIA 2 TV
+- ITALIA 2 TV [SALTATO (/stream/ 404)]
     FINAL:    https://wideiptv.top/stream/ITALIA2TV.php
     FREESHOT: https://freeshot.live/embed/ITALIA2TV.php
-- Bike Channel
+- Bike Channel [SALTATO (/stream/ 404)]
     FINAL:    https://wideiptv.top/stream/BikeIT.php
     FREESHOT: https://freeshot.live/embed/BikeIT.php
-- Inter TV
+- Inter TV [OK]
     FINAL:    https://wideiptv.top/player/InterTV
     FREESHOT: https://freeshot.live/embed/InterTV.php
-- EUROSPORT 2 IT
+- EUROSPORT 2 IT [OK]
     FINAL:    https://wideiptv.top/player/euro2it
     FREESHOT: https://freeshot.live/embed/Eurosport2IT.php
-- EUROSPORT 1 IT
+- EUROSPORT 1 IT [OK]
     FINAL:    https://wideiptv.top/player/euro1it
     FREESHOT: https://freeshot.live/embed/Eurosport1IT.php
-- Sky Sport Legend IT
+- Sky Sport Legend IT [OK]
     FINAL:    https://wideiptv.top/player/SkySportLegendIT
     FREESHOT: https://freeshot.live/embed/SkySportLegendIT.php
-- Milan TV
+- Milan TV [OK]
     FINAL:    https://wideiptv.top/player/MilanTV
     FREESHOT: https://freeshot.live/embed/MilanTV.php
-- Sky Sport Max IT
+- Sky Sport Max IT [OK]
     FINAL:    https://wideiptv.top/player/SkySportMaxIT
     FREESHOT: https://freeshot.live/embed/SkySportMaxIT.php
-- Sky Sport Mix IT
+- Sky Sport Mix IT [OK]
     FINAL:    https://wideiptv.top/player/SkySportMixIT
     FREESHOT: https://freeshot.live/embed/SkySportMixIT.php
-- LA7d
+- LA7d [SALTATO (/stream/ 404)]
     FINAL:    https://wideiptv.top/stream/LA7d.php
     FREESHOT: https://freeshot.live/embed/LA7d.php
-- La7
+- La7 [OK]
     FINAL:    https://wideiptv.top/player/LA7
     FREESHOT: https://freeshot.live/embed/La7.php
-- SoloCalcio
+- SoloCalcio [OK]
     FINAL:    https://wideiptv.top/player/SoloCalcio
     FREESHOT: https://freeshot.live/embed/SoloCalcio.php
-- Sportitalia
+- Sportitalia [OK]
     FINAL:    https://wideiptv.top/player/Sportitalia
     FREESHOT: https://freeshot.live/embed/Sportitalia.php
-- Sky Sport Basket IT
+- Sky Sport Basket IT [OK]
     FINAL:    https://wideiptv.top/player/SkySportNBAIT
     FREESHOT: https://freeshot.live/embed/SkySportNBAIT.php
-- Rai News 24
+- Rai News 24 [OK]
     FINAL:    https://wideiptv.top/player/RaiNews24
     FREESHOT: https://freeshot.live/embed/RaiNews24.php
-- Euronews IT
+- Euronews IT [NO EMBED]
     FINAL:    NO
     FREESHOT: NO
-- FM Italia TV
+- FM Italia TV [NO EMBED]
     FINAL:    NO
     FREESHOT: NO
-- SuperTennis
+- SuperTennis [OK]
     FINAL:    https://wideiptv.top/player/Supertennis
     FREESHOT: https://freeshot.live/embed/SuperTennisIT.php
-- Sky Sports Arena IT
+- Sky Sports Arena IT [OK]
     FINAL:    https://wideiptv.top/player/SkySportArenaIT
     FREESHOT: https://freeshot.live/embed/SkySportArenaIT.php
-- Sky Sport 24 IT
+- Sky Sport 24 IT [OK]
     FINAL:    https://wideiptv.top/player/SkySport24IT
     FREESHOT: https://freeshot.live/embed/SkySport24IT.php
-- Sky Sport Calcio IT
+- Sky Sport Calcio IT [OK]
     FINAL:    https://wideiptv.top/player/SkySportCalcioIT
     FREESHOT: https://freeshot.live/embed/SkySportCalcioIT.php
-- Rai Sport + HD
+- Rai Sport + HD [OK]
     FINAL:    https://wideiptv.top/player/RAISportIT
     FREESHOT: https://freeshot.live/embed/RaiSport.php
-- Zona DAZN IT
+- Zona DAZN IT [OK]
     FINAL:    https://wideiptv.top/player/ZonaDAZN
     FREESHOT: https://freeshot.live/embed/ZonaDAZN.php
-- Sky Sport Moto GP IT
+- Sky Sport Moto GP IT [OK]
     FINAL:    https://wideiptv.top/player/SkySportMotoGPIT
     FREESHOT: https://freeshot.live/embed/SkySportMotoGPIT.php
-- Rai Italia IT
+- Rai Italia IT [SALTATO (/stream/ 404)]
     FINAL:    https://wideiptv.top/stream/RaiItalia.php
     FREESHOT: https://freeshot.live/embed/RaiItalia.php
-- Sky Sport Golf IT
+- Sky Sport Golf IT [OK]
     FINAL:    https://wideiptv.top/player/SkySportGolfIT
     FREESHOT: https://freeshot.live/embed/SkySportGolfIT.php
-- Mediaset Extra IT
+- Mediaset Extra IT [OK]
     FINAL:    https://wideiptv.top/player/MediasetExtra
     FREESHOT: https://freeshot.live/embed/MediasetExtra.php
-- Sky Sport Tennis IT
+- Sky Sport Tennis IT [OK]
     FINAL:    https://wideiptv.top/player/SkySportTennisIT
     FREESHOT: https://freeshot.live/embed/SkySportTennisIT.php
-- Canale 5
+- Canale 5 [OK]
     FINAL:    https://wideiptv.top/player/Canale5
     FREESHOT: https://freeshot.live/embed/Canale-5.php
-- Rai 4
+- Rai 4 [OK]
     FINAL:    https://wideiptv.top/player/Rai-4
     FREESHOT: https://freeshot.live/embed/Rai4IT.php
-- Rai 3
+- Rai 3 [OK]
     FINAL:    https://wideiptv.top/player/Rai-3
     FREESHOT: https://freeshot.live/embed/Rai3IT.php
-- Rai 2
+- Rai 2 [OK]
     FINAL:    https://wideiptv.top/player/Rai-2
     FREESHOT: https://freeshot.live/embed/Rai2IT.php
-- Rai 1
+- Rai 1 [OK]
     FINAL:    https://wideiptv.top/player/Rai-1
     FREESHOT: https://freeshot.live/embed/Rai1IT.php
-- Sky Sport F1 IT
+- Sky Sport F1 IT [OK]
     FINAL:    https://wideiptv.top/player/SkySportF1IT
     FREESHOT: https://freeshot.live/embed/SkySportF1Italia.php
-- Sky Sport Uno IT
+- Sky Sport Uno IT [OK]
     FINAL:    https://wideiptv.top/player/SkySportUnoIT
     FREESHOT: https://freeshot.live/embed/SkySportUnoItalia.php
