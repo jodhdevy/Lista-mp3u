@@ -22,10 +22,17 @@ def sanitize(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "").replace('"', "").replace(",", " ")).strip()
 
 
-def extract_slug(freeshot_embed: str) -> str:
-    """Estrae lo slug da https://freeshot.live/embed/<slug>.php"""
-    m = re.search(r"/embed/([A-Za-z0-9_.\-]+)\.php", freeshot_embed, re.I)
-    return m.group(1) if m else ""
+def extract_slug(final_embed: str, freeshot_embed: str) -> str:
+    """Estrae lo slug prioritariamente da wideiptv.top/player/<slug>, altrimenti da freeshot.live/embed/<slug>.php."""
+    if final_embed:
+        m = re.search(r"/player/([A-Za-z0-9_.\-]+)", final_embed, re.I)
+        if m:
+            return m.group(1)
+    if freeshot_embed:
+        m = re.search(r"/embed/([A-Za-z0-9_.\-]+)\.php", freeshot_embed, re.I)
+        if m:
+            return m.group(1)
+    return ""
 
 
 def is_alive(session: requests.Session, url: str, referer: str = "https://freeshot.live/") -> bool:
@@ -169,7 +176,7 @@ def main():
             ch["status"] = "SALTATO (/stream/ 404)"
             continue
 
-        slug = extract_slug(fs_embed)
+        slug = extract_slug(final_embed, fs_embed)
         if not slug:
             ch["status"] = "NO SLUG"
             continue
