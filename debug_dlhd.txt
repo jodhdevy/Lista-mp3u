@@ -1,7 +1,7 @@
-ORA SCANSIONE (IT): 2026-12-19 19:41 (Filtro: solo oggi 2026-12-19)
+ORA SCANSIONE (IT): 2026-12-19 23:22 (Filtro: solo oggi 2026-12-19)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 76
+EVENTI LIVE ITALIANI: 78
   - [ID 461] 13:30 ⚽ England Premier League : Brentford 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Newcastle United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_brentford_vs_newcastle_united.png]
   - [ID 461] 16:00 ⚽ England Premier League : Manchester City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Hull City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_manchester_city_vs_hull_city.png]
   - [ID 461] 18:30 ⚽ England Premier League : Liverpool 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Tottenham Hotspur 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_liverpool_vs_tottenham_hotspur.png]
@@ -60,9 +60,11 @@ EVENTI LIVE ITALIANI: 76
   - [ID 462] 18:30 ⚽ Germany Bundesliga : RB Leipzig 🇩🇪 vs Borussia Dortmund 🇩🇪 (Sky Sport Arena IT - ID 462) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_rb_leipzig_vs_borussia_dortmund.png]
   - [ID 462] 14:30 🏉 United Rugby Championship : Zebre 🇮🇹 vs Treviso 🇮🇹 (Sky Sport Arena IT - ID 462) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_zebre_vs_treviso.png]
   - [ID 1201] 19:30 ⚽ Italy Serie B : Ascoli 🇮🇹 vs Modena 🇮🇹 (Event SD Stream - ID 1201) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_ascoli_vs_modena.png]
+  - [ID 1212] 20:45 ⚽ Italy Serie A : Roma 🇮🇹 vs Juventus 🇮🇹 (Event SD Stream - ID 1212) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_juventus.png]
   - [ID 106] 20:45 ⚽ Italy Serie A : Roma 🇮🇹 vs Juventus 🇮🇹 (DAZN Italia - ID 106) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_juventus.png]
   - [ID 3046] 20:45 ⚽ Italy Serie A : Roma 🇮🇹 vs Juventus 🇮🇹 (Sky Sport Calcio IT - ID 3046) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_juventus.png]
   - [ID 4120] 20:45 ⚽ Italy Serie A : Roma 🇮🇹 vs Juventus 🇮🇹 (Backup Stream - ID 4120) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_juventus.png]
+  - [ID 5040] 20:45 ⚽ Italy Serie A : Roma 🇮🇹 vs Juventus 🇮🇹 (Backup Stream - ID 5040) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_juventus.png]
   - [ID 576] 20:00 🎾 One Last Backhand: Stan Wawrinka Farewell Night Exhibition 🇨🇭 (Sky Sport Tennis Italy - ID 576) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-tennis-it.png]
   - [ID 878] 14:00 🎱 Scottish Open | Semifinal (EuroSport 1 Italy - ID 878) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 20:00 🎱 Scottish Open | Semifinal (EuroSport 1 Italy - ID 878) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
