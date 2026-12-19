@@ -1,7 +1,7 @@
-ORA SCANSIONE (IT): 2026-12-19 15:25 (Filtro: solo oggi 2026-12-19)
+ORA SCANSIONE (IT): 2026-12-19 19:41 (Filtro: solo oggi 2026-12-19)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 71
+EVENTI LIVE ITALIANI: 76
   - [ID 461] 13:30 ⚽ England Premier League : Brentford 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Newcastle United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_brentford_vs_newcastle_united.png]
   - [ID 461] 16:00 ⚽ England Premier League : Manchester City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Hull City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_manchester_city_vs_hull_city.png]
   - [ID 461] 18:30 ⚽ England Premier League : Liverpool 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Tottenham Hotspur 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_liverpool_vs_tottenham_hotspur.png]
@@ -51,10 +51,15 @@ EVENTI LIVE ITALIANI: 71
   - [ID 460] 16:00 ⚽ England Premier League : AFC Bournemouth 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Coventry City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Max IT - ID 460) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_afc_bournemouth_vs_coventry_city.png]
   - [ID 460] 13:00 🥋 Judo World Masters Tajikistan Day 2 🇹🇯 (Sky Sport Mx Italy - ID 460) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png]
   - [ID 55] 17:15 ⚽ Italy Serie B : Empoli 🇮🇹 vs Sampdoria 🇮🇹 (DAZN Italia - ID 55) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_empoli_vs_sampdoria.png]
+  - [ID 1235] 17:15 ⚽ Italy Serie B : Empoli 🇮🇹 vs Sampdoria 🇮🇹 (Event SD Stream - ID 1235) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_empoli_vs_sampdoria.png]
+  - [ID 1241] 18:00 ⚽ Italy Serie A : Milan 🇮🇹 vs Como 🇮🇹 (Event SD Stream - ID 1241) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_milan_vs_como.png]
   - [ID 5022] 18:00 ⚽ Italy Serie A : Milan 🇮🇹 vs Como 🇮🇹 (Backup Stream - ID 5022) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_milan_vs_como.png]
   - [ID 2013] 18:00 ⚽ Italy Serie A : Milan 🇮🇹 vs Como 🇮🇹 (Backup Stream - ID 2013) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_milan_vs_como.png]
+  - [ID 4009] 18:00 ⚽ Italy Serie A : Milan 🇮🇹 vs Como 🇮🇹 (Backup Stream - ID 4009) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_milan_vs_como.png]
+  - [ID 5053] 18:00 ⚽ Italy Serie A : Milan 🇮🇹 vs Como 🇮🇹 (Backup Stream - ID 5053) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_milan_vs_como.png]
   - [ID 462] 18:30 ⚽ Germany Bundesliga : RB Leipzig 🇩🇪 vs Borussia Dortmund 🇩🇪 (Sky Sport Arena IT - ID 462) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_rb_leipzig_vs_borussia_dortmund.png]
   - [ID 462] 14:30 🏉 United Rugby Championship : Zebre 🇮🇹 vs Treviso 🇮🇹 (Sky Sport Arena IT - ID 462) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_zebre_vs_treviso.png]
+  - [ID 1201] 19:30 ⚽ Italy Serie B : Ascoli 🇮🇹 vs Modena 🇮🇹 (Event SD Stream - ID 1201) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_ascoli_vs_modena.png]
   - [ID 106] 20:45 ⚽ Italy Serie A : Roma 🇮🇹 vs Juventus 🇮🇹 (DAZN Italia - ID 106) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_juventus.png]
   - [ID 3046] 20:45 ⚽ Italy Serie A : Roma 🇮🇹 vs Juventus 🇮🇹 (Sky Sport Calcio IT - ID 3046) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_juventus.png]
   - [ID 4120] 20:45 ⚽ Italy Serie A : Roma 🇮🇹 vs Juventus 🇮🇹 (Backup Stream - ID 4120) | Data: 2026-12-19 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_juventus.png]
