@@ -1,12 +1,13 @@
-ORA SCANSIONE (IT): 2026-12-20 14:34 (Filtro: solo oggi 2026-12-20)
+ORA SCANSIONE (IT): 2026-12-20 19:39 (Filtro: solo oggi 2026-12-20)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 65
+EVENTI LIVE ITALIANI: 73
   - [ID 877] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (ZONA DAZN Italy - ID 877) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png]
   - [ID 877] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (ZONA DAZN Italy - ID 877) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_cagliari.png]
   - [ID 877] 20:45 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Napoli 🇮🇹 (ZONA DAZN Italy - ID 877) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_napoli.png]
   - [ID 59] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (DAZN IT - ID 59) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png]
   - [ID 1211] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (Event SD Stream - ID 1211) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png]
+  - [ID 1211] 15:00 ⚽ Italy - Serie B : Catanzaro 🇮🇹 vs Arezzo 🇮🇹 (Event SD Stream - ID 1211) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_catanzaro_vs_arezzo.png]
   - [ID 3047] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (DAZN IT - ID 3047) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png]
   - [ID 3047] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (DAZN IT - ID 3047) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_cagliari.png]
   - [ID 3047] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (Sky Sport Calcio IT - ID 3047) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png]
@@ -40,17 +41,24 @@ EVENTI LIVE ITALIANI: 65
   - [ID 873] 17:30 ⚽ Italy - Serie C : Lecco 🇮🇹 vs Renate 🇮🇹 (Sky Sport 253 Italia - ID 873) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecco_vs_renate.png]
   - [ID 871] 14:30 ⚽ Italy - Serie C : Catania 🇮🇹 vs Foggia 🇮🇹 (Sky Sport 251 Italia - ID 871) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_catania_vs_foggia.png]
   - [ID 871] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (Sky Sport 251 IT - ID 871) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png]
+  - [ID 1210] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (Event SD Stream - ID 1210) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_cagliari.png]
   - [ID 106] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (DAZN IT - ID 106) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_cagliari.png]
   - [ID 5013] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (Backup Stream - ID 5013) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_cagliari.png]
+  - [ID 1209] 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹 (Event SD Stream - ID 1209) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_venezia_vs_monza.png]
   - [ID 108] 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹 (DAZN IT - ID 108) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_venezia_vs_monza.png]
   - [ID 3046] 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹 (DAZN2 IT - ID 3046) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_venezia_vs_monza.png]
   - [ID 4119] 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 4119) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_venezia_vs_monza.png]
   - [ID 5014] 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 5014) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_venezia_vs_monza.png]
+  - [ID 4010] 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 4010) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_venezia_vs_monza.png]
   - [ID 109] 15:00 ⚽ Italy - Serie B : Catanzaro 🇮🇹 vs Arezzo 🇮🇹 (DAZN Italia - ID 109) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_catanzaro_vs_arezzo.png]
+  - [ID 1230] 17:15 ⚽ Italy - Serie B : Palermo 🇮🇹 vs Virtus Entella 🇮🇹 (Event SD Stream - ID 1230) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_palermo_vs_virtus_entella.png]
   - [ID 151] 17:15 ⚽ Italy - Serie B : Palermo 🇮🇹 vs Virtus Entella 🇮🇹 (DAZN Italia - ID 151) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_palermo_vs_virtus_entella.png]
   - [ID 151] 20:45 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Napoli 🇮🇹 (DAZN IT - ID 151) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_napoli.png]
+  - [ID 1237] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (Event SD Stream - ID 1237) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png]
   - [ID 77] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (DAZN Italia - ID 77) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png]
   - [ID 4108] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (Backup Stream - ID 4108) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png]
+  - [ID 4009] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (Backup Stream - ID 4009) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png]
+  - [ID 1227] 20:45 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Napoli 🇮🇹 (Event SD Stream - ID 1227) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_napoli.png]
   - [ID 460] 13:00 🥋 Judo World Masters Tajikistan Day 3 🇹🇯 (Sky Sport Max Italy - ID 460) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-max-it.png]
   - [ID 878] 14:00 🎱 Scottish Open | Final (EuroSport 1 Italy - ID 878) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 20:00 🎱 Scottish Open | Final (EuroSport 1 Italy - ID 878) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
