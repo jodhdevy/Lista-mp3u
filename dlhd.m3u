@@ -155,8 +155,10 @@ https://dlstreams.pk/stream/stream-870.php
 https://dlstreams.pk/stream/stream-3047.php
 #EXTINF:-1 tvg-id="ZonaDazn.it" tvg-name="[IT] 21:00 ⚽ Spain La Liga : Barcelona 🇪🇸 vs Real Sociedad 🇪🇸 (ZONA DAZN Italy - ID 877) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_barcelona_vs_real_sociedad.png" group-title="Eventi Live IT",[IT] 21:00 ⚽ Spain La Liga : Barcelona 🇪🇸 vs Real Sociedad 🇪🇸 (ZONA DAZN Italy - ID 877) [V1]
 https://dlstreams.pk/stream/stream-877.php
-#EXTINF:-1 tvg-id="vavoo-live-1" tvg-name="15:00 Sassuolo x Parma (DAZN) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sassuolo_vs_parma.png" group-title="Vavoo Partite Live",15:00 Sassuolo x Parma (DAZN) [HD7]
+#EXTINF:-1 tvg-id="vavoo-live-1" tvg-name="12:30 Fiorentina x Bologna (DAZN 1) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png" group-title="Vavoo Partite Live",12:30 Fiorentina x Bologna (DAZN 1) [HD7]
 https://sportsonliinne.click/channels/hd/hd7.php
+#EXTINF:-1 tvg-id="vavoo-live-2" tvg-name="13:00 Aberdeen x Celtic (DAZN 1) [HD8]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_aberdeen_vs_celtic.png" group-title="Vavoo Partite Live",13:00 Aberdeen x Celtic (DAZN 1) [HD8]
+https://sportsonliinne.click/channels/hd/hd8.php
 #EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V1
 https://dlstreams.pk/stream/stream-857.php
 #EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V2

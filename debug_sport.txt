@@ -1,5 +1,8 @@
-DATA ITALIA: 2026-12-19 23:22 | EVENTI LETTI: 126 | IT RILEVATI: 9 | EVENTI FINALI: 3 | CON LOGO: 3 | CON EPG: 0
+DATA ITALIA: 2026-12-20 02:11 | EVENTI LETTI: 70 | IT RILEVATI: 6 | EVENTI FINALI: 6 | CON LOGO: 6 | CON EPG: 0
 --- DETTAGLIO EVENTI IT ---
-  - 15:00 Sassuolo x Parma (DAZN) [HD7] | Data IT: 19/12/2026 | Canale: DAZN | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sassuolo_vs_parma.png
-  - 18:00 Milan x Como (DAZN) [HD7] | Data IT: 19/12/2026 | Canale: DAZN | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_milan_vs_como.png
-  - 20:45 Roma x Juventus (DAZN) [HD7] | Data IT: 19/12/2026 | Canale: DAZN | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_juventus.png
+  - 12:30 Fiorentina x Bologna (DAZN 1) [HD7] | Data IT: 20/12/2026 | Canale: DAZN 1 | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png
+  - 13:00 Aberdeen x Celtic (DAZN 1) [HD8] | Data IT: 20/12/2026 | Canale: DAZN 1 | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_aberdeen_vs_celtic.png
+  - 15:00 Torino x Cagliari (DAZN 1) [HD7] | Data IT: 20/12/2026 | Canale: DAZN 1 | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_cagliari.png
+  - 15:30 Rangers x Hearts (DAZN 1) [HD8] | Data IT: 20/12/2026 | Canale: DAZN 1 | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_rangers_vs_hearts.png
+  - 18:00 Genoa x Udinese (DAZN 1) [HD8] | Data IT: 20/12/2026 | Canale: DAZN 1 | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png
+  - 20:45 Atalanta x Napoli (DAZN 1) [HD7] | Data IT: 20/12/2026 | Canale: DAZN 1 | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_napoli.png

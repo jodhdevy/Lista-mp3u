@@ -1,9 +1,15 @@
 #EXTM3U url-tvg="https://www.open-epg.com/files/italy.xml.gz"
-#EXTINF:-1 tvg-name="══════ SPORT LIVE IT (19/12/2026) ══════" group-title="Sport Live IT" tvg-logo="https://i.imgur.com/ORCu0w0.png",══════ SPORT LIVE IT (19/12/2026) ══════
+#EXTINF:-1 tvg-name="══════ SPORT LIVE IT (20/12/2026) ══════" group-title="Sport Live IT" tvg-logo="https://i.imgur.com/ORCu0w0.png",══════ SPORT LIVE IT (20/12/2026) ══════
 http://127.0.0.1/intestazione_eventi.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="15:00 Sassuolo x Parma (DAZN) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sassuolo_vs_parma.png" group-title="Sport Live IT",15:00 Sassuolo x Parma (DAZN) [HD7]
+#EXTINF:-1 tvg-id="" tvg-name="12:30 Fiorentina x Bologna (DAZN 1) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png" group-title="Sport Live IT",12:30 Fiorentina x Bologna (DAZN 1) [HD7]
 https://sportsonliinne.click/channels/hd/hd7.php
-#EXTINF:-1 tvg-id="" tvg-name="18:00 Milan x Como (DAZN) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_milan_vs_como.png" group-title="Sport Live IT",18:00 Milan x Como (DAZN) [HD7]
+#EXTINF:-1 tvg-id="" tvg-name="13:00 Aberdeen x Celtic (DAZN 1) [HD8]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_aberdeen_vs_celtic.png" group-title="Sport Live IT",13:00 Aberdeen x Celtic (DAZN 1) [HD8]
+https://sportsonliinne.click/channels/hd/hd8.php
+#EXTINF:-1 tvg-id="" tvg-name="15:00 Torino x Cagliari (DAZN 1) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_cagliari.png" group-title="Sport Live IT",15:00 Torino x Cagliari (DAZN 1) [HD7]
 https://sportsonliinne.click/channels/hd/hd7.php
-#EXTINF:-1 tvg-id="" tvg-name="20:45 Roma x Juventus (DAZN) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_juventus.png" group-title="Sport Live IT",20:45 Roma x Juventus (DAZN) [HD7]
+#EXTINF:-1 tvg-id="" tvg-name="15:30 Rangers x Hearts (DAZN 1) [HD8]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_rangers_vs_hearts.png" group-title="Sport Live IT",15:30 Rangers x Hearts (DAZN 1) [HD8]
+https://sportsonliinne.click/channels/hd/hd8.php
+#EXTINF:-1 tvg-id="" tvg-name="18:00 Genoa x Udinese (DAZN 1) [HD8]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png" group-title="Sport Live IT",18:00 Genoa x Udinese (DAZN 1) [HD8]
+https://sportsonliinne.click/channels/hd/hd8.php
+#EXTINF:-1 tvg-id="" tvg-name="20:45 Atalanta x Napoli (DAZN 1) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_napoli.png" group-title="Sport Live IT",20:45 Atalanta x Napoli (DAZN 1) [HD7]
 https://sportsonliinne.click/channels/hd/hd7.php
