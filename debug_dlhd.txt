@@ -1,86 +1,64 @@
-ORA SCANSIONE (IT): 2026-12-20 23:35 (Filtro: solo oggi 2026-12-20)
+ORA SCANSIONE (IT): 2026-12-21 03:23 (Filtro: solo oggi 2026-12-21)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 73
-  - [ID 877] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (ZONA DAZN Italy - ID 877) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png]
-  - [ID 877] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (ZONA DAZN Italy - ID 877) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_cagliari.png]
-  - [ID 877] 20:45 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Napoli 🇮🇹 (ZONA DAZN Italy - ID 877) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_napoli.png]
-  - [ID 59] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (DAZN IT - ID 59) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png]
-  - [ID 1211] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (Event SD Stream - ID 1211) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png]
-  - [ID 1211] 15:00 ⚽ Italy - Serie B : Catanzaro 🇮🇹 vs Arezzo 🇮🇹 (Event SD Stream - ID 1211) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_catanzaro_vs_arezzo.png]
-  - [ID 3047] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (DAZN IT - ID 3047) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png]
-  - [ID 3047] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (DAZN IT - ID 3047) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_cagliari.png]
-  - [ID 3047] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (Sky Sport Calcio IT - ID 3047) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png]
-  - [ID 4107] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (Backup Stream - ID 4107) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png]
-  - [ID 4107] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (Backup Stream - ID 4107) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_cagliari.png]
-  - [ID 4103] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (Backup Stream - ID 4103) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png]
-  - [ID 5011] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (Backup Stream - ID 5011) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_bologna.png]
-  - [ID 1] 12:30 ⚽ Italy - Serie C : Desenzano Calvina 🇮🇹 vs Cittadella 🇮🇹 (Sky Sport 258 Italia - ID 1) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_desenzano_calvina_vs_cittadella.png]
-  - [ID 870] 12:30 ⚽ Italy - Serie C : Desenzano Calvina 🇮🇹 vs Cittadella 🇮🇹 (Sky Sport Calcio IT - ID 870) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_desenzano_calvina_vs_cittadella.png]
-  - [ID 870] 15:00 ⚽ England - Premier League : Brighton & Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Ipswich Town 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_brighton_hove_albion_vs_ipswich_town.png]
-  - [ID 870] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (Sky Sport Calcio IT - ID 870) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png]
-  - [ID 5] 12:30 ⚽ Italy - Serie C : Dolomiti Bellunesi 🇮🇹 vs Pergolettese 🇮🇹 (Sky Sport 259 Italia - ID 5) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_dolomiti_bellunesi_vs_pergolettese.png]
-  - [ID 462] 12:30 ⚽ Italy - Serie C : Dolomiti Bellunesi 🇮🇹 vs Pergolettese 🇮🇹 (Sky Sport Arena IT - ID 462) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_dolomiti_bellunesi_vs_pergolettese.png]
-  - [ID 462] 15:00 ⚽ England - Premier League : Nottingham Forest 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Everton 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Arena IT - ID 462) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_nottingham_forest_vs_everton.png]
-  - [ID 462] 17:30 ⚽ Italy - Serie C : Nuova Monterosi 🇮🇹 vs Ravenna 🇮🇹 (Sky Sport Arena IT - ID 462) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_nuova_monterosi_vs_ravenna.png]
-  - [ID 462] 19:30 ⚽ Germany - Bundesliga : Schalke 04 🇩🇪 vs Borussia M'gladbach 🇩🇪 (Sky Sport Arena IT - ID 462) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_schalke_04_vs_borussia_m_gladbach.png]
-  - [ID 462] 13:00 🥋 Judo World Masters Tajikistan Day 3 🇹🇯 (Sky Sport Arena IT - ID 462) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-arena-it.png]
-  - [ID 6] 12:30 ⚽ Italy - Serie C : Inter II 🇮🇹 vs Casarano 🇮🇹 (Sky Sport 257 Italia - ID 6) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_inter_ii_vs_casarano.png]
-  - [ID 461] 12:30 ⚽ Italy - Serie C : Inter II 🇮🇹 vs Casarano 🇮🇹 (Sky Sport Uno IT - ID 461) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_inter_ii_vs_casarano.png]
-  - [ID 461] 14:30 ⚽ Italy - Serie C : Catania 🇮🇹 vs Foggia 🇮🇹 (Sky Sport Uno IT - ID 461) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_catania_vs_foggia.png]
-  - [ID 461] 17:30 ⚽ England - Premier League : Arsenal 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_arsenal_vs_manchester_united.png]
-  - [ID 461] 21:30 🏀 NBA : Houston Rockets 🇺🇸 vs Toronto Raptors 🇨🇦 (Sky Sport Uno IT - ID 461) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_houston_rockets_vs_toronto_raptors.png]
-  - [ID 872] 14:30 ⚽ Italy - Serie C : Union Brescia 🇮🇹 vs Lumezzane 🇮🇹 (Sky Sport 252 Italia - ID 872) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_union_brescia_vs_lumezzane.png]
-  - [ID 872] 17:30 ⚽ Italy - Serie C : Nuova Monterosi 🇮🇹 vs Ravenna 🇮🇹 (Sky Sport 252 Italia - ID 872) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_nuova_monterosi_vs_ravenna.png]
-  - [ID 19] 14:30 ⚽ Italy - Serie C : Folgore Caratese 🇮🇹 vs Ospitaletto 🇮🇹 (Sky Sport 256 Italia - ID 19) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_folgore_caratese_vs_ospitaletto.png]
-  - [ID 20] 14:30 ⚽ Italy - Serie C : Giana Erminio 🇮🇹 vs Union ArzignanoChiampo 🇮🇹 (Sky Sport 255 Italia - ID 20) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_giana_erminio_vs_union_arzignanochiampo.png]
-  - [ID 20] 17:30 ⚽ Italy - Serie C : Giugliano 🇮🇹 vs Cavese 🇮🇹 (Sky Sport 255 Italia - ID 20) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_giugliano_vs_cavese.png]
-  - [ID 874] 14:30 ⚽ Italy - Serie C : Pro Vercelli 🇮🇹 vs AlbinoLeffe 🇮🇹 (Sky Sport 254 Italia - ID 874) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_pro_vercelli_vs_albinoleffe.png]
-  - [ID 874] 17:30 ⚽ Italy - Serie C : Treviso 🇮🇹 vs Athletic Carpi 🇮🇹 (Sky Sport 254 Italia - ID 874) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_treviso_vs_athletic_carpi.png]
-  - [ID 873] 14:30 ⚽ Italy - Serie C : Perugia 🇮🇹 vs Atalanta II 🇮🇹 (Sky Sport 253 Italia - ID 873) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_perugia_vs_atalanta_ii.png]
-  - [ID 873] 17:30 ⚽ Italy - Serie C : Lecco 🇮🇹 vs Renate 🇮🇹 (Sky Sport 253 Italia - ID 873) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lecco_vs_renate.png]
-  - [ID 871] 14:30 ⚽ Italy - Serie C : Catania 🇮🇹 vs Foggia 🇮🇹 (Sky Sport 251 Italia - ID 871) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_catania_vs_foggia.png]
-  - [ID 871] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (Sky Sport 251 IT - ID 871) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png]
-  - [ID 1210] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (Event SD Stream - ID 1210) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_cagliari.png]
-  - [ID 106] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (DAZN IT - ID 106) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_cagliari.png]
-  - [ID 5013] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (Backup Stream - ID 5013) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_cagliari.png]
-  - [ID 1209] 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹 (Event SD Stream - ID 1209) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_venezia_vs_monza.png]
-  - [ID 108] 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹 (DAZN IT - ID 108) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_venezia_vs_monza.png]
-  - [ID 3046] 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹 (DAZN2 IT - ID 3046) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_venezia_vs_monza.png]
-  - [ID 4119] 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 4119) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_venezia_vs_monza.png]
-  - [ID 5014] 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 5014) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_venezia_vs_monza.png]
-  - [ID 4010] 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹 (Backup Stream - ID 4010) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_venezia_vs_monza.png]
-  - [ID 109] 15:00 ⚽ Italy - Serie B : Catanzaro 🇮🇹 vs Arezzo 🇮🇹 (DAZN Italia - ID 109) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_catanzaro_vs_arezzo.png]
-  - [ID 1230] 17:15 ⚽ Italy - Serie B : Palermo 🇮🇹 vs Virtus Entella 🇮🇹 (Event SD Stream - ID 1230) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_palermo_vs_virtus_entella.png]
-  - [ID 151] 17:15 ⚽ Italy - Serie B : Palermo 🇮🇹 vs Virtus Entella 🇮🇹 (DAZN Italia - ID 151) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_palermo_vs_virtus_entella.png]
-  - [ID 151] 20:45 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Napoli 🇮🇹 (DAZN IT - ID 151) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_napoli.png]
-  - [ID 1237] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (Event SD Stream - ID 1237) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png]
-  - [ID 77] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (DAZN Italia - ID 77) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png]
-  - [ID 4108] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (Backup Stream - ID 4108) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png]
-  - [ID 4009] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (Backup Stream - ID 4009) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_genoa_vs_udinese.png]
-  - [ID 1227] 20:45 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Napoli 🇮🇹 (Event SD Stream - ID 1227) | Data: 2026-12-20 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_napoli.png]
-  - [ID 460] 13:00 🥋 Judo World Masters Tajikistan Day 3 🇹🇯 (Sky Sport Max Italy - ID 460) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-max-it.png]
-  - [ID 878] 14:00 🎱 Scottish Open | Final (EuroSport 1 Italy - ID 878) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 20:00 🎱 Scottish Open | Final (EuroSport 1 Italy - ID 878) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 09:15 ⛷️ Saint Moritz | Women's Giant Slalom 🇨🇭 (EuroSport 1 Italy - ID 878) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 10:15 ⛷️ Giant Slalom | Alta Badia 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 12:15 ⛷️ Saint Moritz | Women's Giant Slalom 🇨🇭 (EuroSport 1 Italy - ID 878) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 13:15 🎿 Engelberg | Women's HS 140 🇨🇭 (EuroSport 1 Italy - ID 878) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 16:00 🎿 Engelberg | Men's HS 140 🇨🇭 (EuroSport 1 Italy - ID 878) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 20:00 🎿 FIS World Cup Freestyle Skiing : Copper: Halfpipe 🇺🇸 (EuroSport 1 Italy - ID 878) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 879] 13:15 ⛷️ Giant Slalom | Alta Badia 🇮🇹 (EuroSport 2 Italy - ID 879) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
-  - [ID 879] 13:30 🚴 UCI Cyclo-Cross World Cup | Koksijde Women 🇧🇪 (EuroSport 2 Italy - ID 879) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
-  - [ID 879] 08:15 🥌 Luge World Cup Yanqing | Men's Singles 🇨🇳 (EuroSport 2 Italy - ID 879) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
-  - [ID 879] 11:00 🥌 Luge World Cup Yanqing | Team Relay 🇨🇳 (EuroSport 2 Italy - ID 879) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
-  - [ID 879] 19:45 🥌 Snowboard Park & Pipe Copper Mountain | Halfpipe 🇺🇸 (EuroSport 2 Italy - ID 879) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
-  - [ID 882] 20:45 🏀 Serie A2 : Avellino Basket 🇮🇹 vs Libertas Livorno 🇮🇹 (Rai Sport 1 IT - ID 882) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_avellino_vs_libertas_livorno.png]
-  - [ID 875] 21:30 🏀 NBA : Houston Rockets 🇺🇸 vs Toronto Raptors 🇨🇦 (Sky Sport Basket IT - ID 875) | Data: 2026-12-20 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_houston_rockets_vs_toronto_raptors.png]
-EVENTI SCARTATI PER DATA DIVERSA: 4
+EVENTI LIVE ITALIANI: 25
+  - [ID 877] 21:00 ⚽ Spain - La Liga : Athletic Club 🇪🇸 vs Real Betis 🇪🇸 (ZONA DAZN Italy - ID 877) | Data: 2026-12-21 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_athletic_club_vs_real_betis.png]
+  - [ID 870] 21:00 ⚽ England - Premier League : Chelsea 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) | Data: 2026-12-21 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_chelsea_vs_aston_villa.png]
+  - [ID 462] 13:00 🥋 Judo World Masters Tajikistan Day 3 🇹🇯 (Sky Sport Arena IT - ID 462) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-arena-it.png]
+  - [ID 461] 21:30 🏀 NBA : Houston Rockets 🇺🇸 vs Toronto Raptors 🇨🇦 (Sky Sport Uno IT - ID 461) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_houston_rockets_vs_toronto_raptors.png]
+  - [ID 461] 21:00 ⚽ England - Premier League : Chelsea 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) | Data: 2026-12-21 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_chelsea_vs_aston_villa.png]
+  - [ID 461] 01:00 🏀 NBA : New York Knicks 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_new_york_knicks_vs_cleveland_cavaliers.png]
+  - [ID 460] 13:00 🥋 Judo World Masters Tajikistan Day 3 🇹🇯 (Sky Sport Max Italy - ID 460) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-max-it.png]
+  - [ID 878] 14:00 🎱 Scottish Open | Final (EuroSport 1 Italy - ID 878) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 20:00 🎱 Scottish Open | Final (EuroSport 1 Italy - ID 878) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 09:15 ⛷️ Saint Moritz | Women's Giant Slalom 🇨🇭 (EuroSport 1 Italy - ID 878) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 10:15 ⛷️ Giant Slalom | Alta Badia 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 12:15 ⛷️ Saint Moritz | Women's Giant Slalom 🇨🇭 (EuroSport 1 Italy - ID 878) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 13:15 🎿 Engelberg | Women's HS 140 🇨🇭 (EuroSport 1 Italy - ID 878) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 16:00 🎿 Engelberg | Men's HS 140 🇨🇭 (EuroSport 1 Italy - ID 878) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 20:00 🎿 FIS World Cup Freestyle Skiing : Copper: Halfpipe 🇺🇸 (EuroSport 1 Italy - ID 878) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 17:30 ⛷️ Alta Badia | Men's Slalom World Cup | Run 1 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 20:30 ⛷️ Alta Badia | Men's Slalom World Cup | Run 2 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 879] 13:15 ⛷️ Giant Slalom | Alta Badia 🇮🇹 (EuroSport 2 Italy - ID 879) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
+  - [ID 879] 13:30 🚴 UCI Cyclo-Cross World Cup | Koksijde Women 🇧🇪 (EuroSport 2 Italy - ID 879) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
+  - [ID 879] 08:15 🥌 Luge World Cup Yanqing | Men's Singles 🇨🇳 (EuroSport 2 Italy - ID 879) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
+  - [ID 879] 11:00 🥌 Luge World Cup Yanqing | Team Relay 🇨🇳 (EuroSport 2 Italy - ID 879) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
+  - [ID 879] 19:45 🥌 Snowboard Park & Pipe Copper Mountain | Halfpipe 🇺🇸 (EuroSport 2 Italy - ID 879) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
+  - [ID 882] 20:45 🏀 Serie A2 : Avellino Basket 🇮🇹 vs Libertas Livorno 🇮🇹 (Rai Sport 1 IT - ID 882) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_avellino_vs_libertas_livorno.png]
+  - [ID 875] 21:30 🏀 NBA : Houston Rockets 🇺🇸 vs Toronto Raptors 🇨🇦 (Sky Sport Basket IT - ID 875) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_houston_rockets_vs_toronto_raptors.png]
+  - [ID 875] 01:00 🏀 NBA : New York Knicks 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_new_york_knicks_vs_cleveland_cavaliers.png]
+EVENTI SCARTATI PER DATA DIVERSA: 59
   * [ID 850] UEFA Nations League : Italy vs Germany (RAI 1 IT) -> Data: 2025-03-20
   * [ID 462] NBA : Milwaukee Bucks vs Los Angeles Lakers (Sky Sport Arena IT) -> Data: 2025-03-20
   * [ID 877] Champions League : Perugia Umbria Volley vs. VV Monza (Zona DAZN IT) -> Data: 2025-03-20
   * [ID 460] Champions League : Perugia Umbria Volley vs. VV Monza (Sky Sport Max IT) -> Data: 2025-03-20
-LINK IN Vavoo Partite Live (da sport.m3u): 2
+  * [ID 877] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (ZONA DAZN Italy) -> Data: 2026-12-20
+  * [ID 877] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (ZONA DAZN Italy) -> Data: 2026-12-20
+  * [ID 877] 20:45 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Napoli 🇮🇹 (ZONA DAZN Italy) -> Data: 2026-12-20
+  * [ID 59] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (DAZN IT) -> Data: 2026-12-20
+  * [ID 1211] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (Event SD Stream) -> Data: 2026-12-20
+  * [ID 1211] 15:00 ⚽ Italy - Serie B : Catanzaro 🇮🇹 vs Arezzo 🇮🇹 (Event SD Stream) -> Data: 2026-12-20
+  * [ID 3047] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (DAZN IT) -> Data: 2026-12-20
+  * [ID 3047] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (DAZN IT) -> Data: 2026-12-20
+  * [ID 3047] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (Sky Sport Calcio IT) -> Data: 2026-12-20
+  * [ID 4107] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (Backup Stream) -> Data: 2026-12-20
+  * [ID 4107] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (Backup Stream) -> Data: 2026-12-20
+  * [ID 4103] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (Backup Stream) -> Data: 2026-12-20
+  * [ID 5011] 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 (Backup Stream) -> Data: 2026-12-20
+  * [ID 1] 12:30 ⚽ Italy - Serie C : Desenzano Calvina 🇮🇹 vs Cittadella 🇮🇹 (Sky Sport 258 Italia) -> Data: 2026-12-20
+  * [ID 870] 12:30 ⚽ Italy - Serie C : Desenzano Calvina 🇮🇹 vs Cittadella 🇮🇹 (Sky Sport Calcio IT) -> Data: 2026-12-20
+  * [ID 870] 15:00 ⚽ England - Premier League : Brighton & Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Ipswich Town 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT) -> Data: 2026-12-20
+  * [ID 870] 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹 (Sky Sport Calcio IT) -> Data: 2026-12-20
+  * [ID 5] 12:30 ⚽ Italy - Serie C : Dolomiti Bellunesi 🇮🇹 vs Pergolettese 🇮🇹 (Sky Sport 259 Italia) -> Data: 2026-12-20
+  * [ID 462] 12:30 ⚽ Italy - Serie C : Dolomiti Bellunesi 🇮🇹 vs Pergolettese 🇮🇹 (Sky Sport Arena IT) -> Data: 2026-12-20
+  * [ID 462] 15:00 ⚽ England - Premier League : Nottingham Forest 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Everton 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Arena IT) -> Data: 2026-12-20
+  * [ID 462] 17:30 ⚽ Italy - Serie C : Nuova Monterosi 🇮🇹 vs Ravenna 🇮🇹 (Sky Sport Arena IT) -> Data: 2026-12-20
+  * [ID 462] 19:30 ⚽ Germany - Bundesliga : Schalke 04 🇩🇪 vs Borussia M'gladbach 🇩🇪 (Sky Sport Arena IT) -> Data: 2026-12-20
+  * [ID 6] 12:30 ⚽ Italy - Serie C : Inter II 🇮🇹 vs Casarano 🇮🇹 (Sky Sport 257 Italia) -> Data: 2026-12-20
+  * [ID 461] 12:30 ⚽ Italy - Serie C : Inter II 🇮🇹 vs Casarano 🇮🇹 (Sky Sport Uno IT) -> Data: 2026-12-20
+  * [ID 461] 14:30 ⚽ Italy - Serie C : Catania 🇮🇹 vs Foggia 🇮🇹 (Sky Sport Uno IT) -> Data: 2026-12-20
+  * [ID 461] 17:30 ⚽ England - Premier League : Arsenal 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT) -> Data: 2026-12-20
+LINK IN Vavoo Partite Live (da sport.m3u): 0
 CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 857] 20 Mediaset Italy
 * [ID 877] DAZN ZONA Italy
@@ -121,17 +99,3 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 461] Sky Sport UNO Italy
 * [ID 574] Sky Sports Golf Italy
 * [ID 881] Sky UNO Italy
-CANALI LIVE TEMPORANEI (non 24/7): 13
-* [ID 59] DAZN IT [LIVE: 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹] [TEMP]
-* [ID 106] DAZN IT [LIVE: 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹] [TEMP]
-* [ID 108] DAZN IT [LIVE: 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹] [TEMP]
-* [ID 151] DAZN IT [LIVE: 17:15 ⚽ Italy - Serie B : Palermo 🇮🇹 vs Virtus Entella 🇮🇹 / 20:45 ⚽ Italy - Serie A : Atalanta 🇮🇹 vs Napoli 🇮🇹] [TEMP]
-* [ID 77] DAZN Italia [LIVE: 18:00 ⚽ Italy - Serie A : Genoa 🇮🇹 vs Udinese 🇮🇹] [TEMP]
-* [ID 109] DAZN Italia [LIVE: 15:00 ⚽ Italy - Serie B : Catanzaro 🇮🇹 vs Arezzo 🇮🇹] [TEMP]
-* [ID 3046] DAZN2 IT [LIVE: 15:00 ⚽ Italy - Serie A : Venezia 🇮🇹 vs Monza 🇮🇹] [TEMP]
-* [ID 20] Sky Sport 255 Italia [LIVE: 14:30 ⚽ Italy - Serie C : Giana Erminio 🇮🇹 vs Union ArzignanoChiampo 🇮🇹 / 17:30 ⚽ Italy - Serie C : Giugliano 🇮🇹 vs Cavese 🇮🇹] [TEMP]
-* [ID 19] Sky Sport 256 Italia [LIVE: 14:30 ⚽ Italy - Serie C : Folgore Caratese 🇮🇹 vs Ospitaletto 🇮🇹] [TEMP]
-* [ID 6] Sky Sport 257 Italia [LIVE: 12:30 ⚽ Italy - Serie C : Inter II 🇮🇹 vs Casarano 🇮🇹] [TEMP]
-* [ID 1] Sky Sport 258 Italia [LIVE: 12:30 ⚽ Italy - Serie C : Desenzano Calvina 🇮🇹 vs Cittadella 🇮🇹] [TEMP]
-* [ID 5] Sky Sport 259 Italia [LIVE: 12:30 ⚽ Italy - Serie C : Dolomiti Bellunesi 🇮🇹 vs Pergolettese 🇮🇹] [TEMP]
-* [ID 3047] Sky Sport Calcio IT [LIVE: 12:30 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Bologna 🇮🇹 / 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Cagliari 🇮🇹 (+1)] [TEMP]
