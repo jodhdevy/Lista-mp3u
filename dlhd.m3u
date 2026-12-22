@@ -1,8 +1,4 @@
 #EXTM3U url-tvg="https://www.open-epg.com/files/italy.xml.gz"
-#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] 01:00 🏀 NBA : New York Knicks 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_new_york_knicks_vs_cleveland_cavaliers.png" group-title="Eventi Live IT",[IT] 01:00 🏀 NBA : New York Knicks 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]
-https://dlstreams.pk/stream/stream-875.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 01:00 🏀 NBA : New York Knicks 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_new_york_knicks_vs_cleveland_cavaliers.png" group-title="Eventi Live IT",[IT] 01:00 🏀 NBA : New York Knicks 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]
-https://dlstreams.pk/stream/stream-461.php
 #EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] 02:00 🏀 NBA : Detroit Pistons 🇺🇸 vs Oklahoma City Thunder 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_detroit_pistons_vs_oklahoma_city_thunder.png" group-title="Eventi Live IT",[IT] 02:00 🏀 NBA : Detroit Pistons 🇺🇸 vs Oklahoma City Thunder 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]
 https://dlstreams.pk/stream/stream-875.php
 #EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 02:00 🏀 NBA : Detroit Pistons 🇺🇸 vs Oklahoma City Thunder 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_detroit_pistons_vs_oklahoma_city_thunder.png" group-title="Eventi Live IT",[IT] 02:00 🏀 NBA : Detroit Pistons 🇺🇸 vs Oklahoma City Thunder 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]
@@ -13,22 +9,12 @@ https://dlstreams.pk/stream/stream-875.php
 https://dlstreams.pk/stream/stream-878.php
 #EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 15:00 🚴 X2O Bathrooms Trophy | Hofstade Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 15:00 🚴 X2O Bathrooms Trophy | Hofstade Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]
 https://dlstreams.pk/stream/stream-878.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 17:30 ⛷️ Alta Badia | Men's Slalom World Cup | Run 1 🇮🇹 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 17:30 ⛷️ Alta Badia | Men's Slalom World Cup | Run 1 🇮🇹 (EuroSport 1 Italy - ID 878) [V1]
-https://dlstreams.pk/stream/stream-878.php
 #EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 17:30 ⛷️ Slalom | Courchevel Ladies 🇫🇷 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 17:30 ⛷️ Slalom | Courchevel Ladies 🇫🇷 (EuroSport 1 Italy - ID 878) [V1]
-https://dlstreams.pk/stream/stream-878.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 20:30 ⛷️ Alta Badia | Men's Slalom World Cup | Run 2 🇮🇹 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 20:30 ⛷️ Alta Badia | Men's Slalom World Cup | Run 2 🇮🇹 (EuroSport 1 Italy - ID 878) [V1]
 https://dlstreams.pk/stream/stream-878.php
 #EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 20:30 ⛷️ Slalom | Courchevel Ladies 🇫🇷 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 20:30 ⛷️ Slalom | Courchevel Ladies 🇫🇷 (EuroSport 1 Italy - ID 878) [V1]
 https://dlstreams.pk/stream/stream-878.php
-#EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 21:00 ⚽ England - Premier League : Chelsea 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_chelsea_vs_aston_villa.png" group-title="Eventi Live IT",[IT] 21:00 ⚽ England - Premier League : Chelsea 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]
-https://dlstreams.pk/stream/stream-870.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 21:00 ⚽ England - Premier League : Chelsea 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_chelsea_vs_aston_villa.png" group-title="Eventi Live IT",[IT] 21:00 ⚽ England - Premier League : Chelsea 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]
-https://dlstreams.pk/stream/stream-461.php
 #EXTINF:-1 tvg-id="Canale5.it" tvg-name="[IT] 21:00 ⚽ Italy - Supercoppa Italiana : Internazionale 🇮🇹 vs Lazio 🇮🇹 (Canale 5 IT - ID 3) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_internazionale_vs_lazio.png" group-title="Eventi Live IT",[IT] 21:00 ⚽ Italy - Supercoppa Italiana : Internazionale 🇮🇹 vs Lazio 🇮🇹 (Canale 5 IT - ID 3) [V1]
 https://dlstreams.pk/stream/stream-3.php
-#EXTINF:-1 tvg-id="ZonaDazn.it" tvg-name="[IT] 21:00 ⚽ Spain - La Liga : Athletic Club 🇪🇸 vs Real Betis 🇪🇸 (ZONA DAZN Italy - ID 877) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_athletic_club_vs_real_betis.png" group-title="Eventi Live IT",[IT] 21:00 ⚽ Spain - La Liga : Athletic Club 🇪🇸 vs Real Betis 🇪🇸 (ZONA DAZN Italy - ID 877) [V1]
-https://dlstreams.pk/stream/stream-877.php
 #EXTINF:-1 tvg-id="vavoo-live-1" tvg-name="21:00 Internazionale x Lazio (CANALE 5) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_internazionale_vs_lazio.png" group-title="Vavoo Partite Live",21:00 Internazionale x Lazio (CANALE 5) [HD7]
 https://sportsonliinne.click/channels/hd/hd7.php
 #EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V1
