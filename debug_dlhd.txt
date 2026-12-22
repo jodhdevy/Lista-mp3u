@@ -1,20 +1,28 @@
-ORA SCANSIONE (IT): 2026-12-21 20:16 (Filtro: solo oggi 2026-12-21)
+ORA SCANSIONE (IT): 2026-12-22 02:40 (Filtro: solo oggi 2026-12-22)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 7
+EVENTI LIVE ITALIANI: 15
   - [ID 461] 21:00 ⚽ England - Premier League : Chelsea 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) | Data: 2026-12-21 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_chelsea_vs_aston_villa.png]
-  - [ID 461] 01:00 🏀 NBA : New York Knicks 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_new_york_knicks_vs_cleveland_cavaliers.png]
+  - [ID 461] 01:00 🏀 NBA : New York Knicks 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_new_york_knicks_vs_cleveland_cavaliers.png]
+  - [ID 461] 02:00 🏀 NBA : Detroit Pistons 🇺🇸 vs Oklahoma City Thunder 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_detroit_pistons_vs_oklahoma_city_thunder.png]
   - [ID 870] 21:00 ⚽ England - Premier League : Chelsea 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) | Data: 2026-12-21 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_chelsea_vs_aston_villa.png]
   - [ID 877] 21:00 ⚽ Spain - La Liga : Athletic Club 🇪🇸 vs Real Betis 🇪🇸 (ZONA DAZN Italy - ID 877) | Data: 2026-12-21 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_athletic_club_vs_real_betis.png]
-  - [ID 878] 17:30 ⛷️ Alta Badia | Men's Slalom World Cup | Run 1 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 20:30 ⛷️ Alta Badia | Men's Slalom World Cup | Run 2 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 875] 01:00 🏀 NBA : New York Knicks 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-21 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_new_york_knicks_vs_cleveland_cavaliers.png]
+  - [ID 878] 17:30 ⛷️ Alta Badia | Men's Slalom World Cup | Run 1 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 20:30 ⛷️ Alta Badia | Men's Slalom World Cup | Run 2 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 17:30 ⛷️ Slalom | Courchevel Ladies 🇫🇷 (EuroSport 1 Italy - ID 878) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 20:30 ⛷️ Slalom | Courchevel Ladies 🇫🇷 (EuroSport 1 Italy - ID 878) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 13:30 🚴 X2O Bathrooms Trophy | Hofstade Women 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 15:00 🚴 X2O Bathrooms Trophy | Hofstade Men 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 875] 01:00 🏀 NBA : New York Knicks 🇺🇸 vs Cleveland Cavaliers 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_new_york_knicks_vs_cleveland_cavaliers.png]
+  - [ID 875] 02:00 🏀 NBA : Detroit Pistons 🇺🇸 vs Oklahoma City Thunder 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_detroit_pistons_vs_oklahoma_city_thunder.png]
+  - [ID 875] 04:30 🏀 NBA : Dallas Mavericks 🇺🇸 vs Golden State Warriors 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_dallas_mavericks_vs_golden_state_warriors.png]
+  - [ID 3] 21:00 ⚽ Italy - Supercoppa Italiana : Internazionale 🇮🇹 vs Lazio 🇮🇹 (Canale 5 IT - ID 3) | Data: 2026-12-22 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_internazionale_vs_lazio.png]
 EVENTI SCARTATI PER DATA DIVERSA: 4
   * [ID 850] UEFA Nations League : Italy vs Germany (RAI 1 IT) -> Data: 2025-03-20
   * [ID 462] NBA : Milwaukee Bucks vs Los Angeles Lakers (Sky Sport Arena IT) -> Data: 2025-03-20
   * [ID 877] Champions League : Perugia Umbria Volley vs. VV Monza (Zona DAZN IT) -> Data: 2025-03-20
   * [ID 460] Champions League : Perugia Umbria Volley vs. VV Monza (Sky Sport Max IT) -> Data: 2025-03-20
-LINK IN Vavoo Partite Live (da sport.m3u): 0
+LINK IN Vavoo Partite Live (da sport.m3u): 1
 CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 857] 20 Mediaset Italy
 * [ID 877] DAZN ZONA Italy
@@ -55,3 +63,5 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 461] Sky Sport UNO Italy
 * [ID 574] Sky Sports Golf Italy
 * [ID 881] Sky UNO Italy
+CANALI LIVE TEMPORANEI (non 24/7): 1
+* [ID 3] Canale 5 IT [LIVE: 21:00 ⚽ Italy - Supercoppa Italiana : Internazionale 🇮🇹 vs Lazio 🇮🇹] [TEMP]
