@@ -1,12 +1,15 @@
-ORA SCANSIONE (IT): 2026-12-22 18:01 (Filtro: solo oggi 2026-12-22)
+ORA SCANSIONE (IT): 2026-12-22 23:14 (Filtro: solo oggi 2026-12-22)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 8
+EVENTI LIVE ITALIANI: 11
+  - [ID 760] 22:58 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) | Data: 2026-12-22 [LOGO: NO]
+  - [ID 1222] 21:00 ⚽ Italy - Supercoppa Italiana : Internazionale 🇮🇹 vs Lazio 🇮🇹 (Event SD Stream - ID 1222) | Data: 2026-12-22 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_internazionale_vs_lazio.png]
   - [ID 3] 21:00 ⚽ Italy - Supercoppa Italiana : Internazionale 🇮🇹 vs Lazio 🇮🇹 (Canale 5 IT - ID 3) | Data: 2026-12-22 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_internazionale_vs_lazio.png]
   - [ID 878] 17:30 ⛷️ Slalom | Courchevel Ladies 🇫🇷 (EuroSport 1 Italy - ID 878) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 20:30 ⛷️ Slalom | Courchevel Ladies 🇫🇷 (EuroSport 1 Italy - ID 878) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 13:30 🚴 X2O Bathrooms Trophy | Hofstade Women 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 15:00 🚴 X2O Bathrooms Trophy | Hofstade Men 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 1220] 20:30 🏀 Euroleague : Virtus Bologna 🇮🇹 vs Real Madrid 🇪🇸 (Event SD Stream - ID 1220) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_virtus_bologna_vs_real_madrid.png]
   - [ID 461] 02:00 🏀 NBA : Detroit Pistons 🇺🇸 vs Oklahoma City Thunder 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_detroit_pistons_vs_oklahoma_city_thunder.png]
   - [ID 875] 02:00 🏀 NBA : Detroit Pistons 🇺🇸 vs Oklahoma City Thunder 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_detroit_pistons_vs_oklahoma_city_thunder.png]
   - [ID 875] 04:30 🏀 NBA : Dallas Mavericks 🇺🇸 vs Golden State Warriors 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-22 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_dallas_mavericks_vs_golden_state_warriors.png]
@@ -56,5 +59,6 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 461] Sky Sport UNO Italy
 * [ID 574] Sky Sports Golf Italy
 * [ID 881] Sky UNO Italy
-CANALI LIVE TEMPORANEI (non 24/7): 1
+CANALI LIVE TEMPORANEI (non 24/7): 2
 * [ID 3] Canale 5 IT [LIVE: 21:00 ⚽ Italy - Supercoppa Italiana : Internazionale 🇮🇹 vs Lazio 🇮🇹] [TEMP]
+* [ID 760] Sky Cinema Christmas [LIVE: 22:58 🦌⛄ Best Christmas Movies & TV Specials] [TEMP]
