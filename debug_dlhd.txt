@@ -1,8 +1,8 @@
-ORA SCANSIONE (IT): 2026-12-23 11:30 (Filtro: solo oggi 2026-12-23)
+ORA SCANSIONE (IT): 2026-12-23 19:01 (Filtro: solo oggi 2026-12-23)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
 EVENTI LIVE ITALIANI: 6
-  - [ID 760] 09:45 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) | Data: 2026-12-23 [LOGO: NO]
+  - [ID 760] 19:00 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) | Data: 2026-12-23 [LOGO: NO]
   - [ID 878] 17:30 ⛷️ Slalom | Madonna di Campiglio 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 20:30 ⛷️ Slalom | Madonna di Campiglio 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 13:30 🚴 X2O Bathrooms Trophy | Loenhout Women 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
@@ -55,4 +55,4 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 574] Sky Sports Golf Italy
 * [ID 881] Sky UNO Italy
 CANALI LIVE TEMPORANEI (non 24/7): 1
-* [ID 760] Sky Cinema Christmas [LIVE: 09:45 🦌⛄ Best Christmas Movies & TV Specials] [TEMP]
+* [ID 760] Sky Cinema Christmas [LIVE: 19:00 🦌⛄ Best Christmas Movies & TV Specials] [TEMP]
