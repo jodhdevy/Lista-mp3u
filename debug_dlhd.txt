@@ -1,29 +1,18 @@
-ORA SCANSIONE (IT): 2026-12-23 03:39 (Filtro: solo oggi 2026-12-23)
+ORA SCANSIONE (IT): 2026-12-23 11:30 (Filtro: solo oggi 2026-12-23)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 14
-  - [ID 760] 01:32 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) | Data: 2026-12-23 [LOGO: NO]
-  - [ID 878] 17:30 ⛷️ Slalom | Courchevel Ladies 🇫🇷 (EuroSport 1 Italy - ID 878) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 20:30 ⛷️ Slalom | Courchevel Ladies 🇫🇷 (EuroSport 1 Italy - ID 878) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 13:30 🚴 X2O Bathrooms Trophy | Hofstade Women 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 15:00 🚴 X2O Bathrooms Trophy | Hofstade Men 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+EVENTI LIVE ITALIANI: 6
+  - [ID 760] 09:45 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) | Data: 2026-12-23 [LOGO: NO]
   - [ID 878] 17:30 ⛷️ Slalom | Madonna di Campiglio 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 20:30 ⛷️ Slalom | Madonna di Campiglio 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 13:30 🚴 X2O Bathrooms Trophy | Loenhout Women 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 15:00 🚴 X2O Bathrooms Trophy | Loenhout Men 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 1220] 20:30 🏀 Euroleague : Virtus Bologna 🇮🇹 vs Real Madrid 🇪🇸 (Event SD Stream - ID 1220) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_virtus_bologna_vs_real_madrid.png]
-  - [ID 461] 02:00 🏀 NBA : Detroit Pistons 🇺🇸 vs Oklahoma City Thunder 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_detroit_pistons_vs_oklahoma_city_thunder.png]
-  - [ID 875] 02:00 🏀 NBA : Detroit Pistons 🇺🇸 vs Oklahoma City Thunder 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_detroit_pistons_vs_oklahoma_city_thunder.png]
-  - [ID 875] 04:30 🏀 NBA : Dallas Mavericks 🇺🇸 vs Golden State Warriors 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_dallas_mavericks_vs_golden_state_warriors.png]
   - [ID 882] 12:00 ⛸️ Figure Skating. Italian Championships Rho : Synchro 9 - Short program - 3rd round 🇮🇹 (RAI Sport 1 Italy - ID 882) | Data: 2026-12-23 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_synchro_9_vs_short_program_3rd_round.png]
-EVENTI SCARTATI PER DATA DIVERSA: 7
+EVENTI SCARTATI PER DATA DIVERSA: 4
   * [ID 850] UEFA Nations League : Italy vs Germany (RAI 1 IT) -> Data: 2025-03-20
   * [ID 462] NBA : Milwaukee Bucks vs Los Angeles Lakers (Sky Sport Arena IT) -> Data: 2025-03-20
   * [ID 877] Champions League : Perugia Umbria Volley vs. VV Monza (Zona DAZN IT) -> Data: 2025-03-20
   * [ID 460] Champions League : Perugia Umbria Volley vs. VV Monza (Sky Sport Max IT) -> Data: 2025-03-20
-  * [ID 760] 01:32 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas) -> Data: 2026-12-22
-  * [ID 1222] 21:00 ⚽ Italy - Supercoppa Italiana : Internazionale 🇮🇹 vs Lazio 🇮🇹 (Event SD Stream) -> Data: 2026-12-22
-  * [ID 3] 21:00 ⚽ Italy - Supercoppa Italiana : Internazionale 🇮🇹 vs Lazio 🇮🇹 (Canale 5 IT) -> Data: 2026-12-22
 LINK IN Vavoo Partite Live (da sport.m3u): 0
 CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 857] 20 Mediaset Italy
@@ -66,4 +55,4 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 574] Sky Sports Golf Italy
 * [ID 881] Sky UNO Italy
 CANALI LIVE TEMPORANEI (non 24/7): 1
-* [ID 760] Sky Cinema Christmas [LIVE: 01:32 🦌⛄ Best Christmas Movies & TV Specials] [TEMP]
+* [ID 760] Sky Cinema Christmas [LIVE: 09:45 🦌⛄ Best Christmas Movies & TV Specials] [TEMP]
