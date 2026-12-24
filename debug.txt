@@ -1,77 +1,107 @@
-ORA SCANSIONE (IT): 2026-12-24 04:29
-CANALI ITALIANI UNICI ESTRATTI: 300 | LOGHI IN DIZIONARIO: 34
-TOTALE GREZZO LETTO: 600 | DOPPIONI RIMOSSI: 300
-EVENTI SPORTIVI RILEVATI OGGI: 25 | ABBINATI: 7 (backup aggiunti: 0, con logo: 7)
+ORA SCANSIONE (IT): 2026-12-24 12:44
+CANALI ITALIANI UNICI ESTRATTI: 299 | LOGHI IN DIZIONARIO: 34
+TOTALE GREZZO LETTO: 598 | DOPPIONI RIMOSSI: 299
+EVENTI SPORTIVI RILEVATI OGGI: 52 | ABBINATI: 37 (backup aggiunti: 0, con logo: 37)
 --- FONTI PALINSESTO SPORT ---
-[OA SPORT] 'Sport in tv oggi (mercoledì 23 dicembre): orari e programma. Dove vedere gli eventi in streaming' -> HTTP 200 (eventi=0)
+[OA SPORT] 'Sport in tv oggi (giovedì 24 dicembre): orari e programma completo. Come vedere gli eventi in streaming' -> HTTP 200 (eventi=27)
 [SUPERSCOMMESSE] HTTP 403 (eventi=0)
 [GOAL.COM IT] Risultati Live + Streaming TV -> (eventi=25)
 [TVZOOM] HTTP 200 (eventi=0)
 [DIGITAL-NEWS] HTTP 200 (eventi=0)
-[DIRETTA.IT TV & DETTAGLI] sezioni=16/16, dettagli_aperti=15/281 (max=15), has_tv_box=0, con_tv_compatibile=0 (eventi=0)
+[DIRETTA.IT TV & DETTAGLI] sezioni=16/16, dettagli_aperti=15/265 (max=15), has_tv_box=0, con_tv_compatibile=0 (eventi=0)
 --- BACKUP SPORT / DAZN / DLHD ---
 [BACKUP LOCAL] OK (+92 IT/sport/DAZN) -> dlhd.m3u
 [BACKUP LOCAL] OK (+0 IT/sport/DAZN) -> sport.m3u
 [BACKUP] Totale stream backup IT/sport/DAZN caricati: 92
 --- EVENTI LIVE (OGGI) ---
-  - [Calcio Live] 13:30 MERCOLEDÌ 23 DICEMBRE: Leeds-Everton (Premier League) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_leeds_vs_everton.png] (CACHE:Leeds=cached, Everton=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 15:00 MERCOLEDÌ 23 DICEMBRE: Coventry-Chelsea (Premier League) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_coventry_vs_chelsea.png] (CACHE:Coventry=cached, Chelsea=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 16:00 MERCOLEDÌ 23 DICEMBRE: Tottenham-Bournemouth (Premier League) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_tottenham_vs_bournemouth.png] (CACHE:Tottenham=cached, Bournemouth=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 17:30 MERCOLEDÌ 23 DICEMBRE: Manchester United-Nottingham Forest (Premier League) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_manchester_united_vs_nottingham_forest.png] (CACHE:Manchester United=cached, Nottingham Forest=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 18:30 MERCOLEDÌ 23 DICEMBRE: Hull-Liverpool (Premier League) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_hull_vs_liverpool.png] (CACHE:Hull=cached, Liverpool=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 20:00 MERCOLEDÌ 23 DICEMBRE: Crystal Palace-Arsenal (Premier League) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_crystal_palace_vs_arsenal.png] (CACHE:Crystal Palace=cached, Arsenal=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 21:00 MERCOLEDÌ 23 DICEMBRE: Newcastle-Manchester City (Premier League) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_newcastle_vs_manchester_city.png] (CACHE:Newcastle=cached, Manchester City=cached) -> https://geil.to/live/play/924661659
+  - [Calcio Live] 13:30 MERCOLEDÌ 23 DICEMBRE: Leeds-Everton (Premier League) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_leeds_vs_everton.png] (CACHE:Leeds=cached, Everton=cached) -> https://geil.to/live/play/2555960713
+  - [Calcio Live] 13:30 MERCOLEDÌ 23 DICEMBRE: Leeds-Everton (Premier League) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_leeds_vs_everton.png] (CACHE:Leeds=cached, Everton=cached) -> https://geil.to/live/play/449990998
+  - [Calcio Live] 13:30 MERCOLEDÌ 23 DICEMBRE: Leeds-Everton (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_leeds_vs_everton.png] (CACHE:Leeds=cached, Everton=cached) -> https://geil.to/live/play/3192996672
+  - [Calcio Live] 15:00 MERCOLEDÌ 23 DICEMBRE: Coventry-Chelsea (Premier League) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_coventry_vs_chelsea.png] (CACHE:Coventry=cached, Chelsea=cached) -> https://geil.to/live/play/2555960713
+  - [Calcio Live] 15:00 MERCOLEDÌ 23 DICEMBRE: Coventry-Chelsea (Premier League) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_coventry_vs_chelsea.png] (CACHE:Coventry=cached, Chelsea=cached) -> https://geil.to/live/play/449990998
+  - [Calcio Live] 15:00 MERCOLEDÌ 23 DICEMBRE: Coventry-Chelsea (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_coventry_vs_chelsea.png] (CACHE:Coventry=cached, Chelsea=cached) -> https://geil.to/live/play/3192996672
+  - [Calcio Live] 16:00 MERCOLEDÌ 23 DICEMBRE: Tottenham-Bournemouth (Premier League) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_tottenham_vs_bournemouth.png] (CACHE:Tottenham=cached, Bournemouth=cached) -> https://geil.to/live/play/2555960713
+  - [Calcio Live] 16:00 MERCOLEDÌ 23 DICEMBRE: Tottenham-Bournemouth (Premier League) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_tottenham_vs_bournemouth.png] (CACHE:Tottenham=cached, Bournemouth=cached) -> https://geil.to/live/play/449990998
+  - [Calcio Live] 16:00 MERCOLEDÌ 23 DICEMBRE: Tottenham-Bournemouth (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_tottenham_vs_bournemouth.png] (CACHE:Tottenham=cached, Bournemouth=cached) -> https://geil.to/live/play/3192996672
+  - [Calcio Live] 17:30 MERCOLEDÌ 23 DICEMBRE: Manchester United-Nottingham Forest (Premier League) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_manchester_united_vs_nottingham_forest.png] (CACHE:Manchester United=cached, Nottingham Forest=cached) -> https://geil.to/live/play/2555960713
+  - [Calcio Live] 17:30 MERCOLEDÌ 23 DICEMBRE: Manchester United-Nottingham Forest (Premier League) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_manchester_united_vs_nottingham_forest.png] (CACHE:Manchester United=cached, Nottingham Forest=cached) -> https://geil.to/live/play/449990998
+  - [Calcio Live] 17:30 MERCOLEDÌ 23 DICEMBRE: Manchester United-Nottingham Forest (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_manchester_united_vs_nottingham_forest.png] (CACHE:Manchester United=cached, Nottingham Forest=cached) -> https://geil.to/live/play/3192996672
+  - [Calcio Live] 18:30 MERCOLEDÌ 23 DICEMBRE: Hull-Liverpool (Premier League) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_hull_vs_liverpool.png] (CACHE:Hull=cached, Liverpool=cached) -> https://geil.to/live/play/2555960713
+  - [Calcio Live] 18:30 MERCOLEDÌ 23 DICEMBRE: Hull-Liverpool (Premier League) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_hull_vs_liverpool.png] (CACHE:Hull=cached, Liverpool=cached) -> https://geil.to/live/play/449990998
+  - [Calcio Live] 18:30 MERCOLEDÌ 23 DICEMBRE: Hull-Liverpool (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_hull_vs_liverpool.png] (CACHE:Hull=cached, Liverpool=cached) -> https://geil.to/live/play/3192996672
+  - [Calcio Live] 20:00 MERCOLEDÌ 23 DICEMBRE: Crystal Palace-Arsenal (Premier League) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_crystal_palace_vs_arsenal.png] (CACHE:Crystal Palace=cached, Arsenal=cached) -> https://geil.to/live/play/2555960713
+  - [Calcio Live] 20:00 MERCOLEDÌ 23 DICEMBRE: Crystal Palace-Arsenal (Premier League) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_crystal_palace_vs_arsenal.png] (CACHE:Crystal Palace=cached, Arsenal=cached) -> https://geil.to/live/play/449990998
+  - [Calcio Live] 20:00 MERCOLEDÌ 23 DICEMBRE: Crystal Palace-Arsenal (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_crystal_palace_vs_arsenal.png] (CACHE:Crystal Palace=cached, Arsenal=cached) -> https://geil.to/live/play/3192996672
+  - [Calcio Live] 21:00 MERCOLEDÌ 23 DICEMBRE: Newcastle-Manchester City (Premier League) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_newcastle_vs_manchester_city.png] (CACHE:Newcastle=cached, Manchester City=cached) -> https://geil.to/live/play/2555960713
+  - [Calcio Live] 21:00 MERCOLEDÌ 23 DICEMBRE: Newcastle-Manchester City (Premier League) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_newcastle_vs_manchester_city.png] (CACHE:Newcastle=cached, Manchester City=cached) -> https://geil.to/live/play/449990998
+  - [Calcio Live] 21:00 MERCOLEDÌ 23 DICEMBRE: Newcastle-Manchester City (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_newcastle_vs_manchester_city.png] (CACHE:Newcastle=cached, Manchester City=cached) -> https://geil.to/live/play/3192996672
+  - [Tennis Live] 06:30 Tennis L’Italia chiamò: Italia vs Australia (Coppa Davis 2024) (SuperTennis) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_italia_vs_australia.png] (Italia:badge | Australia:badge) -> https://geil.to/live/play/3009377513
+  - [Tennis Live] 09:30 Tennis Azzurro Slam: Sinner vs Alcaraz (Wimbledon 2022) (SuperTennis) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sinner_vs_alcaraz.png] (Sinner:badge | Alcaraz:monogram) -> https://geil.to/live/play/3009377513
+  - [Tennis Live] 14:30 Tennis Semplicemente Jannik: Sinner vs Shelton (Masters1000 Parigi 2025) (SuperTennis) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sinner_vs_shelton.png] (Sinner:badge | Shelton:monogram) -> https://geil.to/live/play/3009377513
+  - [Tennis Live] 18:30 Tennis L’Italia chiamò: Italia vs Olanda (Coppa Davis 2024) (SuperTennis) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_italia_vs_olanda.png] (Italia:badge | Olanda:monogram) -> https://geil.to/live/play/3009377513
+  - [Tennis Live] 19:30 Tennis (SuperTennis) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_19_30.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/3009377513
+  - [Tennis Live] 21:00 Tennis Azzurro Slam: Musetti vs Tiafoe (Roland Garros 2025) (SuperTennis) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_musetti_vs_tiafoe.png] (Musetti:monogram | Tiafoe:monogram) -> https://geil.to/live/play/3009377513
+  - [Sport Invernali & Motori] 18:00 MotoGP un anno di MotoGP (Sky Sport MotoGP) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_18_00.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/2090703806
+  - [Sport Invernali & Motori] 20:00 F1 Discovery Kimi (episodio 3 e 4) (Sky Sport F1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_20_00.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/2289038972
+  - [Sport Invernali & Motori] 21:30 Ciclismo Pogi is back (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_21_30.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/2555960713
+  - [Sport Invernali & Motori] 22:30 Sci alpino Franzoni il signore della Streif (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_22_30.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/2555960713
+  - [Altri Sport Live] 16:00 Atletica il 2026 dell’Atletica leggera (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_16_00.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/3192996672
+  - [Altri Sport Live] 21:00 Atletica Larissa una stagione da incorniciare (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_21_00.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/2555960713
+  - [Altri Sport Live] 21:15 Atletica Gimbo il campione di tutto (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_21_15.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/2555960713
+  - [Altri Sport Live] 21:45 Nuoto Nicolò Martinenghi oltre l’oro (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_21_45.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/2555960713
+  - [Altri Sport Live] 22:15 Nuoto Simona Quadarella la forza dell’acqua (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_22_15.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/2555960713
+  - [Altri Sport Live] 23:15 Tuffi Chiara Pellacani: un tuffo nella storia (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_23_15.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/3192996672
 --- ENDPOINT ---
-[FETCH] (+300 nuovi, 0 doppioni, totale=300, nextCursor=None) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
-[200] (+0 nuovi, 300 doppioni, totale=300, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
+[FETCH] (+299 nuovi, 0 doppioni, totale=299, nextCursor=None) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
+[200] (+0 nuovi, 299 doppioni, totale=299, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
 --- DOPPIONI RIMOSSI (primi 50) ---
-[200] SKY Cinema Action -> https://geil.to/live/play/2242741766
+[200] SKY Cinema Action -> https://geil.to/live/play/1144128726
 [200] Sky Sport Calcio -> https://geil.to/live/play/449990998
-[200] Cartoonito -> https://geil.to/live/play/2178717282
-[200] Sky Sport 24 -> https://geil.to/live/play/3445562519
-[200] SKY Cinema Comedy -> https://geil.to/live/play/3131104474
-[200] SKY Atlantic -> https://geil.to/live/play/1482866609
-[200] SKY Uno -> https://geil.to/live/play/322024849
-[200] Canale 5 -> https://geil.to/live/play/1101559666
-[200] Sky Sport Arena -> https://geil.to/live/play/2555960713
-[200] Sky Sport Football -> https://geil.to/live/play/1989309231
-[200] 27 Twenty Seven -> https://geil.to/live/play/608774683
-[200] Sky Sport 24 -> https://geil.to/live/play/3493607131
-[200] SKY Arte -> https://geil.to/live/play/1902695925
-[200] Real Time -> https://geil.to/live/play/2251241999
-[200] SKY Cinema Due -> https://geil.to/live/play/1228534500
-[200] SKY Cinema Suspense -> https://geil.to/live/play/3060043751
 [200] Sky Sport Uno -> https://geil.to/live/play/3192996672
-[200] SKY Cinema Collection -> https://geil.to/live/play/3525837057
-[200] SKY Primafila 1 -> https://geil.to/live/play/1492183364
-[200] SKY Cinema Uno +24 -> https://geil.to/live/play/1699876530
-[200] SKY Primafila 3 -> https://geil.to/live/play/573618724
+[200] SKY Cinema Comedy -> https://geil.to/live/play/3131104474
+[200] Sky Sport Arena -> https://geil.to/live/play/2555960713
+[200] SKY Cinema Suspense -> https://geil.to/live/play/3060043751
+[200] Sky Sport 24 -> https://geil.to/live/play/3445562519
+[200] SKY Cinema Due -> https://geil.to/live/play/2330574729
+[200] Rai 1 -> https://geil.to/live/play/1225653759
+[200] Sky Sport 24 -> https://geil.to/live/play/3493607131
+[200] SKY Cinema Uno -> https://geil.to/live/play/1759625738
+[200] Canale 5 -> https://geil.to/live/play/1101559666
+[200] SKY Atlantic -> https://geil.to/live/play/1482866609
 [200] SKY Cinema Family -> https://geil.to/live/play/3216516117
-[200] SKY Cinema Romance -> https://geil.to/live/play/1281264885
-[200] SKY Primafila 4 -> https://geil.to/live/play/2416993844
 [200] Sky Sport F1 -> https://geil.to/live/play/2289038972
-[200] SKY Primafila 6 -> https://geil.to/live/play/3251217290
-[200] SKY Primafila 10 -> https://geil.to/live/play/2268489342
-[200] SKY Primafila 9 -> https://geil.to/live/play/1753260677
-[200] History -> https://geil.to/live/play/2134724757
-[200] Discovery -> https://geil.to/live/play/1574591400
+[200] Rai 3 -> https://geil.to/live/play/869117599
+[200] SKY Cinema Collection -> https://geil.to/live/play/3525837057
+[200] SKY Cinema Uno +24 -> https://geil.to/live/play/1699876530
+[200] SKY Cinema Romance -> https://geil.to/live/play/1281264885
+[200] Eurosport 1 -> https://geil.to/live/play/3448075317
+[200] Discovery -> https://geil.to/live/play/626836488
+[200] SKY Primafila 1 -> https://geil.to/live/play/1492183364
+[200] Rai 2 -> https://geil.to/live/play/246253359
+[200] Dmax -> https://geil.to/live/play/3803638765
+[200] SKY Super Tennis -> https://geil.to/live/play/558282118
+[200] SKY Uno -> https://geil.to/live/play/322024849
+[200] SKY Arte -> https://geil.to/live/play/1902695925
+[200] Sky Sport Football -> https://geil.to/live/play/1989309231
 [200] Cartoon Network -> https://geil.to/live/play/1289777017
-[200] SKY Primafila 7 -> https://geil.to/live/play/3618643172
-[200] 12 Tv Parma -> https://geil.to/live/play/631792369
+[200] SKY Primafila 3 -> https://geil.to/live/play/573618724
+[200] Sky Sport Tennis -> https://geil.to/live/play/78546677
+[200] SKY Primafila 2 -> https://geil.to/live/play/525374356
+[200] Eurosport 2 -> https://geil.to/live/play/2317684453
+[200] SKY Primafila 4 -> https://geil.to/live/play/2416993844
+[200] SKY Primafila 9 -> https://geil.to/live/play/1753260677
+[200] Sky Sport NBA -> https://geil.to/live/play/326825326
+[200] 27 Twenty Seven -> https://geil.to/live/play/608774683
+[200] DAZN 3 -> https://geil.to/live/play/684360605
 [200] SKY Tg 24 -> https://geil.to/live/play/318057128
-[200] 111 -> https://geil.to/live/play/1600139819
-[200] 51 Cusano -> https://geil.to/live/play/4124613557
-[200] Canale 21 Extra -> https://geil.to/live/play/2454558136
-[200] Sport -> https://geil.to/live/play/830949486
-[200] Premium Crime -> https://geil.to/live/play/444768053
+[200] SKY Investigation -> https://geil.to/live/play/1968640789
 [200] Cine 34 Mediaset -> https://geil.to/live/play/1768670187
-[200] RAI News 24 -> https://geil.to/live/play/2239645272
-[200] Canale 2 Altamura -> https://geil.to/live/play/1251695137
-[200] RAI Movie -> https://geil.to/live/play/1925964148
-[200] Crime + Inv -> https://geil.to/live/play/1968339149
-[200] Mediaset -> https://geil.to/live/play/3538009430
-[200] Caccia E Pesca -> https://geil.to/live/play/3639213638
-[200] Mediaset 20 -> https://geil.to/live/play/3134481201
-[200] Mediaset Extra -> https://geil.to/live/play/3752182478
-[200] Cafe Tv 24 -> https://geil.to/live/play/4268413992
-[200] Caccia -> https://geil.to/live/play/1692155417
+[200] Sky Sport Golf -> https://geil.to/live/play/2717740015
+[200] Prima -> https://geil.to/live/play/91764224
+[200] Alice -> https://geil.to/live/play/3312954721
+[200] RAI -> https://geil.to/live/play/3582607806
+[200] SKY Primafila 6 -> https://geil.to/live/play/3939513684
+[200] Sky Sport MotoGP -> https://geil.to/live/play/2090703806
+[200] Pesca E Caccia -> https://geil.to/live/play/3124512993
+[200] SKY Primafila Premiere 02 -> https://geil.to/live/play/991484828
+[200] Italia 1 -> https://geil.to/live/play/663536394

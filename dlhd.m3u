@@ -1,18 +1,6 @@
 #EXTM3U url-tvg="https://www.open-epg.com/files/italy.xml.gz"
-#EXTINF:-1 tvg-id="dlhd-live-760" tvg-name="[IT] 02:02 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) [V1]" tvg-logo="https://i.imgur.com/bCVpVKE.png" group-title="Eventi Live IT",[IT] 02:02 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) [V1]
+#EXTINF:-1 tvg-id="dlhd-live-760" tvg-name="[IT] 09:13 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) [V1]" tvg-logo="https://i.imgur.com/bCVpVKE.png" group-title="Eventi Live IT",[IT] 09:13 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) [V1]
 https://dlstreams.pk/stream/stream-760.php
-#EXTINF:-1 tvg-id="RaiSport.it" tvg-name="[IT] 12:00 ⛸️ Figure Skating. Italian Championships Rho : Synchro 9 - Short program - 3rd round 🇮🇹 (RAI Sport 1 Italy - ID 882) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_synchro_9_vs_short_program_3rd_round.png" group-title="Eventi Live IT",[IT] 12:00 ⛸️ Figure Skating. Italian Championships Rho : Synchro 9 - Short program - 3rd round 🇮🇹 (RAI Sport 1 Italy - ID 882) [V1]
-https://dlstreams.pk/stream/stream-882.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 13:30 🚴 X2O Bathrooms Trophy | Loenhout Women 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 13:30 🚴 X2O Bathrooms Trophy | Loenhout Women 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]
-https://dlstreams.pk/stream/stream-878.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 15:00 🚴 X2O Bathrooms Trophy | Loenhout Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 15:00 🚴 X2O Bathrooms Trophy | Loenhout Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]
-https://dlstreams.pk/stream/stream-878.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 17:30 ⛷️ Slalom | Madonna di Campiglio 🇮🇹 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 17:30 ⛷️ Slalom | Madonna di Campiglio 🇮🇹 (EuroSport 1 Italy - ID 878) [V1]
-https://dlstreams.pk/stream/stream-878.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 20:30 ⛷️ Slalom | Madonna di Campiglio 🇮🇹 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 20:30 ⛷️ Slalom | Madonna di Campiglio 🇮🇹 (EuroSport 1 Italy - ID 878) [V1]
-https://dlstreams.pk/stream/stream-878.php
-#EXTINF:-1 tvg-id="dlhd-live-1218" tvg-name="[IT] 20:30 🏀 Euroleague : Olimpia Milano 🇮🇹 vs Paris 🇫🇷 (Event SD Stream - ID 1218) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_olimpia_milano_vs_paris.png" group-title="Eventi Live IT",[IT] 20:30 🏀 Euroleague : Olimpia Milano 🇮🇹 vs Paris 🇫🇷 (Event SD Stream - ID 1218) [V1]
-https://dlstreams.pk/stream/stream-1218.php
 #EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V1
 https://dlstreams.pk/stream/stream-857.php
 #EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V2
