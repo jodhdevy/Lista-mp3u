@@ -1,8 +1,8 @@
-ORA SCANSIONE (IT): 2026-12-24 12:46 (Filtro: solo oggi 2026-12-24)
+ORA SCANSIONE (IT): 2026-12-24 20:00 (Filtro: solo oggi 2026-12-24)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
 EVENTI LIVE ITALIANI: 1
-  - [ID 760] 09:13 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) | Data: 2026-12-24 [LOGO: NO]
+  - [ID 760] 18:23 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) | Data: 2026-12-24 [LOGO: NO]
 EVENTI SCARTATI PER DATA DIVERSA: 4
   * [ID 850] UEFA Nations League : Italy vs Germany (RAI 1 IT) -> Data: 2025-03-20
   * [ID 462] NBA : Milwaukee Bucks vs Los Angeles Lakers (Sky Sport Arena IT) -> Data: 2025-03-20
@@ -50,4 +50,4 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 574] Sky Sports Golf Italy
 * [ID 881] Sky UNO Italy
 CANALI LIVE TEMPORANEI (non 24/7): 1
-* [ID 760] Sky Cinema Christmas [LIVE: 09:13 🦌⛄ Best Christmas Movies & TV Specials] [TEMP]
+* [ID 760] Sky Cinema Christmas [LIVE: 18:23 🦌⛄ Best Christmas Movies & TV Specials] [TEMP]
