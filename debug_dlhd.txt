@@ -1,8 +1,8 @@
-ORA SCANSIONE (IT): 2026-12-25 15:57 (Filtro: solo oggi 2026-12-25)
+ORA SCANSIONE (IT): 2026-12-25 21:42 (Filtro: solo oggi 2026-12-25)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
 EVENTI LIVE ITALIANI: 11
-  - [ID 760] 09:41 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) | Data: 2026-12-25 [LOGO: NO]
+  - [ID 760] 20:16 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) | Data: 2026-12-25 [LOGO: NO]
   - [ID 461] 18:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs New York Knicks 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-25 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_san_antonio_spurs_vs_new_york_knicks.png]
   - [ID 461] 20:30 🏀 NBA : Miami Heat 🇺🇸 vs Boston Celtics 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-25 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_miami_heat_vs_boston_celtics.png]
   - [ID 461] 23:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Los Angeles Lakers 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-25 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_philadelphia_76ers_vs_los_angeles_lakers.png]
@@ -60,4 +60,4 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 574] Sky Sports Golf Italy
 * [ID 881] Sky UNO Italy
 CANALI LIVE TEMPORANEI (non 24/7): 1
-* [ID 760] Sky Cinema Christmas [LIVE: 09:41 🦌⛄ Best Christmas Movies & TV Specials] [TEMP]
+* [ID 760] Sky Cinema Christmas [LIVE: 20:16 🦌⛄ Best Christmas Movies & TV Specials] [TEMP]
