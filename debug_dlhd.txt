@@ -1,13 +1,24 @@
-ORA SCANSIONE (IT): 2026-12-25 00:39 (Filtro: solo oggi 2026-12-25)
+ORA SCANSIONE (IT): 2026-12-25 07:32 (Filtro: solo oggi 2026-12-25)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 0
+EVENTI LIVE ITALIANI: 11
+  - [ID 760] 01:22 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas - ID 760) | Data: 2026-12-25 [LOGO: NO]
+  - [ID 461] 18:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs New York Knicks 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-25 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_san_antonio_spurs_vs_new_york_knicks.png]
+  - [ID 461] 20:30 🏀 NBA : Miami Heat 🇺🇸 vs Boston Celtics 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-25 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_miami_heat_vs_boston_celtics.png]
+  - [ID 461] 23:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Los Angeles Lakers 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-25 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_philadelphia_76ers_vs_los_angeles_lakers.png]
+  - [ID 461] 02:00 🏀 NBA : Oklahoma City Thunder 🇺🇸 vs Minnesota Timberwolves 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-25 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_oklahoma_city_thunder_vs_minnesota_timberwolves.png]
+  - [ID 875] 18:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs New York Knicks 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-25 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_san_antonio_spurs_vs_new_york_knicks.png]
+  - [ID 875] 20:30 🏀 NBA : Miami Heat 🇺🇸 vs Boston Celtics 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-25 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_miami_heat_vs_boston_celtics.png]
+  - [ID 875] 23:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Los Angeles Lakers 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-25 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_philadelphia_76ers_vs_los_angeles_lakers.png]
+  - [ID 875] 02:00 🏀 NBA : Oklahoma City Thunder 🇺🇸 vs Minnesota Timberwolves 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-25 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_oklahoma_city_thunder_vs_minnesota_timberwolves.png]
+  - [ID 878] 13:30 🚴 Attic Telenet Superprestige Women 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-25 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 15:00 🚴 Attic Telenet Superprestige Men 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-25 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
 EVENTI SCARTATI PER DATA DIVERSA: 5
   * [ID 850] UEFA Nations League : Italy vs Germany (RAI 1 IT) -> Data: 2025-03-20
   * [ID 462] NBA : Milwaukee Bucks vs Los Angeles Lakers (Sky Sport Arena IT) -> Data: 2025-03-20
   * [ID 877] Champions League : Perugia Umbria Volley vs. VV Monza (Zona DAZN IT) -> Data: 2025-03-20
   * [ID 460] Champions League : Perugia Umbria Volley vs. VV Monza (Sky Sport Max IT) -> Data: 2025-03-20
-  * [ID 760] 00:37 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas) -> Data: 2026-12-24
+  * [ID 760] 01:22 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas) -> Data: 2026-12-24
 LINK IN Vavoo Partite Live (da sport.m3u): 0
 CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 857] 20 Mediaset Italy
@@ -49,3 +60,5 @@ CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 461] Sky Sport UNO Italy
 * [ID 574] Sky Sports Golf Italy
 * [ID 881] Sky UNO Italy
+CANALI LIVE TEMPORANEI (non 24/7): 1
+* [ID 760] Sky Cinema Christmas [LIVE: 01:22 🦌⛄ Best Christmas Movies & TV Specials] [TEMP]
