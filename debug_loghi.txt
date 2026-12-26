@@ -1,15 +1,18 @@
-AGGIORNAMENTO LOGHI + EPG (SOLO dlhd.m3u, italia.m3u, sport.m3u): 2026-12-25 20:44:15 UTC
+AGGIORNAMENTO LOGHI + EPG (SOLO dlhd.m3u, italia.m3u, sport.m3u): 2026-12-26 01:27:14 UTC
 EPG OPEN-EPG: 350 canali | DATABASE LOGHI: 32556 voci (tv-logos: 0, Open-EPG: 350)
-URL VERIFICATI: 286 (validi: 274, rotti: 12)
+URL VERIFICATI: 279 (validi: 257, rotti: 22)
 
 === RIEPILOGO PER FILE ===
-dlhd.m3u: loghi 167/167 (+83 aggiornati, 0 mancanti) | EPG tvg-id 166/167
-italia.m3u: loghi 417/482 (+340 aggiornati, 65 mancanti) | EPG tvg-id 238/482
+dlhd.m3u: loghi 181/181 (+85 aggiornati, 0 mancanti) | EPG tvg-id 180/181
+italia.m3u: loghi 394/456 (+337 aggiornati, 62 mancanti) | EPG tvg-id 218/456
 sport.m3u: loghi 1/1 (+1 aggiornati, 0 mancanti) | EPG tvg-id 0/1
 
 === LOGHI SOSTITUITI/RIMOSSI (30) ===
 [dlhd.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png -> NUOVO: https://i.imgur.com/olQJgm7.png
 [dlhd.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png -> NUOVO: https://i.imgur.com/olQJgm7.png
+[dlhd.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png -> NUOVO: https://i.imgur.com/olQJgm7.png
+[dlhd.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png -> NUOVO: https://i.imgur.com/olQJgm7.png
+[dlhd.m3u] VECCHIO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_england_vs_simulcast.png -> NUOVO: https://images.open-epg.com/7515537.png
 [dlhd.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/20-mediaset-it.png -> NUOVO: https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png
 [dlhd.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/20-mediaset-it.png -> NUOVO: https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png
 [dlhd.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/20-mediaset-it.png -> NUOVO: https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png
@@ -26,82 +29,76 @@ sport.m3u: loghi 1/1 (+1 aggiornati, 0 mancanti) | EPG tvg-id 0/1
 [dlhd.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png -> NUOVO: https://images.open-epg.com/25609196.png
 [dlhd.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png -> NUOVO: https://images.open-epg.com/25609196.png
 [dlhd.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png -> NUOVO: https://images.open-epg.com/25609196.png
-[italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png -> NUOVO: https://images.open-epg.com/25609084.png
-[italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/canale-5-it.png -> NUOVO: https://images.open-epg.com/25609371.png
 [italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/20-mediaset-it.png -> NUOVO: https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png
-[italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png -> NUOVO: https://i.imgur.com/olQJgm7.png
-[italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png -> NUOVO: https://images.open-epg.com/25609196.png
-[italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rete-4-it.png -> NUOVO: https://images.open-epg.com/25609277.png
+[italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/canale-5-it.png -> NUOVO: https://images.open-epg.com/25609371.png
 [italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png -> NUOVO: https://images.open-epg.com/25609108.png
 [italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/dazn-1-it.png -> NUOVO: https://images.open-epg.com/25609119.png
-[italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/canale-5-it.png -> NUOVO: https://images.open-epg.com/25609371.png
 [italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rete-4-it.png -> NUOVO: https://images.open-epg.com/25609277.png
+[italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png -> NUOVO: https://images.open-epg.com/25609196.png
 [italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png -> NUOVO: https://i.imgur.com/olQJgm7.png
+[italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/canale-5-it.png -> NUOVO: https://images.open-epg.com/25609371.png
 [italia.m3u] VECCHIO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png -> NUOVO: https://images.open-epg.com/25609196.png
 
-=== CANALI ANCORA SENZA LOGO (65) ===
-[italia.m3u] 111 | key='111' | epg='NESSUNO' | https://geil.to/live/play/1600139819
+=== CANALI ANCORA SENZA LOGO (62) ===
+[italia.m3u] Discovery | key='discovery' | epg='DiscoveryPlus1.it' | https://geil.to/live/play/1574591400
 [italia.m3u] 70-80.it | key='7080' | epg='NESSUNO' | https://geil.to/live/play/3701871205
-[italia.m3u] 51 Cusano | key='51cusano' | epg='NESSUNO' | https://geil.to/live/play/4124613557
-[italia.m3u] 51 Radio | key='51radio' | epg='NESSUNO' | https://geil.to/live/play/4216245552
 [italia.m3u] Baby | key='baby' | epg='NESSUNO' | https://geil.to/live/play/2265727942
-[italia.m3u] Alma | key='alma' | epg='NESSUNO' | https://geil.to/live/play/2616675128
-[italia.m3u] Discovery | key='discovery' | epg='DiscoveryPlus1.it' | https://geil.to/live/play/626836488
-[italia.m3u] Iunior | key='iunior' | epg='NESSUNO' | https://geil.to/live/play/803540254
-[italia.m3u] Icaro | key='icaro' | epg='NESSUNO' | https://geil.to/live/play/2392139008
-[italia.m3u] Fano | key='fano' | epg='NESSUNO' | https://geil.to/live/play/1798700028
-[italia.m3u] Italia 3 | key='italia3' | epg='NESSUNO' | https://geil.to/live/play/1200985239
-[italia.m3u] Italia 2 News | key='italia2news' | epg='NESSUNO' | https://geil.to/live/play/3924446857
+[italia.m3u] Tv Qui | key='tvqui' | epg='NESSUNO' | https://geil.to/live/play/2202937518
+[italia.m3u] Lazio Tv 13 | key='laziotv13' | epg='NESSUNO' | https://geil.to/live/play/566527512
+[italia.m3u] 51 Cusano | key='51cusano' | epg='NESSUNO' | https://geil.to/live/play/4124613557
 [italia.m3u] Deejay | key='deejay' | epg='NESSUNO' | https://geil.to/live/play/3802167244
-[italia.m3u] Globus Television | key='globustelevision' | epg='NESSUNO' | https://geil.to/live/play/2116902817
-[italia.m3u] Milan | key='milan' | epg='NESSUNO' | https://geil.to/live/play/3657217948
+[italia.m3u] 51 Radio | key='51radio' | epg='NESSUNO' | https://geil.to/live/play/4216245552
 [italia.m3u] Company | key='company' | epg='NESSUNO' | https://geil.to/live/play/1225484664
-[italia.m3u] Equ | key='equ' | epg='NESSUNO' | https://geil.to/live/play/2818586668
+[italia.m3u] Alma | key='alma' | epg='NESSUNO' | https://geil.to/live/play/4131113723
+[italia.m3u] Icaro | key='icaro' | epg='NESSUNO' | https://geil.to/live/play/2392139008
 [italia.m3u] Super Tv Brescia | key='supertvbrescia' | epg='NESSUNO' | https://geil.to/live/play/58542785
 [italia.m3u] Onda | key='onda' | epg='NESSUNO' | https://geil.to/live/play/1641481816
 [italia.m3u] Senato | key='senato' | epg='NESSUNO' | https://geil.to/live/play/2895549551
+[italia.m3u] Equ | key='equ' | epg='NESSUNO' | https://geil.to/live/play/2818586668
+[italia.m3u] Italia 3 | key='italia3' | epg='NESSUNO' | https://geil.to/live/play/1200985239
 [italia.m3u] Bellla & Monella | key='belllamonella' | epg='NESSUNO' | https://geil.to/live/play/161144675
-[italia.m3u] Arabi | key='arabi' | epg='NESSUNO' | https://geil.to/live/play/2543257598
-[italia.m3u] La Nuova | key='lanuova' | epg='NESSUNO' | https://geil.to/live/play/3894526183
-[italia.m3u] Lazio Tv 13 | key='laziotv13' | epg='NESSUNO' | https://geil.to/live/play/566527512
-[italia.m3u] Nautical | key='nautical' | epg='NESSUNO' | https://geil.to/live/play/4198788770
-[italia.m3u] La C | key='lac' | epg='NESSUNO' | https://geil.to/live/play/660106690
-[italia.m3u] Cg | key='cg' | epg='NESSUNO' | https://geil.to/live/play/3966646125
-[italia.m3u] Arte Network | key='artenetwork' | epg='NESSUNO' | https://geil.to/live/play/430570853
-[italia.m3u] Love Fm | key='lovefm' | epg='NESSUNO' | https://geil.to/live/play/3344963942
-[italia.m3u] Cg Grandi Film | key='cggrandifilm' | epg='NESSUNO' | https://geil.to/live/play/1754858967
-[italia.m3u] Stereo 5 | key='stereo5' | epg='NESSUNO' | https://geil.to/live/play/122008038
-[italia.m3u] Tv Qui (modena) | key='tvqui' | epg='NESSUNO' | https://geil.to/live/play/3845119578
-[italia.m3u] Umbria | key='umbria' | epg='NESSUNO' | https://geil.to/live/play/2230919796
 [italia.m3u] Canale 88 Madeinbo | key='canale88madeinbo' | epg='NESSUNO' | https://geil.to/live/play/888430169
-[italia.m3u] Arancia | key='arancia' | epg='NESSUNO' | https://geil.to/live/play/1792428355
-[italia.m3u] Bella Radio | key='bellaradio' | epg='NESSUNO' | https://geil.to/live/play/1585005860
-[italia.m3u] Canale 21 Lazio | key='canale21lazio' | epg='NESSUNO' | https://geil.to/live/play/4028475481
-[italia.m3u] Orler | key='orler' | epg='NESSUNO' | https://geil.to/live/play/3559987993
-[italia.m3u] Star Life | key='starlife' | epg='NESSUNO' | https://geil.to/live/play/3946128844
+[italia.m3u] Cg Grandi Film | key='cggrandifilm' | epg='NESSUNO' | https://geil.to/live/play/1754858967
+[italia.m3u] Iunior | key='iunior' | epg='NESSUNO' | https://geil.to/live/play/803540254
+[italia.m3u] Cg | key='cg' | epg='NESSUNO' | https://geil.to/live/play/3966646125
+[italia.m3u] Stereo 5 | key='stereo5' | epg='NESSUNO' | https://geil.to/live/play/122008038
+[italia.m3u] Arabi | key='arabi' | epg='NESSUNO' | https://geil.to/live/play/2543257598
+[italia.m3u] Italia 2 News | key='italia2news' | epg='NESSUNO' | https://geil.to/live/play/3924446857
 [italia.m3u] Cremona 1 | key='cremona1' | epg='NESSUNO' | https://geil.to/live/play/4137427510
-[italia.m3u] Reggio | key='reggio' | epg='NESSUNO' | https://geil.to/live/play/2165549789
+[italia.m3u] Canale 21 Lazio | key='canale21lazio' | epg='NESSUNO' | https://geil.to/live/play/4028475481
+[italia.m3u] Arancia | key='arancia' | epg='NESSUNO' | https://geil.to/live/play/1792428355
+[italia.m3u] Fano | key='fano' | epg='NESSUNO' | https://geil.to/live/play/1798700028
+[italia.m3u] La C | key='lac' | epg='NESSUNO' | https://geil.to/live/play/660106690
+[italia.m3u] La Nuova | key='lanuova' | epg='NESSUNO' | https://geil.to/live/play/3894526183
+[italia.m3u] Grande Fratello | key='grandefratello' | epg='NESSUNO' | https://geil.to/live/play/1300189057
+[italia.m3u] Umbria | key='umbria' | epg='NESSUNO' | https://geil.to/live/play/2230919796
+[italia.m3u] Nautical | key='nautical' | epg='NESSUNO' | https://geil.to/live/play/4198788770
 [italia.m3u] Super Tv Aristanis | key='supertvaristanis' | epg='NESSUNO' | https://geil.to/live/play/11653719
+[italia.m3u] Milan | key='milan' | epg='NESSUNO' | https://geil.to/live/play/3657217948
+[italia.m3u] Globus Television | key='globustelevision' | epg='NESSUNO' | https://geil.to/live/play/2116902817
+[italia.m3u] Star Life | key='starlife' | epg='NESSUNO' | https://geil.to/live/play/3946128844
+[italia.m3u] Reggio | key='reggio' | epg='NESSUNO' | https://geil.to/live/play/2165549789
 [italia.m3u] Rttr | key='rttr' | epg='NESSUNO' | https://geil.to/live/play/1791879692
-[italia.m3u] Telespazio | key='telespazio' | epg='NESSUNO' | https://geil.to/live/play/386765643
+[italia.m3u] Bella Radio | key='bellaradio' | epg='NESSUNO' | https://geil.to/live/play/1585005860
+[italia.m3u] Orler | key='orler' | epg='NESSUNO' | https://geil.to/live/play/3559987993
 [italia.m3u] Vco Azzurra | key='vcoazzurra' | epg='NESSUNO' | https://geil.to/live/play/2070070755
 [italia.m3u] Rttr | key='rttr' | epg='NESSUNO' | https://geil.to/live/play/3799362189
-[italia.m3u] Rete Sole | key='retesole' | epg='NESSUNO' | https://geil.to/live/play/3692927513
-[italia.m3u] Byoblu | key='byoblu' | epg='NESSUNO' | https://geil.to/live/play/3607765638
-[italia.m3u] Bianconera Juventus | key='bianconerajuventus' | epg='NESSUNO' | https://geil.to/live/play/829225574
-[italia.m3u] Telecitta | key='telecitta' | epg='NESSUNO' | https://geil.to/live/play/2676235978
+[italia.m3u] Telespazio | key='telespazio' | epg='NESSUNO' | https://geil.to/live/play/386765643
 [italia.m3u] Rei | key='rei' | epg='NESSUNO' | https://geil.to/live/play/3075118500
+[italia.m3u] Byoblu | key='byoblu' | epg='NESSUNO' | https://geil.to/live/play/2826111812
+[italia.m3u] Rete Sole | key='retesole' | epg='NESSUNO' | https://geil.to/live/play/3692927513
+[italia.m3u] Love Fm | key='lovefm' | epg='NESSUNO' | https://geil.to/live/play/3344963942
+[italia.m3u] Ol3 Radio | key='ol3radio' | epg='NESSUNO' | https://geil.to/live/play/68102734
 [italia.m3u] Imas | key='imas' | epg='NESSUNO' | https://geil.to/live/play/2073068994
-[italia.m3u] Discovery | key='discovery' | epg='DiscoveryPlus1.it' | https://geil.to/live/play/1574591400
-[italia.m3u] Alma | key='alma' | epg='NESSUNO' | https://geil.to/live/play/4131113723
-[italia.m3u] Iunior | key='iunior' | epg='NESSUNO' | https://geil.to/live/play/4096393677
-[italia.m3u] Icaro | key='icaro' | epg='NESSUNO' | https://geil.to/live/play/2488017405
+[italia.m3u] Discovery | key='discovery' | epg='DiscoveryPlus1.it' | https://geil.to/live/play/626836488
+[italia.m3u] Alma | key='alma' | epg='NESSUNO' | https://geil.to/live/play/2616675128
 [italia.m3u] Deejay | key='deejay' | epg='NESSUNO' | https://geil.to/live/play/963607327
+[italia.m3u] Super Tv Brescia | key='supertvbrescia' | epg='NESSUNO' | https://geil.to/live/play/2061826034
 [italia.m3u] Company | key='company' | epg='NESSUNO' | https://geil.to/live/play/1322483308
 [italia.m3u] Senato | key='senato' | epg='NESSUNO' | https://geil.to/live/play/2002360508
-[italia.m3u] Tv Qui | key='tvqui' | epg='NESSUNO' | https://geil.to/live/play/2202937518
-[italia.m3u] Super Tv Brescia | key='supertvbrescia' | epg='NESSUNO' | https://geil.to/live/play/2061826034
+[italia.m3u] Icaro | key='icaro' | epg='NESSUNO' | https://geil.to/live/play/2488017405
+[italia.m3u] Tv Qui (modena) | key='tvqui' | epg='NESSUNO' | https://geil.to/live/play/3845119578
+[italia.m3u] Iunior | key='iunior' | epg='NESSUNO' | https://geil.to/live/play/4096393677
+[italia.m3u] Onda | key='onda' | epg='NESSUNO' | https://geil.to/live/play/203130779
 [italia.m3u] Stereo 5 | key='stereo5' | epg='NESSUNO' | https://geil.to/live/play/88205050
 [italia.m3u] Umbria | key='umbria' | epg='NESSUNO' | https://geil.to/live/play/1597386407
-[italia.m3u] Onda | key='onda' | epg='NESSUNO' | https://geil.to/live/play/203130779
-[italia.m3u] Orler | key='orler' | epg='NESSUNO' | https://geil.to/live/play/3471319012
