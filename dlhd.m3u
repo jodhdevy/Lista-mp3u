@@ -1,17 +1,9 @@
 #EXTM3U url-tvg="https://www.open-epg.com/files/italy.xml.gz"
-#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] 02:00 🏀 NBA : Oklahoma City Thunder 🇺🇸 vs Minnesota Timberwolves 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_oklahoma_city_thunder_vs_minnesota_timberwolves.png" group-title="Eventi Live IT",[IT] 02:00 🏀 NBA : Oklahoma City Thunder 🇺🇸 vs Minnesota Timberwolves 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]
-https://dlstreams.pk/stream/stream-875.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 02:00 🏀 NBA : Oklahoma City Thunder 🇺🇸 vs Minnesota Timberwolves 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_oklahoma_city_thunder_vs_minnesota_timberwolves.png" group-title="Eventi Live IT",[IT] 02:00 🏀 NBA : Oklahoma City Thunder 🇺🇸 vs Minnesota Timberwolves 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]
-https://dlstreams.pk/stream/stream-461.php
 #EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 13:30 ⚽ England - Premier League : Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Leeds United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_aston_villa_vs_leeds_united.png" group-title="Eventi Live IT",[IT] 13:30 ⚽ England - Premier League : Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Leeds United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]
 https://dlstreams.pk/stream/stream-870.php
 #EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 13:30 ⚽ England - Premier League : Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Leeds United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_aston_villa_vs_leeds_united.png" group-title="Eventi Live IT",[IT] 13:30 ⚽ England - Premier League : Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Leeds United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]
 https://dlstreams.pk/stream/stream-461.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 13:30 🚴 Attic Telenet Superprestige Women 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 13:30 🚴 Attic Telenet Superprestige Women 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]
-https://dlstreams.pk/stream/stream-878.php
 #EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 13:30 🚴 UCI Cyclo-Cross World Cup | Gavere Women 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 13:30 🚴 UCI Cyclo-Cross World Cup | Gavere Women 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]
-https://dlstreams.pk/stream/stream-878.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 15:00 🚴 Attic Telenet Superprestige Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 15:00 🚴 Attic Telenet Superprestige Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]
 https://dlstreams.pk/stream/stream-878.php
 #EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 15:00 🚴 UCI Cyclo-Cross World Cup | Gavere Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 15:00 🚴 UCI Cyclo-Cross World Cup | Gavere Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]
 https://dlstreams.pk/stream/stream-878.php
@@ -21,7 +13,7 @@ https://dlstreams.pk/stream/stream-873.php
 https://dlstreams.pk/stream/stream-871.php
 #EXTINF:-1 tvg-id="SkySport252.it" tvg-name="[IT] 16:00 ⚽ England - Premier League : Ipswich Town 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Brentford 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 252 IT - ID 872) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_ipswich_town_vs_brentford.png" group-title="Eventi Live IT",[IT] 16:00 ⚽ England - Premier League : Ipswich Town 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Brentford 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 252 IT - ID 872) [V1]
 https://dlstreams.pk/stream/stream-872.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 16:00 ⚽ England - Premier League : Simulcast 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]" tvg-logo="https://images.open-epg.com/7515537.png" group-title="Eventi Live IT",[IT] 16:00 ⚽ England - Premier League : Simulcast 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]
+#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 16:00 ⚽ England - Premier League : Simulcast 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_england_vs_simulcast.png" group-title="Eventi Live IT",[IT] 16:00 ⚽ England - Premier League : Simulcast 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]
 https://dlstreams.pk/stream/stream-461.php
 #EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 16:00 ⚽ England - Premier League : Tottenham Hotspur 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs AFC Bournemouth 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_tottenham_hotspur_vs_afc_bournemouth.png" group-title="Eventi Live IT",[IT] 16:00 ⚽ England - Premier League : Tottenham Hotspur 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs AFC Bournemouth 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]
 https://dlstreams.pk/stream/stream-870.php
@@ -31,24 +23,12 @@ https://dlstreams.pk/stream/stream-850.php
 https://dlstreams.pk/stream/stream-882.php
 #EXTINF:-1 tvg-id="dlhd-live-77" tvg-name="[IT] 17:15 ⚽ Italy - Serie B : Avellino 🇮🇹 vs Juve Stabia 🇮🇹 (DAZN Italia - ID 77) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_avellino_vs_juve_stabia.png" group-title="Eventi Live IT",[IT] 17:15 ⚽ Italy - Serie B : Avellino 🇮🇹 vs Juve Stabia 🇮🇹 (DAZN Italia - ID 77) [V1]
 https://dlstreams.pk/stream/stream-77.php
-#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] 18:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs New York Knicks 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_san_antonio_spurs_vs_new_york_knicks.png" group-title="Eventi Live IT",[IT] 18:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs New York Knicks 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]
-https://dlstreams.pk/stream/stream-875.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 18:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs New York Knicks 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_san_antonio_spurs_vs_new_york_knicks.png" group-title="Eventi Live IT",[IT] 18:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs New York Knicks 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]
-https://dlstreams.pk/stream/stream-461.php
 #EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 18:30 ⚽ England - Premier League : Hull City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Liverpool 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_hull_city_vs_liverpool.png" group-title="Eventi Live IT",[IT] 18:30 ⚽ England - Premier League : Hull City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Liverpool 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]
 https://dlstreams.pk/stream/stream-870.php
 #EXTINF:-1 tvg-id="RaiSport.it" tvg-name="[IT] 18:30 🏐 Serie A1 : Lube Civitanova 🇮🇹 vs Verona 🇮🇹 (Rai Sport 1 IT - ID 882) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_volleyball_lube_civitanova_vs_verona.png" group-title="Eventi Live IT",[IT] 18:30 🏐 Serie A1 : Lube Civitanova 🇮🇹 vs Verona 🇮🇹 (Rai Sport 1 IT - ID 882) [V1]
 https://dlstreams.pk/stream/stream-882.php
-#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] 20:30 🏀 NBA : Miami Heat 🇺🇸 vs Boston Celtics 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_miami_heat_vs_boston_celtics.png" group-title="Eventi Live IT",[IT] 20:30 🏀 NBA : Miami Heat 🇺🇸 vs Boston Celtics 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]
-https://dlstreams.pk/stream/stream-875.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 20:30 🏀 NBA : Miami Heat 🇺🇸 vs Boston Celtics 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_miami_heat_vs_boston_celtics.png" group-title="Eventi Live IT",[IT] 20:30 🏀 NBA : Miami Heat 🇺🇸 vs Boston Celtics 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]
-https://dlstreams.pk/stream/stream-461.php
 #EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 21:00 ⚽ England - Premier League : Newcastle United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_newcastle_united_vs_manchester_city.png" group-title="Eventi Live IT",[IT] 21:00 ⚽ England - Premier League : Newcastle United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]
 https://dlstreams.pk/stream/stream-870.php
-#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] 23:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Los Angeles Lakers 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_philadelphia_76ers_vs_los_angeles_lakers.png" group-title="Eventi Live IT",[IT] 23:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Los Angeles Lakers 🇺🇸 (Sky Sport Basket IT - ID 875) [V1]
-https://dlstreams.pk/stream/stream-875.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 23:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Los Angeles Lakers 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_philadelphia_76ers_vs_los_angeles_lakers.png" group-title="Eventi Live IT",[IT] 23:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Los Angeles Lakers 🇺🇸 (Sky Sport Uno IT - ID 461) [V1]
-https://dlstreams.pk/stream/stream-461.php
 #EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V1
 https://dlstreams.pk/stream/stream-857.php
 #EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V2

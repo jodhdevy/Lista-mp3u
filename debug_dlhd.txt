@@ -1,21 +1,9 @@
-ORA SCANSIONE (IT): 2026-12-26 02:25 (Filtro: solo oggi 2026-12-26)
+ORA SCANSIONE (IT): 2026-12-26 08:33 (Filtro: solo oggi 2026-12-26)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 25
-  - [ID 461] 18:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs New York Knicks 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_san_antonio_spurs_vs_new_york_knicks.png]
-  - [ID 461] 20:30 🏀 NBA : Miami Heat 🇺🇸 vs Boston Celtics 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_miami_heat_vs_boston_celtics.png]
-  - [ID 461] 23:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Los Angeles Lakers 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_philadelphia_76ers_vs_los_angeles_lakers.png]
-  - [ID 461] 02:00 🏀 NBA : Oklahoma City Thunder 🇺🇸 vs Minnesota Timberwolves 🇺🇸 (Sky Sport Uno IT - ID 461) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_oklahoma_city_thunder_vs_minnesota_timberwolves.png]
+EVENTI LIVE ITALIANI: 15
   - [ID 461] 13:30 ⚽ England - Premier League : Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Leeds United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_aston_villa_vs_leeds_united.png]
   - [ID 461] 16:00 ⚽ England - Premier League : Simulcast 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_england_vs_simulcast.png]
-  - [ID 875] 18:00 🏀 NBA : San Antonio Spurs 🇺🇸 vs New York Knicks 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_san_antonio_spurs_vs_new_york_knicks.png]
-  - [ID 875] 20:30 🏀 NBA : Miami Heat 🇺🇸 vs Boston Celtics 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_miami_heat_vs_boston_celtics.png]
-  - [ID 875] 23:00 🏀 NBA : Philadelphia 76ers 🇺🇸 vs Los Angeles Lakers 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_philadelphia_76ers_vs_los_angeles_lakers.png]
-  - [ID 875] 02:00 🏀 NBA : Oklahoma City Thunder 🇺🇸 vs Minnesota Timberwolves 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_oklahoma_city_thunder_vs_minnesota_timberwolves.png]
-  - [ID 878] 13:30 🚴 Attic Telenet Superprestige Women 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 15:00 🚴 Attic Telenet Superprestige Men 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 13:30 🚴 UCI Cyclo-Cross World Cup | Gavere Women 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 15:00 🚴 UCI Cyclo-Cross World Cup | Gavere Men 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 870] 13:30 ⚽ England - Premier League : Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Leeds United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_aston_villa_vs_leeds_united.png]
   - [ID 870] 16:00 ⚽ England - Premier League : Tottenham Hotspur 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs AFC Bournemouth 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_tottenham_hotspur_vs_afc_bournemouth.png]
   - [ID 870] 18:30 ⚽ England - Premier League : Hull City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Liverpool 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_hull_city_vs_liverpool.png]
@@ -24,15 +12,16 @@ EVENTI LIVE ITALIANI: 25
   - [ID 871] 16:00 ⚽ England - Premier League : Fulham 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Brighton & Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 251 IT - ID 871) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fulham_vs_brighton_hove_albion.png]
   - [ID 872] 16:00 ⚽ England - Premier League : Ipswich Town 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Brentford 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 252 IT - ID 872) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_ipswich_town_vs_brentford.png]
   - [ID 77] 17:15 ⚽ Italy - Serie B : Avellino 🇮🇹 vs Juve Stabia 🇮🇹 (DAZN Italia - ID 77) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_avellino_vs_juve_stabia.png]
+  - [ID 878] 13:30 🚴 UCI Cyclo-Cross World Cup | Gavere Women 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 15:00 🚴 UCI Cyclo-Cross World Cup | Gavere Men 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 850] 16:00 🏐 Serie A1 Women : Macerata W 🇮🇹 vs San Giovanni W 🇮🇹 (RAI 1 IT - ID 850) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_volleyball_macerata_vs_san_giovanni.png]
   - [ID 882] 16:00 🏐 Serie A1 Women : Macerata W 🇮🇹 vs San Giovanni W 🇮🇹 (Rai Sport 1 IT - ID 882) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_volleyball_macerata_vs_san_giovanni.png]
   - [ID 882] 18:30 🏐 Serie A1 : Lube Civitanova 🇮🇹 vs Verona 🇮🇹 (Rai Sport 1 IT - ID 882) | Data: 2026-12-26 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_volleyball_lube_civitanova_vs_verona.png]
-EVENTI SCARTATI PER DATA DIVERSA: 5
+EVENTI SCARTATI PER DATA DIVERSA: 4
   * [ID 850] UEFA Nations League : Italy vs Germany (RAI 1 IT) -> Data: 2025-03-20
   * [ID 462] NBA : Milwaukee Bucks vs Los Angeles Lakers (Sky Sport Arena IT) -> Data: 2025-03-20
   * [ID 877] Champions League : Perugia Umbria Volley vs. VV Monza (Zona DAZN IT) -> Data: 2025-03-20
   * [ID 460] Champions League : Perugia Umbria Volley vs. VV Monza (Sky Sport Max IT) -> Data: 2025-03-20
-  * [ID 760] 00:16 🦌⛄ Best Christmas Movies & TV Specials (Sky Cinema Christmas) -> Data: 2026-12-25
 LINK IN Vavoo Partite Live (da sport.m3u): 0
 CANALI 24/7 RILEVATI: 899 (Lista Italia: 39)
 * [ID 857] 20 Mediaset Italy
