@@ -1,6 +1,6 @@
-ORA SCANSIONE (IT): 2026-12-27 00:47
-CANALI ITALIANI UNICI ESTRATTI: 435 | LOGHI IN DIZIONARIO: 34
-TOTALE GREZZO LETTO: 870 | DOPPIONI RIMOSSI: 435
+ORA SCANSIONE (IT): 2026-12-27 07:02
+CANALI ITALIANI UNICI ESTRATTI: 450 | LOGHI IN DIZIONARIO: 34
+TOTALE GREZZO LETTO: 900 | DOPPIONI RIMOSSI: 450
 EVENTI SPORTIVI RILEVATI OGGI: 0 | ABBINATI: 0 (backup aggiunti: 0, con logo: 0)
 --- FONTI PALINSESTO SPORT ---
 [OA SPORT] ERRORE parsing: tuple index out of range
@@ -15,59 +15,59 @@ EVENTI SPORTIVI RILEVATI OGGI: 0 | ABBINATI: 0 (backup aggiunti: 0, con logo: 0)
 --- ENDPOINT ---
 [FETCH] (+300 nuovi, 0 doppioni, totale=300, nextCursor=300) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
 [200] (+0 nuovi, 300 doppioni, totale=300, nextCursor=300) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy
-[CURSOR=300] (+135 nuovi, 0 doppioni, totale=435, nextCursor=None) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
-[200] (+0 nuovi, 135 doppioni, totale=435, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
+[CURSOR=300] (+150 nuovi, 0 doppioni, totale=450, nextCursor=None) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
+[200] (+0 nuovi, 150 doppioni, totale=450, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
 --- DOPPIONI RIMOSSI (primi 50) ---
-[200] SKY Cinema Action -> https://geil.to/live/play/3812796171
-[200] SKY Cinema Family -> https://geil.to/live/play/415795144
 [200] SKY Cinema Uno -> https://geil.to/live/play/1759625738
-[200] DAZN 1 -> https://geil.to/live/play/1376440573
+[200] Dmax -> https://geil.to/live/play/3008151733
+[200] SKY Cinema Action -> https://geil.to/live/play/3812796171
 [200] SKY Cinema Comedy -> https://geil.to/live/play/3131104474
-[200] Sky Sport Calcio -> https://geil.to/live/play/449990998
-[200] Sky Sport 24 -> https://geil.to/live/play/3445562519
 [200] SKY Cinema Collection -> https://geil.to/live/play/3525837057
-[200] SKY Cinema Due -> https://geil.to/live/play/1228534500
-[200] SKY Primafila 1 -> https://geil.to/live/play/1492183364
+[200] SKY Cinema Due -> https://geil.to/live/play/2330574729
+[200] SKY Arte -> https://geil.to/live/play/1806815496
 [200] SKY Atlantic -> https://geil.to/live/play/1421393119
 [200] Sky Sport Arena -> https://geil.to/live/play/2555960713
-[200] SKY Cinema Uno +24 -> https://geil.to/live/play/1699876530
-[200] Sky Sport Uno -> https://geil.to/live/play/3192996672
-[200] SKY Cinema Suspense -> https://geil.to/live/play/3060043751
-[200] SKY Uno -> https://geil.to/live/play/322024849
-[200] SKY Primafila 2 -> https://geil.to/live/play/525374356
-[200] Canale 5 -> https://geil.to/live/play/1534161807
-[200] SKY Primafila 3 -> https://geil.to/live/play/153693434
-[200] 20 Mediaset -> https://geil.to/live/play/1230338185
-[200] SKY Cinema Romance -> https://geil.to/live/play/1281264885
-[200] SKY Primafila 6 -> https://geil.to/live/play/3939513684
-[200] DAZN 4 -> https://geil.to/live/play/2599051149
-[200] DAZN 3 -> https://geil.to/live/play/684360605
-[200] SKY Primafila 4 -> https://geil.to/live/play/2416993844
-[200] SKY Primafila 10 -> https://geil.to/live/play/2268489342
-[200] Eurosport 1 -> https://geil.to/live/play/3481346857
-[200] Comedy Central -> https://geil.to/live/play/433893159
-[200] RAI 5 -> https://geil.to/live/play/3163380543
-[200] Sky Sport Max -> https://geil.to/live/play/2066326916
+[200] SKY Cinema Romance -> https://geil.to/live/play/2890008905
+[200] SKY Cinema Uno +24 -> https://geil.to/live/play/2236517134
 [200] 111 -> https://geil.to/live/play/1600139819
-[200] RAI -> https://geil.to/live/play/3582607806
-[200] Sky Sport Tennis -> https://geil.to/live/play/78546677
-[200] Rai 1 -> https://geil.to/live/play/1225653759
-[200] Mediaset Extra -> https://geil.to/live/play/477466531
-[200] SKY Primafila 7 -> https://geil.to/live/play/3618643172
-[200] Sky Sport MotoGP -> https://geil.to/live/play/2090703806
-[200] SKY Arte -> https://geil.to/live/play/1806815496
-[200] SKY Uno+ -> https://geil.to/live/play/2083332887
-[200] Sky Sport F1 -> https://geil.to/live/play/2289038972
-[200] Sky Sport -> https://geil.to/live/play/924661659
-[200] TV8 -> https://geil.to/live/play/2706291008
+[200] Top Crime -> https://geil.to/live/play/269503091
 [200] Sky Sport NBA -> https://geil.to/live/play/326825326
-[200] SKY Primafila 9 -> https://geil.to/live/play/1753260677
-[200] Sky Sport 24 -> https://geil.to/live/play/3493607131
-[200] SKY Primafila 5 -> https://geil.to/live/play/2909818756
-[200] SKY Primafila 8 -> https://geil.to/live/play/2130255339
-[200] Discovery Channel -> https://geil.to/live/play/3554841914
-[200] SKY Cinema Stories -> https://geil.to/live/play/2451443049
-[200] Sky Sport F1 -> https://geil.to/live/play/4246774056
+[200] Sky Sport MotoGP -> https://geil.to/live/play/2090703806
+[200] Sky Sport Calcio -> https://geil.to/live/play/449990998
+[200] SKY Uno -> https://geil.to/live/play/322024849
+[200] SKY Cinema Family -> https://geil.to/live/play/3216516117
+[200] Canale 5 -> https://geil.to/live/play/1534161807
+[200] SKY Cinema Suspense -> https://geil.to/live/play/3060043751
+[200] Discovery Channel -> https://geil.to/live/play/1955739367
+[200] 20 Mediaset -> https://geil.to/live/play/1230338185
+[200] DAZN 3 -> https://geil.to/live/play/684360605
+[200] DAZN 4 -> https://geil.to/live/play/2599051149
+[200] SKY Primafila 3 -> https://geil.to/live/play/573618724
+[200] Hgtv -> https://geil.to/live/play/2897782781
+[200] Canale 7 -> https://geil.to/live/play/996680722
+[200] Gambero Rosso -> https://geil.to/live/play/2373121667
+[200] Rai 1 -> https://geil.to/live/play/875922788
+[200] Alma -> https://geil.to/live/play/4131113723
+[200] Food Network -> https://geil.to/live/play/2767861049
+[200] Tgcom 24 -> https://geil.to/live/play/2418148449
+[200] Tv 2000 -> https://geil.to/live/play/1949044924
+[200] Caccia E Pesca -> https://geil.to/live/play/3639213638
+[200] Fm -> https://geil.to/live/play/651388134
+[200] Caccia -> https://geil.to/live/play/1692155417
+[200] Sky Sport -> https://geil.to/live/play/924661659
+[200] Video Novara -> https://geil.to/live/play/2791781421
+[200] Sky Sport F1 -> https://geil.to/live/play/2289038972
+[200] Cartoon Network -> https://geil.to/live/play/1289777017
+[200] Sky Sport Serie A -> https://geil.to/live/play/2077387085
+[200] SKY Cinema Drama -> https://geil.to/live/play/1235530177
+[200] Rai 2 -> https://geil.to/live/play/1939210164
+[200] Italia 2 -> https://geil.to/live/play/1613543898
+[200] History -> https://geil.to/live/play/2134724757
+[200] RAI 5 -> https://geil.to/live/play/3249873828
+[200] Pesca E Caccia -> https://geil.to/live/play/3124512993
+[200] Primocanale -> https://geil.to/live/play/2944239261
+[200] Reggio -> https://geil.to/live/play/2165549789
+[200] Sky Sport Uno -> https://geil.to/live/play/3192996672
 --- ERRORI ---
 Traceback (most recent call last):
   File "/home/runner/work/Lista-mp3u/Lista-mp3u/generate_m3u.py", line 2051, in main
