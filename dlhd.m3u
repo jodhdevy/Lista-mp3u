@@ -1,13 +1,9 @@
 #EXTM3U url-tvg="https://www.open-epg.com/files/italy.xml.gz"
 #EXTINF:-1 tvg-id="dlhd-live-55" tvg-name="[IT] 12:30 ⚽ Italy - Serie B : Modena 🇮🇹 vs Palermo 🇮🇹 (DAZN Italia - ID 55) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_modena_vs_palermo.png" group-title="Eventi Live IT",[IT] 12:30 ⚽ Italy - Serie B : Modena 🇮🇹 vs Palermo 🇮🇹 (DAZN Italia - ID 55) [V1]
 https://dlstreams.pk/stream/stream-55.php
-#EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 13:30 ⚽ England - Premier League : Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Leeds United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_aston_villa_vs_leeds_united.png" group-title="Eventi Live IT",[IT] 13:30 ⚽ England - Premier League : Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Leeds United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]
-https://dlstreams.pk/stream/stream-870.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 13:30 ⚽ England - Premier League : Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Leeds United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_aston_villa_vs_leeds_united.png" group-title="Eventi Live IT",[IT] 13:30 ⚽ England - Premier League : Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Leeds United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]
-https://dlstreams.pk/stream/stream-461.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 13:30 🚴 UCI Cyclo-Cross World Cup | Gavere Women 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://images.open-epg.com/25609195.png" group-title="Eventi Live IT",[IT] 13:30 🚴 UCI Cyclo-Cross World Cup | Gavere Women 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]
-https://dlstreams.pk/stream/stream-878.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 13:30 🚴 UCI Cyclo-Cross World Cup | Namur Women 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://images.open-epg.com/25609195.png" group-title="Eventi Live IT",[IT] 13:30 🚴 UCI Cyclo-Cross World Cup | Namur Women 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]
+#EXTINF:-1 tvg-id="dlhd-live-1204" tvg-name="[IT] 12:30 ⚽ Italy - Serie B : Modena 🇮🇹 vs Palermo 🇮🇹 (Event SD Stream - ID 1204) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_modena_vs_palermo.png" group-title="Eventi Live IT",[IT] 12:30 ⚽ Italy - Serie B : Modena 🇮🇹 vs Palermo 🇮🇹 (Event SD Stream - ID 1204) [V1]
+https://dlstreams.pk/stream/stream-1204.php
+#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 13:30 🚴 UCI Cyclo-Cross World Cup | Namur Women 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 13:30 🚴 UCI Cyclo-Cross World Cup | Namur Women 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]
 https://dlstreams.pk/stream/stream-878.php
 #EXTINF:-1 tvg-id="SkySportArena.it" tvg-name="[IT] 14:30 🏉 United Rugby Championship : Treviso 🇮🇹 vs Zebre 🇮🇹 (Sky Sport Arena IT - ID 462) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_treviso_vs_zebre.png" group-title="Eventi Live IT",[IT] 14:30 🏉 United Rugby Championship : Treviso 🇮🇹 vs Zebre 🇮🇹 (Sky Sport Arena IT - ID 462) [V1]
 https://dlstreams.pk/stream/stream-462.php
@@ -25,38 +21,14 @@ https://dlstreams.pk/stream/stream-76.php
 https://dlstreams.pk/stream/stream-77.php
 #EXTINF:-1 tvg-id="dlhd-live-106" tvg-name="[IT] 15:00 ⚽ Italy - Serie C : Arezzo 🇮🇹 vs Vicenza 🇮🇹 (DAZN Italia - ID 106) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_arezzo_vs_vicenza.png" group-title="Eventi Live IT",[IT] 15:00 ⚽ Italy - Serie C : Arezzo 🇮🇹 vs Vicenza 🇮🇹 (DAZN Italia - ID 106) [V1]
 https://dlstreams.pk/stream/stream-106.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 15:00 🚴 UCI Cyclo-Cross World Cup | Gavere Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://images.open-epg.com/25609195.png" group-title="Eventi Live IT",[IT] 15:00 🚴 UCI Cyclo-Cross World Cup | Gavere Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]
-https://dlstreams.pk/stream/stream-878.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 15:00 🚴 UCI Cyclo-Cross World Cup | Namur Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://images.open-epg.com/25609195.png" group-title="Eventi Live IT",[IT] 15:00 🚴 UCI Cyclo-Cross World Cup | Namur Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]
+#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] 15:00 🚴 UCI Cyclo-Cross World Cup | Namur Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Eventi Live IT",[IT] 15:00 🚴 UCI Cyclo-Cross World Cup | Namur Men 🇧🇪 (EuroSport 1 Italy - ID 878) [V1]
 https://dlstreams.pk/stream/stream-878.php
 #EXTINF:-1 tvg-id="RaiSport.it" tvg-name="[IT] 15:30 🏐 Serie A1 Women : Firenze W 🇮🇹 vs Scandicci W 🇮🇹 (Rai Sport 1 Italy - ID 882) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_volleyball_firenze_vs_scandicci.png" group-title="Eventi Live IT",[IT] 15:30 🏐 Serie A1 Women : Firenze W 🇮🇹 vs Scandicci W 🇮🇹 (Rai Sport 1 Italy - ID 882) [V1]
 https://dlstreams.pk/stream/stream-882.php
-#EXTINF:-1 tvg-id="SkySport253.it" tvg-name="[IT] 16:00 ⚽ England - Premier League : Everton 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Sunderland 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 253 IT - ID 873) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_everton_vs_sunderland.png" group-title="Eventi Live IT",[IT] 16:00 ⚽ England - Premier League : Everton 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Sunderland 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 253 IT - ID 873) [V1]
-https://dlstreams.pk/stream/stream-873.php
-#EXTINF:-1 tvg-id="SkySport251.it" tvg-name="[IT] 16:00 ⚽ England - Premier League : Fulham 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Brighton & Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 251 IT - ID 871) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fulham_vs_brighton_hove_albion.png" group-title="Eventi Live IT",[IT] 16:00 ⚽ England - Premier League : Fulham 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Brighton & Hove Albion 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 251 IT - ID 871) [V1]
-https://dlstreams.pk/stream/stream-871.php
-#EXTINF:-1 tvg-id="SkySport252.it" tvg-name="[IT] 16:00 ⚽ England - Premier League : Ipswich Town 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Brentford 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 252 IT - ID 872) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_ipswich_town_vs_brentford.png" group-title="Eventi Live IT",[IT] 16:00 ⚽ England - Premier League : Ipswich Town 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Brentford 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 252 IT - ID 872) [V1]
-https://dlstreams.pk/stream/stream-872.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] 16:00 ⚽ England - Premier League : Simulcast 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]" tvg-logo="https://images.open-epg.com/7515537.png" group-title="Eventi Live IT",[IT] 16:00 ⚽ England - Premier League : Simulcast 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Uno IT - ID 461) [V1]
-https://dlstreams.pk/stream/stream-461.php
-#EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 16:00 ⚽ England - Premier League : Tottenham Hotspur 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs AFC Bournemouth 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_tottenham_hotspur_vs_afc_bournemouth.png" group-title="Eventi Live IT",[IT] 16:00 ⚽ England - Premier League : Tottenham Hotspur 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs AFC Bournemouth 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]
-https://dlstreams.pk/stream/stream-870.php
-#EXTINF:-1 tvg-id="Rai1.it" tvg-name="[IT] 16:00 🏐 Serie A1 Women : Macerata W 🇮🇹 vs San Giovanni W 🇮🇹 (RAI 1 IT - ID 850) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_volleyball_macerata_vs_san_giovanni.png" group-title="Eventi Live IT",[IT] 16:00 🏐 Serie A1 Women : Macerata W 🇮🇹 vs San Giovanni W 🇮🇹 (RAI 1 IT - ID 850) [V1]
-https://dlstreams.pk/stream/stream-850.php
-#EXTINF:-1 tvg-id="RaiSport.it" tvg-name="[IT] 16:00 🏐 Serie A1 Women : Macerata W 🇮🇹 vs San Giovanni W 🇮🇹 (Rai Sport 1 IT - ID 882) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_volleyball_macerata_vs_san_giovanni.png" group-title="Eventi Live IT",[IT] 16:00 🏐 Serie A1 Women : Macerata W 🇮🇹 vs San Giovanni W 🇮🇹 (Rai Sport 1 IT - ID 882) [V1]
-https://dlstreams.pk/stream/stream-882.php
-#EXTINF:-1 tvg-id="dlhd-live-77" tvg-name="[IT] 17:15 ⚽ Italy - Serie B : Avellino 🇮🇹 vs Juve Stabia 🇮🇹 (DAZN Italia - ID 77) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_avellino_vs_juve_stabia.png" group-title="Eventi Live IT",[IT] 17:15 ⚽ Italy - Serie B : Avellino 🇮🇹 vs Juve Stabia 🇮🇹 (DAZN Italia - ID 77) [V1]
-https://dlstreams.pk/stream/stream-77.php
-#EXTINF:-1 tvg-id="dlhd-live-1270" tvg-name="[IT] 17:15 ⚽ Italy - Serie B : Avellino 🇮🇹 vs Juve Stabia 🇮🇹 (Event SD Stream - ID 1270) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_avellino_vs_juve_stabia.png" group-title="Eventi Live IT",[IT] 17:15 ⚽ Italy - Serie B : Avellino 🇮🇹 vs Juve Stabia 🇮🇹 (Event SD Stream - ID 1270) [V1]
-https://dlstreams.pk/stream/stream-1270.php
 #EXTINF:-1 tvg-id="dlhd-live-59" tvg-name="[IT] 17:15 ⚽ Italy - Serie B : Cesena 🇮🇹 vs Pisa 🇮🇹 (DAZN Italia - ID 59) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cesena_vs_pisa.png" group-title="Eventi Live IT",[IT] 17:15 ⚽ Italy - Serie B : Cesena 🇮🇹 vs Pisa 🇮🇹 (DAZN Italia - ID 59) [V1]
 https://dlstreams.pk/stream/stream-59.php
 #EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 17:30 ⚽ England - Premier League : Manchester United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Nottingham Forest 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_manchester_united_vs_nottingham_forest.png" group-title="Eventi Live IT",[IT] 17:30 ⚽ England - Premier League : Manchester United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Nottingham Forest 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]
 https://dlstreams.pk/stream/stream-870.php
-#EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 18:30 ⚽ England - Premier League : Hull City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Liverpool 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_hull_city_vs_liverpool.png" group-title="Eventi Live IT",[IT] 18:30 ⚽ England - Premier League : Hull City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Liverpool 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]
-https://dlstreams.pk/stream/stream-870.php
-#EXTINF:-1 tvg-id="RaiSport.it" tvg-name="[IT] 18:30 🏐 Serie A1 : Lube Civitanova 🇮🇹 vs Verona 🇮🇹 (Rai Sport 1 IT - ID 882) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_volleyball_lube_civitanova_vs_verona.png" group-title="Eventi Live IT",[IT] 18:30 🏐 Serie A1 : Lube Civitanova 🇮🇹 vs Verona 🇮🇹 (Rai Sport 1 IT - ID 882) [V1]
-https://dlstreams.pk/stream/stream-882.php
 #EXTINF:-1 tvg-id="dlhd-live-76" tvg-name="[IT] 19:30 ⚽ Italy Serie B : Sampdoria 🇮🇹 vs Verona 🇮🇹 (DAZN Italia - ID 76) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sampdoria_vs_verona.png" group-title="Eventi Live IT",[IT] 19:30 ⚽ Italy Serie B : Sampdoria 🇮🇹 vs Verona 🇮🇹 (DAZN Italia - ID 76) [V1]
 https://dlstreams.pk/stream/stream-76.php
 #EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 20:00 ⚽ England - Premier League : Crystal Palace 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Arsenal 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_crystal_palace_vs_arsenal.png" group-title="Eventi Live IT",[IT] 20:00 ⚽ England - Premier League : Crystal Palace 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Arsenal 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]
@@ -65,15 +37,13 @@ https://dlstreams.pk/stream/stream-870.php
 https://dlstreams.pk/stream/stream-461.php
 #EXTINF:-1 tvg-id="SkySportArena.it" tvg-name="[IT] 20:45 🏉 United Rugby Championship : Munster 🇮🇪 vs Leinster 🇮🇪 (Sky Sport Arena IT - ID 462) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_munster_vs_leinster.png" group-title="Eventi Live IT",[IT] 20:45 🏉 United Rugby Championship : Munster 🇮🇪 vs Leinster 🇮🇪 (Sky Sport Arena IT - ID 462) [V1]
 https://dlstreams.pk/stream/stream-462.php
-#EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] 21:00 ⚽ England - Premier League : Newcastle United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_newcastle_united_vs_manchester_city.png" group-title="Eventi Live IT",[IT] 21:00 ⚽ England - Premier League : Newcastle United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Manchester City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) [V1]
-https://dlstreams.pk/stream/stream-870.php
-#EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V1" tvg-logo="https://images.open-epg.com/25609231.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V1
+#EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V1
 https://dlstreams.pk/stream/stream-857.php
-#EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V2" tvg-logo="https://images.open-epg.com/25609231.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V2
+#EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V2
 https://dlstreams.pk/cast/stream-857.php
-#EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V3" tvg-logo="https://images.open-epg.com/25609231.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V3
+#EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V3
 https://dlstreams.pk/watch/stream-857.php
-#EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V4" tvg-logo="https://images.open-epg.com/25609231.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V4
+#EXTINF:-1 tvg-id="20Mediaset.it" tvg-name="[IT] 20 Mediaset Italy (ID 857) - V4" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png" group-title="Italia",[IT] 20 Mediaset Italy (ID 857) - V4
 https://dlstreams.pk/plus/stream-857.php
 #EXTINF:-1 tvg-id="ZonaDazn.it" tvg-name="[IT] DAZN ZONA Italy (ID 877) - V1" tvg-logo="https://images.open-epg.com/7515557.png" group-title="Italia",[IT] DAZN ZONA Italy (ID 877) - V1
 https://dlstreams.pk/stream/stream-877.php
@@ -83,13 +53,13 @@ https://dlstreams.pk/cast/stream-877.php
 https://dlstreams.pk/watch/stream-877.php
 #EXTINF:-1 tvg-id="ZonaDazn.it" tvg-name="[IT] DAZN ZONA Italy (ID 877) - V4" tvg-logo="https://images.open-epg.com/7515557.png" group-title="Italia",[IT] DAZN ZONA Italy (ID 877) - V4
 https://dlstreams.pk/plus/stream-877.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] EuroSport 1 Italy (ID 878) - V1" tvg-logo="https://images.open-epg.com/25609195.png" group-title="Italia",[IT] EuroSport 1 Italy (ID 878) - V1
+#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] EuroSport 1 Italy (ID 878) - V1" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Italia",[IT] EuroSport 1 Italy (ID 878) - V1
 https://dlstreams.pk/stream/stream-878.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] EuroSport 1 Italy (ID 878) - V2" tvg-logo="https://images.open-epg.com/25609195.png" group-title="Italia",[IT] EuroSport 1 Italy (ID 878) - V2
+#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] EuroSport 1 Italy (ID 878) - V2" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Italia",[IT] EuroSport 1 Italy (ID 878) - V2
 https://dlstreams.pk/cast/stream-878.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] EuroSport 1 Italy (ID 878) - V3" tvg-logo="https://images.open-epg.com/25609195.png" group-title="Italia",[IT] EuroSport 1 Italy (ID 878) - V3
+#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] EuroSport 1 Italy (ID 878) - V3" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Italia",[IT] EuroSport 1 Italy (ID 878) - V3
 https://dlstreams.pk/watch/stream-878.php
-#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] EuroSport 1 Italy (ID 878) - V4" tvg-logo="https://images.open-epg.com/25609195.png" group-title="Italia",[IT] EuroSport 1 Italy (ID 878) - V4
+#EXTINF:-1 tvg-id="Eurosport.it" tvg-name="[IT] EuroSport 1 Italy (ID 878) - V4" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="Italia",[IT] EuroSport 1 Italy (ID 878) - V4
 https://dlstreams.pk/plus/stream-878.php
 #EXTINF:-1 tvg-id="Eurosport2.it" tvg-name="[IT] EuroSport 2 Italy (ID 879) - V1" tvg-logo="https://images.open-epg.com/25609196.png" group-title="Italia",[IT] EuroSport 2 Italy (ID 879) - V1
 https://dlstreams.pk/stream/stream-879.php
@@ -123,13 +93,13 @@ https://dlstreams.pk/cast/stream-856.php
 https://dlstreams.pk/watch/stream-856.php
 #EXTINF:-1 tvg-id="La7D.it" tvg-name="[IT] LA7d HD+ Italy (ID 856) - V4" tvg-logo="https://images.open-epg.com/25609227.png" group-title="Italia",[IT] LA7d HD+ Italy (ID 856) - V4
 https://dlstreams.pk/plus/stream-856.php
-#EXTINF:-1 tvg-id="Rai1.it" tvg-name="[IT] Rai 1 Italy (ID 850) - V1" tvg-logo="https://images.open-epg.com/25609262.png" group-title="Italia",[IT] Rai 1 Italy (ID 850) - V1
+#EXTINF:-1 tvg-id="Rai1.it" tvg-name="[IT] Rai 1 Italy (ID 850) - V1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-1-it.png" group-title="Italia",[IT] Rai 1 Italy (ID 850) - V1
 https://dlstreams.pk/stream/stream-850.php
-#EXTINF:-1 tvg-id="Rai1.it" tvg-name="[IT] Rai 1 Italy (ID 850) - V2" tvg-logo="https://images.open-epg.com/25609262.png" group-title="Italia",[IT] Rai 1 Italy (ID 850) - V2
+#EXTINF:-1 tvg-id="Rai1.it" tvg-name="[IT] Rai 1 Italy (ID 850) - V2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-1-it.png" group-title="Italia",[IT] Rai 1 Italy (ID 850) - V2
 https://dlstreams.pk/cast/stream-850.php
-#EXTINF:-1 tvg-id="Rai1.it" tvg-name="[IT] Rai 1 Italy (ID 850) - V3" tvg-logo="https://images.open-epg.com/25609262.png" group-title="Italia",[IT] Rai 1 Italy (ID 850) - V3
+#EXTINF:-1 tvg-id="Rai1.it" tvg-name="[IT] Rai 1 Italy (ID 850) - V3" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-1-it.png" group-title="Italia",[IT] Rai 1 Italy (ID 850) - V3
 https://dlstreams.pk/watch/stream-850.php
-#EXTINF:-1 tvg-id="Rai1.it" tvg-name="[IT] Rai 1 Italy (ID 850) - V4" tvg-logo="https://images.open-epg.com/25609262.png" group-title="Italia",[IT] Rai 1 Italy (ID 850) - V4
+#EXTINF:-1 tvg-id="Rai1.it" tvg-name="[IT] Rai 1 Italy (ID 850) - V4" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-1-it.png" group-title="Italia",[IT] Rai 1 Italy (ID 850) - V4
 https://dlstreams.pk/plus/stream-850.php
 #EXTINF:-1 tvg-id="Rai2.it" tvg-name="[IT] Rai 2 Italy (ID 851) - V1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-2-it.png" group-title="Italia",[IT] Rai 2 Italy (ID 851) - V1
 https://dlstreams.pk/stream/stream-851.php
@@ -139,13 +109,13 @@ https://dlstreams.pk/cast/stream-851.php
 https://dlstreams.pk/watch/stream-851.php
 #EXTINF:-1 tvg-id="Rai2.it" tvg-name="[IT] Rai 2 Italy (ID 851) - V4" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-2-it.png" group-title="Italia",[IT] Rai 2 Italy (ID 851) - V4
 https://dlstreams.pk/plus/stream-851.php
-#EXTINF:-1 tvg-id="Rai3.it" tvg-name="[IT] Rai 3 Italy (ID 852) - V1" tvg-logo="https://images.open-epg.com/1268.png" group-title="Italia",[IT] Rai 3 Italy (ID 852) - V1
+#EXTINF:-1 tvg-id="Rai3.it" tvg-name="[IT] Rai 3 Italy (ID 852) - V1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-3-it.png" group-title="Italia",[IT] Rai 3 Italy (ID 852) - V1
 https://dlstreams.pk/stream/stream-852.php
-#EXTINF:-1 tvg-id="Rai3.it" tvg-name="[IT] Rai 3 Italy (ID 852) - V2" tvg-logo="https://images.open-epg.com/1268.png" group-title="Italia",[IT] Rai 3 Italy (ID 852) - V2
+#EXTINF:-1 tvg-id="Rai3.it" tvg-name="[IT] Rai 3 Italy (ID 852) - V2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-3-it.png" group-title="Italia",[IT] Rai 3 Italy (ID 852) - V2
 https://dlstreams.pk/cast/stream-852.php
-#EXTINF:-1 tvg-id="Rai3.it" tvg-name="[IT] Rai 3 Italy (ID 852) - V3" tvg-logo="https://images.open-epg.com/1268.png" group-title="Italia",[IT] Rai 3 Italy (ID 852) - V3
+#EXTINF:-1 tvg-id="Rai3.it" tvg-name="[IT] Rai 3 Italy (ID 852) - V3" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-3-it.png" group-title="Italia",[IT] Rai 3 Italy (ID 852) - V3
 https://dlstreams.pk/watch/stream-852.php
-#EXTINF:-1 tvg-id="Rai3.it" tvg-name="[IT] Rai 3 Italy (ID 852) - V4" tvg-logo="https://images.open-epg.com/1268.png" group-title="Italia",[IT] Rai 3 Italy (ID 852) - V4
+#EXTINF:-1 tvg-id="Rai3.it" tvg-name="[IT] Rai 3 Italy (ID 852) - V4" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-3-it.png" group-title="Italia",[IT] Rai 3 Italy (ID 852) - V4
 https://dlstreams.pk/plus/stream-852.php
 #EXTINF:-1 tvg-id="Rai4.it" tvg-name="[IT] Rai 4 Italy (ID 853) - V1" tvg-logo="https://images.open-epg.com/25609265.png" group-title="Italia",[IT] Rai 4 Italy (ID 853) - V1
 https://dlstreams.pk/stream/stream-853.php
@@ -291,13 +261,13 @@ https://dlstreams.pk/cast/stream-880.php
 https://dlstreams.pk/watch/stream-880.php
 #EXTINF:-1 tvg-id="SkySerie.it" tvg-name="[IT] Sky Serie Italy (ID 880) - V4" tvg-logo="https://images.open-epg.com/6778207.png" group-title="Italia",[IT] Sky Serie Italy (ID 880) - V4
 https://dlstreams.pk/plus/stream-880.php
-#EXTINF:-1 tvg-id="SkySport24.it" tvg-name="[IT] Sky Sport 24 Italy (ID 869) - V1" tvg-logo="https://images.open-epg.com/25609312.png" group-title="Italia",[IT] Sky Sport 24 Italy (ID 869) - V1
+#EXTINF:-1 tvg-id="SkySport24.it" tvg-name="[IT] Sky Sport 24 Italy (ID 869) - V1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-24-it.png" group-title="Italia",[IT] Sky Sport 24 Italy (ID 869) - V1
 https://dlstreams.pk/stream/stream-869.php
-#EXTINF:-1 tvg-id="SkySport24.it" tvg-name="[IT] Sky Sport 24 Italy (ID 869) - V2" tvg-logo="https://images.open-epg.com/25609312.png" group-title="Italia",[IT] Sky Sport 24 Italy (ID 869) - V2
+#EXTINF:-1 tvg-id="SkySport24.it" tvg-name="[IT] Sky Sport 24 Italy (ID 869) - V2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-24-it.png" group-title="Italia",[IT] Sky Sport 24 Italy (ID 869) - V2
 https://dlstreams.pk/cast/stream-869.php
-#EXTINF:-1 tvg-id="SkySport24.it" tvg-name="[IT] Sky Sport 24 Italy (ID 869) - V3" tvg-logo="https://images.open-epg.com/25609312.png" group-title="Italia",[IT] Sky Sport 24 Italy (ID 869) - V3
+#EXTINF:-1 tvg-id="SkySport24.it" tvg-name="[IT] Sky Sport 24 Italy (ID 869) - V3" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-24-it.png" group-title="Italia",[IT] Sky Sport 24 Italy (ID 869) - V3
 https://dlstreams.pk/watch/stream-869.php
-#EXTINF:-1 tvg-id="SkySport24.it" tvg-name="[IT] Sky Sport 24 Italy (ID 869) - V4" tvg-logo="https://images.open-epg.com/25609312.png" group-title="Italia",[IT] Sky Sport 24 Italy (ID 869) - V4
+#EXTINF:-1 tvg-id="SkySport24.it" tvg-name="[IT] Sky Sport 24 Italy (ID 869) - V4" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-24-it.png" group-title="Italia",[IT] Sky Sport 24 Italy (ID 869) - V4
 https://dlstreams.pk/plus/stream-869.php
 #EXTINF:-1 tvg-id="SkySportArena.it" tvg-name="[IT] Sky Sport Arena Italy (ID 462) - V1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-arena-it.png" group-title="Italia",[IT] Sky Sport Arena Italy (ID 462) - V1
 https://dlstreams.pk/stream/stream-462.php
@@ -307,13 +277,13 @@ https://dlstreams.pk/cast/stream-462.php
 https://dlstreams.pk/watch/stream-462.php
 #EXTINF:-1 tvg-id="SkySportArena.it" tvg-name="[IT] Sky Sport Arena Italy (ID 462) - V4" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-arena-it.png" group-title="Italia",[IT] Sky Sport Arena Italy (ID 462) - V4
 https://dlstreams.pk/plus/stream-462.php
-#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] Sky Sport Basket Italy (ID 875) - V1" tvg-logo="https://images.open-epg.com/25609532.png" group-title="Italia",[IT] Sky Sport Basket Italy (ID 875) - V1
+#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] Sky Sport Basket Italy (ID 875) - V1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-nba-it.png" group-title="Italia",[IT] Sky Sport Basket Italy (ID 875) - V1
 https://dlstreams.pk/stream/stream-875.php
-#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] Sky Sport Basket Italy (ID 875) - V2" tvg-logo="https://images.open-epg.com/25609532.png" group-title="Italia",[IT] Sky Sport Basket Italy (ID 875) - V2
+#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] Sky Sport Basket Italy (ID 875) - V2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-nba-it.png" group-title="Italia",[IT] Sky Sport Basket Italy (ID 875) - V2
 https://dlstreams.pk/cast/stream-875.php
-#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] Sky Sport Basket Italy (ID 875) - V3" tvg-logo="https://images.open-epg.com/25609532.png" group-title="Italia",[IT] Sky Sport Basket Italy (ID 875) - V3
+#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] Sky Sport Basket Italy (ID 875) - V3" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-nba-it.png" group-title="Italia",[IT] Sky Sport Basket Italy (ID 875) - V3
 https://dlstreams.pk/watch/stream-875.php
-#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] Sky Sport Basket Italy (ID 875) - V4" tvg-logo="https://images.open-epg.com/25609532.png" group-title="Italia",[IT] Sky Sport Basket Italy (ID 875) - V4
+#EXTINF:-1 tvg-id="SkySportNBA.it" tvg-name="[IT] Sky Sport Basket Italy (ID 875) - V4" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-nba-it.png" group-title="Italia",[IT] Sky Sport Basket Italy (ID 875) - V4
 https://dlstreams.pk/plus/stream-875.php
 #EXTINF:-1 tvg-id="SkySportCalcio.it" tvg-name="[IT] Sky Sport Calcio Italy (ID 870) - V1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-calcio-it.png" group-title="Italia",[IT] Sky Sport Calcio Italy (ID 870) - V1
 https://dlstreams.pk/stream/stream-870.php
@@ -355,21 +325,21 @@ https://dlstreams.pk/cast/stream-576.php
 https://dlstreams.pk/watch/stream-576.php
 #EXTINF:-1 tvg-id="SkySportTennis.it" tvg-name="[IT] Sky Sport Tennis Italy (ID 576) - V4" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-tennis-it.png" group-title="Italia",[IT] Sky Sport Tennis Italy (ID 576) - V4
 https://dlstreams.pk/plus/stream-576.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] Sky Sport UNO Italy (ID 461) - V1" tvg-logo="https://images.open-epg.com/7515537.png" group-title="Italia",[IT] Sky Sport UNO Italy (ID 461) - V1
+#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] Sky Sport UNO Italy (ID 461) - V1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png" group-title="Italia",[IT] Sky Sport UNO Italy (ID 461) - V1
 https://dlstreams.pk/stream/stream-461.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] Sky Sport UNO Italy (ID 461) - V2" tvg-logo="https://images.open-epg.com/7515537.png" group-title="Italia",[IT] Sky Sport UNO Italy (ID 461) - V2
+#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] Sky Sport UNO Italy (ID 461) - V2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png" group-title="Italia",[IT] Sky Sport UNO Italy (ID 461) - V2
 https://dlstreams.pk/cast/stream-461.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] Sky Sport UNO Italy (ID 461) - V3" tvg-logo="https://images.open-epg.com/7515537.png" group-title="Italia",[IT] Sky Sport UNO Italy (ID 461) - V3
+#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] Sky Sport UNO Italy (ID 461) - V3" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png" group-title="Italia",[IT] Sky Sport UNO Italy (ID 461) - V3
 https://dlstreams.pk/watch/stream-461.php
-#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] Sky Sport UNO Italy (ID 461) - V4" tvg-logo="https://images.open-epg.com/7515537.png" group-title="Italia",[IT] Sky Sport UNO Italy (ID 461) - V4
+#EXTINF:-1 tvg-id="SkySportUno.it" tvg-name="[IT] Sky Sport UNO Italy (ID 461) - V4" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png" group-title="Italia",[IT] Sky Sport UNO Italy (ID 461) - V4
 https://dlstreams.pk/plus/stream-461.php
-#EXTINF:-1 tvg-id="SkySportGolf.it" tvg-name="[IT] Sky Sports Golf Italy (ID 574) - V1" tvg-logo="https://images.open-epg.com/25609328.png" group-title="Italia",[IT] Sky Sports Golf Italy (ID 574) - V1
+#EXTINF:-1 tvg-id="SkySportGolf.it" tvg-name="[IT] Sky Sports Golf Italy (ID 574) - V1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png" group-title="Italia",[IT] Sky Sports Golf Italy (ID 574) - V1
 https://dlstreams.pk/stream/stream-574.php
-#EXTINF:-1 tvg-id="SkySportGolf.it" tvg-name="[IT] Sky Sports Golf Italy (ID 574) - V2" tvg-logo="https://images.open-epg.com/25609328.png" group-title="Italia",[IT] Sky Sports Golf Italy (ID 574) - V2
+#EXTINF:-1 tvg-id="SkySportGolf.it" tvg-name="[IT] Sky Sports Golf Italy (ID 574) - V2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png" group-title="Italia",[IT] Sky Sports Golf Italy (ID 574) - V2
 https://dlstreams.pk/cast/stream-574.php
-#EXTINF:-1 tvg-id="SkySportGolf.it" tvg-name="[IT] Sky Sports Golf Italy (ID 574) - V3" tvg-logo="https://images.open-epg.com/25609328.png" group-title="Italia",[IT] Sky Sports Golf Italy (ID 574) - V3
+#EXTINF:-1 tvg-id="SkySportGolf.it" tvg-name="[IT] Sky Sports Golf Italy (ID 574) - V3" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png" group-title="Italia",[IT] Sky Sports Golf Italy (ID 574) - V3
 https://dlstreams.pk/watch/stream-574.php
-#EXTINF:-1 tvg-id="SkySportGolf.it" tvg-name="[IT] Sky Sports Golf Italy (ID 574) - V4" tvg-logo="https://images.open-epg.com/25609328.png" group-title="Italia",[IT] Sky Sports Golf Italy (ID 574) - V4
+#EXTINF:-1 tvg-id="SkySportGolf.it" tvg-name="[IT] Sky Sports Golf Italy (ID 574) - V4" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-uno-it.png" group-title="Italia",[IT] Sky Sports Golf Italy (ID 574) - V4
 https://dlstreams.pk/plus/stream-574.php
 #EXTINF:-1 tvg-id="SkyUno.it" tvg-name="[IT] Sky UNO Italy (ID 881) - V1" tvg-logo="https://images.open-epg.com/7515540.png" group-title="Italia",[IT] Sky UNO Italy (ID 881) - V1
 https://dlstreams.pk/stream/stream-881.php
