@@ -1,4 +1,4 @@
-ORA SCANSIONE (IT): 2026-12-29 14:46 (Filtro: solo oggi 2026-12-29)
+ORA SCANSIONE (IT): 2026-12-29 22:24 (Filtro: solo oggi 2026-12-29)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
 EVENTI LIVE ITALIANI: 15
@@ -10,11 +10,11 @@ EVENTI LIVE ITALIANI: 15
   - [ID 878] 09:45 ⛷️ Gosau | Women's Slalom World Cup | Run 1 🇦🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-29 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 11:15 ⛷️ Bormio | Men's Super-G World Cup 🇮🇹 (EuroSport 1 Italy - ID 878) | Data: 2026-12-29 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
   - [ID 878] 16:00 🎿 Oberstdorf HS137 Four Hills | Event 1 🇩🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-29 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 875] 02:00 🏀 NBA : Miami Heat 🇺🇸 vs Dallas Mavericks 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-29 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_miami_heat_vs_dallas_mavericks.png]
-  - [ID 875] 04:30 🏀 NBA : Houston Rockets 🇺🇸 vs Los Angeles Lakers 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-29 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_houston_rockets_vs_los_angeles_lakers.png]
   - [ID 872] 20:00 🏀 EuroCup : Rostock 🇩🇪 vs Tortona 🇮🇹 (Sky Sport 252 Italy - ID 872) | Data: 2026-12-29 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_rostock_vs_tortona.png]
   - [ID 874] 18:45 🏀 EuroLeague : Fenerbahce 🇹🇷 vs Panathinaikos 🇬🇷 (Sky Sport 254 Italy - ID 874) | Data: 2026-12-29 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_fenerbahce_vs_panathinaikos.png]
   - [ID 873] 21:00 🏀 EuroLeague : Real Madrid 🇪🇸 vs Dubai 🇦🇪 (Sky Sport 253 Italy - ID 873) | Data: 2026-12-29 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_real_madrid_vs_dubai.png]
+  - [ID 875] 02:00 🏀 NBA : Miami Heat 🇺🇸 vs Dallas Mavericks 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-29 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_miami_heat_vs_dallas_mavericks.png]
+  - [ID 875] 04:30 🏀 NBA : Houston Rockets 🇺🇸 vs Los Angeles Lakers 🇺🇸 (Sky Sport Basket IT - ID 875) | Data: 2026-12-29 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_houston_rockets_vs_los_angeles_lakers.png]
   - [ID 879] 13:30 🚴 World Cup | Besançon Women 🇫🇷 (EuroSport 2 Italy - ID 879) | Data: 2026-12-29 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
   - [ID 879] 15:00 🚴 World Cup | Besançon Men 🇫🇷 (EuroSport 2 Italy - ID 879) | Data: 2026-12-29 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
 EVENTI SCARTATI PER DATA DIVERSA: 4
