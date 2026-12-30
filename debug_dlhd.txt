@@ -1,7 +1,7 @@
-ORA SCANSIONE (IT): 2026-12-30 18:50 (Filtro: solo oggi 2026-12-30)
+ORA SCANSIONE (IT): 2026-12-31 00:51 (Filtro: solo oggi 2026-12-31)
 MIRROR USATO: https://dlstreams.pk
 CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 11
+EVENTI LIVE ITALIANI: 13
   - [ID 870] 20:30 ⚽ England - Premier League : Simulcast 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Calcio IT - ID 870) | Data: 2026-12-30 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_england_vs_simulcast.png]
   - [ID 874] 20:30 ⚽ England - Premier League : Coventry City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Brentford 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 254 IT - ID 874) | Data: 2026-12-30 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_coventry_city_vs_brentford.png]
   - [ID 15] 20:30 ⚽ England - Premier League : Crystal Palace 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs AFC Bournemouth 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 255 IT - ID 15) | Data: 2026-12-30 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_crystal_palace_vs_afc_bournemouth.png]
@@ -10,9 +10,11 @@ EVENTI LIVE ITALIANI: 11
   - [ID 873] 20:30 ⚽ England - Premier League : Newcastle United 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Nottingham Forest 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 253 IT - ID 873) | Data: 2026-12-30 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_newcastle_united_vs_nottingham_forest.png]
   - [ID 462] 21:15 ⚽ England - Premier League : Aston Villa 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Liverpool 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Arena IT - ID 462) | Data: 2026-12-30 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_aston_villa_vs_liverpool.png]
   - [ID 16] 21:15 ⚽ England - Premier League : Ipswich Town 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Chelsea 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 256 IT - ID 16) | Data: 2026-12-30 [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_ipswich_town_vs_chelsea.png]
-  - [ID 878] 18:30 🚴 Superprestige | Diegem Women 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-30 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 878] 20:00 🚴 Superprestige | Diegem Men 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-30 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
-  - [ID 882] 20:30 🏐 Coppa Italia A1 : Lube Civitanova 🇮🇹 vs Cisterna 🇮🇹 (Rai Sport 1 IT - ID 882) | Data: 2026-12-30 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_volleyball_lube_civitanova_vs_cisterna.png]
+  - [ID 1296] 20:00 🎾 Tennis - Men: 🇷🇸 Novak Djokovic vs 🇮🇹 Lorenzo Musetti (Event SD Stream - ID 1296) | Data: 2026-12-31 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_multisport_novak_djokovic_vs_lorenzo_musetti.png]
+  - [ID 1230] 20:30 🏀 EuroLeague : Virtus Bologna 🇮🇹 vs Olimpia Milano 🇮🇹 (Event SD Stream - ID 1230) | Data: 2026-12-31 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_basketball_virtus_bologna_vs_olimpia_milano.png]
+  - [ID 878] 18:30 🚴 Superprestige | Diegem Women 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-31 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 878] 20:00 🚴 Superprestige | Diegem Men 🇧🇪 (EuroSport 1 Italy - ID 878) | Data: 2026-12-31 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-1-it.png]
+  - [ID 882] 20:30 🏐 Coppa Italia A1 : Lube Civitanova 🇮🇹 vs Cisterna 🇮🇹 (Rai Sport 1 IT - ID 882) | Data: 2026-12-31 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_volleyball_lube_civitanova_vs_cisterna.png]
 EVENTI SCARTATI PER DATA DIVERSA: 4
   * [ID 850] UEFA Nations League : Italy vs Germany (RAI 1 IT) -> Data: 2025-03-20
   * [ID 462] NBA : Milwaukee Bucks vs Los Angeles Lakers (Sky Sport Arena IT) -> Data: 2025-03-20
