@@ -1,35 +1,30 @@
-ORA SCANSIONE (IT): 2027-01-01 03:54
+ORA SCANSIONE (IT): 2027-01-01 12:27
 CANALI ITALIANI UNICI ESTRATTI: 445 | LOGHI IN DIZIONARIO: 34
 TOTALE GREZZO LETTO: 890 | DOPPIONI RIMOSSI: 445
-EVENTI SPORTIVI RILEVATI OGGI: 139 | ABBINATI: 108 (backup aggiunti: 0, con logo: 108)
+EVENTI SPORTIVI RILEVATI OGGI: 139 | ABBINATI: 84 (backup aggiunti: 0, con logo: 84)
 --- FONTI PALINSESTO SPORT ---
-[OA SPORT] 'Sport in tv oggi (venerdì 1° gennaio): orari e programma completo. Come vedere gli eventi in streaming' -> HTTP 200 (eventi=12)
+[OA SPORT] 'Sport in tv oggi (venerdì 1° gennaio): orari e programma. Dove vedere gli eventi in streaming' -> HTTP 200 (eventi=12)
 [SUPERSCOMMESSE] HTTP 403 (eventi=0)
 [GOAL.COM IT] Risultati Live + Streaming TV -> (eventi=131)
 [TVZOOM] HTTP 200 (eventi=0)
 [DIGITAL-NEWS] HTTP 200 (eventi=0)
-[DIRETTA.IT TV & DETTAGLI] sezioni=16/16, dettagli_aperti=15/265 (max=15), has_tv_box=1, con_tv_compatibile=0 (eventi=0)
+[DIRETTA.IT TV & DETTAGLI] sezioni=16/16, dettagli_aperti=15/259 (max=15), has_tv_box=1, con_tv_compatibile=0 (eventi=0)
 --- BACKUP SPORT / DAZN / DLHD ---
-[BACKUP LOCAL] OK (+90 IT/sport/DAZN) -> dlhd.m3u
+[BACKUP LOCAL] OK (+94 IT/sport/DAZN) -> dlhd.m3u
 [BACKUP LOCAL] OK (+0 IT/sport/DAZN) -> sport.m3u
-[BACKUP] Totale stream backup IT/sport/DAZN caricati: 90
+[BACKUP] Totale stream backup IT/sport/DAZN caricati: 94
 --- EVENTI LIVE (OGGI) ---
-  - [Calcio Live] 12:30 GIOVEDÌ 31 DICEMBRE: Cagliari-Genoa (Serie A) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cagliari_vs_genoa.png] (CACHE:Cagliari=cached, Genoa=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 12:30 GIOVEDÌ 31 DICEMBRE: Cagliari-Genoa (Serie A) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cagliari_vs_genoa.png] (CACHE:Cagliari=cached, Genoa=cached) -> https://geil.to/live/play/363506221
   - [Calcio Live] 12:30 GIOVEDÌ 31 DICEMBRE: Cavese-Bari (Serie C) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cavese_vs_bari.png] (CACHE:Cavese=cached, Bari=cached) -> https://geil.to/live/play/1665920101
   - [Calcio Live] 12:30 GIOVEDÌ 31 DICEMBRE: Cavese-Bari (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cavese_vs_bari.png] (CACHE:Cavese=cached, Bari=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 12:30 GIOVEDÌ 31 DICEMBRE: Foggia-Crotone (Serie C) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_foggia_vs_crotone.png] (CACHE:Foggia=cached, Crotone=cached) -> https://geil.to/live/play/3007400791
+  - [Calcio Live] 12:30 GIOVEDÌ 31 DICEMBRE: Foggia-Crotone (Serie C) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_foggia_vs_crotone.png] (CACHE:Foggia=cached, Crotone=cached) -> https://geil.to/live/play/2555960713
   - [Calcio Live] 12:30 GIOVEDÌ 31 DICEMBRE: Foggia-Crotone (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_foggia_vs_crotone.png] (CACHE:Foggia=cached, Crotone=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 12:30 GIOVEDÌ 31 DICEMBRE: Inter-Sassuolo (Serie A) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_inter_vs_sassuolo.png] (CACHE:Inter=cached, Sassuolo=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 12:30 GIOVEDÌ 31 DICEMBRE: Inter-Sassuolo (Serie A) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_inter_vs_sassuolo.png] (CACHE:Inter=cached, Sassuolo=cached) -> https://geil.to/live/play/363506221
   - [Calcio Live] 12:30 GIOVEDÌ 31 DICEMBRE: Lumezzane-Ospitaletto (Serie C) (Sky Sport Max) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lumezzane_vs_ospitaletto.png] (CACHE:Lumezzane=cached, Ospitaletto=cached) -> https://geil.to/live/play/2066326916
   - [Calcio Live] 12:30 GIOVEDÌ 31 DICEMBRE: Lumezzane-Ospitaletto (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_lumezzane_vs_ospitaletto.png] (CACHE:Lumezzane=cached, Ospitaletto=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 13:30 Freccette Paddy Power World Darts Championship: quarti di finale (sessione pomeridiana) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_champions_league_13_30.png] (SINGLE_EVENT:Champions League) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 13:30 Freccette Paddy Power World Darts Championship: quarti di finale (sessione pomeridiana) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_champions_league_13_30.png] (SINGLE_EVENT:Champions League) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 13:30 GIOVEDÌ 31 DICEMBRE: Brighton-Manchester United (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_brighton_vs_manchester_united.png] (CACHE:Brighton=cached, Manchester United=cached) -> https://geil.to/live/play/210669162
-  - [Calcio Live] 14:00 GIOVEDÌ 31 DICEMBRE: Rayo Vallecano-Atletico Madrid (Liga) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_rayo_vallecano_vs_atletico_madrid.png] (CACHE:Rayo Vallecano=cached, Atletico Madrid=cached) -> https://geil.to/live/play/1376440573
+  - [Calcio Live] 13:30 GIOVEDÌ 31 DICEMBRE: Brighton-Manchester United (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_brighton_vs_manchester_united.png] (CACHE:Brighton=cached, Manchester United=cached) -> https://geil.to/live/play/3192996672
   - [Calcio Live] 14:00 GIOVEDÌ 31 DICEMBRE: Rayo Vallecano-Atletico Madrid (Liga) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_rayo_vallecano_vs_atletico_madrid.png] (CACHE:Rayo Vallecano=cached, Atletico Madrid=cached) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 14:00 GIOVEDÌ 31 DICEMBRE: Villarreal-Siviglia (Liga) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_villarreal_vs_siviglia.png] (CACHE:Villarreal=cached, Siviglia=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 14:00 GIOVEDÌ 31 DICEMBRE: Villarreal-Siviglia (Liga) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_villarreal_vs_siviglia.png] (CACHE:Villarreal=cached, Siviglia=cached) -> https://geil.to/live/play/363506221
   - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Albinoleffe-Giana Erminio (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_albinoleffe_vs_giana_erminio.png] (CACHE:Albinoleffe=cached, Giana Erminio=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Arzignano-Lecco (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_arzignano_vs_lecco.png] (CACHE:Arzignano=cached, Lecco=cached) -> https://geil.to/live/play/924661659
@@ -37,38 +32,31 @@ EVENTI SPORTIVI RILEVATI OGGI: 139 | ABBINATI: 108 (backup aggiunti: 0, con logo
   - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Atalanta U23-Vado (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_atalanta_vs_vado.png] (CACHE:Atalanta=cached, Vado=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Dolomiti Bellunesi-Folgore Caratese (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_dolomiti_bellunesi_vs_folgore_caratese.png] (CACHE:Dolomiti Bellunesi=cached, Folgore Caratese=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Forlì-Sambenedettese (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_forli_vs_sambenedettese.png] (CACHE:Forli=cached, Sambenedettese=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Gubbio-Guidonia (Serie C) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_gubbio_vs_guidonia.png] (CACHE:Gubbio=cached, Guidonia=cached) -> https://geil.to/live/play/3007400791
+  - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Gubbio-Guidonia (Serie C) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_gubbio_vs_guidonia.png] (CACHE:Gubbio=cached, Guidonia=cached) -> https://geil.to/live/play/2555960713
   - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Gubbio-Guidonia (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_gubbio_vs_guidonia.png] (CACHE:Gubbio=cached, Guidonia=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Inter U23-Catania (Serie C) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_inter_vs_catania.png] (CACHE:Inter=cached, Catania=cached) -> https://geil.to/live/play/210669162
+  - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Inter U23-Catania (Serie C) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_inter_vs_catania.png] (CACHE:Inter=cached, Catania=cached) -> https://geil.to/live/play/3192996672
   - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Inter U23-Catania (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_inter_vs_catania.png] (CACHE:Inter=cached, Catania=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Novara-Juventus Next Gen (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_novara_vs_juventus_next_gen.png] (CACHE:Novara=cached, Juventus Next Gen=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Pianese-Campobasso (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_pianese_vs_campobasso.png] (CACHE:Pianese=cached, Campobasso=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Sorrento-Salernitana (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sorrento_vs_salernitana.png] (CACHE:Sorrento=cached, Salernitana=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Spezia-Grosseto (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_spezia_vs_grosseto.png] (CACHE:Spezia=cached, Grosseto=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 14:30 GIOVEDÌ 31 DICEMBRE: Torres-Livorno (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torres_vs_livorno.png] (CACHE:Torres=cached, Livorno=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Chelsea-Newcastle (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_chelsea_vs_newcastle.png] (CACHE:Chelsea=cached, Newcastle=cached) -> https://geil.to/live/play/210669162
+  - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Chelsea-Newcastle (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_chelsea_vs_newcastle.png] (CACHE:Chelsea=cached, Newcastle=cached) -> https://geil.to/live/play/3192996672
   - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Chelsea-Newcastle (Premier League) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_chelsea_vs_newcastle.png] (CACHE:Chelsea=cached, Newcastle=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Como-Lecce (Serie A) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_como_vs_lecce.png] (CACHE:Como=cached, Lecce=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Como-Lecce (Serie A) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_como_vs_lecce.png] (CACHE:Como=cached, Lecce=cached) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Fiorentina-Lazio (Serie A) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_lazio.png] (CACHE:Fiorentina=cached, Lazio=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Fiorentina-Lazio (Serie A) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_lazio.png] (CACHE:Fiorentina=cached, Lazio=cached) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Torino-Venezia (Serie A) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_venezia.png] (CACHE:Torino=cached, Venezia=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Torino-Venezia (Serie A) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_venezia.png] (CACHE:Torino=cached, Venezia=cached) -> https://geil.to/live/play/363506221
   - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Torino-Venezia (Serie A) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_venezia.png] (CACHE:Torino=cached, Venezia=cached) -> https://geil.to/live/play/1665920101
   - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Torino-Venezia (Serie A) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_venezia.png] (CACHE:Torino=cached, Venezia=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Udinese-Atalanta (Serie A) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_udinese_vs_atalanta.png] (CACHE:Udinese=cached, Atalanta=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Udinese-Atalanta (Serie A) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_udinese_vs_atalanta.png] (CACHE:Udinese=cached, Atalanta=cached) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Zona Serie A (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_serie_a_15_00.png] (SINGLE_EVENT:SERIE A) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 15:00 GIOVEDÌ 31 DICEMBRE: Zona Serie A (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_serie_a_15_00.png] (SINGLE_EVENT:SERIE A) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 16:00 GIOVEDÌ 31 DICEMBRE: Arsenal-Ipswich (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_arsenal_vs_ipswich.png] (CACHE:Arsenal=cached, Ipswich=cached) -> https://geil.to/live/play/210669162
+  - [Calcio Live] 16:00 GIOVEDÌ 31 DICEMBRE: Arsenal-Ipswich (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_arsenal_vs_ipswich.png] (CACHE:Arsenal=cached, Ipswich=cached) -> https://geil.to/live/play/3192996672
   - [Calcio Live] 16:00 GIOVEDÌ 31 DICEMBRE: Liverpool-Coventry (Premier League) (Sky Sport Max) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_liverpool_vs_coventry.png] (CACHE:Liverpool=cached, Coventry=cached) -> https://geil.to/live/play/2066326916
   - [Calcio Live] 16:00 GIOVEDÌ 31 DICEMBRE: Nottingham Forest-Fulham (Premier League) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_nottingham_forest_vs_fulham.png] (CACHE:Nottingham Forest=cached, Fulham=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 16:00 GIOVEDÌ 31 DICEMBRE: Sunderland-Hull (Premier League) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sunderland_vs_hull.png] (CACHE:Sunderland=cached, Hull=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 16:15 GIOVEDÌ 31 DICEMBRE: Levante-Valencia (Liga) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_levante_vs_valencia.png] (CACHE:Levante=cached, Valencia=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 16:15 GIOVEDÌ 31 DICEMBRE: Levante-Valencia (Liga) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_levante_vs_valencia.png] (CACHE:Levante=cached, Valencia=cached) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 16:15 GIOVEDÌ 31 DICEMBRE: Real Madrid-Getafe (Liga) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_real_madrid_vs_getafe.png] (CACHE:Real Madrid=cached, Getafe=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 16:15 GIOVEDÌ 31 DICEMBRE: Real Madrid-Getafe (Liga) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_real_madrid_vs_getafe.png] (CACHE:Real Madrid=cached, Getafe=cached) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 17:30 GIOVEDÌ 31 DICEMBRE: Carpi-Union Brescia (Serie C) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_carpi_vs_union_brescia.png] (CACHE:Carpi=cached, Union Brescia=cached) -> https://geil.to/live/play/3007400791
+  - [Calcio Live] 17:30 GIOVEDÌ 31 DICEMBRE: Carpi-Union Brescia (Serie C) (Sky Sport Arena) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_carpi_vs_union_brescia.png] (CACHE:Carpi=cached, Union Brescia=cached) -> https://geil.to/live/play/2555960713
   - [Calcio Live] 17:30 GIOVEDÌ 31 DICEMBRE: Carpi-Union Brescia (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_carpi_vs_union_brescia.png] (CACHE:Carpi=cached, Union Brescia=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 17:30 GIOVEDÌ 31 DICEMBRE: Cosenza-Audace Cerignola (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cosenza_vs_audace_cerignola.png] (CACHE:Cosenza=cached, Audace Cerignola=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 17:30 GIOVEDÌ 31 DICEMBRE: Desenzano-Pro Vercelli (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_desenzano_vs_pro_vercelli.png] (CACHE:Desenzano=cached, Pro Vercelli=cached) -> https://geil.to/live/play/924661659
@@ -80,46 +68,34 @@ EVENTI SPORTIVI RILEVATI OGGI: 139 | ABBINATI: 108 (backup aggiunti: 0, con logo
   - [Calcio Live] 17:30 GIOVEDÌ 31 DICEMBRE: Ravenna-Reggiana (Serie C) (Sky Sport Max) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_ravenna_vs_reggiana.png] (CACHE:Ravenna=cached, Reggiana=cached) -> https://geil.to/live/play/2066326916
   - [Calcio Live] 17:30 GIOVEDÌ 31 DICEMBRE: Ravenna-Reggiana (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_ravenna_vs_reggiana.png] (CACHE:Ravenna=cached, Reggiana=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 17:30 GIOVEDÌ 31 DICEMBRE: Renate-Alcione (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_renate_vs_alcione.png] (CACHE:Renate=cached, Alcione=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 17:30 GIOVEDÌ 31 DICEMBRE: Savoia-Picerno (Serie C) (Rai Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_savoia_vs_picerno.png] (CACHE:Savoia=cached, Picerno=cached) -> https://geil.to/live/play/551730224
+  - [Calcio Live] 17:30 GIOVEDÌ 31 DICEMBRE: Savoia-Picerno (Serie C) (Rai Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_savoia_vs_picerno.png] (CACHE:Savoia=cached, Picerno=cached) -> https://geil.to/live/play/2924135092
   - [Calcio Live] 17:30 GIOVEDÌ 31 DICEMBRE: Savoia-Picerno (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_savoia_vs_picerno.png] (CACHE:Savoia=cached, Picerno=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 17:30 GIOVEDÌ 31 DICEMBRE: Treviso-Trento (Serie C) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_treviso_vs_trento.png] (CACHE:Treviso=cached, Trento=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 18:00 GIOVEDÌ 31 DICEMBRE: Parma-Napoli (Serie A) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_parma_vs_napoli.png] (CACHE:Parma=cached, Napoli=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 18:00 GIOVEDÌ 31 DICEMBRE: Parma-Napoli (Serie A) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_parma_vs_napoli.png] (CACHE:Parma=cached, Napoli=cached) -> https://geil.to/live/play/363506221
   - [Calcio Live] 18:00 GIOVEDÌ 31 DICEMBRE: Parma-Napoli (Serie A) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_parma_vs_napoli.png] (CACHE:Parma=cached, Napoli=cached) -> https://geil.to/live/play/1665920101
   - [Calcio Live] 18:00 GIOVEDÌ 31 DICEMBRE: Parma-Napoli (Serie A) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_parma_vs_napoli.png] (CACHE:Parma=cached, Napoli=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 18:00 GIOVEDÌ 31 DICEMBRE: Roma-Frosinone (Serie A) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_frosinone.png] (CACHE:Roma=cached, Frosinone=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 18:00 GIOVEDÌ 31 DICEMBRE: Roma-Frosinone (Serie A) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_frosinone.png] (CACHE:Roma=cached, Frosinone=cached) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 18:30 GIOVEDÌ 31 DICEMBRE: Bournemouth-Aston Villa (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_bournemouth_vs_aston_villa.png] (CACHE:Bournemouth=cached, Aston Villa=cached) -> https://geil.to/live/play/210669162
+  - [Calcio Live] 18:30 GIOVEDÌ 31 DICEMBRE: Bournemouth-Aston Villa (Premier League) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_bournemouth_vs_aston_villa.png] (CACHE:Bournemouth=cached, Aston Villa=cached) -> https://geil.to/live/play/3192996672
   - [Calcio Live] 18:30 GIOVEDÌ 31 DICEMBRE: Bournemouth-Aston Villa (Premier League) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_bournemouth_vs_aston_villa.png] (CACHE:Bournemouth=cached, Aston Villa=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 18:30 GIOVEDÌ 31 DICEMBRE: Malaga-Elche (Liga) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_malaga_vs_elche.png] (CACHE:Malaga=cached, Elche=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 18:30 GIOVEDÌ 31 DICEMBRE: Malaga-Elche (Liga) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_malaga_vs_elche.png] (CACHE:Malaga=cached, Elche=cached) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 18:30 GIOVEDÌ 31 DICEMBRE: Racing Santander-Athletic (Liga) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_racing_santander_vs_athletic.png] (CACHE:Racing Santander=cached, Athletic=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 18:30 GIOVEDÌ 31 DICEMBRE: Racing Santander-Athletic (Liga) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_racing_santander_vs_athletic.png] (CACHE:Racing Santander=cached, Athletic=cached) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 18:30 GIOVEDÌ 31 DICEMBRE: Real Sociedad-Osasuna (Liga) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_real_sociedad_vs_osasuna.png] (CACHE:Real Sociedad=cached, Osasuna=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 18:30 GIOVEDÌ 31 DICEMBRE: Real Sociedad-Osasuna (Liga) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_real_sociedad_vs_osasuna.png] (CACHE:Real Sociedad=cached, Osasuna=cached) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 20:00 Freccette Paddy Power World Darts Championship: quarti di finale (sessione serale) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_champions_league_20_00.png] (SINGLE_EVENT:Champions League) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 20:00 Freccette Paddy Power World Darts Championship: quarti di finale (sessione serale) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_champions_league_20_00.png] (SINGLE_EVENT:Champions League) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 20:45 GIOVEDÌ 31 DICEMBRE: Bologna-Juventus (Serie A) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_bologna_vs_juventus.png] (CACHE:Bologna=cached, Juventus=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 20:45 GIOVEDÌ 31 DICEMBRE: Bologna-Juventus (Serie A) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_bologna_vs_juventus.png] (CACHE:Bologna=cached, Juventus=cached) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 20:45 GIOVEDÌ 31 DICEMBRE: Monza-Milan (Serie A) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monza_vs_milan.png] (CACHE:Monza=cached, Milan=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 20:45 GIOVEDÌ 31 DICEMBRE: Monza-Milan (Serie A) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monza_vs_milan.png] (CACHE:Monza=cached, Milan=cached) -> https://geil.to/live/play/363506221
   - [Calcio Live] 20:45 GIOVEDÌ 31 DICEMBRE: Monza-Milan (Serie A) (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monza_vs_milan.png] (CACHE:Monza=cached, Milan=cached) -> https://geil.to/live/play/1665920101
-  - [Calcio Live] 20:45 GIOVEDÌ 31 DICEMBRE: Monza-Milan (Serie A) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monza_vs_milan.png] (CACHE:Monza=cached, Milan=cached) -> https://geil.to/live/play/210669162
+  - [Calcio Live] 20:45 GIOVEDÌ 31 DICEMBRE: Monza-Milan (Serie A) (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monza_vs_milan.png] (CACHE:Monza=cached, Milan=cached) -> https://geil.to/live/play/3192996672
+  - [Calcio Live] 20:45 GIOVEDÌ 31 DICEMBRE: Monza-Milan (Serie A) (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monza_vs_milan.png] (CACHE:Monza=cached, Milan=cached) -> https://geil.to/live/play/924661659
   - [Calcio Live] 21:00 Calcio Premier League: Leeds vs Everton (Sky Sport Calcio) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_leeds_vs_everton.png] (CACHE:Leeds=cached, Everton=cached) -> https://geil.to/live/play/1665920101
-  - [Calcio Live] 21:00 Calcio Premier League: Leeds vs Everton (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_leeds_vs_everton.png] (CACHE:Leeds=cached, Everton=cached) -> https://geil.to/live/play/210669162
+  - [Calcio Live] 21:00 Calcio Premier League: Leeds vs Everton (Sky Sport Uno) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_leeds_vs_everton.png] (CACHE:Leeds=cached, Everton=cached) -> https://geil.to/live/play/3192996672
   - [Calcio Live] 21:00 Calcio Premier League: Leeds vs Everton (Sky Sport) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_leeds_vs_everton.png] (CACHE:Leeds=cached, Everton=cached) -> https://geil.to/live/play/924661659
-  - [Calcio Live] 21:00 GIOVEDÌ 31 DICEMBRE: Celta-Deportivo A Coruna (Liga) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_celta_vs_deportivo_a_coruna.png] (CACHE:Celta=cached, Deportivo A Coruna=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 21:00 GIOVEDÌ 31 DICEMBRE: Celta-Deportivo A Coruna (Liga) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_celta_vs_deportivo_a_coruna.png] (CACHE:Celta=cached, Deportivo A Coruna=cached) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 21:00 GIOVEDÌ 31 DICEMBRE: Espanyol-Barcellona (Liga) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_espanyol_vs_barcellona.png] (CACHE:Espanyol=cached, Barcellona=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 21:00 GIOVEDÌ 31 DICEMBRE: Espanyol-Barcellona (Liga) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_espanyol_vs_barcellona.png] (CACHE:Espanyol=cached, Barcellona=cached) -> https://geil.to/live/play/363506221
-  - [Calcio Live] 21:30 GIOVEDÌ 31 DICEMBRE: Sporting-Santa Clara (Campionato portoghese) (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sporting_vs_santa_clara.png] (CACHE:Sporting=cached, Santa Clara=cached) -> https://geil.to/live/play/1376440573
   - [Calcio Live] 21:30 GIOVEDÌ 31 DICEMBRE: Sporting-Santa Clara (Campionato portoghese) (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sporting_vs_santa_clara.png] (CACHE:Sporting=cached, Santa Clara=cached) -> https://geil.to/live/play/363506221
-  - [Tennis Live] 03:00 Tennis United Cup a Perth (fase a gironi gruppo A): Croazia vs Kazakistan (SuperTennis) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_croazia_vs_kazakistan.png] (Croazia:monogram | Kazakistan:monogram) -> https://geil.to/live/play/3009377513
-  - [Tennis Live] 10:00 Tennis United Cup a Perth (fase a gironi gruppo E): Polonia vs Svizzera (SuperTennis) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_polonia_vs_svizzera.png] (Polonia:badge | Svizzera:badge) -> https://geil.to/live/play/3009377513
-  - [Sport Invernali & Motori] 13:45 Ciclocross X2O Badkamers Trofee GP Sven Nys a Baal: élite femminile (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_13_45.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/1376440573
+  - [Tennis Live] 03:00 Tennis United Cup a Perth (fase a gironi gruppo A): Croazia vs Kazakistan (SuperTennis) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_croazia_vs_kazakistan.png] (CACHE:Croazia=cached, Kazakistan=cached) -> https://geil.to/live/play/3009377513
+  - [Tennis Live] 10:00 Tennis United Cup a Perth (fase a gironi gruppo E): Polonia vs Svizzera (SuperTennis) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_polonia_vs_svizzera.png] (CACHE:Polonia=cached, Svizzera=cached) -> https://geil.to/live/play/3009377513
   - [Sport Invernali & Motori] 13:45 Ciclocross X2O Badkamers Trofee GP Sven Nys a Baal: élite femminile (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_13_45.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/363506221
   - [Sport Invernali & Motori] 13:45 Ciclocross X2O Badkamers Trofee GP Sven Nys a Baal: élite femminile (Eurosport 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_13_45.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/2283887097
-  - [Sport Invernali & Motori] 15:00 Ciclocross X2O Badkamers Trofee GP Sven Nys a Baal: élite maschile (DAZN 1) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_15_00.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/1376440573
   - [Sport Invernali & Motori] 15:00 Ciclocross X2O Badkamers Trofee GP Sven Nys a Baal: élite maschile (DAZN 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_15_00.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/363506221
   - [Sport Invernali & Motori] 15:00 Ciclocross X2O Badkamers Trofee GP Sven Nys a Baal: élite maschile (Eurosport 2) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_event_live_sport_15_00.png] (SINGLE_EVENT:LIVE SPORT) -> https://geil.to/live/play/2283887097
 --- ENDPOINT ---
@@ -128,53 +104,53 @@ EVENTI SPORTIVI RILEVATI OGGI: 139 | ABBINATI: 108 (backup aggiunti: 0, con logo
 [CURSOR=300] (+145 nuovi, 0 doppioni, totale=445, nextCursor=None) /live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
 [200] (+0 nuovi, 145 doppioni, totale=445, nextCursor=None) https://geil.to/live/catalog/live/channels.json?region=IT&language=it&sort=trending&filter%5Bgroup%5D=Italy&cursor=300
 --- DOPPIONI RIMOSSI (primi 50) ---
-[200] Sky Sport Uno -> https://geil.to/live/play/210669162
-[200] SKY Cinema Action -> https://geil.to/live/play/3812796171
-[200] SKY Cinema Uno -> https://geil.to/live/play/1759625738
 [200] Sky Sport Calcio -> https://geil.to/live/play/1665920101
-[200] SKY Uno -> https://geil.to/live/play/2130523218
-[200] SKY Primafila 1 -> https://geil.to/live/play/1944682394
-[200] SKY Cinema Collection -> https://geil.to/live/play/3525837057
-[200] DAZN 1 -> https://geil.to/live/play/1376440573
-[200] Sky Sport Arena -> https://geil.to/live/play/3007400791
-[200] SKY Cinema Uno +24 -> https://geil.to/live/play/1699876530
-[200] SKY Primafila 10 -> https://geil.to/live/play/2268489342
+[200] SKY Cinema Comedy -> https://geil.to/live/play/500203271
+[200] SKY Cinema Uno -> https://geil.to/live/play/2872151911
 [200] Sky Sport 24 -> https://geil.to/live/play/2775802255
-[200] SKY Cinema Due -> https://geil.to/live/play/1228534500
+[200] SKY Uno -> https://geil.to/live/play/2130523218
 [200] SKY Atlantic -> https://geil.to/live/play/1482866609
-[200] SKY Cinema Comedy -> https://geil.to/live/play/3131104474
-[200] SKY Primafila 2 -> https://geil.to/live/play/877200714
-[200] Discovery Channel -> https://geil.to/live/play/3554841914
-[200] Cartoonito -> https://geil.to/live/play/1987220436
-[200] 111 -> https://geil.to/live/play/1600139819
-[200] RAI 4 -> https://geil.to/live/play/4241820180
-[200] SKY Primafila 14 -> https://geil.to/live/play/187661709
-[200] 20 Mediaset -> https://geil.to/live/play/1230338185
+[200] Sky Sport Uno -> https://geil.to/live/play/3192996672
+[200] SKY Primafila 1 -> https://geil.to/live/play/1944682394
+[200] SKY Cinema Family -> https://geil.to/live/play/415795144
+[200] Sky Sport Arena -> https://geil.to/live/play/2555960713
+[200] SKY Cinema Due -> https://geil.to/live/play/1228534500
+[200] SKY Primafila 10 -> https://geil.to/live/play/2268489342
+[200] SKY Cinema Action -> https://geil.to/live/play/1144128726
+[200] SKY Cinema Collection -> https://geil.to/live/play/3525837057
+[200] SKY Primafila 2 -> https://geil.to/live/play/525374356
+[200] SKY Cinema Romance -> https://geil.to/live/play/2890008905
 [200] Rai 1 -> https://geil.to/live/play/875922788
-[200] SKY Primafila 12 -> https://geil.to/live/play/2221901869
-[200] Cartoon Network -> https://geil.to/live/play/1289777017
+[200] Eurosport 1 -> https://geil.to/live/play/3481346857
+[200] Canale 5 -> https://geil.to/live/play/1534161807
+[200] SKY Cinema Uno +24 -> https://geil.to/live/play/2236517134
+[200] SKY Arte -> https://geil.to/live/play/1806815496
 [200] DAZN 4 -> https://geil.to/live/play/2599051149
-[200] SKY Primafila 6 -> https://geil.to/live/play/3939513684
-[200] SKY Primafila 7 -> https://geil.to/live/play/3618643172
-[200] Rai 2 -> https://geil.to/live/play/1939210164
-[200] 27 Twenty Seven -> https://geil.to/live/play/608774683
-[200] Rai 3 -> https://geil.to/live/play/1324733956
-[200] SKY Primafila 11 -> https://geil.to/live/play/3285185277
-[200] Cielo -> https://geil.to/live/play/2719953688
+[200] SKY Primafila 3 -> https://geil.to/live/play/573618724
+[200] Sky Sport Tennis -> https://geil.to/live/play/78546677
+[200] Sky Sport Max -> https://geil.to/live/play/2066326916
+[200] RSI LA 1 -> https://geil.to/live/play/2290395046
+[200] 20 Mediaset -> https://geil.to/live/play/1230338185
+[200] RSI LA 2 -> https://geil.to/live/play/3590183307
+[200] SKY Primafila 4 -> https://geil.to/live/play/2416993844
 [200] History -> https://geil.to/live/play/2134724757
-[200] Discovery -> https://geil.to/live/play/1574591400
-[200] Sky Sport F1 -> https://geil.to/live/play/4246774056
-[200] RAI -> https://geil.to/live/play/3582607806
-[200] 12 Tv Parma -> https://geil.to/live/play/631792369
-[200] SKY Crime -> https://geil.to/live/play/354961873
-[200] RAI News 24 -> https://geil.to/live/play/2239645272
+[200] SKY Primafila 5 -> https://geil.to/live/play/2255083866
+[200] SKY Primafila 9 -> https://geil.to/live/play/1134113883
+[200] SKY Cinema Suspense -> https://geil.to/live/play/3060043751
+[200] Cartoon Network -> https://geil.to/live/play/1289777017
+[200] Sky Sport -> https://geil.to/live/play/924661659
+[200] Sky Sport Serie A -> https://geil.to/live/play/2077387085
+[200] SKY Primafila 8 -> https://geil.to/live/play/1440779061
+[200] Rai 2 -> https://geil.to/live/play/246253359
+[200] Dmax -> https://geil.to/live/play/3803638765
+[200] Eurosport 2 -> https://geil.to/live/play/2283887097
+[200] Boing -> https://geil.to/live/play/3373510242
+[200] Cielo -> https://geil.to/live/play/3743894403
+[200] Sky Sport NBA -> https://geil.to/live/play/2711959620
+[200] Italia 1 -> https://geil.to/live/play/663536394
 [200] SKY Primafila Premiere 02 -> https://geil.to/live/play/991484828
-[200] RAI Movie -> https://geil.to/live/play/2835672487
-[200] SKY Primafila 18 -> https://geil.to/live/play/3470758028
-[200] SKY Primafila 16 -> https://geil.to/live/play/1911500525
-[200] SKY Primafila 15 -> https://geil.to/live/play/911168573
-[200] RAI 5 -> https://geil.to/live/play/3249873828
-[200] Aci Sport -> https://geil.to/live/play/1351631603
-[200] Sky Sport Golf -> https://geil.to/live/play/729945219
-[200] Skyshowtime 1 -> https://geil.to/live/play/2873793231
-[200] RAI Gulp -> https://geil.to/live/play/1803677691
+[200] Italia 2 -> https://geil.to/live/play/1613543898
+[200] SKY Sport Moto Gp -> https://geil.to/live/play/3036316886
+[200] Sky Sport Football -> https://geil.to/live/play/1989309231
+[200] Gambero Rosso -> https://geil.to/live/play/2481284739
+[200] SKY Cinema Drama -> https://geil.to/live/play/1235530177
