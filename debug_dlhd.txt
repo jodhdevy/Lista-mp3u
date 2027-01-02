@@ -1,7 +1,8 @@
-ORA SCANSIONE (IT): 2027-01-02 08:57 (Filtro: solo oggi 2027-01-02)
+ORA SCANSIONE (IT): 2027-01-02 16:39 (Filtro: solo oggi 2027-01-02)
 MIRROR USATO: https://dlstreams.pk
-CANALI LIVE RILEVATI: 442
-EVENTI LIVE ITALIANI: 56
+CANALI LIVE RILEVATI: 0
+EVENTI LIVE ITALIANI: 65
+  - [ID 1201] 12:30 ⚽ Italy - Serie A : Cagliari 🇮🇹 vs Genoa 🇮🇹 (Event SD Stream - ID 1201) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cagliari_vs_genoa.png]
   - [ID 877] 12:30 ⚽ Italy - Serie A : Cagliari 🇮🇹 vs Genoa 🇮🇹 (ZONA DAZN Italy - ID 877) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cagliari_vs_genoa.png]
   - [ID 877] 15:00 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Lazio 🇮🇹 (ZONA DAZN Italy - ID 877) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_lazio.png]
   - [ID 877] 18:00 ⚽ Italy - Serie A : Roma 🇮🇹 vs Frosinone 🇮🇹 (ZONA DAZN Italy - ID 877) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_frosinone.png]
@@ -30,10 +31,15 @@ EVENTI LIVE ITALIANI: 56
   - [ID 874] 17:30 ⚽ Italy - Serie C : Savoia 🇮🇹 vs Picerno 🇮🇹 (Sky Sport 254 Italy - ID 874) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_savoia_vs_picerno.png]
   - [ID 872] 14:30 ⚽ Italy - Serie C : Sorrento 🇮🇹 vs Salernitana 🇮🇹 (Sky Sport 252 Italy - ID 872) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sorrento_vs_salernitana.png]
   - [ID 872] 17:30 ⚽ Italy - Serie C : Monopoli 🇮🇹 vs Team Altamura 🇮🇹 (Sky Sport 252 Italy - ID 872) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monopoli_vs_team_altamura.png]
+  - [ID 1215] 15:00 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Lazio 🇮🇹 (Event SD Stream - ID 1215) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_lazio.png]
   - [ID 86] 15:00 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Lazio 🇮🇹 (DAZN IT - ID 86) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_lazio.png]
   - [ID 4107] 15:00 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Lazio 🇮🇹 (Backup Stream - ID 4107) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_lazio.png]
   - [ID 4107] 18:00 ⚽ Italy - Serie A : Roma 🇮🇹 vs Frosinone 🇮🇹 (Backup Stream - ID 4107) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_frosinone.png]
   - [ID 2005] 15:00 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Lazio 🇮🇹 (Backup Stream - ID 2005) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_lazio.png]
+  - [ID 5015] 15:00 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Lazio 🇮🇹 (Backup Stream - ID 5015) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_lazio.png]
+  - [ID 4009] 15:00 ⚽ Italy - Serie A : Fiorentina 🇮🇹 vs Lazio 🇮🇹 (Backup Stream - ID 4009) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_lazio.png]
+  - [ID 4009] 18:00 ⚽ Italy - Serie A : Roma 🇮🇹 vs Frosinone 🇮🇹 (Backup Stream - ID 4009) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_frosinone.png]
+  - [ID 1214] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Venezia 🇮🇹 (Event SD Stream - ID 1214) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_venezia.png]
   - [ID 870] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Venezia 🇮🇹 (Sky Sport Calcio IT - ID 870) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_venezia.png]
   - [ID 870] 17:30 ⚽ Italy - Serie C : Monopoli 🇮🇹 vs Team Altamura 🇮🇹 (Sky Sport Calcio Italy - ID 870) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monopoli_vs_team_altamura.png]
   - [ID 870] 20:45 ⚽ Italy - Serie A : Monza 🇮🇹 vs Milan 🇮🇹 (Sky Sport Calcio IT - ID 870) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monza_vs_milan.png]
@@ -41,6 +47,8 @@ EVENTI LIVE ITALIANI: 56
   - [ID 3046] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Venezia 🇮🇹 (Sky Sport Calcio IT - ID 3046) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_venezia.png]
   - [ID 4108] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Venezia 🇮🇹 (Backup Stream - ID 4108) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_venezia.png]
   - [ID 2006] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Venezia 🇮🇹 (Backup Stream - ID 2006) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_venezia.png]
+  - [ID 5016] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Venezia 🇮🇹 (Backup Stream - ID 5016) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_venezia.png]
+  - [ID 4010] 15:00 ⚽ Italy - Serie A : Torino 🇮🇹 vs Venezia 🇮🇹 (Backup Stream - ID 4010) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_venezia.png]
   - [ID 16] 16:00 ⚽ England - Premier League : Sunderland 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Hull City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 258 IT - ID 16) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_sunderland_vs_hull_city.png]
   - [ID 18] 16:00 ⚽ England - Premier League : Nottingham Forest 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Fulham 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport 259 IT - ID 18) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_nottingham_forest_vs_fulham.png]
   - [ID 460] 16:00 ⚽ England - Premier League : Liverpool 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Coventry City 🏴󠁧󠁢󠁥󠁮󠁧󠁿 (Sky Sport Max IT - ID 460) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_liverpool_vs_coventry_city.png]
@@ -56,13 +64,9 @@ EVENTI LIVE ITALIANI: 56
   - [ID 879] 10:15 🎿 World Cup Les Rousses 🇫🇷 | Women's 20km Mass Start Classic (EuroSport 2 Italy - ID 879) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
   - [ID 879] 14:00 🎿 Tour de Ski World Cup Les Rousses 🇫🇷 | Men's 20km Mass Start Classic (EuroSport 2 Italy - ID 879) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
   - [ID 879] 15:00 🚴 Superprestige | Gullegem Men 🇧🇪 (EuroSport 2 Italy - ID 879) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/eurosport-2-it.png]
+  - [ID 1240] 16:00 🏉 United Rugby Championship : Zebre 🇮🇹 vs Glasgow 🏴󠁧󠁢󠁳󠁣󠁴󠁿 (Event SD Stream - ID 1240) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_zebre_vs_glasgow.png]
   - [ID 462] 16:00 🏉 United Rugby Championship : Zebre 🇮🇹 vs Glasgow 🏴󠁧󠁢󠁳󠁣󠁴󠁿 (Sky Sport Arena IT - ID 462) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_zebre_vs_glasgow.png]
   - [ID 462] 18:30 🏉 United Rugby Championship : Edinburgh 🏴󠁧󠁢󠁳󠁣󠁴󠁿 vs Treviso 🇮🇹 (Sky Sport Arena IT - ID 462) | Data: 2027-01-02 (senza data esplicita) [LOGO: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_edinburgh_vs_treviso.png]
-EVENTI SCARTATI PER DATA DIVERSA: 4
-  * [ID 850] UEFA Nations League : Italy vs Germany (RAI 1 IT) -> Data: 2025-03-20
-  * [ID 462] NBA : Milwaukee Bucks vs Los Angeles Lakers (Sky Sport Arena IT) -> Data: 2025-03-20
-  * [ID 877] Champions League : Perugia Umbria Volley vs. VV Monza (Zona DAZN IT) -> Data: 2025-03-20
-  * [ID 460] Champions League : Perugia Umbria Volley vs. VV Monza (Sky Sport Max IT) -> Data: 2025-03-20
 LINK IN Vavoo Partite Live (da sport.m3u): 2
 CANALI 24/7 RILEVATI: 900 (Lista Italia: 39)
 * [ID 857] 20 Mediaset Italy
