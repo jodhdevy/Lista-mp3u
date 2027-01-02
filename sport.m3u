@@ -1,5 +1,17 @@
 #EXTM3U url-tvg="https://www.open-epg.com/files/italy.xml.gz"
-#EXTINF:-1 tvg-name="══════ SPORT LIVE IT (22/12/2026) ══════" group-title="Sport Live IT" tvg-logo="https://i.imgur.com/ORCu0w0.png",══════ SPORT LIVE IT (22/12/2026) ══════
+#EXTINF:-1 tvg-name="══════ SPORT LIVE IT (02/01/2027) ══════" group-title="Sport Live IT" tvg-logo="https://i.imgur.com/ORCu0w0.png",══════ SPORT LIVE IT (02/01/2027) ══════
 http://127.0.0.1/intestazione_eventi.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="21:00 Internazionale x Lazio (CANALE 5) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_internazionale_vs_lazio.png" group-title="Sport Live IT",21:00 Internazionale x Lazio (CANALE 5) [HD7]
+#EXTINF:-1 tvg-id="" tvg-name="12:30 Cagliari x Genoa (DAZN) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cagliari_vs_genoa.png" group-title="Sport Live IT",12:30 Cagliari x Genoa (DAZN) [HD7]
+https://sportsonliinne.click/channels/hd/hd7.php
+#EXTINF:-1 tvg-id="" tvg-name="15:00 Fiorentina x Lazio (DAZN) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_lazio.png" group-title="Sport Live IT",15:00 Fiorentina x Lazio (DAZN) [HD7]
+https://sportsonliinne.click/channels/hd/hd7.php
+#EXTINF:-1 tvg-id="" tvg-name="15:00 Torino x Venezia (DAZN) [HD8]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_venezia.png" group-title="Sport Live IT",15:00 Torino x Venezia (DAZN) [HD8]
+https://sportsonliinne.click/channels/hd/hd8.php
+#EXTINF:-1 tvg-id="" tvg-name="17:30 Monopoli x Team Altamura (SKY SPORT CALCIO) [HD8]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monopoli_vs_team_altamura.png" group-title="Sport Live IT",17:30 Monopoli x Team Altamura (SKY SPORT CALCIO) [HD8]
+https://sportsonliinne.click/channels/hd/hd8.php
+#EXTINF:-1 tvg-id="" tvg-name="18:00 Roma x Frosinone (DAZN) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_frosinone.png" group-title="Sport Live IT",18:00 Roma x Frosinone (DAZN) [HD7]
+https://sportsonliinne.click/channels/hd/hd7.php
+#EXTINF:-1 tvg-id="" tvg-name="20:45 Monza x Milan (DAZN) [HD8]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monza_vs_milan.png" group-title="Sport Live IT",20:45 Monza x Milan (DAZN) [HD8]
+https://sportsonliinne.click/channels/hd/hd8.php
+#EXTINF:-1 tvg-id="" tvg-name="21:00 Espanyol x Barcelona (DAZN) [HD7]" tvg-logo="https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_espanyol_vs_barcelona.png" group-title="Sport Live IT",21:00 Espanyol x Barcelona (DAZN) [HD7]
 https://sportsonliinne.click/channels/hd/hd7.php

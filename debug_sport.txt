@@ -1,2 +1,9 @@
-DATA ITALIA: 2027-01-01 21:08 | EVENTI LETTI: 74 | IT RILEVATI: 7 | EVENTI FINALI: 0 | CON LOGO: 0 | CON EPG: 0
+DATA ITALIA: 2027-01-02 02:22 | EVENTI LETTI: 74 | IT RILEVATI: 7 | EVENTI FINALI: 7 | CON LOGO: 7 | CON EPG: 0
 --- DETTAGLIO EVENTI IT ---
+  - 12:30 Cagliari x Genoa (DAZN) [HD7] | Data IT: 02/01/2027 | Canale: DAZN | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_cagliari_vs_genoa.png
+  - 15:00 Fiorentina x Lazio (DAZN) [HD7] | Data IT: 02/01/2027 | Canale: DAZN | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_fiorentina_vs_lazio.png
+  - 15:00 Torino x Venezia (DAZN) [HD8] | Data IT: 02/01/2027 | Canale: DAZN | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_torino_vs_venezia.png
+  - 17:30 Monopoli x Team Altamura (SKY SPORT CALCIO) [HD8] | Data IT: 02/01/2027 | Canale: SKY SPORT CALCIO | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monopoli_vs_team_altamura.png
+  - 18:00 Roma x Frosinone (DAZN) [HD7] | Data IT: 02/01/2027 | Canale: DAZN | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_roma_vs_frosinone.png
+  - 20:45 Monza x Milan (DAZN) [HD8] | Data IT: 02/01/2027 | Canale: DAZN | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_monza_vs_milan.png
+  - 21:00 Espanyol x Barcelona (DAZN) [HD7] | Data IT: 02/01/2027 | Canale: DAZN | EPG: NO | Logo: https://raw.githubusercontent.com/jodhdevy/Lista-mp3u/main/logos_eventi/picon_soccer_espanyol_vs_barcelona.png
